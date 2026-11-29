@@ -31,9 +31,9 @@ import com.windukk.mod.Main;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.lang.Thread;
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.time.ZonedDateTime;
@@ -43,6 +43,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class f3 implements Thread.UncaughtExceptionHandler {
     public static final AtomicBoolean c;
     public static final AtomicBoolean d;
@@ -70,17 +72,17 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
         String str3;
         String str4;
         String str5;
-        int iA = (int) c3.a(activity, 1, 20.0f);
+        int a = (int) c3.a(activity, 1, 20.0f);
         boolean z = (activity.getResources().getConfiguration().uiMode & 48) == 32;
-        int color = z ? Color.parseColor("#161616") : -1;
+        int parseColor = z ? Color.parseColor("#161616") : -1;
         int i = z ? -1 : -16777216;
-        int color2 = Color.parseColor((z ? "#B0B0B0" : "#666666"));
+        int parseColor2 = Color.parseColor((z ? "#B0B0B0" : "#666666"));
         int i2 = z ? -1 : -16777216;
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        linearLayout.setPadding(iA, iA, iA, iA);
+        linearLayout.setPadding(a, a, a, a);
         GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(color);
+        gradientDrawable.setColor(parseColor);
         gradientDrawable.setCornerRadius((int) TypedValue.applyDimension(1, 18.0f, activity.getResources().getDisplayMetrics()));
         linearLayout.setBackground(gradientDrawable);
         TextView textView = new TextView(activity);
@@ -91,7 +93,7 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
         linearLayout.addView(textView);
         TextView textView2 = new TextView(activity);
         textView2.setText("Прошлый запуск упал. Лог сохранен ниже, его можно выделить вручную или скопировать кнопкой.");
-        textView2.setTextColor(color2);
+        textView2.setTextColor(parseColor2);
         textView2.setTextSize(2, 14.0f);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
         layoutParams.topMargin = (int) c3.a(activity, 1, 8.0f);
@@ -134,7 +136,7 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
         return linearLayout;
     }
 
-    public final void b(String str) throws IOException {
+    public final void b(String str) {
         File file = new File(this.a.getFilesDir(), "tty_crash");
         if (file.exists() || file.mkdirs()) {
             byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
@@ -142,25 +144,13 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
             try {
                 fileOutputStream.write(bytes);
                 fileOutputStream.close();
-                FileOutputStream fileOutputStream2 = new FileOutputStream(new File(file, (new StringBuilder().append("java_crash_").append(System.currentTimeMillis())).append(".txt").toString()), false);
+                fileOutputStream = new FileOutputStream(new File(file, d3.a("B/SO1g6O/3lzNkhhu37kzNaS98gDcNt+8wBRTxzGXP4=", "0veoaJJqwUI0f1lx", "aes", new StringBuilder().append("java_crash_").append(System.currentTimeMillis()))), false);
                 try {
-                    fileOutputStream2.write(bytes);
-                    fileOutputStream2.close();
-                } catch (Throwable th) {
-                    try {
-                        fileOutputStream2.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                    throw th;
-                }
-            } catch (Throwable th3) {
-                try {
+                    fileOutputStream.write(bytes);
                     fileOutputStream.close();
-                } catch (Throwable th4) {
-                    th3.addSuppressed(th4);
+                } finally {
                 }
-                throw th3;
+            } finally {
             }
         }
     }
@@ -169,11 +159,12 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
     public final void uncaughtException(Thread thread, Throwable th) {
         try {
             if (c.compareAndSet(false, true)) {
-                String strA = a(thread, th);
-                b(strA);
+                ao.a();
+                String a = a(thread, th);
+                b(a);
                 g7.a(6, g7.a("Uncaught exception in thread: %s", new Object[]{thread.getName()}), th);
                 b();
-                a(strA);
+                a(a);
             }
         } catch (Throwable th2) {
         }
@@ -194,34 +185,49 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
                 try {
                     fileOutputStream.write(Long.toString(System.currentTimeMillis()).getBytes(StandardCharsets.UTF_8));
                     fileOutputStream.close();
+                } finally {
+                }
+            }
+        } catch (Throwable th) {
+            Log.w("TikTokYou-CrashHandler", "Failed to mark crash report for clipboard copy", th);
+        }
+    }
+
+    public static  void b(Activity activity, String str, File file, Dialog dialog) {
+        if (a(activity, str)) {
+            a(file);
+            Toast.makeText(activity, "Crash report скопирован", 0).show();
+            dialog.dismiss();
+        }
+    }
+
+    public static String b(File file) {
+        long length = file.length();
+        if (length > 0 && length <= 2147483647L) {
+            int i = (int) length;
+            byte[] bArr = new byte[i];
+            FileInputStream fileInputStream = new FileInputStream(file);
+            int i2 = 0;
+            while (i2 < i) {
+                try {
+                    int read = fileInputStream.read(bArr, i2, i - i2);
+                    if (read < 0) {
+                        break;
+                    }
+                    i2 += read;
                 } catch (Throwable th) {
                     try {
-                        fileOutputStream.close();
+                        fileInputStream.close();
                     } catch (Throwable th2) {
                         th.addSuppressed(th2);
                     }
                     throw th;
                 }
             }
-        } catch (Throwable th3) {
-            Log.w("TikTokYou-CrashHandler", "Failed to mark crash report for clipboard copy", th3);
+            fileInputStream.close();
+            return new String(bArr, 0, i2, StandardCharsets.UTF_8);
         }
-    }
-
-    public static void b(Activity activity, String str, File file, Dialog dialog) {
-        try {
-            ClipboardManager clipboardManager = (ClipboardManager) activity.getSystemService("clipboard");
-            if (clipboardManager == null) {
-                return;
-            }
-            clipboardManager.setPrimaryClip(ClipData.newPlainText("tiktok_you_java_crash", str));
-            a(file);
-            Toast.makeText(activity, "Crash report скопирован", 0).show();
-            dialog.dismiss();
-        } catch (Throwable th) {
-            Log.w("TikTokYou-CrashHandler", "Failed to copy crash report from dialog", th);
-            Toast.makeText(activity, "Не удалось скопировать crash report", 0).show();
-        }
+        return "";
     }
 
     public static void a(ContextWrapper contextWrapper) {
@@ -310,7 +316,6 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
     }
 
     public static void a(Activity activity) {
-        String str;
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
@@ -322,6 +327,14 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
             }
             File file = new File(new File(applicationContext.getFilesDir(), "tty_crash"), "pending_clipboard_copy");
             if (!file.isFile()) {
+                if (fm.a(activity, new Runnable() {
+                    @Override
+                    public final void run() {
+                        f3.e.set(false);
+                    }
+                })) {
+                    return;
+                }
                 atomicBoolean.set(false);
                 return;
             }
@@ -332,34 +345,7 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
                 return;
             }
             try {
-                long length = file2.length();
-                if (length > 0 && length <= 2147483647L) {
-                    int i = (int) length;
-                    byte[] bArr = new byte[i];
-                    FileInputStream fileInputStream = new FileInputStream(file2);
-                    int i2 = 0;
-                    while (i2 < i) {
-                        try {
-                            int i3 = fileInputStream.read(bArr, i2, i - i2);
-                            if (i3 < 0) {
-                                break;
-                            } else {
-                                i2 += i3;
-                            }
-                        } catch (Throwable th) {
-                            try {
-                                fileInputStream.close();
-                            } catch (Throwable th2) {
-                                th.addSuppressed(th2);
-                            }
-                            throw th;
-                        }
-                    }
-                    fileInputStream.close();
-                    str = new String(bArr, 0, i2, StandardCharsets.UTF_8);
-                } else {
-                    str = "";
-                }
+                String b = b(file2);
                 Dialog dialog = new Dialog(activity);
                 dialog.requestWindowFeature(1);
                 dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
@@ -368,16 +354,16 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
                         f3.e.set(false);
                     }
                 });
-                dialog.setContentView(a(activity, str, file, dialog));
+                dialog.setContentView(a(activity, b, file, dialog));
                 dialog.show();
                 Window window = dialog.getWindow();
                 if (window != null) {
                     window.setBackgroundDrawable(new ColorDrawable(0));
                     window.setLayout(-1, -2);
                 }
-            } catch (Throwable th3) {
+            } catch (Throwable th) {
                 e.set(false);
-                Log.w("TikTokYou-CrashHandler", "Failed to show pending crash report dialog", th3);
+                Log.w("TikTokYou-CrashHandler", "Failed to show pending crash report dialog", th);
             }
         }
     }
@@ -388,18 +374,18 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
     }
 
     public static ImageButton a(Activity activity, String str, int i, int i2, boolean z, int i3, String str2, final Runnable runnable) {
-        Bitmap bitmapA;
+        Bitmap bitmap;
         String str3;
         String str4;
         ImageButton imageButton = new ImageButton(activity);
         if (str != null) {
-            int i4 = sf.h;
-            bitmapA = hi.a(activity, str);
+            boolean z2 = sf.j;
+            bitmap = hi.a(activity, str);
         } else {
-            bitmapA = null;
+            bitmap = null;
         }
-        if (bitmapA != null) {
-            imageButton.setImageBitmap(bitmapA);
+        if (bitmap != null) {
+            imageButton.setImageBitmap(bitmap);
         } else {
             imageButton.setImageResource(i);
         }
@@ -407,8 +393,8 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
         imageButton.setScaleType(ImageView.ScaleType.CENTER);
         imageButton.setMinimumWidth(0);
         imageButton.setMinimumHeight(0);
-        int iA = (int) c3.a(activity, 1, i3);
-        imageButton.setPadding(iA, iA, iA, iA);
+        int a = (int) c3.a(activity, 1, i3);
+        imageButton.setPadding(a, a, a, a);
         imageButton.setContentDescription(str2);
         imageButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -425,6 +411,21 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
         layoutParams.leftMargin = (int) c3.a(activity, 1, 8.0f);
         imageButton.setLayoutParams(layoutParams);
         return imageButton;
+    }
+
+    public static boolean a(Activity activity, String str) {
+        try {
+            ClipboardManager clipboardManager = (ClipboardManager) activity.getSystemService("clipboard");
+            if (clipboardManager == null) {
+                return false;
+            }
+            clipboardManager.setPrimaryClip(ClipData.newPlainText("tiktok_you_java_crash", str));
+            return true;
+        } catch (Throwable th) {
+            Log.w("TikTokYou-CrashHandler", "Failed to copy crash report from dialog", th);
+            Toast.makeText(activity, "Не удалось скопировать crash report", 0).show();
+            return false;
+        }
     }
 
     public static void a(File file) {

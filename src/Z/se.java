@@ -3,11 +3,13 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class se {
-    public static Field a(Class cls, String str) throws NoSuchFieldException {
-        for (Class superclass = cls; superclass != null; superclass = superclass.getSuperclass()) {
+    public static Field a(Class cls, String str) {
+        for (Class cls2 = cls; cls2 != null; cls2 = cls2.getSuperclass()) {
             try {
-                Field declaredField = superclass.getDeclaredField(str);
+                Field declaredField = cls2.getDeclaredField(str);
                 declaredField.setAccessible(true);
                 return declaredField;
             } catch (NoSuchFieldException e) {
@@ -16,18 +18,18 @@ public abstract class se {
         throw new NoSuchFieldException(cls.getName() + "#" + str);
     }
 
-    public static Method b(Class cls, String str, Class cls2, int i, Class... clsArr) throws NoSuchMethodException {
-        for (Class superclass = cls; superclass != null; superclass = superclass.getSuperclass()) {
-            Method methodA = a(superclass, str, cls2, i, clsArr);
-            if (methodA != null) {
-                return methodA;
+    public static Method b(Class cls, String str, Class cls2, int i, Class... clsArr) {
+        for (Class cls3 = cls; cls3 != null; cls3 = cls3.getSuperclass()) {
+            Method a = a(cls3, str, cls2, i, clsArr);
+            if (a != null) {
+                return a;
             }
-            Method methodC = c(superclass, str, cls2, i, clsArr);
-            if (methodC != null) {
-                return methodC;
+            Method c = c(cls3, str, cls2, i, clsArr);
+            if (c != null) {
+                return c;
             }
         }
-        StringBuilder sbAppend = new StringBuilder().append(cls.getName()).append("#");
+        StringBuilder append = new StringBuilder().append(cls.getName()).append("#");
         StringBuilder sb = new StringBuilder();
         if (str != null) {
             sb.append(str);
@@ -43,36 +45,36 @@ public abstract class se {
             if (i2 > 0) {
                 sb.append(',');
             }
-            Class cls3 = clsArr[i2];
-            sb.append(cls3 != null ? cls3.getName() : "<any>");
+            Class cls4 = clsArr[i2];
+            sb.append(cls4 != null ? cls4.getName() : "<any>");
         }
-        throw new NoSuchMethodException(sbAppend.append(sb.toString()).toString());
+        throw new NoSuchMethodException(append.append(sb.toString()).toString());
     }
 
     public static Method c(Class cls, String str, Class cls2, int i, Class... clsArr) {
         for (Class<?> cls3 : cls.getInterfaces()) {
-            Method methodA = a(cls3, str, cls2, i, clsArr);
-            if (methodA != null) {
-                return methodA;
+            Method a = a(cls3, str, cls2, i, clsArr);
+            if (a != null) {
+                return a;
             }
-            Method methodC = c(cls3, str, cls2, i, clsArr);
-            if (methodC != null) {
-                return methodC;
+            Method c = c(cls3, str, cls2, i, clsArr);
+            if (c != null) {
+                return c;
             }
         }
         return null;
     }
 
-    public static Method a(Class cls, String str, Class... clsArr) throws NoSuchMethodException {
-        for (Class superclass = cls; superclass != null; superclass = superclass.getSuperclass()) {
+    public static Method a(Class cls, String str, Class... clsArr) {
+        for (Class cls2 = cls; cls2 != null; cls2 = cls2.getSuperclass()) {
             try {
-                Method declaredMethod = superclass.getDeclaredMethod(str, clsArr);
+                Method declaredMethod = cls2.getDeclaredMethod(str, clsArr);
                 declaredMethod.setAccessible(true);
                 return declaredMethod;
             } catch (NoSuchMethodException e) {
-                Method methodB = b(superclass, str, clsArr);
-                if (methodB != null) {
-                    return methodB;
+                Method b = b(cls2, str, clsArr);
+                if (b != null) {
+                    return b;
                 }
             }
         }
@@ -80,22 +82,16 @@ public abstract class se {
     }
 
     public static Method a(Class cls, String str, Class cls2, int i, Class... clsArr) {
+        int i2;
         for (Method method : cls.getDeclaredMethods()) {
             Class<?>[] parameterTypes = method.getParameterTypes();
             if ((str == null || method.getName().equals(str)) && ((cls2 == null || method.getReturnType().equals(cls2)) && parameterTypes.length == i && clsArr.length <= parameterTypes.length)) {
-                int i2 = 0;
-                while (true) {
-                    if (i2 < clsArr.length) {
-                        Class cls3 = clsArr[i2];
-                        if (cls3 != null && !cls3.isAssignableFrom(parameterTypes[i2])) {
-                            break;
-                        }
-                        i2++;
-                    } else {
-                        method.setAccessible(true);
-                        return method;
-                    }
+                for (i2 = 0; i2 < clsArr.length; i2++) {
+                    Class cls3 = clsArr[i2];
+                    i2 = (cls3 == null || cls3.isAssignableFrom(parameterTypes[i2])) ? i2 + 1 : 0;
                 }
+                method.setAccessible(true);
+                return method;
             }
         }
         return null;
@@ -117,9 +113,9 @@ public abstract class se {
     }
 
     public static List a(Object obj, String str) {
-        Object objB = b(obj, str);
-        if (objB instanceof List) {
-            return (List) objB;
+        Object b = b(obj, str);
+        if (b instanceof List) {
+            return (List) b;
         }
         return null;
     }
@@ -131,9 +127,9 @@ public abstract class se {
                 declaredMethod.setAccessible(true);
                 return declaredMethod;
             } catch (NoSuchMethodException e) {
-                Method methodB = b(cls2, str, clsArr);
-                if (methodB != null) {
-                    return methodB;
+                Method b = b(cls2, str, clsArr);
+                if (b != null) {
+                    return b;
                 }
             }
         }

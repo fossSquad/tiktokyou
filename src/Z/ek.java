@@ -9,6 +9,8 @@ import android.view.ViewGroup;
 import java.lang.ref.WeakReference;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ek extends AnimatorListenerAdapter {
     public final  WeakReference a;
     public final  ViewGroup b;
@@ -31,14 +33,14 @@ public final class ek extends AnimatorListenerAdapter {
             ViewGroup viewGroup = this.b;
             GradientDrawable gradientDrawable = this.c;
             pj pjVar = pj.a;
-            Rect rectA = view.isShown() ? pj.a(viewGroup, view) : null;
-            if (rectA == null) {
-                rectA = new Rect();
+            Rect a = view.isShown() ? pj.a(viewGroup, view) : null;
+            if (a == null) {
+                a = new Rect();
             }
-            if (Intrinsics.areEqual(gradientDrawable.getBounds(), rectA)) {
+            if (Intrinsics.areEqual(gradientDrawable.getBounds(), a)) {
                 return;
             }
-            gradientDrawable.setBounds(rectA);
+            gradientDrawable.setBounds(a);
             gradientDrawable.invalidateSelf();
         }
     }

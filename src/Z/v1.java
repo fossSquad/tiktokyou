@@ -2,11 +2,8 @@ package Z;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.ContextWrapper;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -16,9 +13,10 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
 import android.text.Layout;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -34,11 +32,8 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
-import androidx.fragment.app.Fragment;
 import com.ss.android.ugc.aweme.base.vm.MentionContainerViewModel;
 import com.ss.android.ugc.aweme.feed.assem.videoauthorinfo.VideoAuthorInfoVM;
-import com.ss.android.ugc.aweme.friendstab.repo.FriendsV3RepostModel;
 import com.ss.android.ugc.aweme.im.common.model.BaseContact;
 import com.ss.android.ugc.aweme.im.contacts.api.model.IMConversation;
 import com.ss.android.ugc.aweme.im.contacts.api.model.IMUser;
@@ -62,6 +57,7 @@ import java.lang.reflect.Modifier;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -79,12 +75,14 @@ import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 import ni.shikatu.kotlin.collections.MapsKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class v1 {
     public static final AtomicInteger A;
     public static volatile String B;
-    public static volatile rg C;
+    public static volatile Throwable C;
     public static final String[] a;
-    public static final ConcurrentHashMap b;
+    public static final String b;
     public static final ConcurrentHashMap c;
     public static final d2 d;
     public static final ConcurrentHashMap e;
@@ -97,7 +95,7 @@ public abstract class v1 {
     public static final Map l;
     public static final Map m;
     public static final AtomicInteger n;
-    public static final AtomicBoolean o;
+    public static final ConcurrentHashMap o;
     public static final AtomicBoolean p;
     public static final AtomicBoolean q;
     public static final AtomicBoolean r;
@@ -111,22 +109,22 @@ public abstract class v1 {
     public static final AtomicInteger z;
 
     static {
+        b = zm.b("api/v1/badges");
         a = new String[0];
-        b = new ConcurrentHashMap();
         c = new ConcurrentHashMap();
-        d = new d2(4194304);
         e = new ConcurrentHashMap();
+        d = new d2(4194304);
         f = new ConcurrentHashMap();
         g = new ConcurrentHashMap();
         h = new ConcurrentHashMap();
         i = new ConcurrentHashMap();
         j = new ConcurrentHashMap();
+        o = new ConcurrentHashMap();
         k = Collections.synchronizedMap(new WeakHashMap());
         l = Collections.synchronizedMap(new WeakHashMap());
         m = Collections.synchronizedMap(new WeakHashMap());
         Collections.synchronizedMap(new WeakHashMap());
         n = new AtomicInteger(1);
-        o = new AtomicBoolean(false);
         p = new AtomicBoolean(false);
         q = new AtomicBoolean(false);
         r = new AtomicBoolean(false);
@@ -140,7 +138,6 @@ public abstract class v1 {
         });
         z = new AtomicInteger(0);
         A = new AtomicInteger(0);
-        C = new rg("5", "500");
     }
 
     public static  int a(int i2) {
@@ -150,58 +147,56 @@ public abstract class v1 {
         return 0;
     }
 
-    public static void c(Context context) {
-        String strB = x0.b(context, "tty_badges/supporters_fallback.json");
-        if (TextUtils.isEmpty(strB)) {
+    public static void b(Context context) {
+        String b2 = x0.b(context, "tty_badges/supporters_fallback.json");
+        if (TextUtils.isEmpty(b2)) {
             return;
         }
-        LinkedHashMap linkedHashMapB = y0.b(strB);
-        if (linkedHashMapB.isEmpty()) {
+        LinkedHashMap b3 = y0.b(b2);
+        if (b3.isEmpty()) {
             return;
         }
-        a(linkedHashMapB);
+        a(b3);
         try {
-            x0.a(new File(x0.a(context), "supporters_cache.txt"), strB);
+            x0.a(x0.b(context), b2);
             x0.b(new File(x0.a(context), "supporters_fetch.stamp"));
-        } catch (IOException e) {
-            g7.a(6, g7.a("Failed to persist build fallback: %s", new Object[]{e.getMessage()}), (Throwable) null);
+        } catch (IOException e2) {
+            g7.a(6, g7.a("Failed to persist build fallback: %s", new Object[]{e2.getMessage()}), null);
         }
         d(context);
-        g7.a(4, g7.a("Loaded %d supporter uid(s) from build fallback", new Object[]{Integer.valueOf(linkedHashMapB.size())}), (Throwable) null);
+        g7.a(4, g7.a("Loaded %d supporter uid(s) from build fallback", new Object[]{Integer.valueOf(b3.size())}), null);
+    }
+
+    public static void c() {
+        b1 b1Var = new b1();
+        HookBridge.hookAllMethods(IMConversation.class, "getConversationName", b1Var);
+        HookBridge.hookAllMethods(IMConversation.class, "getDisplayName", b1Var);
+        HookBridge.hookAllMethods(IMConversation.class, "getNickName", b1Var);
     }
 
     public static void d(Context context) {
-        LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
-        for (x1 x1Var : ((Map<String, x1>) b).values()) {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        for (x1 x1Var : c.values()) {
             if (x1Var != null && a2.a(x1Var.b)) {
                 linkedHashSet.add(b(context, x1Var.b));
             }
         }
-        for (String str : linkedHashSet) {
+        Iterator it = linkedHashSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
             if (a2.a(str)) {
                 c(context, str);
             }
         }
     }
 
-    public static void e(final Context context) {
-        char[] cArr = x0.a;
-        File file = new File(x0.a(context), "support_price_cache.json");
-        long jCurrentTimeMillis = System.currentTimeMillis();
-        if (file.exists() && file.length() > 0) {
-            long jLastModified = jCurrentTimeMillis - file.lastModified();
-            if (jLastModified >= 0 && jLastModified < 21600000) {
-                return;
-            }
-        }
-        if (o.compareAndSet(false, true)) {
-            new Thread(new Runnable() {
-                @Override
-                public final void run() {
-                    v1.b(context);
-                }
-            }, "badge-price-fetch").start();
-        }
+    public static void e() {
+        a1 a1Var = new a1();
+        HookBridge.hookAllMethods(IMUser.class, "getDisplayName", a1Var);
+        HookBridge.hookAllMethods(IMUser.class, "getDisplayUserName", a1Var);
+        HookBridge.hookAllMethods(IMUser.class, "getRawNickNameForDisplay", a1Var);
+        HookBridge.hookAllMethods(IMUser.class, "getRemarkName", a1Var);
+        HookBridge.hookAllMethods(IMUser.class, "getContactName", a1Var);
     }
 
     public static void f() {
@@ -220,24 +215,24 @@ public abstract class v1 {
         try {
             a(ProfileInfoNicknameProtocol.class, ka.g, new t1(0));
         } catch (Throwable th) {
-            String strDecrypt = "%s: failed to hook nickname charsequence argument";
+            String decrypt = "%s: failed to hook nickname charsequence argument";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
         a(ProfileInfoOtherNicknameProtocol.class, la.c, 1);
         try {
             HookBridge.hookAllMethods(Describe.class, "getText", new o1());
         } catch (Throwable th2) {
-            String strDecrypt2 = "Failed to hook profile describe text: %s";
+            String decrypt2 = "Failed to hook profile describe text: %s";
             Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt2), th2);
+            g7.a(6, String.valueOf(decrypt2), th2);
         }
         try {
             HookBridge.hookAllMethods(Class.forName("com.ss.android.ugc.profile.business.profile.ui.v2.I18nUserProfileFragment"), "getUser", new p1());
         } catch (Throwable th3) {
-            String strDecrypt3 = "Failed to hook profile user capture: %s";
+            String decrypt3 = "Failed to hook profile user capture: %s";
             Object obj3 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt3), th3);
+            g7.a(6, String.valueOf(decrypt3), th3);
         }
     }
 
@@ -254,31 +249,23 @@ public abstract class v1 {
                 public final void run() {
                     v1.i();
                 }
-            }, Z.q.a() + 3600000, 3600000L, TimeUnit.MILLISECONDS);
+            }, q.a() + 3600000, 3600000L, TimeUnit.MILLISECONDS);
         }
     }
 
     public static void h() {
         try {
-            Context contextA = Main.getApplicationContext();
-            a(contextA);
-            g(contextA);
-            if (contextA != null) {
-                char[] cArr = x0.a;
-                rg rgVarA = y0.a(x0.a(new File(x0.a(contextA), "support_price_cache.json")));
-                if (rgVarA != null) {
-                    C = rgVarA;
-                }
-                e(contextA);
-            }
+            Context a2 = Main.getApplicationContext();
+            a(a2);
+            g(a2);
             pc.a();
             HookMethod hookMethod = yb.a;
             try {
                 HookBridge.hookAllMethods(MentionContainerViewModel.class, u9.a.c[0], yb.a);
             } catch (Throwable th) {
-                String strDecrypt = "Exception during mention hooks";
+                String decrypt = "Exception during mention hooks";
                 Object obj = g7.a;
-                g7.a(6, String.valueOf(strDecrypt), th);
+                g7.a(6, String.valueOf(decrypt), th);
             }
             g();
             f();
@@ -288,13 +275,8 @@ public abstract class v1 {
             e();
             c();
             HookBridge.hookAllMethods(VideoAuthorInfoVM.class, rb.a.c[0], new c1());
-            try {
-                HookBridge.hookAllConstructors(FriendsV3RepostModel.class, new d1());
-            } catch (Throwable th2) {
-                String strDecrypt2 = "Failed to hook FriendsV3RepostModel";
-                Object obj2 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt2), th2);
-            }
+            ol.a();
+            bm.a();
             w7 w7Var = u7.a;
             v9 v9Var = u7.b;
             i2 i2Var = i2.a;
@@ -302,30 +284,29 @@ public abstract class v1 {
             a(v7.a, v7.b, i2Var);
             d();
             b();
-            HookBridge.hookAllMethods(TextView.class, "setText", new h1());
-            HookBridge.hookAllMethods(TextView.class, "setHint", new i1());
-            HookBridge.hookAllMethods(TextView.class, "onTouchEvent", new k1());
-            String strDecrypt3 = "Initialized";
+            HookBridge.hookAllMethods(TextView.class, "setText", new g1());
+            HookBridge.hookAllMethods(TextView.class, "setHint", new h1());
+            HookBridge.hookAllMethods(TextView.class, "onTouchEvent", new i1());
+            String decrypt2 = "Initialized";
+            Object obj2 = g7.a;
+            g7.a(4, String.valueOf(decrypt2), null);
+        } catch (Throwable th2) {
+            String decrypt3 = "Init failed";
             Object obj3 = g7.a;
-            g7.a(4, String.valueOf(strDecrypt3), (Throwable) null);
-        } catch (Throwable th3) {
-            String strDecrypt4 = "Init failed";
-            Object obj4 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt4), th3);
+            g7.a(6, String.valueOf(decrypt3), th2);
         }
     }
 
     public static void i() {
         try {
-            Context contextA = Main.getApplicationContext();
-            if (contextA != null) {
-                a(contextA, false, (u1) null);
-                e(contextA);
+            Context a2 = Main.getApplicationContext();
+            if (a2 != null) {
+                a(a2, false, (u1) null);
             }
         } catch (Throwable th) {
-            String strDecrypt = "Periodic supporter refresh failed";
+            String decrypt = "Periodic supporter refresh failed";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -333,108 +314,317 @@ public abstract class v1 {
         return 0;
     }
 
-    public static void k() {
-        if (A.updateAndGet(new IntUnaryOperator() {
-            @Override
-            public final int applyAsInt(int i2) {
-                return v1.a(i2);
-            }
-        }) == 0) {
-        }
-    }
-
-    public static String l() {
-        Object objInvoke;
+    public static String k() {
+        Object invoke;
         try {
             e9 e9Var = l9.a;
-            Class<?> cls = Class.forName("X.03Rm");
+            Class<?> cls = Class.forName("X.03sH");
             v9 v9Var = l9.b;
-            Method methodA = v9Var.a(cls, new Class[0]);
-            if (Modifier.isStatic(methodA.getModifiers())) {
-                objInvoke = methodA.invoke(null, null);
+            Method a2 = v9Var.a(cls, new Class[0]);
+            if (Modifier.isStatic(a2.getModifiers())) {
+                invoke = a2.invoke(null, null);
             } else {
                 Object obj = l9.a.a(cls).get(null);
                 if (obj == null) {
                     B = null;
                     return null;
                 }
-                objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
+                invoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
             }
-            if (objInvoke == null) {
-                B = null;
-                return null;
-            }
-            if (!Boolean.TRUE.equals(se.a(objInvoke.getClass(), "isLogin", new Class[0]).invoke(objInvoke, null))) {
-                B = null;
-                return null;
-            }
-            Object objInvoke2 = se.a(objInvoke.getClass(), "getCurUserId", new Class[0]).invoke(objInvoke, null);
-            if (objInvoke2 instanceof String) {
-                String str = (String) objInvoke2;
-                if (!StringUtils.isBlank(str)) {
-                    B = str.trim();
-                    return B;
+        } catch (Throwable th) {
+            String decrypt = "Failed to resolve current user uid";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+        }
+        if (invoke != null) {
+            if (Boolean.TRUE.equals(se.a(invoke.getClass(), "isLogin", new Class[0]).invoke(invoke, null))) {
+                Object invoke2 = se.a(invoke.getClass(), "getCurUserId", new Class[0]).invoke(invoke, null);
+                if (invoke2 instanceof String) {
+                    String str = (String) invoke2;
+                    if (!af$$ExternalSyntheticBackport0.m(str)) {
+                        B = str.trim();
+                        return B;
+                    }
                 }
+                B = null;
+                return null;
             }
             B = null;
             return null;
-        } catch (Throwable th) {
-            String strDecrypt = "Failed to resolve current user uid";
-            Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
         }
+        B = null;
         return null;
     }
 
-    public static Bitmap a(Context context, TextView textView, x1 x1Var) {
-        x1 x1Var2 = x1Var != null ? new x1(x1Var.a, x1Var.b, x1Var.c, x1Var.d, x1Var.e, x1Var.f) : x1.a();
-        String strB = a2.a(x1Var2.b) ? b(context, x1Var2.b) : x1Var2.b;
-        int iMax = 1;
-        int iMax2 = Math.max(1, Math.round(textView.getLineHeight() * 1.0f));
+    public static Bitmap a(Context context, x1 x1Var, int i2) {
+        x1 x1Var2;
+        String str;
+        int i3;
+        x1 x1Var3;
+        String str2;
+        x1 x1Var4;
+        int i4;
+        v0 v0Var;
+        Object r3;
+        int max;
+        Bitmap bitmap;
+        Bitmap bitmap2;
+        String str3;
+        if (x1Var != null) {
+            x1Var2 = new x1(x1Var.a, x1Var.b, x1Var.c, x1Var.d, x1Var.e, x1Var.f);
+        } else {
+            x1Var2 = new x1("", "asset:supporter.png", true, false, null, null);
+        }
+        if (a2.a(x1Var2.b)) {
+            str = b(context, x1Var2.b);
+        } else {
+            str = x1Var2.b;
+        }
+        int max2 = Math.max(1, i2);
+        if (x1Var2.c) {
+            ac a2 = ac.a();
+            i3 = (a2 == null || !a2.g()) ? -185258 : zh.a();
+        } else {
+            i3 = 0;
+        }
+        String str4 = "::" + max2 + "::" + i3;
         StringBuilder sb = new StringBuilder();
         boolean z2 = x1Var2.c;
         boolean z3 = x1Var2.d;
-        String str = x1Var2.e;
-        String str2 = x1Var2.f;
-        String strB2 = a2.b(strB);
-        if (str != null) {
-            str.isEmpty();
+        String str5 = x1Var2.e;
+        String str6 = x1Var2.f;
+        String b2 = a2.b(str);
+        if (str5 != null) {
+            str5.isEmpty();
         }
-        if (str2 != null) {
-            str2.isEmpty();
+        if (str6 != null) {
+            str6.isEmpty();
         }
-        String string = sb.append(strB2 + "|" + z2 + "|" + z3).append("::").append(iMax2).toString();
+        String sb2 = sb.append(b2 + "|" + z2 + "|" + z3).append(str4).toString();
         d2 d2Var = d;
-        Bitmap bitmap = (Bitmap) d2Var.get(string);
-        if (a(bitmap)) {
+        Bitmap bitmap3 = (Bitmap) d2Var.get(sb2);
+        if (a(bitmap3)) {
+            return bitmap3;
+        }
+        if (x1Var != null) {
+            x1Var3 = new x1(x1Var.a, x1Var.b, x1Var.c, x1Var.d, x1Var.e, x1Var.f);
+        } else {
+            x1Var3 = new x1("", "asset:supporter.png", true, false, null, null);
+        }
+        if (a2.a(x1Var3.b)) {
+            str2 = b(context, x1Var3.b);
+        } else {
+            str2 = x1Var3.b;
+        }
+        if (a2.a(str2)) {
+            String b3 = b(context, str2);
+            char[] cArr = x0.a;
+            File a3 = x0.a(context);
+            char[] cArr2 = x0.c;
+            File file = new File(a3, new String(cArr2));
+            char[] cArr3 = x0.a;
+            String str7 = "";
+            if (b3 != null) {
+                str3 = "";
+                str7 = b3;
+            } else {
+                str3 = "";
+            }
+            i4 = i3;
+            Charset charset = StandardCharsets.UTF_8;
+            x1Var4 = x1Var2;
+            File file2 = new File(file, r6.a(str7.getBytes(charset)) + new String(cArr3));
+            File file3 = new File(new File(x0.a(context), new String(cArr2)), r6.a((b3 != null ? b3 : str3).getBytes(charset)) + new String(x0.b));
+            Bitmap a4 = w4.a(file2, 512);
+            if (a4 != null) {
+                if (x0.a(file2, file3, 21600000L, 1200000L)) {
+                    c(context, b3);
+                }
+            } else {
+                if (file2.exists()) {
+                    if (file2.exists()) {
+                        file2.setLastModified(0L);
+                    }
+                    if (file3.exists()) {
+                        file3.setLastModified(0L);
+                    }
+                    String decrypt = "Ignored invalid badge image cache %s";
+                    String a5 = r6.a(b3.getBytes(charset));
+                    if (a5.length() > 8) {
+                        a5 = a5.substring(0, 8);
+                    }
+                    g7.a(6, g7.a(decrypt, new Object[]{a5}), null);
+                }
+                c(context, b3);
+                a4 = null;
+            }
+            if (a4 != null) {
+                boolean z4 = x1Var3.c;
+                boolean z5 = x1Var3.d;
+                String str8 = x1Var3.e;
+                String str9 = x1Var3.f;
+                String b4 = a2.b(str2);
+                if (str8 != null) {
+                    str8.isEmpty();
+                }
+                if (str9 != null) {
+                    str9.isEmpty();
+                }
+                v0Var = new v0(b4 + "|" + z4 + "|" + z5, a4);
+            } else {
+                Bitmap a6 = a(context, "asset:supporter.png");
+                String decrypt2 = "asset:supporter.png";
+                boolean z6 = x1Var3.c;
+                boolean z7 = x1Var3.d;
+                String str10 = x1Var3.e;
+                String str11 = x1Var3.f;
+                String b5 = a2.b(decrypt2);
+                if (str10 != null) {
+                    str10.isEmpty();
+                }
+                if (str11 != null) {
+                    str11.isEmpty();
+                }
+                if (a6 != null) {
+                    v0Var = new v0(b5 + "|" + z6 + "|" + z7, a6);
+                }
+                v0Var = null;
+            }
+        } else {
+            x1Var4 = x1Var2;
+            i4 = i3;
+            Bitmap a7 = a(context, str2);
+            if (a7 != null) {
+                v0Var = new v0(x1Var3.b + "|" + x1Var3.c + "|" + x1Var3.d, a7);
+            }
+            v0Var = null;
+        }
+        if (v0Var == null) {
+            return null;
+        }
+        String str12 = v0Var.a + str4;
+        Bitmap bitmap4 = (Bitmap) d2Var.get(str12);
+        if (a(bitmap4)) {
+            return bitmap4;
+        }
+        Bitmap bitmap5 = v0Var.b;
+        if (!a(bitmap5)) {
+            return null;
+        }
+        if (a(bitmap5)) {
+            r3 = 1;
+            max = Math.max(1, Math.round(Math.max(1, max2) * Math.min(4.0f, Math.max(0.25f, bitmap5.getWidth() / bitmap5.getHeight()))));
+        } else {
+            max = 1;
+            r3 = 1;
+        }
+        if (a(bitmap5)) {
+            try {
+                bitmap = Bitmap.createScaledBitmap(bitmap5, Math.max((int) r3, max), Math.max((int) r3, max2), r3);
+            } catch (Throwable th) {
+                String decrypt3 = "Failed to scale badge bitmap: %s";
+                Object obj = g7.a;
+                g7.a(6, String.valueOf(decrypt3), th);
+                bitmap = null;
+            }
+        } else {
+            bitmap = null;
+        }
+        if (!a(bitmap)) {
+            return null;
+        }
+        if (!x1Var4.c) {
+            bitmap2 = bitmap;
+        } else if (a(bitmap)) {
+            try {
+                Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Paint paint = new Paint(3);
+                try {
+                    paint.setColorFilter(new PorterDuffColorFilter(i4, PorterDuff.Mode.SRC_IN));
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    bitmap2 = createBitmap;
+                } catch (Throwable th2) {
+                    String decrypt4 = "Failed to tint badge bitmap";
+                    Object obj2 = g7.a;
+                    g7.a(6, String.valueOf(decrypt4), th2);
+                    bitmap2 = null;
+                }
+            } catch (Throwable th3) {
+                String decrypt5 = "Failed to allocate tinted badge bitmap";
+                Object obj3 = g7.a;
+                g7.a(6, String.valueOf(decrypt5), th3);
+                bitmap2 = null;
+            }
+        } else {
+            bitmap2 = null;
+        }
+        if (!a(bitmap2)) {
             return bitmap;
         }
-        v0 v0VarA = a(context, x1Var);
-        if (v0VarA == null) {
+        d.put(str12, bitmap2);
+        return bitmap2;
+    }
+
+    public static String d(String str) {
+        try {
+            Method method = y;
+            if (method == null) {
+                v9 v9Var = p7.a;
+                v9 v9Var2 = p7.a;
+                method = v9Var.a(Class.forName("X.08P2"), String.class);
+                y = method;
+            }
+            Object invoke = method.invoke(null, str);
+            if (invoke instanceof String) {
+                return a((CharSequence) invoke);
+            }
+            return null;
+        } catch (Throwable th) {
             return null;
         }
-        String str3 = v0VarA.a + "::" + iMax2;
-        Bitmap bitmap2 = (Bitmap) d2Var.get(str3);
-        if (a(bitmap2)) {
-            return bitmap2;
+    }
+
+    public static void c(final Activity activity, final x1 x1Var, final String str) {
+        if (c2.b(activity)) {
+            activity.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    v1.b(activity, x1Var, str);
+                }
+            });
         }
-        Bitmap bitmap3 = v0VarA.b;
-        if (!a(bitmap3)) {
+    }
+
+    public static x1 c(String str) {
+        if (TextUtils.isEmpty(str)) {
             return null;
         }
-        if (a(bitmap3)) {
-            iMax = Math.max(1, Math.round(Math.max(1, iMax2) * Math.min(4.0f, Math.max(0.25f, bitmap3.getWidth() / bitmap3.getHeight()))));
-        }
-        Bitmap bitmapA = a(bitmap3, iMax, iMax2);
-        if (!a(bitmapA)) {
+        String trim = str.trim();
+        if (trim.isEmpty()) {
             return null;
         }
-        Bitmap bitmapA2 = (x1Var == null || !x1Var.c) ? bitmapA : a(bitmapA, f(context));
-        if (a(bitmapA2)) {
-            bitmapA = bitmapA2;
+        return (x1) c.get(trim);
+    }
+
+    public static void g() {
+        j1 j1Var = new j1();
+        HookBridge.hookAllMethods(User.class, "getNickname", j1Var);
+        HookBridge.hookAllMethods(User.class, "getRemarkName", j1Var);
+        HookBridge.hookAllMethods(User.class, "getContactName", j1Var);
+        HookBridge.hookAllMethods(User.class, "getUserDisplayName", j1Var);
+        HookBridge.hookAllMethods(User.class, "getSearchUserName", j1Var);
+    }
+
+    public static void d() {
+        try {
+            v9 v9Var = k9.a;
+            HookBridge.hookAllMethods(Class.forName("com.ss.android.ugc.aweme.im.saas.host.impl.feature.friends.FriendsFeatureImpl"), k9.a.c[0], new e1());
+        } catch (Throwable th) {
+            String decrypt = "Failed to hook FriendsFeatureImpl";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
         }
-        d2Var.put(str3, bitmapA);
-        return bitmapA;
     }
 
     public static void b(final u1 u1Var, final boolean z2, final int i2, final String str) {
@@ -449,77 +639,9 @@ public abstract class v1 {
         });
     }
 
-    public static void b(Context context) {
-        try {
-            String strA = x0.a("https://tiktokyou.yzewe.ru/api/v1/price");
-            rg rgVarA = y0.a(strA);
-            if (rgVarA != null) {
-                C = rgVarA;
-                x0.a(new File(x0.a(context), "support_price_cache.json"), strA);
-                g7.a(4, g7.a("Loaded support price usd=%s ruble=%s", new Object[]{rgVarA.a, rgVarA.b}), (Throwable) null);
-                o.set(false);
-                return;
-            }
-            throw new IOException("Invalid support price");
-        } catch (Throwable th) {
-            try {
-                String strDecrypt = "Failed to load support price: %s";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(strDecrypt), th);
-            } finally {
-                o.set(false);
-            }
-        }
-    }
-
-    public static String d(String str) {
-        try {
-            Method methodA = y;
-            if (methodA == null) {
-                v9 v9Var = p7.a;
-                v9 v9Var2 = p7.a;
-                methodA = v9Var.a(Class.forName("X.08zB"), String.class);
-                y = methodA;
-            }
-            Object objInvoke = methodA.invoke(null, str);
-            if (objInvoke instanceof String) {
-                return a((CharSequence) objInvoke);
-            }
-            return null;
-        } catch (Throwable th) {
-            return null;
-        }
-    }
-
-    public static void c() {
-        b1 b1Var = new b1();
-        HookBridge.hookAllMethods(IMConversation.class, "getConversationName", b1Var);
-        HookBridge.hookAllMethods(IMConversation.class, "getDisplayName", b1Var);
-        HookBridge.hookAllMethods(IMConversation.class, "getNickName", b1Var);
-    }
-
-    public static void d() {
-        try {
-            v9 v9Var = k9.a;
-            HookBridge.hookAllMethods(Class.forName("com.ss.android.ugc.aweme.im.saas.host.impl.feature.friends.FriendsFeatureImpl"), k9.a.c[0], new f1());
-        } catch (Throwable th) {
-            String strDecrypt = "Failed to hook FriendsFeatureImpl";
-            Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
-        }
-    }
-
-    public static void g() {
-        j1 j1Var = new j1();
-        HookBridge.hookAllMethods(User.class, "getNickname", j1Var);
-        HookBridge.hookAllMethods(User.class, "getRemarkName", j1Var);
-        HookBridge.hookAllMethods(User.class, "getContactName", j1Var);
-        HookBridge.hookAllMethods(User.class, "getUserDisplayName", j1Var);
-        HookBridge.hookAllMethods(User.class, "getSearchUserName", j1Var);
-    }
-
     public static Object b(Object obj) {
         v9 v9Var;
+        Object invoke;
         Class<?> cls = obj.getClass();
         if (ProfileNavbarNickNameProtocol.class.isAssignableFrom(cls)) {
             v9Var = na.b;
@@ -535,198 +657,62 @@ public abstract class v1 {
         }
         for (String str : (String[]) v9Var.c.clone()) {
             try {
-                Object objInvoke = se.a(obj.getClass(), str, new Class[0]).invoke(obj, null);
-                if (objInvoke != null) {
-                    return objInvoke;
-                }
+                invoke = se.a(obj.getClass(), str, new Class[0]).invoke(obj, null);
             } catch (Throwable th) {
+            }
+            if (invoke != null) {
+                return invoke;
             }
         }
         return null;
     }
 
-    public static void e() {
-        a1 a1Var = new a1();
-        HookBridge.hookAllMethods(IMUser.class, "getDisplayName", a1Var);
-        HookBridge.hookAllMethods(IMUser.class, "getDisplayUserName", a1Var);
-        HookBridge.hookAllMethods(IMUser.class, "getRawNickNameForDisplay", a1Var);
-        HookBridge.hookAllMethods(IMUser.class, "getRemarkName", a1Var);
-        HookBridge.hookAllMethods(IMUser.class, "getContactName", a1Var);
-    }
-
-    public static void c(final Activity activity, final Fragment fragment, final x1 x1Var, final String str) {
-        if (c2.b(activity)) {
-            activity.runOnUiThread(new Runnable() {
-                @Override
-                public final void run() {
-                    v1.b(activity, fragment, x1Var, str);
+    public static void c(final Context context, String str) {
+        final String b2 = b(context, str);
+        if (a2.a(b2)) {
+            char[] cArr = x0.a;
+            File a2 = x0.a(context);
+            char[] cArr2 = x0.c;
+            File file = new File(a2, new String(cArr2));
+            char[] cArr3 = x0.a;
+            String str2 = b2 != null ? b2 : "";
+            Charset charset = StandardCharsets.UTF_8;
+            File file2 = new File(file, r6.a(str2.getBytes(charset)) + new String(cArr3));
+            File file3 = new File(new File(x0.a(context), new String(cArr2)), r6.a((b2 != null ? b2 : "").getBytes(charset)) + new String(x0.b));
+            if (x0.a(file2, file3, 21600000L, 1200000L) && i.putIfAbsent(b2, Boolean.TRUE) == null) {
+                x0.b(file3);
+                Runnable runnable = new Runnable() {
+                    @Override
+                    public final void run() {
+                        v1.a(b2, context);
+                    }
+                };
+                StringBuilder append = new StringBuilder().append("badge-img-");
+                String a3 = r6.a(b2.getBytes(charset));
+                if (a3.length() > 8) {
+                    a3 = a3.substring(0, 8);
                 }
-            });
+                new Thread(runnable, append.append(a3).toString()).start();
+            }
         }
-    }
-
-    public static x1 c(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        String strTrim = str.trim();
-        if (strTrim.isEmpty()) {
-            return null;
-        }
-        return (x1) b.get(strTrim);
     }
 
     public static void b() {
         try {
             v9 v9Var = p7.a;
-            Class<?> cls = Class.forName("X.08zB");
-            g1 g1Var = new g1();
+            Class<?> cls = Class.forName("X.08P2");
+            f1 f1Var = new f1();
             for (String str : (String[]) p7.a.c.clone()) {
-                HookBridge.hookAllMethods(cls, str, g1Var);
+                HookBridge.hookAllMethods(cls, str, f1Var);
             }
         } catch (Throwable th) {
-            String strDecrypt = "Failed to hook alias display names";
+            String decrypt = "Failed to hook alias display names";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
-    public static void c(final Context context, String str) {
-        final String strB = b(context, str);
-        if (a2.a(strB)) {
-            char[] cArr = x0.a;
-            File fileA = x0.a(context);
-            char[] cArr2 = x0.c;
-            File file = new File(fileA, new String(cArr2));
-            char[] cArr3 = x0.a;
-            String str2 = strB != null ? strB : "";
-            Charset charset = StandardCharsets.UTF_8;
-            File file2 = new File(file, r6.a(str2.getBytes(charset)) + new String(cArr3));
-            File file3 = new File(new File(x0.a(context), new String(cArr2)), r6.a((strB != null ? strB : "").getBytes(charset)) + new String(x0.b));
-            if (x0.a(file2, file3, 21600000L) && h.putIfAbsent(strB, Boolean.TRUE) == null) {
-                x0.b(file3);
-                Runnable runnable = new Runnable() {
-                    @Override
-                    public final void run() {
-                        v1.a(strB, context);
-                    }
-                };
-                StringBuilder sbAppend = new StringBuilder().append("badge-img-");
-                String strA = r6.a(strB.getBytes(charset));
-                if (strA.length() > 8) {
-                    strA = strA.substring(0, 8);
-                }
-                new Thread(runnable, sbAppend.append(strA).toString()).start();
-            }
-        }
-    }
-
-    public static v0 a(Context context, x1 x1Var) {
-        x1 x1VarA;
-        String strB;
-        if (x1Var != null) {
-            x1VarA = new x1(x1Var.a, x1Var.b, x1Var.c, x1Var.d, x1Var.e, x1Var.f);
-        } else {
-            x1VarA = x1.a();
-        }
-        if (a2.a(x1VarA.b)) {
-            strB = b(context, x1VarA.b);
-        } else {
-            strB = x1VarA.b;
-        }
-        if (a2.a(strB)) {
-            String strB2 = b(context, strB);
-            char[] cArr = x0.a;
-            File fileA = x0.a(context);
-            char[] cArr2 = x0.c;
-            File file = new File(fileA, new String(cArr2));
-            char[] cArr3 = x0.a;
-            String str = strB2 != null ? strB2 : "";
-            Charset charset = StandardCharsets.UTF_8;
-            File file2 = new File(file, r6.a(str.getBytes(charset)) + new String(cArr3));
-            File file3 = new File(new File(x0.a(context), new String(cArr2)), r6.a((strB2 != null ? strB2 : "").getBytes(charset)) + new String(x0.b));
-            Bitmap bitmapA = w4.a(file2, 512);
-            if (bitmapA != null) {
-                if (x0.a(file2, file3, 21600000L)) {
-                    c(context, strB2);
-                }
-            } else {
-                if (file2.exists()) {
-                    if (file2.exists()) {
-                        file2.setLastModified(0L);
-                    }
-                    if (file3.exists()) {
-                        file3.setLastModified(0L);
-                    }
-                    String strDecrypt = "Ignored invalid badge image cache %s";
-                    String strA = r6.a(strB2.getBytes(charset));
-                    if (strA.length() > 8) {
-                        strA = strA.substring(0, 8);
-                    }
-                    g7.a(6, g7.a(strDecrypt, new Object[]{strA}), (Throwable) null);
-                }
-                c(context, strB2);
-                bitmapA = null;
-            }
-            if (bitmapA != null) {
-                boolean z2 = x1VarA.c;
-                boolean z3 = x1VarA.d;
-                String str2 = x1VarA.e;
-                String str3 = x1VarA.f;
-                String strB3 = a2.b(strB);
-                if (str2 != null) {
-                    str2.isEmpty();
-                }
-                if (str3 != null) {
-                    str3.isEmpty();
-                }
-                return new v0(strB3 + "|" + z2 + "|" + z3, bitmapA);
-            }
-            Bitmap bitmapA2 = a(context, "asset:supporter.png");
-            String strDecrypt2 = "asset:supporter.png";
-            boolean z4 = x1VarA.c;
-            boolean z5 = x1VarA.d;
-            String str4 = x1VarA.e;
-            String str5 = x1VarA.f;
-            String strB4 = a2.b(strDecrypt2);
-            if (str4 != null) {
-                str4.isEmpty();
-            }
-            if (str5 != null) {
-                str5.isEmpty();
-            }
-            if (bitmapA2 != null) {
-                return new v0(strB4 + "|" + z4 + "|" + z5, bitmapA2);
-            }
-            return null;
-        }
-        Bitmap bitmapA3 = a(context, strB);
-        if (bitmapA3 != null) {
-            return new v0(x1VarA.b + "|" + x1VarA.c + "|" + x1VarA.d, bitmapA3);
-        }
-        return null;
-    }
-
-    public static int f(Context context) {
-        ac acVarA = ac.a();
-        if (acVarA == null || !acVarA.g() || ac.e().r != 0) {
-            return -185258;
-        }
-        try {
-            int identifier = context.getResources().getIdentifier("system_accent3_400", "color", "android");
-            if (identifier != 0) {
-                return context.getResources().getColor(identifier, null);
-            }
-        } catch (Throwable th) {
-        }
-        Context contextA = Main.getApplicationContext();
-        if (contextA == null) {
-            return -16524603;
-        }
-        return zh.a(contextA);
-    }
-
-    public static void b(final Activity activity, Fragment fragment, x1 x1Var, String str) {
+    public static void b(final Activity activity, x1 x1Var, String str) {
         if (c2.b(activity)) {
             try {
                 WindowManager windowManager = activity.getWindowManager();
@@ -743,33 +729,33 @@ public abstract class v1 {
                     frameLayout2.setClipToPadding(false);
                     frameLayout2.setClickable(false);
                     frameLayout2.setFocusable(false);
-                    final FrameLayout frameLayoutA = a(activity, fragment, x1Var, str);
-                    frameLayoutA.setTag("ttmod_badge_bulletin");
-                    frameLayoutA.setTranslationY((int) TypedValue.applyDimension(1, 100.0f, activity.getResources().getDisplayMetrics()));
-                    frameLayoutA.setAlpha(0.0f);
+                    final FrameLayout a2 = a(activity, x1Var, str);
+                    a2.setTag("ttmod_badge_bulletin");
+                    a2.setTranslationY((int) TypedValue.applyDimension(1, 100.0f, activity.getResources().getDisplayMetrics()));
+                    a2.setAlpha(0.0f);
                     FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, -2);
                     layoutParams.gravity = 80;
                     layoutParams.setMargins((int) TypedValue.applyDimension(1, 8.0f, activity.getResources().getDisplayMetrics()), 0, (int) TypedValue.applyDimension(1, 8.0f, activity.getResources().getDisplayMetrics()), 0);
-                    frameLayout2.addView(frameLayoutA, layoutParams);
+                    frameLayout2.addView(a2, layoutParams);
                     WindowManager.LayoutParams layoutParams2 = new WindowManager.LayoutParams(-1, -2, 1003, 40, -3);
                     layoutParams2.gravity = 8388691;
                     layoutParams2.token = decorView.getWindowToken();
                     layoutParams2.y = c2.a(activity) + ((int) TypedValue.applyDimension(1, 36.0f, activity.getResources().getDisplayMetrics()));
                     windowManager.addView(frameLayout2, layoutParams2);
                     map.put(activity, frameLayout2);
-                    frameLayoutA.animate().translationY(0.0f).alpha(1.0f).setDuration(300L).start();
-                    a(frameLayoutA, new BadgeHooks((int) TypedValue.applyDimension(1, 6.0f, frameLayoutA.getContext().getResources().getDisplayMetrics()), frameLayoutA, (int) TypedValue.applyDimension(1, 28.0f, frameLayoutA.getContext().getResources().getDisplayMetrics()), activity, frameLayout2));
-                    frameLayoutA.postDelayed(new Runnable() {
+                    a2.animate().translationY(0.0f).alpha(1.0f).setDuration(300L).start();
+                    a(a2, new BadgeHooks((int) TypedValue.applyDimension(1, 6.0f, a2.getContext().getResources().getDisplayMetrics()), a2, (int) TypedValue.applyDimension(1, 28.0f, a2.getContext().getResources().getDisplayMetrics()), activity, frameLayout2));
+                    a2.postDelayed(new Runnable() {
                         @Override
                         public final void run() {
-                            v1.a(activity, frameLayout2, frameLayoutA);
+                            v1.a(activity, frameLayout2, a2);
                         }
                     }, 2500L);
                 }
             } catch (Throwable th) {
-                String strDecrypt = "Badge bulletin failed: %s";
+                String decrypt = "Badge bulletin failed: %s";
                 Object obj = g7.a;
-                g7.a(6, String.valueOf(strDecrypt), th);
+                g7.a(6, String.valueOf(decrypt), th);
             }
         }
     }
@@ -780,7 +766,7 @@ public abstract class v1 {
             str = "";
         }
         String str2 = x1Var.a + "|" + x1Var.b + "|" + x1Var.c + "|" + x1Var.d + "|" + str;
-        ConcurrentHashMap concurrentHashMap = j;
+        ConcurrentHashMap concurrentHashMap = o;
         String str3 = (String) concurrentHashMap.get(str2);
         if (str3 != null) {
             return str3;
@@ -795,10 +781,10 @@ public abstract class v1 {
             for (int i2 = 15; i2 >= 0; i2--) {
                 sb.append(((andIncrement >> i2) & 1) == 0 ? (char) 8203 : (char) 8204);
             }
-            String string = sb.toString();
-            j.put(str2, string);
-            i.put(string, x1Var);
-            return string;
+            String sb2 = sb.toString();
+            o.put(str2, sb2);
+            j.put(sb2, x1Var);
+            return sb2;
         }
     }
 
@@ -809,11 +795,12 @@ public abstract class v1 {
     }
 
     public static CharSequence a(TextView textView, CharSequence charSequence) {
-        CharSequence spannableStringBuilder;
+        float f2;
+        Object r1;
         int length;
-        int iIndexOf;
+        int indexOf;
         x1 x1Var;
-        Bitmap bitmapA;
+        Bitmap a2;
         CharSequence charSequence2 = charSequence;
         if (charSequence2 == null) {
             return null;
@@ -821,118 +808,125 @@ public abstract class v1 {
         if (z.get() > 0 || A.get() > 0) {
             return b(charSequence2);
         }
-        int iIndexOf2 = 0;
-        if (charSequence2 instanceof Spanned) {
+        int i2 = 0;
+        if (!(charSequence2 instanceof Spanned)) {
+            f2 = 1.0f;
+        } else {
             Spanned spanned = (Spanned) charSequence2;
             w1[] w1VarArr = (w1[]) spanned.getSpans(0, spanned.length(), w1.class);
-            if (w1VarArr != null && w1VarArr.length != 0) {
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spanned);
+            if (w1VarArr == null) {
+                f2 = 1.0f;
+            } else if (w1VarArr.length == 0) {
+                f2 = 1.0f;
+            } else {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(spanned);
                 boolean z2 = false;
                 for (w1 w1Var : w1VarArr) {
                     if (w1Var != null) {
-                        int spanStart = spannableStringBuilder2.getSpanStart(w1Var);
-                        int spanEnd = spannableStringBuilder2.getSpanEnd(w1Var);
-                        int spanFlags = spannableStringBuilder2.getSpanFlags(w1Var);
-                        if (spanStart >= 0 && spanEnd > spanStart && (bitmapA = a(textView.getContext(), textView, w1Var.b)) != null) {
-                            BitmapDrawable bitmapDrawable = new BitmapDrawable(textView.getResources(), bitmapA);
-                            bitmapDrawable.setBounds(0, 0, bitmapA.getWidth(), bitmapA.getHeight());
-                            spannableStringBuilder2.removeSpan(w1Var);
-                            spannableStringBuilder2.setSpan(new w1(bitmapDrawable, w1Var.b), spanStart, spanEnd, spanFlags);
+                        int spanStart = spannableStringBuilder.getSpanStart(w1Var);
+                        int spanEnd = spannableStringBuilder.getSpanEnd(w1Var);
+                        int spanFlags = spannableStringBuilder.getSpanFlags(w1Var);
+                        if (spanStart >= 0 && spanEnd > spanStart && (a2 = a(textView.getContext(), w1Var.b, Math.round(textView.getLineHeight() * 1.0f))) != null) {
+                            BitmapDrawable bitmapDrawable = new BitmapDrawable(textView.getResources(), a2);
+                            bitmapDrawable.setBounds(0, 0, a2.getWidth(), a2.getHeight());
+                            spannableStringBuilder.removeSpan(w1Var);
+                            spannableStringBuilder.setSpan(new w1(bitmapDrawable, w1Var.b), spanStart, spanEnd, spanFlags);
                             z2 = true;
                         }
                     }
                 }
+                f2 = 1.0f;
                 if (z2) {
-                    spanned = spannableStringBuilder2;
+                    spanned = spannableStringBuilder;
                 }
             }
             if (spanned != charSequence2) {
                 charSequence2 = spanned;
             }
         }
-        String string = charSequence2.toString();
-        if (!string.contains("\ufdd0") || string.contains("⁣⁣⁤")) {
-            spannableStringBuilder = charSequence2;
+        String obj = charSequence2.toString();
+        if (!obj.contains("\ufdd0") || obj.contains("⁣⁣⁤")) {
+            r1 = charSequence2;
         } else {
-            SpannableStringBuilder builder = new SpannableStringBuilder(charSequence2);
-            int iIndexOf3 = 0;
+            r1 = new SpannableStringBuilder(charSequence2);
+            int i3 = 0;
             while (true) {
-                iIndexOf3 = builder.toString().indexOf("\ufdd0", iIndexOf3);
-                if (iIndexOf3 < 0) {
+                i3 = r1.toString().indexOf("\ufdd0", i3);
+                if (i3 < 0) {
                     break;
                 }
-                builder.replace(iIndexOf3, iIndexOf3 + 1, "");
+                r1.replace(i3, i3 + 1, "");
             }
-            if (!charSequence2.toString().contains("\ufdd0")) {
-                x1Var = null;
-            } else {
-                String strA = a(charSequence2);
-                if (strA.isEmpty()) {
-                    x1Var = null;
-                } else {
-                    x1Var = (x1) f.get(strA);
+            if (charSequence2.toString().contains("\ufdd0")) {
+                String a3 = a(charSequence2);
+                if (!a3.isEmpty()) {
+                    x1Var = (x1) g.get(a3);
+                    if (x1Var != null && !r1.toString().contains("⁣⁣⁤")) {
+                        r1.append("⁣⁣⁤" + a(x1Var) + "⁤⁣⁣");
+                    }
                 }
             }
-            if (x1Var != null && !builder.toString().contains("⁣⁣⁤")) {
-                builder.append("⁣⁣⁤" + a(x1Var) + "⁤⁣⁣");
+            x1Var = null;
+            if (x1Var != null) {
+                r1.append("⁣⁣⁤" + a(x1Var) + "⁤⁣⁣");
             }
-            spannableStringBuilder = builder;
         }
-        String string2 = spannableStringBuilder.toString();
-        if (!string2.contains("⁣⁣⁤") && !string2.contains("\ufdd0")) {
-            return spannableStringBuilder;
+        String obj2 = r1.toString();
+        if (!obj2.contains("⁣⁣⁤") && !obj2.contains("\ufdd0")) {
+            return r1;
         }
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(spannableStringBuilder);
-        int length2 = 0;
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(r1);
+        int i4 = 0;
         boolean z3 = false;
         while (true) {
-            String string3 = spannableStringBuilder3.toString();
-            int iIndexOf4 = string3.indexOf("⁣⁣⁤", length2);
-            if (iIndexOf4 < 0 || (iIndexOf = string3.indexOf("⁤⁣⁣", (length = "⁣⁣⁤".length() + iIndexOf4))) < 0) {
-                break;
+            String spannableStringBuilder3 = spannableStringBuilder2.toString();
+            int indexOf2 = spannableStringBuilder3.indexOf("⁣⁣⁤", i4);
+            if (indexOf2 >= 0 && (indexOf = spannableStringBuilder3.indexOf("⁤⁣⁣", (length = "⁣⁣⁤".length() + indexOf2))) >= 0) {
+                String substring = spannableStringBuilder3.substring(length, indexOf);
+                x1 x1Var2 = TextUtils.isEmpty(substring) ? null : (x1) j.get(substring);
+                if (x1Var2 == null) {
+                    x1Var2 = new x1("", "asset:supporter.png", true, false, null, null);
+                }
+                int length2 = "⁤⁣⁣".length() + indexOf;
+                Bitmap a4 = a(textView.getContext(), x1Var2, Math.round(textView.getLineHeight() * f2));
+                String str = a4 != null ? " ￼" : "";
+                spannableStringBuilder2.replace(indexOf2, length2, (CharSequence) str);
+                if (a4 != null) {
+                    BitmapDrawable bitmapDrawable2 = new BitmapDrawable(textView.getResources(), a4);
+                    bitmapDrawable2.setBounds(0, 0, a4.getWidth(), a4.getHeight());
+                    spannableStringBuilder2.setSpan(new w1(bitmapDrawable2, x1Var2), indexOf2 + 1, indexOf2 + 2, 33);
+                }
+                i4 = indexOf2 + str.length();
+                z3 = true;
             }
-            String strSubstring = string3.substring(length, iIndexOf);
-            x1 x1VarA = TextUtils.isEmpty(strSubstring) ? null : (x1) i.get(strSubstring);
-            if (x1VarA == null) {
-                x1VarA = x1.a();
-            }
-            int length3 = "⁤⁣⁣".length() + iIndexOf;
-            Bitmap bitmapA2 = a(textView.getContext(), textView, x1VarA);
-            String str = bitmapA2 != null ? " ￼" : "";
-            spannableStringBuilder3.replace(iIndexOf4, length3, (CharSequence) str);
-            if (bitmapA2 != null) {
-                BitmapDrawable bitmapDrawable2 = new BitmapDrawable(textView.getResources(), bitmapA2);
-                bitmapDrawable2.setBounds(0, 0, bitmapA2.getWidth(), bitmapA2.getHeight());
-                spannableStringBuilder3.setSpan(new w1(bitmapDrawable2, x1VarA), iIndexOf4 + 1, iIndexOf4 + 2, 33);
-            }
-            length2 = iIndexOf4 + str.length();
-            z3 = true;
         }
         boolean z4 = false;
         while (true) {
-            iIndexOf2 = spannableStringBuilder3.toString().indexOf("\ufdd0", iIndexOf2);
-            if (iIndexOf2 < 0) {
+            i2 = spannableStringBuilder2.toString().indexOf("\ufdd0", i2);
+            if (i2 < 0) {
                 break;
             }
-            spannableStringBuilder3.replace(iIndexOf2, iIndexOf2 + 1, (CharSequence) "");
+            spannableStringBuilder2.replace(i2, i2 + 1, (CharSequence) "");
             z4 = true;
         }
-        return (z3 || z4 || spannableStringBuilder != charSequence2) ? spannableStringBuilder3 : charSequence2;
+        return (z3 || z4 || r1 != charSequence2) ? spannableStringBuilder2 : charSequence2;
     }
 
-    public static void b(final Activity activity, final Fragment fragment) {
+    public static void b(final Activity activity) {
         if (c2.b(activity)) {
+            cn cnVar = cn.a;
+            cn.g = SystemClock.elapsedRealtime();
             activity.runOnUiThread(new Runnable() {
                 @Override
                 public final void run() {
-                    v1.a(activity, fragment);
+                    v1.a(activity);
                 }
             });
         }
     }
 
     public static void b(Activity activity, FrameLayout frameLayout) {
-        WindowManager windowManager = null;
+        WindowManager windowManager;
         l.remove(activity);
         if (frameLayout == null) {
             return;
@@ -962,90 +956,101 @@ public abstract class v1 {
         if (charSequence == null) {
             return null;
         }
-        String string = charSequence.toString();
-        if (TextUtils.isEmpty(string) || !(a(string) || string.contains(" ￼"))) {
+        String obj = charSequence.toString();
+        if (TextUtils.isEmpty(obj) || !(a(obj) || obj.contains(" ￼"))) {
             return charSequence;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         a(spannableStringBuilder, "⁣⁤⁣⁤⁣");
-        int iIndexOf = 0;
-        int iIndexOf2 = 0;
+        int i2 = 0;
+        int i3 = 0;
         while (true) {
-            iIndexOf2 = spannableStringBuilder.toString().indexOf("\ufdd0", iIndexOf2);
-            if (iIndexOf2 < 0) {
+            i3 = spannableStringBuilder.toString().indexOf("\ufdd0", i3);
+            if (i3 < 0) {
                 break;
             }
-            spannableStringBuilder.replace(iIndexOf2, iIndexOf2 + 1, (CharSequence) "");
+            spannableStringBuilder.replace(i3, i3 + 1, (CharSequence) "");
         }
         while (true) {
-            String string2 = spannableStringBuilder.toString();
-            iIndexOf = string2.indexOf("⁣⁣⁤", iIndexOf);
-            if (iIndexOf < 0) {
+            String spannableStringBuilder2 = spannableStringBuilder.toString();
+            i2 = spannableStringBuilder2.indexOf("⁣⁣⁤", i2);
+            if (i2 < 0) {
                 a(spannableStringBuilder, " ￼");
                 a(spannableStringBuilder, String.valueOf((char) 65532));
                 return spannableStringBuilder;
             }
-            int iIndexOf3 = string2.indexOf("⁤⁣⁣", "⁣⁣⁤".length() + iIndexOf);
-            if (iIndexOf3 < 0) {
-                spannableStringBuilder.replace(iIndexOf, "⁣⁣⁤".length() + iIndexOf, (CharSequence) "");
+            int indexOf = spannableStringBuilder2.indexOf("⁤⁣⁣", "⁣⁣⁤".length() + i2);
+            if (indexOf < 0) {
+                spannableStringBuilder.replace(i2, "⁣⁣⁤".length() + i2, (CharSequence) "");
             } else {
-                spannableStringBuilder.replace(iIndexOf, "⁤⁣⁣".length() + iIndexOf3, (CharSequence) "");
+                spannableStringBuilder.replace(i2, "⁤⁣⁣".length() + indexOf, (CharSequence) "");
             }
         }
     }
 
     public static String b(Context context, String str) {
-        String strB = a2.b(str);
-        if (a2.a(strB)) {
+        String b2 = a2.b(str);
+        if (a2.a(b2)) {
             if (context != null && r.compareAndSet(false, true)) {
                 try {
-                    for (Map.Entry entry : ((Map<?, ?>) x0.b(context)).entrySet()) {
-                        String strB2 = a2.b((String) entry.getKey());
-                        String strB3 = a2.b((String) entry.getValue());
-                        if (a2.a(strB2) && a2.a(strB3)) {
-                            e.put(strB2, strB3);
+                    for (Map.Entry entry : x0.c(context).entrySet()) {
+                        String b3 = a2.b((String) entry.getKey());
+                        String b4 = a2.b((String) entry.getValue());
+                        if (a2.a(b3) && a2.a(b4)) {
+                            f.put(b3, b4);
                         }
                     }
                 } catch (Throwable th) {
-                    String strDecrypt = "Failed to read badge image redirects: %s";
+                    String decrypt = "Failed to read badge image redirects: %s";
                     Object obj = g7.a;
-                    g7.a(6, String.valueOf(strDecrypt), th);
+                    g7.a(6, String.valueOf(decrypt), th);
                 }
             }
-            String str2 = (String) e.get(strB);
+            String str2 = (String) f.get(b2);
             if (!TextUtils.isEmpty(str2)) {
-                String strB4 = a2.b(str2);
-                return a2.a(strB4) ? strB4 : strB;
+                String b5 = a2.b(str2);
+                return a2.a(b5) ? b5 : b2;
             }
         }
-        return strB;
+        return b2;
     }
 
     public static String a(String str, String str2) {
-        x1 x1VarC;
+        x1 c2;
         if (z.get() > 0 || A.get() > 0) {
-            CharSequence charSequenceB = b((CharSequence) str2);
-            if (charSequenceB != null) {
-                return charSequenceB.toString();
+            CharSequence b2 = b((CharSequence) str2);
+            if (b2 != null) {
+                return b2.toString();
             }
             return null;
         }
-        if (TextUtils.isEmpty(str2) || TextUtils.isEmpty(str) || (x1VarC = c(str)) == null || a(str2)) {
+        if (TextUtils.isEmpty(str2) || TextUtils.isEmpty(str) || (c2 = c(str)) == null || a(str2)) {
             return str2;
         }
-        a(str2, x1VarC);
-        return str2 + "\ufdd0" + ("⁣⁣⁤" + a(x1VarC) + "⁤⁣⁣");
+        a(str2, c2);
+        return str2 + "\ufdd0" + ("⁣⁣⁤" + a(c2) + "⁤⁣⁣");
+    }
+
+    public static void a() {
+        if (A.updateAndGet(new IntUnaryOperator() {
+            @Override
+            public final int applyAsInt(int i2) {
+                return v1.a(i2);
+            }
+        }) == 0) {
+        }
     }
 
     public static void a(Context context) {
+        String decrypt;
         String[] strArr;
-        if (b.isEmpty() && (strArr = a) != null && strArr.length != 0) {
+        if (c.isEmpty() && (strArr = a) != null && strArr.length != 0) {
             LinkedHashMap linkedHashMap = new LinkedHashMap();
             for (String str : strArr) {
                 if (!TextUtils.isEmpty(str)) {
-                    String strTrim = str.trim();
-                    if (!strTrim.isEmpty()) {
-                        linkedHashMap.put(strTrim, new x1(strTrim, "asset:supporter.png", true, false, null, null));
+                    String trim = str.trim();
+                    if (!trim.isEmpty()) {
+                        linkedHashMap.put(trim, new x1(trim, "asset:supporter.png", true, false, null, null));
                     }
                 }
             }
@@ -1057,33 +1062,42 @@ public abstract class v1 {
             return;
         }
         if (p.compareAndSet(false, true)) {
-            char[] cArr = x0.a;
-            File file = new File(x0.a(context), "supporters_cache.txt");
-            String strA = x0.a(file);
-            if (!TextUtils.isEmpty(strA)) {
-                LinkedHashMap linkedHashMapB = y0.b(strA);
-                if (linkedHashMapB.isEmpty()) {
+            File b2 = x0.b(context);
+            String a2 = x0.a(b2);
+            if (!TextUtils.isEmpty(a2)) {
+                LinkedHashMap b3 = y0.b(a2);
+                if (b3.isEmpty()) {
+                    if (b2.exists()) {
+                        b2.setLastModified(0L);
+                    }
+                    File file = new File(x0.a(context), "supporters_fetch.stamp");
                     if (file.exists()) {
                         file.setLastModified(0L);
                     }
-                    File file2 = new File(x0.a(context), "supporters_fetch.stamp");
-                    if (file2.exists()) {
-                        file2.setLastModified(0L);
-                    }
-                    String strDecrypt = "Ignored invalid supporters cache";
+                    String decrypt2 = "Ignored invalid supporters cache";
                     Object obj = g7.a;
-                    g7.a(4, String.valueOf(strDecrypt), (Throwable) null);
-                    c(context);
+                    g7.a(4, String.valueOf(decrypt2), null);
                 } else {
-                    a(linkedHashMapB);
-                    if (!x0.a(new File(x0.a(context), "supporters_cache.txt"), new File(x0.a(context), "supporters_fetch.stamp"), 7200000L)) {
+                    a(b3);
+                    if (!x0.a(x0.b(context), new File(x0.a(context), "supporters_fetch.stamp"), wn.a(), 3600000L)) {
                         d(context);
                     }
-                    g7.a(4, g7.a("Loaded %d supporter uid(s) from cache", new Object[]{Integer.valueOf(linkedHashMapB.size())}), (Throwable) null);
+                    long elapsedRealtime = SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime();
+                    ao aoVar = ao.a;
+                    if (elapsedRealtime < 50) {
+                        decrypt = "lt50";
+                    } else if (elapsedRealtime < 200) {
+                        decrypt = "lt200";
+                    } else if (elapsedRealtime < 1000) {
+                        decrypt = "lt1000";
+                    } else {
+                        decrypt = "gte1000";
+                    }
+                    ao.a.a(ao.d, dm.a("CcEH5a4gazgvpXcNTEo0evCs4nK5zLTepLf/ZtXWhfQ=", "OV8mj8k0XqMdxQMq", "aes", new StringBuilder(), decrypt), 32);
+                    g7.a(4, g7.a("Loaded %d supporter uid(s) from cache", new Object[]{Integer.valueOf(b3.size())}), null);
                 }
-            } else {
-                c(context);
             }
+            b(context);
         }
         a(context, false, (u1) null);
     }
@@ -1092,128 +1106,51 @@ public abstract class v1 {
         if (context == null) {
             return false;
         }
-        char[] cArr = x0.a;
-        final File file = new File(x0.a(context), "supporters_cache.txt");
-        File file2 = new File(x0.a(context), "supporters_fetch.stamp");
-        if ((!z2 && !x0.a(new File(x0.a(context), "supporters_cache.txt"), new File(x0.a(context), "supporters_fetch.stamp"), 7200000L)) || !q.compareAndSet(false, true)) {
+        final File b2 = x0.b(context);
+        File file = new File(x0.a(context), "supporters_fetch.stamp");
+        if ((!z2 && !x0.a(x0.b(context), new File(x0.a(context), "supporters_fetch.stamp"), wn.a(), 3600000L)) || !q.compareAndSet(false, true)) {
             return false;
         }
-        x0.b(file2);
+        x0.b(file);
         new Thread(new Runnable() {
             @Override
             public final void run() {
-                v1.a(context, file, z2, u1Var);
+                v1.a(context, b2, z2, u1Var);
             }
         }, "badge-supporters-fetch").start();
         return true;
     }
 
-    public static void a(Context context, File file, boolean z2, u1 u1Var) {
-        Throwable thU = null;
-        int r13 = 0;
-        boolean z3;
-        String strValueOf = "aes";
-        String str = null;
-        try {
-            char[] cArr = x0.a;
-            File file2 = new File(x0.a(context), "supporters_cache.etag");
-            String strA = file.exists() ? x0.a(file2) : null;
-            w0 w0VarA = a(strA, z2);
-            z3 = true;
-            try {
-                try {
-                    if (w0VarA.a == 304) {
-                        x0.b(file);
-                        int size = b.size();
-                        String strDecrypt = "Supporters list not modified";
-                        q.set(false);
-                        b(u1Var, true, size, strDecrypt);
-                        return;
-                    }
-                    String strA2 = w0VarA.b;
-                    if (w0VarA.d && (strA2 = y0.a(x0.a(file), strA2, strA)) == null) {
-                        String strDecrypt2 = "Supporters delta did not apply, fetching the full list";
-                        Object obj = g7.a;
-                        g7.a(4, String.valueOf(strDecrypt2), (Throwable) null);
-                        w0VarA = a((String) null, z2);
-                        strA2 = w0VarA.b;
-                    }
-                    if (TextUtils.isEmpty(strA2)) {
-                        throw new IOException("Empty supporters list");
-                    }
-                    LinkedHashMap linkedHashMapB = y0.b(strA2);
-                    if (linkedHashMapB.isEmpty()) {
-                        throw new IOException("Invalid supporters list");
-                    }
-                    x0.a(file, strA2);
-                    if (!TextUtils.isEmpty(w0VarA.c)) {
-                        x0.a(file2, w0VarA.c);
-                    } else if (file2.exists()) {
-                        file2.delete();
-                    }
-                    a(linkedHashMapB);
-                    d(context);
-                    int size2 = linkedHashMapB.size();
-                    String str2 = "Loaded " + size2 + " supporter uid(s)";
-                    try {
-                        g7.a(4, g7.a("Loaded %d supporter uid(s) from GitHub", new Object[]{Integer.valueOf(linkedHashMapB.size())}), (Throwable) null);
-                        q.set(false);
-                        b(u1Var, true, size2, str2);
-                    } catch (Throwable th) {
-                        r13 = size2;
-                        th = th;
-                        str = str2;
-                        try {
-                            String strDecrypt3 = "Failed to load supporters list: %s";
-                            Object obj2 = g7.a;
-                            strValueOf = String.valueOf(strDecrypt3);
-                            g7.a(6, strValueOf, th);
-                            if (b.isEmpty()) {
-                                c(context);
-                            }
-                        } finally {
-                            q.set(false);
-                            b(u1Var, z3, (int) r13, str);
-                        }
-                    }
-                } catch (Throwable th2) {
-                    r13 = 0;
-                    thU = th2;
-                }
-            } catch (Throwable th3) {
-                thU = th3;
-                r13 = 0;
-            }
-        } catch (Throwable th4) {
-            thU = th4;
-            r13 = 0;
-            z3 = false;
-        }
+    public static void a(android.content.Context r12, java.io.File r13, boolean r14, Z.u1 r15) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.v1.a(android.content.Context, java.io.File, boolean, Z.u1):void");
     }
 
     public static w0 a(final String str, boolean z2) {
         if (z2) {
-            return (w0) Z.t.a(new Callable() {
+            return (w0) t.a(new Callable() {
                 @Override
                 public final Object call() {
-                    return x0.a("https://tiktokyou.yzewe.ru/api/v1/badges", str);
+                    w0 a2;
+                    a2 = x0.a(v1.b, str);
+                    return a2;
                 }
             });
         }
-        return x0.a("https://tiktokyou.yzewe.ru/api/v1/badges", str);
+        return x0.a(b, str);
     }
 
     public static void a(LinkedHashMap linkedHashMap) {
         if (linkedHashMap.isEmpty()) {
             return;
         }
-        ConcurrentHashMap concurrentHashMap = b;
+        ConcurrentHashMap concurrentHashMap = c;
         concurrentHashMap.clear();
         concurrentHashMap.putAll(linkedHashMap);
-        f.clear();
         g.clear();
+        h.clear();
         LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        for (x1 x1Var : ((Map<String, x1>) linkedHashMap).values()) {
+        for (x1 x1Var : linkedHashMap.values()) {
             if (x1Var != null && !TextUtils.isEmpty(x1Var.a) && !TextUtils.isEmpty(x1Var.f)) {
                 linkedHashMap2.put(x1Var.a, x1Var.f);
             }
@@ -1224,9 +1161,9 @@ public abstract class v1 {
         try {
             a(cls, v9Var, new n1());
         } catch (Throwable th) {
-            String strDecrypt = "Failed to hook nickname context";
+            String decrypt = "Failed to hook nickname context";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -1235,9 +1172,9 @@ public abstract class v1 {
             a(cls, v9Var, new q1());
             a(cls, v9Var2, new r1(i2));
         } catch (Throwable th) {
-            String strDecrypt = "Failed to hook nickname builders";
+            String decrypt = "Failed to hook nickname builders";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -1245,44 +1182,63 @@ public abstract class v1 {
         try {
             a(cls, v9Var, new s1(i2));
         } catch (Throwable th) {
-            String strDecrypt = "Failed to hook nickname text argument";
+            String decrypt = "Failed to hook nickname text argument";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
-    public static void a(HookMethod.HookMethodParam hookMethodParam, int i2) {
-        Object objAppend;
-        ae aeVarA;
-        Object[] objArr = hookMethodParam.args;
-        if (objArr.length > i2) {
-            Object obj = objArr[i2];
-            if (obj instanceof String) {
-                String str = (String) obj;
-                Object obj2 = hookMethodParam.thisObject;
-                if (TextUtils.isEmpty(str) || (aeVarA = a(obj2)) == null) {
-                    objAppend = str;
-                } else {
-                    String string = str.toString();
-                    String strA = a(aeVarA.a, string);
-                    if (TextUtils.equals(strA, string)) {
-                        objAppend = str;
-                    } else {
-                        objAppend = new SpannableStringBuilder(str).append((CharSequence) strA.substring(string.length()));
-                    }
-                }
-                if (objAppend instanceof String) {
-                    String str2 = (String) objAppend;
-                    if (!TextUtils.equals(str2, str)) {
-                        hookMethodParam.args[i2] = str2;
-                        return;
-                    }
-                }
-                if (objAppend != str) {
-                    hookMethodParam.args[i2] = objAppend.toString();
-                }
-            }
-        }
+    public static void a(com.windukk.hook.HookMethod.HookMethodParam r4, int r5) {
+        /*
+            java.lang.Object[] r0 = r4.args
+            int r1 = r0.length
+            if (r1 <= r5) goto L5c
+            r0 = r0[r5]
+            boolean r1 = r0 instanceof java.lang.String
+            if (r1 == 0) goto L5c
+            java.lang.String r0 = (java.lang.String) r0
+            java.lang.Object r1 = r4.thisObject
+            boolean r2 = android.text.TextUtils.isEmpty(r0)
+            if (r2 == 0) goto L16
+            goto L2d
+        L16:
+            Z.ae r1 = a(r1)
+            if (r1 != 0) goto L1d
+            goto L2d
+        L1d:
+            java.lang.String r2 = r0.toString()
+            java.lang.String r1 = r1.a
+            java.lang.String r1 = a(r1, r2)
+            boolean r3 = android.text.TextUtils.equals(r1, r2)
+            if (r3 == 0) goto L2f
+        L2d:
+            r1 = r0
+            goto L40
+        L2f:
+            android.text.SpannableStringBuilder r3 = new android.text.SpannableStringBuilder
+            r3.<init>(r0)
+            int r2 = r2.length()
+            java.lang.String r1 = r1.substring(r2)
+            android.text.SpannableStringBuilder r1 = r3.append(r1)
+        L40:
+            boolean r2 = r1 instanceof java.lang.String
+            if (r2 == 0) goto L52
+            r2 = r1
+            java.lang.String r2 = (java.lang.String) r2
+            boolean r3 = android.text.TextUtils.equals(r2, r0)
+            if (r3 != 0) goto L52
+            java.lang.Object[] r4 = r4.args
+            r4[r5] = r2
+            return
+        L52:
+            if (r1 == r0) goto L5c
+            java.lang.Object[] r4 = r4.args
+            java.lang.String r0 = r1.toString()
+            r4[r5] = r0
+        L5c:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: Z.v1.a(com.windukk.hook.HookMethod$HookMethodParam, int):void");
     }
 
     public static ae a(Object obj) {
@@ -1290,11 +1246,11 @@ public abstract class v1 {
             return null;
         }
         try {
-            Object objB = b(obj);
-            if (objB != null) {
-                Object objInvoke = se.a(objB.getClass(), "getUserProfileInfo", new Class[0]).invoke(objB, null);
-                if (objInvoke instanceof UserProfileInfo) {
-                    UserProfileInfo userProfileInfo = (UserProfileInfo) objInvoke;
+            Object b2 = b(obj);
+            if (b2 != null) {
+                Object invoke = se.a(b2.getClass(), "getUserProfileInfo", new Class[0]).invoke(b2, null);
+                if (invoke instanceof UserProfileInfo) {
+                    UserProfileInfo userProfileInfo = (UserProfileInfo) invoke;
                     String uid = userProfileInfo.getUid();
                     if (!TextUtils.isEmpty(uid) && c(uid) != null) {
                         return new ae(uid, a((CharSequence) userProfileInfo.getNickname()), d(uid));
@@ -1310,179 +1266,13 @@ public abstract class v1 {
         return new ae(str, x, d(str));
     }
 
-    public static boolean a(TextView textView, MotionEvent motionEvent) {
-        Spanned spanned;
-        w1 w1Var;
-        Activity activity;
-        Fragment fragment = null;
-        String str;
-        CharSequence text = textView.getText();
-        String str2 = null;
-        if (text instanceof Spanned) {
-            spanned = (Spanned) text;
-            w1[] w1VarArr = (w1[]) spanned.getSpans(0, spanned.length(), w1.class);
-            if (w1VarArr == null || w1VarArr.length == 0) {
-                spanned = null;
-            }
-        } else {
-            spanned = null;
-        }
-        Map map = k;
-        b2 b2Var = (b2) map.get(textView);
-        int actionMasked = motionEvent.getActionMasked();
-        switch (actionMasked) {
-            case 0:
-                break;
-            case 1:
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            default:
-                String.valueOf(actionMasked);
-                break;
-        }
-        if (spanned == null) {
-            if (b2Var != null) {
-                map.remove(textView);
-                ViewParent parent = textView.getParent();
-                if (parent != null) {
-                    parent.requestDisallowInterceptTouchEvent(false);
-                }
-            }
-            return false;
-        }
-        switch (actionMasked) {
-            case 0:
-                w1 w1VarA = a(textView, spanned, motionEvent);
-                if (w1VarA == null) {
-                    map.remove(textView);
-                    ViewParent parent2 = textView.getParent();
-                    if (parent2 != null) {
-                        parent2.requestDisallowInterceptTouchEvent(false);
-                    }
-                    return false;
-                }
-                if (w1VarA.b == null) {
-                }
-                map.put(textView, new b2(w1VarA));
-                ViewParent parent3 = textView.getParent();
-                if (parent3 != null) {
-                    parent3.requestDisallowInterceptTouchEvent(true);
-                }
-                return true;
-            case 1:
-                if (b2Var == null) {
-                    return false;
-                }
-                w1 w1VarA2 = a(textView, spanned, motionEvent);
-                if (!b2Var.b && w1VarA2 == (w1Var = b2Var.a)) {
-                    x1 x1Var = w1Var.b;
-                    Context context = textView.getContext();
-                    while (true) {
-                        if (context instanceof ContextWrapper) {
-                            if (context instanceof Activity) {
-                                activity = (Activity) context;
-                                break;
-                            } else {
-                                context = ((ContextWrapper) context).getBaseContext();
-                            }
-                        } else {
-                            activity = context instanceof Activity ? (Activity) context : null;
-                            break;
-                        }
-                    }
-                    try {
-                        Class<?> cls = Class.forName("androidx.fragment.app.FragmentManager", false, textView.getClass().getClassLoader());
-                        String[] strArr = (String[]) g9.a.c.clone();
-                        int length = strArr.length;
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                try {
-                                    Object objInvoke = se.a(cls, strArr[i2], View.class).invoke(null, textView);
-                                    if (objInvoke instanceof Fragment) {
-                                        fragment = (Fragment) objInvoke;
-                                    }
-                                } catch (Throwable th) {
-                                    i2++;
-                                }
-                            }
-                            fragment = null;
-                        }
-                    } catch (Throwable th2) {
-                    }
-                    CharSequence text2 = textView.getText();
-                    if (text2 != null) {
-                        String string = text2.toString();
-                        int iIndexOf = string.indexOf(" ￼");
-                        if (iIndexOf < 0) {
-                            iIndexOf = string.indexOf(65532);
-                        }
-                        if (iIndexOf < 0) {
-                            iIndexOf = string.indexOf("⁣⁤⁣⁤⁣");
-                        }
-                        if (iIndexOf < 0) {
-                            iIndexOf = string.indexOf("⁣⁣⁤");
-                        }
-                        if (iIndexOf > 0) {
-                            string = string.substring(0, iIndexOf);
-                        }
-                        String strA = a((CharSequence) string);
-                        if (!TextUtils.isEmpty(strA)) {
-                            str2 = strA;
-                        } else if (x1Var != null) {
-                            str = (String) g.get(x1Var.a);
-                            if (!TextUtils.isEmpty(str)) {
-                                str2 = str;
-                            }
-                        }
-                    } else if (x1Var != null && !TextUtils.isEmpty(x1Var.a)) {
-                        str = (String) g.get(x1Var.a);
-                        if (!TextUtils.isEmpty(str)) {
-                            str2 = str;
-                        }
-                    }
-                    if (x1Var == null) {
-                    }
-                    if (activity == null) {
-                    }
-                    if (fragment == null) {
-                    }
-                    if (activity != null) {
-                        c(activity, fragment, x1Var, str2);
-                    }
-                }
-                k.remove(textView);
-                ViewParent parent4 = textView.getParent();
-                if (parent4 != null) {
-                    parent4.requestDisallowInterceptTouchEvent(false);
-                }
-                return true;
-            case 2:
-                if (b2Var == null) {
-                    return false;
-                }
-                b2Var.b = a(textView, spanned, motionEvent) != b2Var.a;
-                return true;
-            case 3:
-                if (b2Var == null) {
-                    return false;
-                }
-                map.remove(textView);
-                ViewParent parent5 = textView.getParent();
-                if (parent5 != null) {
-                    parent5.requestDisallowInterceptTouchEvent(false);
-                }
-                return true;
-            default:
-                return b2Var != null;
-        }
+    public static boolean a(android.widget.TextView r12, android.view.MotionEvent r13) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.v1.a(android.widget.TextView, android.view.MotionEvent):boolean");
     }
 
     public static w1 a(TextView textView, Spanned spanned, MotionEvent motionEvent) {
-        int iWidth;
+        int width;
         Layout layout = textView.getLayout();
         if (layout == null) {
             return null;
@@ -1502,17 +1292,17 @@ public abstract class v1 {
                             float lineTop = layout.getLineTop(lineForOffset) - scaledTouchSlop;
                             float lineBottom = layout.getLineBottom(lineForOffset) + scaledTouchSlop;
                             if (y2 >= lineTop && y2 <= lineBottom) {
-                                float fMin = Math.min(layout.getPrimaryHorizontal(spanStart), layout.getPrimaryHorizontal(spanEnd));
-                                float fMax = Math.max(layout.getPrimaryHorizontal(spanStart), layout.getPrimaryHorizontal(spanEnd));
+                                float min = Math.min(layout.getPrimaryHorizontal(spanStart), layout.getPrimaryHorizontal(spanEnd));
+                                float max = Math.max(layout.getPrimaryHorizontal(spanStart), layout.getPrimaryHorizontal(spanEnd));
                                 BitmapDrawable bitmapDrawable = w1Var.a;
-                                if (bitmapDrawable != null && (iWidth = bitmapDrawable.getBounds().width()) > 0) {
-                                    float f2 = iWidth;
-                                    if (fMax - fMin < f2) {
-                                        fMax = fMin + f2;
+                                if (bitmapDrawable != null && (width = bitmapDrawable.getBounds().width()) > 0) {
+                                    float f2 = width;
+                                    if (max - min < f2) {
+                                        max = min + f2;
                                     }
                                 }
                                 float f3 = scaledTouchSlop;
-                                if (x2 >= fMin - f3 && x2 <= fMax + f3) {
+                                if (x2 >= min - f3 && x2 <= max + f3) {
                                     return w1Var;
                                 }
                             }
@@ -1524,17 +1314,7 @@ public abstract class v1 {
         return null;
     }
 
-    public static void a(w7 w7Var, v9 v9Var, i2 i2Var) {
-        try {
-            HookBridge.hookAllMethods(Class.forName(w7Var.b), v9Var.c[0], new e1(i2Var));
-        } catch (Throwable th) {
-            String strDecrypt = "Failed to hook ChatListNameModel#getName";
-            Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
-        }
-    }
-
-    public static void a(Fragment fragment, x1 x1Var, View view) {
+    public static void a(View view) {
         Activity activity;
         Context context = view.getContext();
         while (true) {
@@ -1544,12 +1324,8 @@ public abstract class v1 {
                     break;
                 }
                 context = ((ContextWrapper) context).getBaseContext();
-            } else if (!(context instanceof Activity)) {
-                activity = null;
-                break;
             } else {
-                activity = (Activity) context;
-                break;
+                activity = context instanceof Activity ? (Activity) context : null;
             }
         }
         if (activity == null) {
@@ -1559,24 +1335,15 @@ public abstract class v1 {
         if (frameLayout != null) {
             b(activity, frameLayout);
         }
-        b(activity, fragment);
+        b(activity);
     }
 
-    public static void a(Class cls, v9 v9Var, HookMethod hookMethod) {
-        for (String str : (String[]) v9Var.c.clone()) {
-            try {
-                HookBridge.hookAllMethods(cls, str, hookMethod);
-            } catch (Throwable th) {
-            }
-        }
-    }
-
-    public static void a(View view, BadgeHooks l1Var) {
-        view.setOnTouchListener(l1Var);
+    public static void a(View view, BadgeHooks k1Var) {
+        view.setOnTouchListener(k1Var);
         if (view instanceof ViewGroup) {
             ViewGroup viewGroup = (ViewGroup) view;
             for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                a(viewGroup.getChildAt(i2), l1Var);
+                a(viewGroup.getChildAt(i2), k1Var);
             }
         }
     }
@@ -1596,7 +1363,7 @@ public abstract class v1 {
         }
     }
 
-    public static void a(final Activity activity, final Fragment fragment) {
+    public static void a(final Activity activity) {
         if (c2.b(activity)) {
             try {
                 Dialog dialog = (Dialog) m.remove(activity);
@@ -1606,98 +1373,55 @@ public abstract class v1 {
                     } catch (Throwable th) {
                     }
                 }
-                fc fcVarA = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("badge_sheet_title", "Поддержите разработку")).a((CharSequence) k7.a("badge_sheet_subtitle", "Станьте спонсором разработки и получите уникальный значок в профиль"));
-                LinearLayout linearLayoutA = fcVarA.a(4);
-                LinearLayout linearLayoutA2 = fcVarA.a("ic_coin", a(), k7.a("badge_sheet_step1_subtitle", "Переведите сумму по любым из наших реквизитов"), null, null);
-                linearLayoutA2.setGravity(48);
-                linearLayoutA.addView(linearLayoutA2);
-                LinearLayout linearLayoutA3 = fcVarA.a("ic_mod_logo", k7.a("badge_sheet_step3_title", "Получите значок"), k7.a("badge_sheet_step3_subtitle", "После проверки он появится в вашем профиле и будет виден всем"), null, null);
-                linearLayoutA3.setGravity(48);
-                linearLayoutA.addView(linearLayoutA3);
-                fcVarA.a().addView(linearLayoutA);
-                fcVarA.b(k7.a("badge_sheet_support", "Пожертвовать"), new Runnable() {
+                final fc a2 = on.a(activity);
+                a2.x = new Runnable() {
                     @Override
                     public final void run() {
-                        v1.a(fragment, activity);
-                    }
-                });
-                fcVarA.c(k7.a("badge_sheet_copy_uid", "Скопировать мой UID"), new Runnable() {
-                    @Override
-                    public final void run() {
-                        v1.a(activity);
-                    }
-                });
-                fcVarA.x = new Runnable() {
-                    @Override
-                    public final void run() {
-                        v1.m.remove(activity);
+                        v1.m.remove(activity, a2.b);
                     }
                 };
-                m.put(activity, fcVarA.b);
-                fcVarA.g();
+                Map map = m;
+                map.put(activity, a2.b);
+                if (a2.g()) {
+                    return;
+                }
+                map.remove(activity, a2.b);
             } catch (Throwable th2) {
-                String strDecrypt = "Supporter details sheet failed";
+                String decrypt = "Supporter details sheet failed";
                 Object obj = g7.a;
-                g7.a(6, String.valueOf(strDecrypt), th2);
+                g7.a(6, String.valueOf(decrypt), th2);
             }
         }
     }
 
-    public static void a(Fragment fragment, Activity activity) {
-        if (fragment != null) {
-        }
-        if (activity == null) {
-            return;
-        }
-        try {
-            Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("https://t.me/tt_ubot"));
-            intent.addFlags(268435456);
-            activity.startActivity(intent);
-        } catch (Throwable th) {
-            String strDecrypt = "Failed to open support bot";
-            Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
-        }
-    }
-
-    public static String a() {
-        rg rgVar = C != null ? C : new rg("5", "500");
-        return String.format(k7.a("badge_sheet_step1_title_format", "Пожертвуйте не менее $%1$s (%2$s₽)"), rgVar.a, rgVar.b);
-    }
-
-    public static void a(Activity activity) {
-        String strL = l();
-        if (TextUtils.isEmpty(strL)) {
-            Toast.makeText(activity, k7.a("copy_uid_unavailable"), 0).show();
-            return;
-        }
-        ClipboardManager clipboardManager = (ClipboardManager) activity.getSystemService("clipboard");
-        if (clipboardManager == null) {
-            Toast.makeText(activity, k7.a("copy_uid_failed"), 0).show();
-            return;
-        }
-        try {
-            clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strL));
-            Toast.makeText(activity, k7.a("copy_uid_copied"), 0).show();
-        } catch (Throwable th) {
-            Toast.makeText(activity, k7.a("copy_uid_failed"), 0).show();
-        }
-    }
-
-    public static FrameLayout a(Activity activity, final Fragment fragment, final x1 x1Var, String str) {
-        String strReplace;
-        int iMax;
+    public static FrameLayout a(Activity activity, x1 x1Var, String str) {
+        int i2;
+        int parseColor;
+        int parseColor2;
+        String format;
         boolean z2 = activity != null && (activity.getResources().getConfiguration().uiMode & 48) == 32;
-        int color = z2 ? Color.parseColor("#1E1E1E") : -1;
-        int color2 = z2 ? -1 : Color.parseColor("#161823");
-        ac acVarA = ac.a();
-        int color3 = (acVarA == null || !acVarA.g()) ? Color.parseColor("#FE2B54") : zh.a();
+        if (!z2) {
+            i2 = -1;
+        } else {
+            i2 = Color.parseColor("#1E1E1E");
+        }
+        if (z2) {
+            parseColor = -1;
+        } else {
+            parseColor = Color.parseColor("#161823");
+        }
+        ac a2 = ac.a();
+        if (a2 != null && a2.g()) {
+            parseColor2 = zh.a();
+        } else {
+            parseColor2 = Color.parseColor("#FE2B54");
+        }
         FrameLayout frameLayout = new FrameLayout(activity);
-        int iA = (int) c3.a(activity, 1, 14.0f);
-        int iA2 = (int) c3.a(activity, 1, 12.0f);
-        frameLayout.setPadding(iA, iA2, iA, iA2);
+        int a3 = (int) c3.a(activity, 1, 14.0f);
+        int a4 = (int) c3.a(activity, 1, 12.0f);
+        frameLayout.setPadding(a3, a4, a3, a4);
         GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(color);
+        gradientDrawable.setColor(i2);
         gradientDrawable.setCornerRadius((int) TypedValue.applyDimension(1, 8.0f, activity.getResources().getDisplayMetrics()));
         frameLayout.setBackground(gradientDrawable);
         LinearLayout linearLayout = new LinearLayout(activity);
@@ -1705,60 +1429,9 @@ public abstract class v1 {
         linearLayout.setGravity(16);
         frameLayout.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
         ImageView imageView = new ImageView(activity);
-        int iA3 = (int) c3.a(activity, 1, 26.0f);
-        x1 x1Var2 = x1Var != null ? new x1(x1Var.a, x1Var.b, x1Var.c, x1Var.d, x1Var.e, x1Var.f) : x1.a();
-        String strB = a2.a(x1Var2.b) ? b(activity, x1Var2.b) : x1Var2.b;
-        int iMax2 = Math.max(1, iA3);
-        StringBuilder sb = new StringBuilder();
-        boolean z3 = x1Var2.c;
-        boolean z4 = x1Var2.d;
-        String str2 = x1Var2.e;
-        String str3 = x1Var2.f;
-        String strB2 = a2.b(strB);
-        if (str2 != null) {
-            str2.isEmpty();
-        }
-        if (str3 != null) {
-            str3.isEmpty();
-        }
-        String string = sb.append(strB2 + "|" + z3 + "|" + z4).append("::bulletin::").append(iMax2).toString();
-        d2 d2Var = d;
-        Bitmap bitmapA = (Bitmap) d2Var.get(string);
-        if (!a(bitmapA)) {
-            v0 v0VarA = a(activity, x1Var);
-            if (v0VarA != null) {
-                String str4 = v0VarA.a + "::bulletin::" + iMax2;
-                Bitmap bitmap = (Bitmap) d2Var.get(str4);
-                if (a(bitmap)) {
-                    bitmapA = bitmap;
-                } else {
-                    Bitmap bitmap2 = v0VarA.b;
-                    if (a(bitmap2)) {
-                        if (a(bitmap2)) {
-                            iMax = Math.max(1, Math.round(Math.max(1, iMax2) * Math.min(4.0f, Math.max(0.25f, bitmap2.getWidth() / bitmap2.getHeight()))));
-                        } else {
-                            iMax = 1;
-                        }
-                        bitmapA = a(bitmap2, iMax, iMax2);
-                        if (a(bitmapA)) {
-                            Bitmap bitmapA2 = (x1Var == null || !x1Var.c) ? bitmapA : a(bitmapA, f(activity));
-                            if (a(bitmapA2)) {
-                                bitmapA = bitmapA2;
-                            }
-                            d2Var.put(str4, bitmapA);
-                        } else {
-                            bitmapA = null;
-                        }
-                    } else {
-                        bitmapA = null;
-                    }
-                }
-            } else {
-                bitmapA = null;
-            }
-        }
-        if (bitmapA != null) {
-            imageView.setImageBitmap(bitmapA);
+        Bitmap a5 = a(activity, x1Var, (int) c3.a(activity, 1, 26.0f));
+        if (a5 != null) {
+            imageView.setImageBitmap(a5);
         }
         linearLayout.addView(imageView, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout linearLayout2 = new LinearLayout(activity);
@@ -1768,34 +1441,36 @@ public abstract class v1 {
         layoutParams.rightMargin = (int) c3.a(activity, 1, 6.0f);
         linearLayout.addView(linearLayout2, layoutParams);
         TextView textView = new TextView(activity);
-        String strA = !TextUtils.isEmpty(str) ? str : k7.a("badge_bulletin_unknown_name", "Этот человек");
-        if (x1Var == null || TextUtils.isEmpty(x1Var.e)) {
-            strReplace = (x1Var == null || !x1Var.d) ? String.format(k7.a("badge_bulletin_supporter_format", "%s поддержал разработку TikTok You"), strA) : String.format(k7.a("badge_bulletin_developer_format", "%s член команды разработки TikTok You"), strA);
+        String a6 = !TextUtils.isEmpty(str) ? str : k7.a("badge_bulletin_unknown_name", "Этот человек");
+        if (x1Var != null && !TextUtils.isEmpty(x1Var.e)) {
+            format = x1Var.e.replace("${1}", a6);
+        } else if (x1Var != null && x1Var.d) {
+            format = String.format(k7.a("badge_bulletin_developer_format", "%s член команды разработки TikTok You"), a6);
         } else {
-            strReplace = x1Var.e.replace("${1}", strA);
+            format = String.format(k7.a("badge_bulletin_supporter_format", "%s поддержал разработку TikTok You"), a6);
         }
-        textView.setText(strReplace);
+        textView.setText(format);
         textView.setTextSize(2, 14.0f);
         textView.setLineSpacing(0.0f, 1.0f);
-        textView.setTextColor(color2);
-        (textView).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+        textView.setTextColor(parseColor);
+        x5.a("O84QU+Ms7Ag1/NMr2nMrn+SlkqX8qcC7AsPWqhP31Yi1vcIHPBiRi2S9m6ujX0nO", "Lb20v53Y3wgcLgkP", "aes", 0, textView);
         linearLayout2.addView(textView);
         TextView textView2 = new TextView(activity);
         textView2.setText(k7.a("badge_bulletin_button", "Подробнее"));
         textView2.setTextColor(-1);
         textView2.setTextSize(2, 13.0f);
-        (textView2).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+        x5.a("RZUaNqu5Uom28P705KOkuEYohFlYrOypyuqVRt8x5avN56t9glV4j1KBJwUWnaVH", "lwduroeCqgqb3ldK", "aes", 0, textView2);
         textView2.setGravity(17);
         textView2.setPadding((int) TypedValue.applyDimension(1, 16.0f, activity.getResources().getDisplayMetrics()), 0, (int) c3.a(activity, 1, 16.0f), 0);
         GradientDrawable gradientDrawable2 = new GradientDrawable();
-        gradientDrawable2.setColor(color3);
+        gradientDrawable2.setColor(parseColor2);
         gradientDrawable2.setCornerRadius((int) TypedValue.applyDimension(1, 68.0f, activity.getResources().getDisplayMetrics()));
         textView2.setBackground(gradientDrawable2);
         textView2.setMinHeight((int) TypedValue.applyDimension(1, 32.0f, activity.getResources().getDisplayMetrics()));
         textView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                v1.a(fragment, x1Var, view);
+                v1.a(view);
             }
         });
         linearLayout.addView(textView2, new LinearLayout.LayoutParams(-2, (int) c3.a(activity, 1, 32.0f)));
@@ -1804,15 +1479,15 @@ public abstract class v1 {
 
     public static boolean a(ae aeVar, String str) {
         if (!TextUtils.isEmpty(str) && str.charAt(0) != '@') {
-            String strA = a((CharSequence) str);
-            if (!strA.isEmpty() && strA.indexOf(10) < 0) {
+            String a2 = a((CharSequence) str);
+            if (!a2.isEmpty() && a2.indexOf(10) < 0) {
                 if (TextUtils.isEmpty(aeVar.b)) {
                     return true;
                 }
                 String str2 = aeVar.b;
-                if (TextUtils.isEmpty(str2) || (!TextUtils.equals(strA, str2) && !strA.startsWith(str2) && !str2.startsWith(strA))) {
+                if (TextUtils.isEmpty(str2) || (!TextUtils.equals(a2, str2) && !a2.startsWith(str2) && !str2.startsWith(a2))) {
                     String str3 = aeVar.c;
-                    if (TextUtils.isEmpty(str3) || (!TextUtils.equals(strA, str3) && !strA.startsWith(str3) && !str3.startsWith(strA))) {
+                    if (TextUtils.isEmpty(str3) || (!TextUtils.equals(a2, str3) && !a2.startsWith(str3) && !str3.startsWith(a2))) {
                         return false;
                     }
                 }
@@ -1822,32 +1497,36 @@ public abstract class v1 {
         return false;
     }
 
-    public static boolean a(StringBuilder sb, int i2) {
-        if (i2 >= 0 && i2 < sb.length()) {
-            if ("⁣⁤⁣⁤⁣".length() + i2 <= sb.length() && sb.indexOf("⁣⁤⁣⁤⁣", i2) == i2) {
-                return true;
-            }
-            if (i2 + 1 <= sb.length() && sb.indexOf("\ufdd0", i2) == i2) {
-                return true;
-            }
-            if ("⁣⁣⁤".length() + i2 <= sb.length() && sb.indexOf("⁣⁣⁤", i2) == i2) {
-                return true;
+    public static void a(w7 w7Var, v9 v9Var, i2 i2Var) {
+        try {
+            HookBridge.hookAllMethods(Class.forName(w7Var.b), v9Var.c[0], new d1(i2Var));
+        } catch (Throwable th) {
+            String decrypt = "Failed to hook ChatListNameModel#getName";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+        }
+    }
+
+    public static void a(Class cls, v9 v9Var, HookMethod hookMethod) {
+        for (String str : (String[]) v9Var.c.clone()) {
+            try {
+                HookBridge.hookAllMethods(cls, str, hookMethod);
+            } catch (Throwable th) {
             }
         }
-        return false;
     }
 
     public static void a(SpannableStringBuilder spannableStringBuilder, String str) {
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        int iIndexOf = 0;
+        int i2 = 0;
         while (true) {
-            iIndexOf = spannableStringBuilder.toString().indexOf(str, iIndexOf);
-            if (iIndexOf < 0) {
+            i2 = spannableStringBuilder.toString().indexOf(str, i2);
+            if (i2 < 0) {
                 return;
             } else {
-                spannableStringBuilder.replace(iIndexOf, str.length() + iIndexOf, "");
+                spannableStringBuilder.replace(i2, str.length() + i2, "");
             }
         }
     }
@@ -1856,13 +1535,13 @@ public abstract class v1 {
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        String strA = a((CharSequence) str);
-        if (strA.isEmpty()) {
+        String a2 = a((CharSequence) str);
+        if (a2.isEmpty()) {
             return;
         }
-        f.put(strA, x1Var);
+        g.put(a2, x1Var);
         if (!TextUtils.isEmpty(x1Var.a)) {
-            g.put(x1Var.a, strA);
+            h.put(x1Var.a, a2);
         }
         a(x1Var);
     }
@@ -1878,98 +1557,55 @@ public abstract class v1 {
         return str.contains("⁣⁤⁣⁤⁣") || str.contains("\ufdd0") || str.contains("⁣⁣⁤");
     }
 
-    public static Bitmap a(Bitmap bitmap, int i2) {
-        if (!a(bitmap)) {
-            return null;
-        }
-        try {
-            Bitmap bitmapCreateBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bitmapCreateBitmap);
-            Paint paint = new Paint(3);
-            boolean z2 = zh.d;
-            zh.d = false;
-            try {
-                paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-                zh.d = z2;
-                try {
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    return bitmapCreateBitmap;
-                } catch (Throwable th) {
-                    String strDecrypt = "Failed to tint badge bitmap";
-                    Object obj = g7.a;
-                    g7.a(6, String.valueOf(strDecrypt), th);
-                    return null;
-                }
-            } catch (Throwable th2) {
-                zh.d = z2;
-                throw th2;
-            }
-        } catch (Throwable th3) {
-            String strDecrypt2 = "Failed to allocate tinted badge bitmap";
-            Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt2), th3);
-            return null;
-        }
-    }
-
-    public static Bitmap a(Bitmap bitmap, int i2, int i3) {
-        if (!a(bitmap)) {
-            return null;
-        }
-        try {
-            return Bitmap.createScaledBitmap(bitmap, Math.max(1, i2), Math.max(1, i3), true);
-        } catch (Throwable th) {
-            String strDecrypt = "Failed to scale badge bitmap: %s";
-            Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
-            return null;
-        }
-    }
-
     public static boolean a(Bitmap bitmap) {
         if (bitmap == null) {
             return false;
         }
         try {
-            return !bitmap.isRecycled() && bitmap.getWidth() > 0 && bitmap.getHeight() > 0;
+            if (!bitmap.isRecycled() && bitmap.getWidth() > 0) {
+                if (bitmap.getHeight() > 0) {
+                    return true;
+                }
+            }
+            return false;
         } catch (Throwable th) {
             return false;
         }
     }
 
     public static Bitmap a(Context context, String str) {
-        String strDecrypt;
-        String strB = a2.b(str);
-        ConcurrentHashMap concurrentHashMap = c;
-        Bitmap bitmap = (Bitmap) concurrentHashMap.get(strB);
+        String decrypt;
+        String b2 = a2.b(str);
+        ConcurrentHashMap concurrentHashMap = e;
+        Bitmap bitmap = (Bitmap) concurrentHashMap.get(b2);
         if (a(bitmap)) {
             return bitmap;
         }
         synchronized (v1.class) {
-            Bitmap bitmap2 = (Bitmap) concurrentHashMap.get(strB);
+            Bitmap bitmap2 = (Bitmap) concurrentHashMap.get(b2);
             if (a(bitmap2)) {
                 return bitmap2;
             }
-            if (strB.startsWith("asset:")) {
-                strDecrypt = strB.substring("asset:".length());
+            if (b2.startsWith("asset:")) {
+                decrypt = b2.substring("asset:".length());
             } else {
-                strDecrypt = "supporter.png";
+                decrypt = "supporter.png";
             }
             try {
-                InputStream inputStreamOpen = ResourceOverlay.open(context, strDecrypt);
+                InputStream open = ResourceOverlay.open(context, decrypt);
                 try {
-                    Bitmap bitmapDecodeStream = BitmapFactory.decodeStream(inputStreamOpen);
-                    if (bitmapDecodeStream != null) {
-                        concurrentHashMap.put(strB, bitmapDecodeStream);
+                    Bitmap decodeStream = BitmapFactory.decodeStream(open);
+                    if (decodeStream != null) {
+                        concurrentHashMap.put(b2, decodeStream);
                     }
-                    if (inputStreamOpen != null) {
-                        inputStreamOpen.close();
+                    if (open != null) {
+                        open.close();
                     }
-                    return bitmapDecodeStream;
+                    return decodeStream;
                 } catch (Throwable th) {
-                    if (inputStreamOpen != null) {
+                    if (open != null) {
                         try {
-                            inputStreamOpen.close();
+                            open.close();
                         } catch (Throwable th2) {
                             th.addSuppressed(th2);
                         }
@@ -1977,7 +1613,7 @@ public abstract class v1 {
                     throw th;
                 }
             } catch (IOException e2) {
-                g7.a(6, g7.a("Failed to load asset badge %s: %s", new Object[]{strDecrypt, e2}), (Throwable) null);
+                g7.a(6, g7.a("Failed to load asset badge %s: %s", new Object[]{decrypt, e2}), null);
                 return null;
             }
         }
@@ -1987,25 +1623,25 @@ public abstract class v1 {
         if (context == null) {
             return;
         }
-        String strB = a2.b(str);
-        String strB2 = a2.b(str2);
-        if (a2.a(strB) && a2.a(strB2) && !TextUtils.equals(strB, strB2)) {
-            ConcurrentHashMap concurrentHashMap = e;
-            concurrentHashMap.put(strB, strB2);
+        String b2 = a2.b(str);
+        String b3 = a2.b(str2);
+        if (a2.a(b2) && a2.a(b3) && !TextUtils.equals(b2, b3)) {
+            ConcurrentHashMap concurrentHashMap = f;
+            concurrentHashMap.put(b2, b3);
             char[] cArr = x0.a;
             if (concurrentHashMap == null || concurrentHashMap.isEmpty()) {
                 return;
             }
             StringBuilder sb = new StringBuilder();
-            for (Map.Entry entry : ((Map<?, ?>) concurrentHashMap).entrySet()) {
+            for (Map.Entry entry : concurrentHashMap.entrySet()) {
                 if (!TextUtils.isEmpty((CharSequence) entry.getKey()) && !TextUtils.isEmpty((CharSequence) entry.getValue())) {
                     sb.append((String) entry.getKey()).append('\t').append((String) entry.getValue()).append('\n');
                 }
             }
             try {
                 x0.a(new File(x0.a(context), "image_redirects.txt"), sb.toString());
-            } catch (IOException e) {
-                g7.a(6, g7.a("Failed to write badge image redirects: %s", new Object[]{e.getMessage()}), (Throwable) null);
+            } catch (IOException e2) {
+                g7.a(6, g7.a("Failed to write badge image redirects: %s", new Object[]{e2.getMessage()}), null);
             }
         }
     }
@@ -2014,26 +1650,26 @@ public abstract class v1 {
         Bitmap bitmap = null;
         try {
             char[] cArr = x0.a;
-            String strDecrypt = "TTMod-BadgeHooks/5.0";
-            AtomicBoolean atomicBoolean = Z.t.a;
-            s sVarA = Z.t.a(str, strDecrypt, 16777216, MapsKt.emptyMap(), (String) null);
-            byte[] bArr = sVarA.b;
-            String str2 = sVarA.d;
+            String a2 = Main.userAgent("BadgeHooks");
+            AtomicBoolean atomicBoolean = t.a;
+            s a3 = t.a(str, a2, null, 16777216, MapsKt.emptyMap());
+            byte[] bArr = a3.b;
+            String str2 = a3.d;
             if (bArr != null && bArr.length != 0) {
-                Bitmap bitmapA = w4.a(bArr, 512);
-                if (bitmapA != null) {
-                    String strB = a2.b(str2);
-                    w4.a(x0.a(context, strB), bitmapA);
-                    if (!TextUtils.equals(strB, str)) {
-                        a(str, context, strB);
+                Bitmap a4 = w4.a(bArr, 512);
+                if (a4 != null) {
+                    String b2 = a2.b(str2);
+                    w4.a(x0.a(context, b2), a4);
+                    if (!TextUtils.equals(b2, str)) {
+                        a(str, context, b2);
                     }
                     d2 d2Var = d;
                     d2Var.a(str + "|");
-                    d2Var.a(strB + "|");
-                    if (a(bitmapA)) {
-                        bitmapA.recycle();
+                    d2Var.a(b2 + "|");
+                    if (a(a4)) {
+                        a4.recycle();
                     }
-                    h.remove(str);
+                    i.remove(str);
                     return;
                 }
                 throw new IOException("Invalid badge image");
@@ -2046,7 +1682,7 @@ public abstract class v1 {
                 if (a((Bitmap) null)) {
                     bitmap.recycle();
                 }
-                h.remove(str);
+                i.remove(str);
             }
         }
     }
@@ -2056,15 +1692,15 @@ public abstract class v1 {
         if (iMConversation == null || (memberIdList = iMConversation.getMemberIdList()) == null || memberIdList.isEmpty()) {
             return null;
         }
-        String strL = l();
+        String k2 = k();
         String str = null;
         for (String str2 : memberIdList) {
             if (!TextUtils.isEmpty(str2)) {
-                String strTrim = str2.trim();
-                if (!strTrim.isEmpty() && (TextUtils.isEmpty(strL) || !TextUtils.equals(strL, strTrim))) {
+                String trim = str2.trim();
+                if (!trim.isEmpty() && (TextUtils.isEmpty(k2) || !TextUtils.equals(k2, trim))) {
                     if (str == null) {
-                        str = strTrim;
-                    } else if (!TextUtils.equals(str, strTrim)) {
+                        str = trim;
+                    } else if (!TextUtils.equals(str, trim)) {
                         return null;
                     }
                 }

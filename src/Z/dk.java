@@ -1,8 +1,13 @@
 package Z;
 
+import ni.shikatu.kotlin.enums.EnumEntriesKt;
+
 public enum dk {
-    CONFIRMED_CLEAN,
-    KNOWN_WATERMARKED,
-    REMOVED_2,
-    UNKNOWN
+    a,b,c;
+
+    public static final dk[] d = values();
+
+    static {
+        EnumEntriesKt.enumEntries(d);
+    }
 }

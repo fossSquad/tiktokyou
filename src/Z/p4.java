@@ -5,6 +5,8 @@ import com.ss.android.ugc.aweme.feed.model.Aweme;
 import java.util.concurrent.atomic.AtomicBoolean;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class p4 {
     public final long a;
     public final Object b;
@@ -39,11 +41,11 @@ public final class p4 {
     }
 
     public final int hashCode() {
-        int iHashCode = (this.c.hashCode() + ((this.b.hashCode() + (Long.hashCode(this.a) * 31)) * 31)) * 31;
+        int hashCode = (this.c.hashCode() + ((this.b.hashCode() + (Long.hashCode(this.a) * 31)) * 31)) * 31;
         UrlModel urlModel = this.d;
-        int iHashCode2 = (iHashCode + (urlModel == null ? 0 : urlModel.hashCode())) * 31;
+        int hashCode2 = (hashCode + (urlModel == null ? 0 : urlModel.hashCode())) * 31;
         String str = this.e;
-        return ((((this.f.hashCode() + ((iHashCode2 + (str == null ? 0 : str.hashCode())) * 31)) * 31) + (this.g == null ? 0 : this.g.hashCode())) * 31) + (this.h != null ? this.h.hashCode() : 0);
+        return ((((this.f.hashCode() + ((hashCode2 + (str == null ? 0 : str.hashCode())) * 31)) * 31) + (this.g == null ? 0 : this.g.hashCode())) * 31) + (this.h != null ? this.h.hashCode() : 0);
     }
 
     public final String toString() {
@@ -54,6 +56,6 @@ public final class p4 {
         String str = this.e;
         AtomicBoolean atomicBoolean = this.f;
         o3 o3Var = this.g;
-        return ((new StringBuilder().append("DownloadSession(id=").append(j).append(", downloadData=").append(obj).append(", aweme=").append(aweme).append(", originalUrl=").append(urlModel)).append(", miscScene=").append(str).append(", handled=").append(atomicBoolean).append(", selected=").append(o3Var)).append(", fileBase=").append(this.h).append(")").toString();
+        return io.a("1LW4HLJODyScA60ZfGMHyBLKkkDm0Rf5mi9Bm37yw6o=", "YyvZMnLgDqXon9LX", "aes", io.a("VeZ+eYx3uLRhkcBLGnaEpy/LFT/1S31q+O1WyscF0+I=", "Z3djGXB4bQZCLbaT", "aes", new StringBuilder().append("DownloadSession(id=").append(j).append(", downloadData=").append(obj).append(", aweme=").append(aweme).append(", originalUrl=").append(urlModel), str).append(", handled=").append(atomicBoolean).append(", selected=").append(o3Var), this.h).append(")").toString();
     }
 }

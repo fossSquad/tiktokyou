@@ -45,6 +45,8 @@ import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.kotlinx.serialization.json.Json;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class pj {
     public static volatile boolean f;
     public static volatile boolean g;
@@ -70,7 +72,7 @@ public final class pj {
     public static final Rect e = new Rect();
     public static final ArrayList h = new ArrayList();
     public static volatile Map i = MapsKt.emptyMap();
-    public static final List j = CollectionsKt.listOf(new String[]{"uwq|0:06zx/0:05Rs/0:e|gone", "ljn|0:061b:exj|gone", "onp|2:066l:ond|gone", "onp|1:066l:ong|gone"});
+    public static final List j = CollectionsKt.listOf(new String[]{"v9j|0:06Ok|gone", "lq1|0:06Rq:f3n|gone", "oxr|2:05e7:oxf|gone", "oxr|1:05e7:oxi|gone"});
     public static final Lazy k = LazyKt.lazy(new Function0() {
         public final Object invoke() {
             return pj.m();
@@ -83,105 +85,9 @@ public final class pj {
     public static int z = -1;
     public static final Set A = SetsKt.setOf(new String[]{"content", "action_bar_root", "statusBarBackground", "navigationBarBackground", "navigationBarBackgroundView", "player_view", "view_rootview", "video_visible_area_container", "viewpager"});
 
-    public static final void a(pj pjVar, ViewGroup viewGroup, MotionEvent motionEvent, HookMethod.HookMethodParam hookMethodParam) {
-        Activity activityA;
-        boolean zContains;
-        boolean z2;
-        boolean zContains2;
-        boolean z3;
-        boolean zContains3;
-        pjVar.getClass();
-        if (viewGroup.findViewWithTag("UiHideSheet") != null) {
-            return;
-        }
-        Context context = viewGroup.getContext();
-        while (true) {
-            if (!(context instanceof ContextWrapper)) {
-                activityA = a();
-                break;
-            } else {
-                if (context instanceof Activity) {
-                    activityA = (Activity) context;
-                    break;
-                }
-                context = ((ContextWrapper) context).getBaseContext();
-            }
-        }
-        if (activityA == null || StringsKt.startsWith$default(activityA.getClass().getName(), "com.windukk.mod", false, 2, (Object) null)) {
-            return;
-        }
-        if (motionEvent.getActionMasked() == 0) {
-            u = false;
-            v = false;
-            w = null;
-            WeakReference weakReference = wi.b;
-            float rawX = motionEvent.getRawX();
-            float rawY = motionEvent.getRawY();
-            View viewFindViewWithTag = viewGroup.findViewWithTag("UiHideFloatingButton");
-            if (viewFindViewWithTag != null && viewFindViewWithTag.isShown()) {
-                Rect rect = wi.f;
-                viewFindViewWithTag.getGlobalVisibleRect(rect);
-                zContains = rect.contains((int) rawX, (int) rawY);
-            } else {
-                zContains = false;
-            }
-            if (zContains) {
-                z2 = true;
-            } else {
-                float[] fArr = si.b;
-                float rawX2 = motionEvent.getRawX();
-                float rawY2 = motionEvent.getRawY();
-                View viewFindViewWithTag2 = viewGroup.findViewWithTag("UiHideDepthControl");
-                if (viewFindViewWithTag2 == null || !viewFindViewWithTag2.isShown()) {
-                    zContains2 = false;
-                } else {
-                    Rect rect2 = si.e;
-                    viewFindViewWithTag2.getGlobalVisibleRect(rect2);
-                    zContains2 = rect2.contains((int) rawX2, (int) rawY2);
-                }
-                if (zContains2) {
-                    z3 = true;
-                } else {
-                    View viewFindViewWithTag3 = viewGroup.findViewWithTag("UiHideDepthHide");
-                    if (viewFindViewWithTag3 == null || !viewFindViewWithTag3.isShown()) {
-                        zContains3 = false;
-                    } else {
-                        Rect rect3 = si.e;
-                        viewFindViewWithTag3.getGlobalVisibleRect(rect3);
-                        zContains3 = rect3.contains((int) rawX2, (int) rawY2);
-                    }
-                    if (zContains3) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                }
-                if (z3) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-            }
-            u = z2;
-        }
-        if (u) {
-            return;
-        }
-        hookMethodParam.setResult(Boolean.TRUE);
-        switch (motionEvent.getActionMasked()) {
-            case 0:
-                a(viewGroup, motionEvent.getRawX(), motionEvent.getRawY(), false);
-                break;
-            case 1:
-            case 3:
-                u = false;
-                v = false;
-                w = null;
-                break;
-            case 2:
-                a(viewGroup, motionEvent.getRawX(), motionEvent.getRawY(), true);
-                break;
-        }
+    public static final void a(Z.pj r7, android.view.ViewGroup r8, android.view.MotionEvent r9, com.windukk.hook.HookMethod.HookMethodParam r10) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.pj.a(Z.pj, android.view.ViewGroup, android.view.MotionEvent, com.windukk.hook.HookMethod$HookMethodParam):void");
     }
 
     public static final wj b(pj pjVar, View view) {
@@ -248,9 +154,9 @@ public final class pj {
 
     public static void h() {
         int identifier;
-        Context contextA = Main.getApplicationContext();
-        String strB = xj.b();
-        HashMap map = new HashMap();
+        Context a2 = Main.getApplicationContext();
+        String b2 = xj.b();
+        HashMap hashMap = new HashMap();
         ArrayList arrayList = new ArrayList();
         if (y5.a().k) {
             CollectionsKt.addAll(arrayList, (List) k.getValue());
@@ -258,7 +164,7 @@ public final class pj {
         if (y5.a().l) {
             for (Object obj : xj.a()) {
                 wj wjVar = (wj) obj;
-                if (wjVar.f && Intrinsics.areEqual(wjVar.d, strB)) {
+                if (wjVar.f && Intrinsics.areEqual(wjVar.d, b2)) {
                     arrayList.add(obj);
                 }
             }
@@ -269,17 +175,17 @@ public final class pj {
             Object obj2 = arrayList.get(i2);
             i2++;
             wj wjVar2 = (wj) obj2;
-            if (wjVar2.e.length() != 0 && (identifier = contextA.getResources().getIdentifier(wjVar2.a, "id", contextA.getPackageName())) != 0) {
-                Integer numValueOf = Integer.valueOf(identifier);
-                Object arrayList2 = map.get(numValueOf);
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                    map.put(numValueOf, arrayList2);
+            if (wjVar2.e.length() != 0 && (identifier = a2.getResources().getIdentifier(wjVar2.a, "id", a2.getPackageName())) != 0) {
+                Integer valueOf = Integer.valueOf(identifier);
+                Object obj3 = hashMap.get(valueOf);
+                if (obj3 == null) {
+                    obj3 = new ArrayList();
+                    hashMap.put(valueOf, obj3);
                 }
-                ((List) arrayList2).add(wjVar2);
+                ((List) obj3).add(wjVar2);
             }
         }
-        i = map;
+        i = hashMap;
     }
 
     public static final void i() {
@@ -292,11 +198,11 @@ public final class pj {
         for (Map.Entry entry : list) {
             View view = (View) entry.getKey();
             zi ziVar = (zi) entry.getValue();
-            wj wjVarD = d(view);
-            if (wjVarD == null) {
+            wj d2 = d(view);
+            if (d2 == null) {
                 c(view);
-            } else if (!Intrinsics.areEqual(wjVarD, ziVar.a)) {
-                a(wjVarD, view);
+            } else if (!Intrinsics.areEqual(d2, ziVar.a)) {
+                a(d2, view);
             }
         }
         b();
@@ -331,9 +237,9 @@ public final class pj {
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            wj wjVarA = xj.a((String) it.next());
-            if (wjVarA != null) {
-                arrayList.add(wjVarA);
+            wj a2 = xj.a((String) it.next());
+            if (a2 != null) {
+                arrayList.add(a2);
             }
         }
         return arrayList;
@@ -372,7 +278,7 @@ public final class pj {
         w = null;
     }
 
-    public final void f() throws NoSuchMethodException {
+    public final void f() {
         HookBridge.hookMethod(View.class.getDeclaredMethod("onAttachedToWindow", null), new pj$after$1());
         Class cls = Integer.TYPE;
         HookBridge.hookMethod(View.class.getDeclaredMethod("setVisibility", cls), new pj$before$1());
@@ -418,8 +324,8 @@ public final class pj {
     }
 
     public static wj d(View view) {
-        int iIndexOfChild;
-        Object next;
+        int indexOfChild;
+        Object obj;
         Map map = i;
         if (map.isEmpty()) {
             return null;
@@ -432,25 +338,28 @@ public final class pj {
         View view5 = view3;
         while (view5 != null) {
             ViewGroup viewGroup = view5 instanceof ViewGroup ? (ViewGroup) view5 : null;
-            if (viewGroup == null || (iIndexOfChild = viewGroup.indexOfChild(view4)) < 0) {
+            if (viewGroup == null || (indexOfChild = viewGroup.indexOfChild(view4)) < 0) {
                 break;
             }
-            arrayList.add(0, b(iIndexOfChild, view4));
+            arrayList.add(0, b(indexOfChild, view4));
             ViewGroup viewGroup2 = (ViewGroup) view5;
             int id = viewGroup2.getId();
             if (id != -1 && id != 0) {
-                String strJoinToString$default = CollectionsKt.joinToString$default(arrayList, "/", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
+                String joinToString$default = CollectionsKt.joinToString$default(arrayList, "/", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
                 List list = (List) map.get(Integer.valueOf(id));
                 if (list != null) {
                     Iterator it = list.iterator();
-                    do {
+                    while (true) {
                         if (!it.hasNext()) {
-                            next = null;
+                            obj = null;
                             break;
                         }
-                        next = it.next();
-                    } while (!Intrinsics.areEqual(((wj) next).e, strJoinToString$default));
-                    wj wjVar = (wj) next;
+                        obj = it.next();
+                        if (Intrinsics.areEqual(((wj) obj).e, joinToString$default)) {
+                            break;
+                        }
+                    }
+                    wj wjVar = (wj) obj;
                     if (wjVar != null) {
                         return wjVar;
                     }
@@ -465,9 +374,9 @@ public final class pj {
     }
 
     public static void e(View view) {
-        wj wjVarD = d(view);
-        if (wjVarD != null) {
-            a(wjVarD, view);
+        wj d2 = d(view);
+        if (d2 != null) {
+            a(d2, view);
         }
         if (view instanceof ViewGroup) {
             ViewGroup viewGroup = (ViewGroup) view;
@@ -483,9 +392,9 @@ public final class pj {
             f = true;
             ac.a().getClass();
             ac.e().n(true);
-            Activity activityA = a();
-            if (activityA != null) {
-                wi.f(activityA);
+            Activity a2 = a();
+            if (a2 != null) {
+                wi.f(a2);
                 return;
             }
             return;
@@ -499,8 +408,8 @@ public final class pj {
 
     public static String b(int i2, View view) {
         String simpleName = view.getClass().getSimpleName();
-        String strA = a(view.getId(), view);
-        return (strA != null ? new StringBuilder().append(i2).append(":").append(simpleName).append(":").append(strA) : new StringBuilder().append(i2).append(":").append(simpleName)).toString();
+        String a2 = a(view.getId(), view);
+        return (a2 != null ? new StringBuilder().append(i2).append(":").append(simpleName).append(":").append(a2) : new StringBuilder().append(i2).append(":").append(simpleName)).toString();
     }
 
     public static boolean b(View view) {
@@ -534,7 +443,7 @@ public final class pj {
 
     public static final void f(View view) {
         List<wj> list;
-        List listEmptyList;
+        List emptyList;
         aj ajVar;
         int i2;
         int id = view.getId();
@@ -547,64 +456,62 @@ public final class pj {
                 View view2 = null;
                 if (str.length() != 0) {
                     if (str.length() == 0) {
-                        listEmptyList = CollectionsKt.emptyList();
+                        emptyList = CollectionsKt.emptyList();
                     } else {
                         try {
-                            List<String> listSplit$default = StringsKt.split$default(str, new char[]{'/'}, false, 0, 6, (Object) null);
-                            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listSplit$default, 10));
-                            for (String str2 : listSplit$default) {
-                                int iIndexOf$default = StringsKt.indexOf$default(str2, ':', 0, false, 6, (Object) null);
-                                if (iIndexOf$default < 0) {
+                            List<String> split$default = StringsKt.split$default(str, new char[]{'/'}, false, 0, 6, (Object) null);
+                            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(split$default, 10));
+                            for (String str2 : split$default) {
+                                int indexOf$default = StringsKt.indexOf$default(str2, ':', 0, false, 6, (Object) null);
+                                if (indexOf$default < 0) {
                                     ajVar = new aj(Integer.parseInt(str2), null, null);
                                 } else {
-                                    String strSubstring = str2.substring(iIndexOf$default + 1);
-                                    int iIndexOf$default2 = StringsKt.indexOf$default(strSubstring, ':', 0, false, 6, (Object) null);
-                                    if (iIndexOf$default2 < 0) {
-                                        int i3 = Integer.parseInt(str2.substring(0, iIndexOf$default));
-                                        if (strSubstring.length() == 0) {
-                                            strSubstring = null;
+                                    String substring = str2.substring(indexOf$default + 1);
+                                    int indexOf$default2 = StringsKt.indexOf$default(substring, ':', 0, false, 6, (Object) null);
+                                    if (indexOf$default2 < 0) {
+                                        int parseInt = Integer.parseInt(str2.substring(0, indexOf$default));
+                                        if (substring.length() == 0) {
+                                            substring = null;
                                         }
-                                        ajVar = new aj(i3, strSubstring, null);
+                                        ajVar = new aj(parseInt, substring, null);
                                     } else {
-                                        int i4 = Integer.parseInt(str2.substring(0, iIndexOf$default));
-                                        String strSubstring2 = strSubstring.substring(0, iIndexOf$default2);
-                                        if (strSubstring2.length() == 0) {
-                                            strSubstring2 = null;
+                                        int parseInt2 = Integer.parseInt(str2.substring(0, indexOf$default));
+                                        String substring2 = substring.substring(0, indexOf$default2);
+                                        if (substring2.length() == 0) {
+                                            substring2 = null;
                                         }
-                                        String strSubstring3 = strSubstring.substring(iIndexOf$default2 + 1);
-                                        if (strSubstring3.length() == 0) {
-                                            strSubstring3 = null;
+                                        String substring3 = substring.substring(indexOf$default2 + 1);
+                                        if (substring3.length() == 0) {
+                                            substring3 = null;
                                         }
-                                        ajVar = new aj(i4, strSubstring2, strSubstring3);
+                                        ajVar = new aj(parseInt2, substring2, substring3);
                                     }
                                 }
                                 arrayList.add(ajVar);
                             }
-                            listEmptyList = arrayList;
+                            emptyList = arrayList;
                         } catch (Throwable th) {
-                            listEmptyList = CollectionsKt.emptyList();
+                            emptyList = CollectionsKt.emptyList();
                         }
                     }
-                    if (!listEmptyList.isEmpty()) {
-                        Iterator it = listEmptyList.iterator();
-                        View childAt = view;
+                    if (!emptyList.isEmpty()) {
+                        Iterator it = emptyList.iterator();
+                        View view3 = view;
                         while (true) {
                             if (it.hasNext()) {
                                 aj ajVar2 = (aj) it.next();
-                                ViewGroup viewGroup = childAt instanceof ViewGroup ? (ViewGroup) childAt : null;
-                                if (viewGroup == null || (i2 = ajVar2.a) < 0 || i2 >= viewGroup.getChildCount() || (childAt = viewGroup.getChildAt(ajVar2.a)) == null || ((ajVar2.b != null && !Intrinsics.areEqual(childAt.getClass().getSimpleName(), ajVar2.b)) || (ajVar2.c != null && !Intrinsics.areEqual(a(childAt.getId(), childAt), ajVar2.c)))) {
+                                ViewGroup viewGroup = view3 instanceof ViewGroup ? (ViewGroup) view3 : null;
+                                if (viewGroup == null || (i2 = ajVar2.a) < 0 || i2 >= viewGroup.getChildCount() || (view3 = viewGroup.getChildAt(ajVar2.a)) == null || ((ajVar2.b != null && !Intrinsics.areEqual(view3.getClass().getSimpleName(), ajVar2.b)) || (ajVar2.c != null && !Intrinsics.areEqual(a(view3.getId(), view3), ajVar2.c)))) {
                                     break;
                                 }
                             } else {
-                                view2 = childAt;
+                                view2 = view3;
                                 break;
                             }
                         }
                     }
                 }
-                if (view2 != null) {
-                    a(wjVar, view2);
-                }
+                a(wjVar, view2);
             }
         }
     }
@@ -622,7 +529,7 @@ public final class pj {
 
     public static void b() {
         Object obj;
-        View viewPeekDecorView;
+        View peekDecorView;
         Window window;
         View decorView;
         Object obj2;
@@ -631,7 +538,6 @@ public final class pj {
         synchronized (weakHashMap) {
             Iterator it = weakHashMap.keySet().iterator();
             while (true) {
-                Object obj3 = null;
                 if (!it.hasNext()) {
                     break;
                 }
@@ -644,16 +550,16 @@ public final class pj {
                     obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
                 }
                 if (!ResultCompat.isFailure(obj2)) {
-                    obj3 = obj2;
+                    r4 = obj2;
                 }
-                View view2 = (View) obj3;
+                View view2 = (View) r4;
                 if (view2 != null) {
                     hashSet.add(view2);
                 }
             }
         }
-        Activity activityA = a();
-        if (activityA != null && (window = activityA.getWindow()) != null && (decorView = window.getDecorView()) != null) {
+        Activity a2 = a();
+        if (a2 != null && (window = a2.getWindow()) != null && (decorView = window.getDecorView()) != null) {
             hashSet.add(decorView);
         }
         try {
@@ -668,8 +574,8 @@ public final class pj {
             Iterator it2 = list.iterator();
             while (it2.hasNext()) {
                 Window window2 = ((Activity) it2.next()).getWindow();
-                if (window2 != null && (viewPeekDecorView = window2.peekDecorView()) != null) {
-                    hashSet.add(viewPeekDecorView);
+                if (window2 != null && (peekDecorView = window2.peekDecorView()) != null) {
+                    hashSet.add(peekDecorView);
                 }
             }
         }
@@ -712,9 +618,9 @@ public final class pj {
         if (i2 < 0 || i2 >= l.size()) {
             return;
         }
-        Rect rectE = s;
-        if (rectE == null) {
-            rectE = e();
+        Rect rect = s;
+        if (rect == null) {
+            rect = e();
         }
         s = null;
         cj cjVar = (cj) CollectionsKt.getOrNull(l, m);
@@ -728,7 +634,7 @@ public final class pj {
             a(false);
             return;
         }
-        a(view, cjVar2, rectE);
+        a(view, cjVar2, rect);
         WeakReference weakReference = wi.b;
         if (weakReference != null && (imageView = (ImageView) weakReference.get()) != null) {
             Runnable runnable = wi.k;
@@ -758,63 +664,61 @@ public final class pj {
 
     public static void a(ViewGroup viewGroup, float f2, float f3, boolean z2) {
         bj bjVar;
-        int iIndexOfChild;
+        int indexOfChild;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         int scaledTouchSlop = ViewConfiguration.get(viewGroup.getContext()).getScaledTouchSlop() * 3;
         a(viewGroup, (int) f2, (int) f3, scaledTouchSlop * scaledTouchSlop, arrayList, arrayList2);
-        View viewA = a(arrayList);
-        if (viewA == null) {
-            viewA = a(arrayList2);
+        View a2 = a(arrayList);
+        if (a2 == null) {
+            a2 = a(arrayList2);
         }
-        if (viewA == null) {
+        if (a2 == null) {
             return;
         }
         WeakReference weakReference = w;
-        if ((weakReference != null ? (View) weakReference.get() : null) == viewA) {
+        if ((weakReference != null ? (View) weakReference.get() : null) == a2) {
             return;
         }
-        w = new WeakReference(viewA);
+        w = new WeakReference(a2);
         cj cjVar = (cj) CollectionsKt.firstOrNull(l);
         View view = cjVar != null ? (View) cjVar.a.get() : null;
-        if (view == viewA) {
+        if (view == a2) {
             return;
         }
         if (z2 && view != null) {
             for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
-                if (parent == viewA) {
+                if (parent == a2) {
                     return;
                 }
             }
         }
         ArrayList arrayList3 = new ArrayList();
-        View view2 = viewA;
+        View view2 = a2;
         while (view2 != null && (view2.getParent() instanceof View) && !b(view2)) {
             if (!a(view2)) {
                 ArrayList arrayList4 = new ArrayList(4);
                 Object parent2 = view2.getParent();
                 View view3 = parent2 instanceof View ? (View) parent2 : null;
                 View view4 = view2;
-                while (true) {
-                    if (view3 != null) {
-                        ViewGroup viewGroup2 = view3 instanceof ViewGroup ? (ViewGroup) view3 : null;
-                        if (viewGroup2 != null && (iIndexOfChild = viewGroup2.indexOfChild(view4)) >= 0) {
-                            arrayList4.add(0, b(iIndexOfChild, view4));
-                            ViewGroup viewGroup3 = (ViewGroup) view3;
-                            String strA = a(viewGroup3.getId(), view3);
-                            if (strA != null && !arrayList4.isEmpty()) {
-                                bjVar = new bj(strA, CollectionsKt.joinToString$default(arrayList4, "/", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null));
-                                break;
-                            }
-                            Object parent3 = viewGroup3.getParent();
-                            View view5 = parent3 instanceof View ? (View) parent3 : null;
-                            view4 = view3;
-                            view3 = view5;
-                        }
+                while (view3 != null) {
+                    ViewGroup viewGroup2 = view3 instanceof ViewGroup ? (ViewGroup) view3 : null;
+                    if (viewGroup2 == null || (indexOfChild = viewGroup2.indexOfChild(view4)) < 0) {
+                        break;
                     }
-                    bjVar = null;
-                    break;
+                    arrayList4.add(0, b(indexOfChild, view4));
+                    ViewGroup viewGroup3 = (ViewGroup) view3;
+                    String a3 = a(viewGroup3.getId(), view3);
+                    if (a3 != null && !arrayList4.isEmpty()) {
+                        bjVar = new bj(a3, CollectionsKt.joinToString$default(arrayList4, "/", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null));
+                        break;
+                    }
+                    Object parent3 = viewGroup3.getParent();
+                    View view5 = parent3 instanceof View ? (View) parent3 : null;
+                    view4 = view3;
+                    view3 = view5;
                 }
+                bjVar = null;
                 if (bjVar != null) {
                     arrayList3.add(new cj(new WeakReference(view2), bjVar.a, bjVar.b));
                 }
@@ -827,13 +731,13 @@ public final class pj {
                 return;
             }
             v = true;
-            a(k7.a("ui_hide_no_id"), viewA);
+            a(k7.a("ui_hide_no_id"), a2);
             return;
         }
         if (view == null || ((cj) CollectionsKt.first(arrayList3)).a.get() != view) {
-            Rect rectE = e();
+            Rect e2 = e();
             a(true);
-            s = rectE;
+            s = e2;
             l = arrayList3;
             n = new WeakReference(viewGroup);
             a(0);
@@ -884,11 +788,13 @@ public final class pj {
         try {
             String resourceName = view.getResources().getResourceName(i2);
             if (!StringsKt.startsWith$default(resourceName, "android:", false, 2, (Object) null) && !StringsKt.startsWith$default(resourceName, "androidx.", false, 2, (Object) null)) {
-                String strSubstringAfter = StringsKt.substringAfter(resourceName, '/', "");
-                if (strSubstringAfter.length() == 0 || A.contains(strSubstringAfter)) {
-                    return null;
+                String substringAfter = StringsKt.substringAfter(resourceName, '/', "");
+                if (substringAfter.length() != 0) {
+                    if (!A.contains(substringAfter)) {
+                        return substringAfter;
+                    }
                 }
-                return strSubstringAfter;
+                return null;
             }
             return null;
         } catch (Throwable th) {
@@ -924,8 +830,8 @@ public final class pj {
         cjVar.d = gradientDrawable;
         WeakReference weakReference = n;
         final ViewGroup viewGroup = weakReference != null ? (ViewGroup) weakReference.get() : null;
-        final Rect rectA = viewGroup != null ? a(viewGroup, view) : null;
-        if (viewGroup != null && rectA != null) {
+        final Rect a2 = viewGroup != null ? a(viewGroup, view) : null;
+        if (viewGroup != null && a2 != null) {
             try {
                 Result.Companion companion = Result.Companion;
                 viewGroup.getOverlay().add(gradientDrawable);
@@ -945,23 +851,23 @@ public final class pj {
                 };
                 r = onPreDrawListener;
                 viewGroup.getViewTreeObserver().addOnPreDrawListener(onPreDrawListener);
-                if (rect != null && !Intrinsics.areEqual(rect, rectA)) {
+                if (rect != null && !Intrinsics.areEqual(rect, a2)) {
                     gradientDrawable.setBounds(rect);
-                    ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    valueAnimatorOfFloat.setDuration(150L);
-                    valueAnimatorOfFloat.setInterpolator(new DecelerateInterpolator(1.6f));
-                    valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ofFloat.setDuration(150L);
+                    ofFloat.setInterpolator(new DecelerateInterpolator(1.6f));
+                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                         @Override
                         public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            pj.a(weakReference2, rectA, gradientDrawable, rect, viewGroup, valueAnimator);
+                            pj.a(weakReference2, a2, gradientDrawable, rect, viewGroup, valueAnimator);
                         }
                     });
-                    valueAnimatorOfFloat.addListener(new ek(weakReference2, viewGroup, gradientDrawable));
-                    p = valueAnimatorOfFloat;
-                    valueAnimatorOfFloat.start();
+                    ofFloat.addListener(new ek(weakReference2, viewGroup, gradientDrawable));
+                    p = ofFloat;
+                    ofFloat.start();
                     return;
                 }
-                gradientDrawable.setBounds(rectA);
+                gradientDrawable.setBounds(a2);
                 return;
             }
         }
@@ -981,33 +887,26 @@ public final class pj {
         if (p != null || (view = (View) weakReference.get()) == null) {
             return true;
         }
-        Rect rectA = view.isShown() ? a(viewGroup, view) : null;
-        if (rectA == null) {
-            rectA = new Rect();
+        Rect a2 = view.isShown() ? a(viewGroup, view) : null;
+        if (a2 == null) {
+            a2 = new Rect();
         }
-        if (Intrinsics.areEqual(gradientDrawable.getBounds(), rectA)) {
+        if (Intrinsics.areEqual(gradientDrawable.getBounds(), a2)) {
             return true;
         }
-        gradientDrawable.setBounds(rectA);
+        gradientDrawable.setBounds(a2);
         gradientDrawable.invalidateSelf();
         return true;
     }
 
     public static final void a(WeakReference weakReference, Rect rect, GradientDrawable gradientDrawable, Rect rect2, ViewGroup viewGroup, ValueAnimator valueAnimator) {
-        Rect rectA;
-        float fFloatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        Rect a2;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         View view = (View) weakReference.get();
-        if (view != null && (rectA = a(viewGroup, view)) != null) {
-            rect = rectA;
+        if (view != null && (a2 = a(viewGroup, view)) != null) {
+            rect = a2;
         }
-        int i2 = rect2.left;
-        int i3 = i2 + ((int) ((rect.left - i2) * fFloatValue));
-        int i4 = rect2.top;
-        int i5 = i4 + ((int) ((rect.top - i4) * fFloatValue));
-        int i6 = rect2.right;
-        int i7 = i6 + ((int) ((rect.right - i6) * fFloatValue));
-        int i8 = rect2.bottom;
-        gradientDrawable.setBounds(i3, i5, i7, i8 + ((int) ((rect.bottom - i8) * fFloatValue)));
+        gradientDrawable.setBounds(rect2.left + ((int) ((rect.left - r2) * floatValue)), rect2.top + ((int) ((rect.top - r6) * floatValue)), rect2.right + ((int) ((rect.right - r0) * floatValue)), rect2.bottom + ((int) ((rect.bottom - r5) * floatValue)));
         gradientDrawable.invalidateSelf();
     }
 
@@ -1106,8 +1005,8 @@ public final class pj {
     }
 
     public static void a(View view, Integer num, Float f2, int i2) {
-        int iIntValue;
-        float fFloatValue;
+        int i3;
+        float f3;
         if ((i2 & 2) != 0) {
             num = null;
         }
@@ -1121,16 +1020,16 @@ public final class pj {
                 return;
             }
             if (num != null) {
-                iIntValue = num.intValue();
+                i3 = num.intValue();
             } else {
-                iIntValue = ziVar.b;
+                i3 = ziVar.b;
             }
             if (f2 != null) {
-                fFloatValue = f2.floatValue();
+                f3 = f2.floatValue();
             } else {
-                fFloatValue = ziVar.c;
+                f3 = ziVar.c;
             }
-            weakHashMap.put(view, new zi(ziVar.a, iIntValue, fFloatValue));
+            weakHashMap.put(view, new zi(ziVar.a, i3, f3));
             Unit unit = Unit.INSTANCE;
         }
     }
@@ -1155,28 +1054,27 @@ public final class pj {
     }
 
     public static void a(final String str, View view) {
-        Context contextA;
+        final Context a2;
         Context context = view.getContext();
         while (true) {
             if (context instanceof ContextWrapper) {
                 if (context instanceof Activity) {
-                    contextA = (Activity) context;
+                    a2 = (Activity) context;
                     break;
                 }
                 context = ((ContextWrapper) context).getBaseContext();
             } else {
-                contextA = a();
+                a2 = a();
                 break;
             }
         }
-        if (contextA == null) {
-            contextA = view.getContext();
+        if (a2 == null) {
+            a2 = view.getContext();
         }
-        final Context contextB = contextA;
         d.post(new Runnable() {
             @Override
             public final void run() {
-                pj.a(contextB, str);
+                pj.a(a2, str);
             }
         });
     }

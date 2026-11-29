@@ -1,7 +1,13 @@
 package Z;
 
+import ni.shikatu.kotlin.enums.EnumEntriesKt;
+
 public enum eg {
-    SUCCESS,
-    FAILURE,
-    CANCEL
+    a,b,c;
+
+    public static final eg[] d = values();
+
+    static {
+        EnumEntriesKt.enumEntries(d);
+    }
 }

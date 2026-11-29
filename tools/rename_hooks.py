@@ -24,7 +24,7 @@ HOOK_PKG = "com.windukk.mod.hooks"
 
 # Names that collide with jadx-generated locals/fields inside package Z
 # (e.g. `i3` loop counters, `n` fields).  Deferred until a scope-aware pass.
-DEFER = {"n", "i3", "j2", "q", "e6", "t"}
+DEFER = {"n", "i3", "j2", "q", "e6", "t", "a5"}
 
 MAP = [
     ("ah", "FrameMetricsLeakHooks", ""),
@@ -35,7 +35,7 @@ MAP = [
     ("me", "SignatureFakerHooks", ""),
     ("n", "AntiBurnoutHooks", ""),
     ("n6", "MandatoryLoginHooks", ""),
-    ("l1", "BadgeHooks", ""),
+    ("k1", "BadgeHooks", ""),
     ("o2", "CommentStickerHooks", ""),
     ("q2", "ConfigHooks", ""),
     ("jd", "RegionHooks", ""),

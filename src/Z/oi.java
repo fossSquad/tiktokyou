@@ -7,10 +7,12 @@ import android.widget.LinearLayout;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class oi {
     public final FrameLayout a;
     public final LinearLayout b;
-    public final ni c;
+    public final niDrawable c;
     public final ImageView d;
     public final ImageView e;
     public final hi f;
@@ -42,7 +44,7 @@ public final class oi {
     public boolean t;
     public ValueAnimator u;
 
-    public oi(FrameLayout frameLayout, LinearLayout linearLayout, ni niVar, ImageView imageView, ImageView imageView2, hi hiVar, int i, int i2, int i3, int i4, FrameLayout frameLayout2, LinearLayout linearLayout2, pi piVar, int i5, int i6, int i7) {
+    public oi(FrameLayout frameLayout, LinearLayout linearLayout, niDrawable niVar, ImageView imageView, ImageView imageView2, hi hiVar, int i, int i2, int i3, int i4, FrameLayout frameLayout2, LinearLayout linearLayout2, pi piVar, int i5, int i6, int i7) {
         this.a = frameLayout;
         this.b = linearLayout;
         this.c = niVar;

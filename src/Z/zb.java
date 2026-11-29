@@ -3,6 +3,8 @@ package Z;
 import android.app.Activity;
 import android.os.Handler;
 import android.os.Looper;
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class zb {
     public String b;
     public String c;
@@ -23,21 +25,21 @@ public final class zb {
             return;
         }
         try {
-            fc fcVarA = new fc(activity).b(this.a).b((CharSequence) this.b).a((CharSequence) this.c);
-            fcVarA.b(this.d, this.e);
+            fc a = new fc(activity).b(this.a).b((CharSequence) this.b).a((CharSequence) this.c);
+            a.b(this.d, this.e);
             String str = this.f;
             if (str != null && !str.isEmpty()) {
-                fcVarA.d(this.f, this.g);
+                a.d(this.f, this.g);
             }
-            if (fcVarA.g()) {
-                String strDecrypt = "Shown";
+            if (a.g()) {
+                String decrypt = "Shown";
                 Object obj = g7.a;
-                g7.a(4, String.valueOf(strDecrypt), (Throwable) null);
+                g7.a(4, String.valueOf(decrypt), null);
             }
         } catch (Throwable th) {
-            String strDecrypt2 = "Show failed";
+            String decrypt2 = "Show failed";
             Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt2), th);
+            g7.a(6, String.valueOf(decrypt2), th);
         }
     }
 

@@ -7,6 +7,8 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class zd extends Drawable {
     public final int a;
     public final float[] b;
@@ -29,25 +31,26 @@ public final class zd extends Drawable {
     @Override
     public final void draw(Canvas canvas) {
         Rect bounds = getBounds();
-        float fWidth = bounds.width();
-        float fHeight = bounds.height();
+        float width = bounds.width();
+        float height = bounds.height();
         this.d.reset();
         int i = 0;
         while (true) {
             int i2 = i + 1;
             float[] fArr = this.b;
-            if (i2 >= fArr.length) {
+            if (i2 < fArr.length) {
+                float f = (fArr[i] * width) + bounds.left;
+                float f2 = (fArr[i2] * height) + bounds.top;
+                if (i == 0) {
+                    this.d.moveTo(f, f2);
+                } else {
+                    this.d.lineTo(f, f2);
+                }
+                i += 2;
+            } else {
                 canvas.drawPath(this.d, this.c);
                 return;
             }
-            float f = (fArr[i] * fWidth) + bounds.left;
-            float f2 = (fArr[i2] * fHeight) + bounds.top;
-            if (i == 0) {
-                this.d.moveTo(f, f2);
-            } else {
-                this.d.lineTo(f, f2);
-            }
-            i += 2;
         }
     }
 

@@ -110,6 +110,7 @@ def build_payload(args, lib_jar: pathlib.Path, ni_jar: pathlib.Path, hap_jar: pa
     EXCLUDED_PREFIXES = (
         "com/bytedance/ies/foundation/activity/",
         "androidx/",
+        "com/android/tools/r8/",
     )
     inputs = []
     for p in args.payload_classes.rglob("*.class"):

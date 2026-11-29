@@ -11,6 +11,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.windukk.mod.Main;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ec {
     public final LinearLayout a;
     public final EditText b;
@@ -27,10 +29,10 @@ public final class ec {
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
         int i = fcVar.g;
-        float fA = Main.dp(16.0f);
+        float a = Main.dp(16.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setCornerRadius(a);
         linearLayout.setBackground(gradientDrawable);
         linearLayout.setPadding(Main.dp(16.0f), 0, Main.dp(16.0f), 0);
         linearLayout.setMinimumHeight(Main.dp(48.0f));
@@ -63,15 +65,15 @@ public final class ec {
 
     public final LinearLayout b() {
         if (this.f == null) {
-            LinearLayout linearLayoutA = this.g.a(12);
-            this.f = linearLayoutA;
-            linearLayoutA.addView(this.a);
+            LinearLayout a = this.g.a(12);
+            this.f = a;
+            a.addView(this.a);
             fc fcVar = this.g;
-            TextView textViewA = fcVar.a(14.0f, false, fcVar.e);
-            textViewA.setGravity(17);
-            textViewA.setText(" ");
-            this.e = textViewA;
-            textViewA.setVisibility(4);
+            TextView a2 = fcVar.a(14.0f, false, fcVar.e);
+            a2.setGravity(17);
+            a2.setText(" ");
+            this.e = a2;
+            a2.setVisibility(4);
             LinearLayout linearLayout = this.f;
             TextView textView = this.e;
             this.g.getClass();
@@ -83,16 +85,16 @@ public final class ec {
     public final void a(String str, final Runnable runnable) {
         if (this.d == null) {
             fc fcVar = this.g;
-            ImageView imageViewA = fcVar.a(fcVar.k, str);
-            this.d = imageViewA;
-            imageViewA.setPadding(0, 0, 0, 0);
+            ImageView a = fcVar.a(fcVar.k, str);
+            this.d = a;
+            a.setPadding(0, 0, 0, 0);
             this.a.addView(this.d, new LinearLayout.LayoutParams(Main.dp(20.0f), Main.dp(20.0f)));
         }
-        BitmapDrawable bitmapDrawableA = this.g.a(str);
-        if (bitmapDrawableA != null) {
-            bitmapDrawableA.setColorFilter(this.g.k, PorterDuff.Mode.SRC_IN);
+        BitmapDrawable a2 = this.g.a(str);
+        if (a2 != null) {
+            a2.setColorFilter(this.g.k, PorterDuff.Mode.SRC_IN);
         }
-        this.d.setImageDrawable(bitmapDrawableA);
+        this.d.setImageDrawable(a2);
         this.d.setOnClickListener(runnable == null ? null : new View.OnClickListener() {
             @Override
             public final void onClick(View view) {

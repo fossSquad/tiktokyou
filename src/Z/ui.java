@@ -1,8 +1,13 @@
 package Z;
 
+import ni.shikatu.kotlin.enums.EnumEntriesKt;
+
 public enum ui {
-    PENCIL,
-    CROSS,
-    CONFIRM,
-    RESET
+    a,b,c,d;
+
+    public static final ui[] e = values();
+
+    static {
+        EnumEntriesKt.enumEntries(e);
+    }
 }

@@ -154,7 +154,7 @@ public final class DynamicUpdates {
     }
 
     public static int stableApiVersion() {
-        return 1792428213;
+        return 1795797831;
     }
 
     public static long workingDynamicVersion(Context context) {

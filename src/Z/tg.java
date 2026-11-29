@@ -1,34 +1,21 @@
 package Z;
-import ni.shikatu.kotlinx.serialization.internal.PluginExceptionsKt;
 
-public final class tg {
-    public final double a;
-    public final double b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
+public final class tg extends AnimatorListenerAdapter {
+    public final  fn a;
 
-    public tg(int i, double d, double d2) {
-        if (3 != (i & 3)) {
-            PluginExceptionsKt.throwMissingFieldException(i, 3, sg.b);
-        }
-        this.a = d;
-        this.b = d2;
+    public tg(fn fnVar) {
+        this.a = fnVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        fn fnVar = this.a;
+        if (fnVar.P == animator) {
+            fnVar.P = null;
         }
-        if (!(obj instanceof tg)) {
-            return false;
-        }
-        tg tgVar = (tg) obj;
-        return Double.compare(this.a, tgVar.a) == 0 && Double.compare(this.b, tgVar.b) == 0;
-    }
-
-    public final int hashCode() {
-        return Double.hashCode(this.b) + (Double.hashCode(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "SupportPricePayload(ruble=" + this.a + ", usd=" + this.b + ")";
     }
 }

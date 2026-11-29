@@ -1,6 +1,7 @@
 package Z;
 
 import android.content.Context;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import com.windukk.mod.Main;
@@ -18,6 +19,8 @@ import ni.shikatu.kotlinx.serialization.json.Json;
 import ni.shikatu.kotlinx.serialization.json.JsonBuilder;
 import ni.shikatu.kotlinx.serialization.json.JsonKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class xj {
     public static final Json a = JsonKt.Json$default((Json) null, new Function1() {
         public final Object invoke(Object obj) {
@@ -45,19 +48,25 @@ public abstract class xj {
         if (th2 != null) {
             g7.a(6, g7.a("Failed to parse UI hide rules", new Object[0]), th2);
         }
-        List listEmptyList = CollectionsKt.emptyList();
+        List emptyList = CollectionsKt.emptyList();
         if (ResultCompat.isFailure(obj)) {
-            obj = listEmptyList;
+            obj = emptyList;
         }
         return (List) obj;
     }
 
     public static final String b() {
-        Context contextA = Main.getApplicationContext();
+        PackageInfo packageInfo;
+        Context a2 = Main.getApplicationContext();
         try {
-            PackageManager packageManager = contextA.getPackageManager();
-            String packageName = contextA.getPackageName();
-            String str = (Build.VERSION.SDK_INT >= 33 ? packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0L)) : packageManager.getPackageInfo(packageName, 0)).versionName;
+            PackageManager packageManager = a2.getPackageManager();
+            String packageName = a2.getPackageName();
+            if (Build.VERSION.SDK_INT >= 33) {
+                packageInfo = packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0L));
+            } else {
+                packageInfo = packageManager.getPackageInfo(packageName, 0);
+            }
+            String str = packageInfo.versionName;
             if (str != null) {
                 if (StringsKt.isBlank(str)) {
                     str = null;
@@ -66,10 +75,10 @@ public abstract class xj {
                     return str;
                 }
             }
-            return "47.4.3";
+            return "47.9.3";
         } catch (Throwable th) {
             g7.a(6, g7.a("Failed to read host version name", new Object[0]), th);
-            return "47.4.3";
+            return "47.9.3";
         }
     }
 
@@ -84,9 +93,9 @@ public abstract class xj {
         if (str2 == null) {
             str2 = "";
         }
-        List listA = a();
+        List a2 = a();
         ArrayList arrayList = new ArrayList();
-        for (Object obj : listA) {
+        for (Object obj : a2) {
             wj wjVar = (wj) obj;
             if (!Intrinsics.areEqual(wjVar.a, str) || !Intrinsics.areEqual(wjVar.e, str2) || !Intrinsics.areEqual(wjVar.d, str3)) {
                 arrayList.add(obj);
@@ -96,18 +105,18 @@ public abstract class xj {
     }
 
     public static final wj a(String str) {
-        List listSplit$default = StringsKt.split$default(StringsKt.trim(str).toString(), new char[]{'|'}, false, 0, 6, (Object) null);
-        if (listSplit$default.size() == 3 && ((CharSequence) listSplit$default.get(0)).length() != 0 && ((CharSequence) listSplit$default.get(1)).length() != 0) {
-            return new wj((String) listSplit$default.get(0), (String) listSplit$default.get(0), Intrinsics.areEqual(listSplit$default.get(2), "alpha") ? "alpha" : "gone", "", (String) listSplit$default.get(1), true);
+        List split$default = StringsKt.split$default(StringsKt.trim(str).toString(), new char[]{'|'}, false, 0, 6, (Object) null);
+        if (split$default.size() == 3 && ((CharSequence) split$default.get(0)).length() != 0 && ((CharSequence) split$default.get(1)).length() != 0) {
+            return new wj((String) split$default.get(0), (String) split$default.get(0), Intrinsics.areEqual(split$default.get(2), "alpha") ? "alpha" : "gone", "", (String) split$default.get(1), true);
         }
-        g7.a(6, g7.a("Invalid UI hide export: " + str, new Object[0]), (Throwable) null);
+        g7.a(6, g7.a("Invalid UI hide export: " + str, new Object[0]), null);
         return null;
     }
 
     public static void a(List list) {
-        ac acVarA = ac.a();
-        String strEncodeToString = a.encodeToString(BuiltinSerializersKt.ListSerializer(uj.a), list);
-        acVarA.getClass();
-        ac.e().d(strEncodeToString);
+        ac a2 = ac.a();
+        String encodeToString = a.encodeToString(BuiltinSerializersKt.ListSerializer(uj.a), list);
+        a2.getClass();
+        ac.e().d(encodeToString);
     }
 }

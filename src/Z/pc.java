@@ -6,6 +6,8 @@ import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Member;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class pc {
     public static final HookMethod a = new lc();
     public static final HookMethod b = new mc();
@@ -13,14 +15,14 @@ public abstract class pc {
     public static final HookMethod d = new oc();
 
     public static void a() {
-        String strDecrypt = "onCreate";
+        String decrypt = "onCreate";
         HookMethod hookMethod = a;
-        a(ProfileEditNicknameFragment.class, strDecrypt, hookMethod);
+        a(ProfileEditNicknameFragment.class, decrypt, hookMethod);
         a(ProfileEditNicknameFragment.class, "onCreateView", hookMethod);
         a(ProfileEditNicknameFragment.class, "onResume", hookMethod);
-        String strDecrypt2 = "onPause";
+        String decrypt2 = "onPause";
         HookMethod hookMethod2 = b;
-        a(ProfileEditNicknameFragment.class, strDecrypt2, hookMethod2);
+        a(ProfileEditNicknameFragment.class, decrypt2, hookMethod2);
         a(ProfileEditNicknameFragment.class, "onDestroyView", hookMethod2);
         a(ProfileEditNicknameFragment.class, "onDestroy", hookMethod2);
         a(ProfileEditNicknameFragment.class, ja.a.c[0], c);
@@ -32,9 +34,9 @@ public abstract class pc {
         try {
             HookBridge.hookAllMethods(cls, str, hookMethod);
         } catch (Throwable th) {
-            String strDecrypt = "Exception during nickname disabler";
+            String decrypt = "Exception during nickname disabler";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -46,8 +48,7 @@ public abstract class pc {
         } else {
             member.getName();
         }
-        int zInt = z ? 1 : 0;
-        if (v1.z.getAndSet(zInt) != zInt) {
+        if (v1.z.getAndSet(z ? 1 : 0) != z) {
         }
     }
 }

@@ -10,11 +10,20 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
+import com.ss.android.ugc.aweme.im.common.model.StickerItem;
+import com.ss.android.ugc.aweme.im.message.template.card.StickerTemplate;
+import com.ss.android.ugc.aweme.im.message.template.component.AttachmentComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.AvatarDuoInfoComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.BaseFooterComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.BaseHeaderComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.BaseRequestComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.BaseResponseComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.ImageComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.MixStudioComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.PreviewHintComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.StickerCardFallbackInfoComponent;
+import com.ss.android.ugc.aweme.im.message.template.component.UserInfoComponent;
 import com.windukk.hook.HookBridge;
 import com.windukk.mod.Main;
 import java.io.ByteArrayOutputStream;
@@ -31,24 +40,52 @@ import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class z2 {
     public static final ThreadLocal a = new ThreadLocal();
     public static final Set b = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
-    public static Method c;
 
     public static void a() {
         try {
             v9 v9Var = c8.a;
-            HookBridge.hookAllMethods(Class.forName("X.17WX"), c8.a.c[0], new v2());
+            Class<?> cls = Class.forName("X.0kMj");
+            HookBridge.hookAllMethods(cls, c8.a.c[0], new v2(c8.b.a(cls)));
             v9 v9Var2 = d8.a;
-            HookBridge.hookAllMethods(Class.forName("X.17WZ"), d8.a.c[0], new w2());
-            String strDecrypt = "Initialised";
+            HookBridge.hookAllMethods(Class.forName("X.0kLp"), d8.a.c[0], new w2());
+            v9 v9Var3 = com.windukk.mod.n.a;
+            HookBridge.hookMethod(v9Var3.a(Class.forName(v9Var3.a.b), new Class[0]), new com.windukk.mod.hooks.commentsticker.a());
+            String decrypt = "Initialised";
             Object obj = g7.a;
-            g7.a(4, String.valueOf(strDecrypt), (Throwable) null);
+            g7.a(4, String.valueOf(decrypt), null);
+            b();
         } catch (Throwable th) {
-            String strDecrypt2 = "Init error";
+            String decrypt2 = "Init error";
             Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt2), th);
+            g7.a(6, String.valueOf(decrypt2), th);
+        }
+    }
+
+    public static void b() {
+        try {
+            Class cls = Integer.TYPE;
+            Class cls2 = Long.TYPE;
+            com.windukk.mod.hooks.commentsticker.b bVar = new com.windukk.mod.hooks.commentsticker.b(StickerTemplate.class.getConstructor(ImageComponent.class, StickerCardFallbackInfoComponent.class, UserInfoComponent.class, String.class, cls, cls, MixStudioComponent.class, AvatarDuoInfoComponent.class, List.class, cls2, cls2, AttachmentComponent.class, PreviewHintComponent.class, BaseRequestComponent.class, BaseResponseComponent.class, BaseHeaderComponent.class, BaseFooterComponent.class, AttachmentComponent.class));
+            w7[] w7VarArr = {com.windukk.mod.o.a, com.windukk.mod.o.b, com.windukk.mod.o.c};
+            for (int i = 0; i < 3; i++) {
+                w7 w7Var = w7VarArr[i];
+                try {
+                    HookBridge.hookMethod(com.windukk.mod.o.d.a(w7Var.a(), Context.class, StickerItem.class), bVar);
+                } catch (LinkageError | ReflectiveOperationException | RuntimeException e) {
+                    String str = "Unable to hook comment sticker template in " + w7Var.b;
+                    Object obj = g7.a;
+                    g7.a(6, String.valueOf(str), e);
+                }
+            }
+        } catch (LinkageError | ReflectiveOperationException e2) {
+            String decrypt = "Unable to resolve comment sticker template constructor";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(decrypt), e2);
         }
     }
 
@@ -67,22 +104,36 @@ public abstract class z2 {
         }
     }
 
-    public static Object b(Object obj) throws Throwable {
-        if (c == null) {
-            for (Method method : Class.forName("X.0dnr").getDeclaredMethods()) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length == 1 && parameterTypes[0].getName().endsWith(".StickerItem") && method.getReturnType().getName().endsWith(".SetSticker")) {
-                    method.setAccessible(true);
-                    c = method;
-                    break;
+    public static StickerTemplate a(Context context, StickerItem stickerItem) {
+        ImageComponent imageComponent;
+        List list;
+        try {
+            e9 e9Var = com.windukk.mod.g.a;
+            Class<?> cls = Class.forName("X.1EUf");
+            boolean z = false;
+            StickerTemplate stickerTemplate = (StickerTemplate) com.windukk.mod.g.b.a(cls, StickerItem.class, Context.class, AttachmentComponent.class, String.class, BaseHeaderComponent.class).invoke(com.windukk.mod.g.a.a(cls).get(null), stickerItem, context, null, null, null);
+            if (stickerTemplate != null && (imageComponent = stickerTemplate.imageComponent) != null && (list = imageComponent.urls) != null && !list.isEmpty()) {
+                String str = (String) list.get(0);
+                if (str != null && (str.startsWith("https://") || str.startsWith("http://"))) {
+                    z = true;
+                }
+                if (z) {
+                    List list2 = stickerItem.blockedActions;
+                    if (list2 != null && !list2.isEmpty()) {
+                        if (!stickerItem.blockedActions.equals(stickerTemplate.blockedActions)) {
+                            return null;
+                        }
+                    }
+                    return stickerTemplate;
                 }
             }
+            return null;
+        } catch (LinkageError | ReflectiveOperationException e) {
+            String decrypt = "Unable to build comment sticker template with TikTok generator";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), e);
+            return null;
         }
-        Method method2 = c;
-        if (method2 != null) {
-            return method2.invoke(null, obj);
-        }
-        throw new NoSuchMethodException("SetSticker resolver");
     }
 
     public static void b(final Context context, final String str) {
@@ -97,117 +148,30 @@ public abstract class z2 {
         });
     }
 
-    public static void a(View view, Object obj, y2 y2Var) throws Throwable {
-        View view2 = null;
-        ViewGroup viewGroup;
-        View view3 = null;
-        String str;
-        ViewGroup.LayoutParams layoutParams;
-        int marginStart;
-        if (view != null && b.add(view)) {
-            try {
-                Object objA = a(view, d8.b.c[0]);
-                view2 = objA instanceof View ? (View) objA : null;
-            } catch (Throwable th) {
-            }
-            if (view2 == null || (viewGroup = (ViewGroup) view2.getParent()) == null) {
-                return;
-            }
-            try {
-                Object objA2 = a(view, d8.c.c[0]);
-                view3 = objA2 instanceof View ? (View) objA2 : null;
-            } catch (Throwable th2) {
-            }
-            View view4 = view3 != null ? view3 : view2;
-            int iIndexOfChild = viewGroup.indexOfChild(view4) + 1;
-            if (iIndexOfChild <= 0) {
-                iIndexOfChild = viewGroup.getChildCount();
-            }
-            Context context = view2.getContext();
-            v9 v9Var = qb.a;
-            TextView textView = (TextView) Class.forName("X.0Coz").getConstructor(Context.class).newInstance(context);
-            textView.setText(k7.a("sticker_download"));
-            if (view3 != null) {
-                str = b8.c.c[0];
-            } else {
-                str = b8.b.c[0];
-            }
-            try {
-                Object objA3 = a(obj, str);
-                if (objA3 != null) {
-                    Object objA4 = a(objA3, a8.a.c[0]);
-                    if (objA4 instanceof Integer) {
-                        qb.a.a(Class.forName("X.0Coz"), Integer.TYPE).invoke(textView, (Integer) objA4);
-                    }
-                }
-            } catch (Throwable th3) {
-            }
-            ViewGroup.LayoutParams layoutParams2 = view2.getLayoutParams();
-            if (layoutParams2 instanceof LinearLayout.LayoutParams) {
-                LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) layoutParams2;
-                LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(layoutParams3.width, layoutParams3.height, layoutParams3.weight);
-                layoutParams4.gravity = layoutParams3.gravity;
-                layoutParams4.setMargins(layoutParams3.leftMargin, layoutParams3.topMargin, layoutParams3.rightMargin, layoutParams3.bottomMargin);
-                layoutParams = layoutParams4;
-            } else if (layoutParams2 instanceof ViewGroup.MarginLayoutParams) {
-                layoutParams = new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) layoutParams2);
-            } else if (layoutParams2 != null) {
-                layoutParams = new ViewGroup.LayoutParams(layoutParams2);
-            } else {
-                layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
-            }
-            if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
-                ViewGroup.LayoutParams layoutParams5 = view4.getLayoutParams();
-                if (!(layoutParams5 instanceof ViewGroup.MarginLayoutParams)) {
-                    marginStart = 0;
-                } else {
-                    marginStart = ((ViewGroup.MarginLayoutParams) layoutParams5).getMarginStart();
-                }
-                marginLayoutParams.setMarginStart(marginStart);
-            }
-            textView.setLayoutParams(layoutParams);
-            String strATmp = a(y2Var.a);
-            if (strATmp == null) {
-                try {
-                    strATmp = a(a(obj, b8.a.c[0]));
-                } catch (Throwable th4) {
-                    strATmp = null;
-                }
-            }
-            final String strA = strATmp;
-            final String str2 = y2Var.b;
-            textView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view5) {
-                    z2.b(strA, view5.getContext(), str2);
-                }
-            });
-            viewGroup.addView(textView, iIndexOfChild);
-            g7.a(4, g7.a("Download button added (url=%s)", new Object[]{Boolean.valueOf(strA != null)}), (Throwable) null);
-        }
+    public static void a(android.view.View r13, java.lang.Object r14, Z.y2 r15) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.z2.a(android.view.View, java.lang.Object, Z.y2):void");
     }
 
     public static void a(String str, Context context, String str2) {
         String str3;
         String str4;
         try {
-            byte[] bArrA = a(str);
-            if (bArrA != null && bArrA.length != 0) {
-                b(context, k7.a((a(context, bArrA, a(bArrA), str2) != null ? "sticker_saved" : "sticker_save_error")));
+            byte[] a2 = a(str);
+            if (a2 != null && a2.length != 0) {
+                b(context, k7.a((a(context, a2, a(a2), str2) != null ? "sticker_saved" : "sticker_save_error")));
                 return;
             }
             throw new Exception("empty response");
         } catch (Throwable th) {
-            String strDecrypt = "Download failed";
+            String decrypt = "Download failed";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
             b(context, k7.a("sticker_download_error"));
         }
     }
 
-    public static byte[] a(String str) throws Throwable {
-        Throwable thU = null;
+    public static byte[] a(String str) {
         HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
         httpURLConnection.setInstanceFollowRedirects(true);
         httpURLConnection.setConnectTimeout(15000);
@@ -221,32 +185,21 @@ public abstract class z2 {
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, httpURLConnection.getContentLength()));
                     byte[] bArr = new byte[8192];
                     while (true) {
-                        int i = inputStream.read(bArr);
-                        if (i == -1) {
+                        int read = inputStream.read(bArr);
+                        if (read == -1) {
                             byte[] byteArray = byteArrayOutputStream.toByteArray();
                             inputStream.close();
-                            httpURLConnection.disconnect();
                             return byteArray;
                         }
-                        byteArrayOutputStream.write(bArr, 0, i);
-                        httpURLConnection.disconnect();
-                        throw thU;
+                        byteArrayOutputStream.write(bArr, 0, read);
                     }
-                } catch (Throwable th) {
-                    if (inputStream != null) {
-                        try {
-                            inputStream.close();
-                        } catch (Throwable th2) {
-                            th.addSuppressed(th2);
-                        }
-                    }
-                    throw th;
+                } finally {
                 }
+            } else {
+                throw new Exception("http " + responseCode);
             }
-            throw new Exception("http " + responseCode);
-        } catch (Throwable th3) {
+        } finally {
             httpURLConnection.disconnect();
-            throw th3;
         }
     }
 
@@ -276,36 +229,40 @@ public abstract class z2 {
         try {
             Method method = obj.getClass().getMethod("getUrlList", null);
             method.setAccessible(true);
-            Object objInvoke = method.invoke(obj, null);
-            if (objInvoke instanceof List) {
-                for (Object obj2 : (List) objInvoke) {
-                    if ((obj2 instanceof String) && ((String) obj2).startsWith("http")) {
-                        return (String) obj2;
+            Object invoke = method.invoke(obj, null);
+            if (invoke instanceof List) {
+                for (Object obj2 : (List) invoke) {
+                    if (obj2 instanceof String) {
+                        String str = (String) obj2;
+                        if (str.startsWith("https://") || str.startsWith("http://")) {
+                            return str;
+                        }
                     }
                 }
             }
-        } catch (Throwable th) {
+            return null;
+        } catch (ReflectiveOperationException e) {
+            return null;
         }
-        return null;
     }
 
-    public static Uri a(Context context, byte[] bArr, x2 x2Var, String str) throws Exception {
-        String strDecrypt;
+    public static Uri a(Context context, byte[] bArr, x2 x2Var, String str) {
+        String decrypt;
         File file;
         Uri uri;
-        String strB;
+        String b2;
         if (str != null && !str.trim().isEmpty()) {
-            strDecrypt = str.replaceAll("[^a-zA-Z0-9_\\-]", "_");
-            if (strDecrypt.length() > 40) {
-                strDecrypt = strDecrypt.substring(0, 40);
+            decrypt = str.replaceAll("[^a-zA-Z0-9_\\-]", "_");
+            if (decrypt.length() > 40) {
+                decrypt = decrypt.substring(0, 40);
             }
-            if (strDecrypt.isEmpty()) {
-                strDecrypt = "sticker";
+            if (decrypt.isEmpty()) {
+                decrypt = "sticker";
             }
         } else {
-            strDecrypt = "sticker";
+            decrypt = "sticker";
         }
-        String str2 = strDecrypt + "_" + System.currentTimeMillis() + "." + x2Var.a;
+        String str2 = decrypt + "_" + System.currentTimeMillis() + "." + x2Var.a;
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver contentResolver = context.getContentResolver();
             boolean z = x2Var.c;
@@ -315,35 +272,32 @@ public abstract class z2 {
                 uri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
             }
             if (z) {
-                strB = w3.a();
+                b2 = w3.a();
             } else {
-                w3 w3Var = w3.a;
-                String strDecrypt2 = "Photos";
-                w3Var.getClass();
-                strB = w3.b(strDecrypt2);
+                b2 = w3.b();
             }
             ContentValues contentValues = new ContentValues();
             contentValues.put("_display_name", str2);
             contentValues.put("mime_type", x2Var.b);
-            contentValues.put("relative_path", strB);
+            contentValues.put("relative_path", b2);
             contentValues.put("is_pending", (Integer) 1);
-            Uri uriInsert = contentResolver.insert(uri, contentValues);
-            if (uriInsert != null) {
-                OutputStream outputStreamOpenOutputStream = contentResolver.openOutputStream(uriInsert);
+            Uri insert = contentResolver.insert(uri, contentValues);
+            if (insert != null) {
+                OutputStream openOutputStream = contentResolver.openOutputStream(insert);
                 try {
-                    if (outputStreamOpenOutputStream != null) {
-                        outputStreamOpenOutputStream.write(bArr);
-                        outputStreamOpenOutputStream.close();
+                    if (openOutputStream != null) {
+                        openOutputStream.write(bArr);
+                        openOutputStream.close();
                         contentValues.clear();
                         contentValues.put("is_pending", (Integer) 0);
-                        contentResolver.update(uriInsert, contentValues, null, null);
-                        return uriInsert;
+                        contentResolver.update(insert, contentValues, null, null);
+                        return insert;
                     }
                     throw new Exception("openOutputStream null");
                 } catch (Throwable th) {
-                    if (outputStreamOpenOutputStream != null) {
+                    if (openOutputStream != null) {
                         try {
-                            outputStreamOpenOutputStream.close();
+                            openOutputStream.close();
                         } catch (Throwable th2) {
                             th.addSuppressed(th2);
                         }
@@ -354,16 +308,16 @@ public abstract class z2 {
             throw new Exception("insert returned null");
         }
         if (x2Var.c) {
-            w3 w3Var2 = w3.a;
-            String strDecrypt3 = "Videos";
-            w3Var2.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "TikTokYou/" + strDecrypt3);
+            w3 w3Var = w3.a;
+            String decrypt2 = "Videos";
+            w3Var.getClass();
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("IkqrhxU9Cl/Mv29cPTbMVdbhbvbYfXvjjFVlllIkSxI=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt2));
             file.mkdirs();
         } else {
-            w3 w3Var3 = w3.a;
-            String strDecrypt4 = "Photos";
-            w3Var3.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "TikTokYou/" + strDecrypt4);
+            w3 w3Var2 = w3.a;
+            String decrypt3 = "Photos";
+            w3Var2.getClass();
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("IkqrhxU9Cl/Mv29cPTbMVdbhbvbYfXvjjFVlllIkSxI=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt3));
             file.mkdirs();
         }
         file.mkdirs();
@@ -387,10 +341,10 @@ public abstract class z2 {
         }
     }
 
-    public static Object a(Object obj, String str) throws Throwable {
-        for (Class<?> superclass = obj.getClass(); superclass != null; superclass = superclass.getSuperclass()) {
+    public static Object a(Object obj, String str) {
+        for (Class<?> cls = obj.getClass(); cls != null; cls = cls.getSuperclass()) {
             try {
-                Field declaredField = superclass.getDeclaredField(str);
+                Field declaredField = cls.getDeclaredField(str);
                 declaredField.setAccessible(true);
                 return declaredField.get(obj);
             } catch (NoSuchFieldException e) {

@@ -13,6 +13,8 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.function.LongConsumer;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class w5 {
     public final t5 a;
     public final Runnable b;
@@ -48,16 +50,16 @@ public final class w5 {
 
     public final void a() {
         String str;
-        fc fcVarA = new fc(this.a).b((CharSequence) k7.a("filter_date_sheet_title")).a((CharSequence) k7.a("filter_date_sheet_desc"));
+        fc a = new fc(this.a).b((CharSequence) k7.a("filter_date_sheet_title")).a((CharSequence) k7.a("filter_date_sheet_desc"));
         final long[] jArr = {y5.a().D};
-        ec ecVar = new ec(fcVarA);
-        String strA = k7.a("filter_input_from");
+        ec ecVar = new ec(a);
+        String a2 = k7.a("filter_input_from");
         if (ecVar.c == null) {
-            TextView textViewA = fcVarA.a(14.0f, false, fcVarA.i);
-            ecVar.c = textViewA;
-            ecVar.a.addView(textViewA, 0);
+            TextView a3 = a.a(14.0f, false, a.i);
+            ecVar.c = a3;
+            ecVar.a.addView(a3, 0);
         }
-        ecVar.c.setText(strA);
+        ecVar.c.setText(a2);
         final EditText editText = ecVar.b;
         editText.setFocusable(false);
         editText.setCursorVisible(false);
@@ -87,15 +89,15 @@ public final class w5 {
                 w5.this.a(jArr, editText);
             }
         });
-        fcVarA.a().addView(ecVar.b());
-        fcVarA.b(k7.a("filter_save"), new Runnable() {
+        a.a().addView(ecVar.b());
+        a.b(k7.a("filter_save"), new Runnable() {
             @Override
             public final void run() {
                 w5.this.a(jArr);
             }
         });
-        fcVarA.d(k7.a("filter_cancel"), null);
-        fcVarA.g();
+        a.d(k7.a("filter_cancel"), null);
+        a.g();
     }
 
     public final void b(long j) {
@@ -137,10 +139,10 @@ public final class w5 {
     }
 
     public final void a(long[] jArr) {
-        ac acVarA = ac.a();
-        long jMax = Math.max(0L, jArr[0]);
-        acVarA.getClass();
-        ac.e().b(jMax);
+        ac a = ac.a();
+        long max = Math.max(0L, jArr[0]);
+        a.getClass();
+        ac.e().b(max);
         this.b.run();
     }
 
@@ -154,16 +156,16 @@ public final class w5 {
     }
 
     public final void a(String str, String str2, long j, final LongConsumer longConsumer) {
-        final fc fcVarA = new fc(this.a).b((CharSequence) str).a((CharSequence) str2);
-        fcVarA.w = true;
-        final ec ecVar = new ec(fcVarA);
-        String strA = k7.a("filter_input_from");
+        final fc a = new fc(this.a).b((CharSequence) str).a((CharSequence) str2);
+        a.w = true;
+        final ec ecVar = new ec(a);
+        String a2 = k7.a("filter_input_from");
         if (ecVar.c == null) {
-            TextView textViewA = fcVarA.a(14.0f, false, fcVarA.i);
-            ecVar.c = textViewA;
-            ecVar.a.addView(textViewA, 0);
+            TextView a3 = a.a(14.0f, false, a.i);
+            ecVar.c = a3;
+            ecVar.a.addView(a3, 0);
         }
-        ecVar.c.setText(strA);
+        ecVar.c.setText(a2);
         final EditText editText = ecVar.b;
         editText.setInputType(2);
         editText.setKeyListener(DigitsKeyListener.getInstance("0123456789"));
@@ -171,60 +173,60 @@ public final class w5 {
             editText.setText(String.valueOf(j));
         }
         editText.setSelection(editText.getText().length());
-        fcVarA.a().addView(ecVar.b());
-        final TextView textViewA2 = fcVarA.a(k7.a("filter_save"), (Runnable) null);
-        fcVarA.d(k7.a("filter_cancel"), null);
+        a.a().addView(ecVar.b());
+        final TextView a4 = a.a(k7.a("filter_save"), (Runnable) null);
+        a.d(k7.a("filter_cancel"), null);
         final boolean[] zArr = {false};
         Runnable runnable = new Runnable() {
             @Override
             public final void run() {
-                w5.a(editText, zArr, ecVar, textViewA2, longConsumer);
+                w5.a(editText, zArr, ecVar, a4, longConsumer);
             }
         };
         editText.addTextChangedListener(new v5(runnable));
         runnable.run();
-        textViewA2.setOnClickListener(new View.OnClickListener() {
+        a4.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                w5.a(editText, longConsumer, fcVarA, view);
+                w5.a(editText, longConsumer, a, view);
             }
         });
-        fcVarA.y.add(new Runnable() {
+        a.B.add(new Runnable() {
             @Override
             public final void run() {
                 ecVar.a();
             }
         });
-        fcVarA.g();
+        a.g();
     }
 
     public static void a(final EditText editText, final boolean[] zArr, ec ecVar, TextView textView, final LongConsumer longConsumer) {
         long j;
         String str;
         String str2;
-        String strTrim = editText.getText().toString().trim();
-        if (strTrim.isEmpty()) {
+        String trim = editText.getText().toString().trim();
+        if (trim.isEmpty()) {
             j = 0;
         } else {
             j = -1;
             try {
-                long j2 = Long.parseLong(strTrim);
-                if (j2 <= 100000000000L) {
-                    j = j2;
+                long parseLong = Long.parseLong(trim);
+                if (parseLong <= 100000000000L) {
+                    j = parseLong;
                 }
             } catch (NumberFormatException e) {
             }
         }
         boolean z = j < 0;
         zArr[0] = z;
-        String strA = z ? k7.a("filter_error_too_big") : null;
+        String a = z ? k7.a("filter_error_too_big") : null;
         ecVar.b();
-        boolean zIsEmpty = TextUtils.isEmpty(strA);
-        if (!zIsEmpty) {
-            ecVar.e.setText(strA);
+        boolean isEmpty = TextUtils.isEmpty(a);
+        if (!isEmpty) {
+            ecVar.e.setText(a);
         }
-        ecVar.e.setVisibility(!zIsEmpty ? 0 : 4);
-        ecVar.b.setTextColor(!zIsEmpty ? ecVar.g.e : ecVar.g.h);
+        ecVar.e.setVisibility(!isEmpty ? 0 : 4);
+        ecVar.b.setTextColor(!isEmpty ? ecVar.g.e : ecVar.g.h);
         fc.a(textView, !zArr[0]);
         ecVar.a((zArr[0] ? "ic_close" : "ic_restart"), new Runnable() {
             @Override
@@ -244,15 +246,15 @@ public final class w5 {
 
     public static void a(EditText editText, LongConsumer longConsumer, fc fcVar, View view) {
         long j;
-        String strTrim = editText.getText().toString().trim();
-        if (strTrim.isEmpty()) {
+        String trim = editText.getText().toString().trim();
+        if (trim.isEmpty()) {
             j = 0;
         } else {
             j = -1;
             try {
-                long j2 = Long.parseLong(strTrim);
-                if (j2 <= 100000000000L) {
-                    j = j2;
+                long parseLong = Long.parseLong(trim);
+                if (parseLong <= 100000000000L) {
+                    j = parseLong;
                 }
             } catch (NumberFormatException e) {
             }

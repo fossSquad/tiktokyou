@@ -3,6 +3,8 @@ import com.windukk.mod.hooks.BrowserHooks;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlinx.serialization.internal.PluginExceptionsKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class z1 {
     public final String a;
     public final boolean b;
@@ -61,17 +63,17 @@ public final class z1 {
     }
 
     public final int hashCode() {
-        int iHashCode = (Boolean.hashCode(this.b) + (this.a.hashCode() * 31)) * 31;
+        int hashCode = (Boolean.hashCode(this.b) + (this.a.hashCode() * 31)) * 31;
         String str = this.c;
-        int iHashCode2 = (iHashCode + (str == null ? 0 : str.hashCode())) * 31;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
         String str2 = this.d;
-        int iHashCode3 = (iHashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31;
+        int hashCode3 = (hashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31;
         Boolean bool = this.e;
-        int iHashCode4 = (iHashCode3 + (bool == null ? 0 : bool.hashCode())) * 31;
+        int hashCode4 = (hashCode3 + (bool == null ? 0 : bool.hashCode())) * 31;
         String str3 = this.f;
-        int iHashCode5 = (iHashCode4 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        int hashCode5 = (hashCode4 + (str3 == null ? 0 : str3.hashCode())) * 31;
         String str4 = this.g;
-        return iHashCode5 + (str4 != null ? str4.hashCode() : 0);
+        return hashCode5 + (str4 != null ? str4.hashCode() : 0);
     }
 
     public final String toString() {
@@ -81,6 +83,6 @@ public final class z1 {
         String str3 = this.d;
         Boolean bool = this.e;
         String str4 = this.f;
-        return (((((new StringBuilder()).append("BadgePayload(uid=").append(str).append(", isDeveloper=").append(z)).append(", status=").append(str2)).append(", badgeUrl=").append(str3).append(", tinted=").append(bool)).append(", text=").append(str4)).append(", bannerUrl=").append(this.g).append(")").toString();
+        return io.a("tmoFoJOFgm60he+pWHb2U2fDBQIwkxG3HGAoGknMuBs=", "C4B3VYWjpUSPrVPh", "aes", io.a("XneXMyf8swqg0mcVKmnOry20lvyqOS40UhDr566We18=", "zl0vTggxjXu0wnfN", "aes", io.a("z5DL2f1/c9cXje4Ni2I4KG2j2rQLXrd6XlmvAkm0Wdo=", "gmeXrdux1alWjoN8", "aes", io.a("zEE/SZdUky4rzxeHW77qkz38ihXqhywu+5AHwQsYQ/k=", "kB61DbOC891waU8o", "aes", io.a("k0Z+tnUL0Aem051mCr2AYzXgRGw5zLm2SkdSXcNXew0C+Op2ue+qhTA5L9YJqUCA", "dtqLszTAmmK5bRAo", "aes", new StringBuilder(), str).append(", isDeveloper=").append(z), str2), str3).append(", tinted=").append(bool), str4), this.g).append(")").toString();
     }
 }

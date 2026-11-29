@@ -10,6 +10,8 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class bk {
     public static final bk a;
 
@@ -17,31 +19,33 @@ public final class bk {
         a = new bk();
     }
 
-    public static void a() throws NoSuchMethodException, ClassNotFoundException {
+    public static void a() {
         v9 v9Var = f9.a;
         Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.sharepanel.api.experiment.ForwardLimitSetting");
         v9 v9Var2 = f9.a;
         Class cls2 = Integer.TYPE;
-        Method methodA = v9Var2.a(cls, cls2);
-        if (!Intrinsics.areEqual(methodA.getReturnType(), cls2)) {
-            throw new IllegalStateException(("Unexpected category share-recipient limit return type: " + methodA).toString());
+        Method a2 = v9Var2.a(cls, cls2);
+        if (Intrinsics.areEqual(a2.getReturnType(), cls2)) {
+            HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(1000));
+            a2.getName();
+            return;
         }
-        HookBridge.hookMethod(methodA, ReplaceMethod.returnConstant(1000));
-        methodA.getName();
+        throw new IllegalStateException(("Unexpected category share-recipient limit return type: " + a2).toString());
     }
 
-    public static void b() throws NoSuchMethodException, ClassNotFoundException {
+    public static void b() {
         v9 v9Var = j9.a;
         Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.chatlist.impl.IMChatListImpl");
-        Method methodA = j9.a.a(cls, Class.forName("X.0BeX"), Activity.class, Class.forName("X.03Vn"));
-        if (!Intrinsics.areEqual(methodA.getReturnType(), Object.class)) {
-            throw new IllegalStateException(("Unexpected pinned-chat guard return type: " + methodA).toString());
+        Method a2 = j9.a.a(cls, Class.forName("X.0CYl"), Activity.class, Class.forName("X.02wj"));
+        if (Intrinsics.areEqual(a2.getReturnType(), Object.class)) {
+            HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(Boolean.FALSE));
+            g7.a(4, g7.a(io.a("rIzdgbutZeYxLrAFiC6DN/hgipQBumEqZ/mUZKeGzBGdBEH4xq0tjDmw80jBQtYj", "9KOl9vYRCYnQ6OhM", "aes", new StringBuilder(), cls.getName()).append("#").append(a2.getName()).toString(), new Object[0]), null);
+            return;
         }
-        HookBridge.hookMethod(methodA, ReplaceMethod.returnConstant(Boolean.FALSE));
-        g7.a(4, g7.a((new StringBuilder()).append("Unlocked pinned chats via ").append(cls.getName()).append("#").append(methodA.getName()).toString(), new Object[0]), (Throwable) null);
+        throw new IllegalStateException(("Unexpected pinned-chat guard return type: " + a2).toString());
     }
 
-    public static void c() throws NoSuchMethodException {
+    public static void c() {
         HookBridge.hookMethod(BaseBundle.class.getMethod("getInt", String.class, Integer.TYPE), new bk$after$1());
     }
 

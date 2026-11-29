@@ -1,6 +1,5 @@
 package com.windukk.mod.hooks;
 import Z.*;
-
 import ni.shikatu.kotlinx.serialization.KSerializer;
 import ni.shikatu.kotlinx.serialization.UnknownFieldException;
 import ni.shikatu.kotlinx.serialization.builtins.BuiltinSerializersKt;
@@ -14,6 +13,8 @@ import ni.shikatu.kotlinx.serialization.internal.GeneratedSerializer;
 import ni.shikatu.kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import ni.shikatu.kotlinx.serialization.internal.StringSerializer;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final  class BrowserHooks implements GeneratedSerializer {
     public static final BrowserHooks a;
     public static final PluginGeneratedSerialDescriptor b;
@@ -38,90 +39,82 @@ public final  class BrowserHooks implements GeneratedSerializer {
         return new KSerializer[]{kSerializer, kSerializer2, BuiltinSerializersKt.getNullable(kSerializer), BuiltinSerializersKt.getNullable(kSerializer), BuiltinSerializersKt.getNullable(kSerializer2), BuiltinSerializersKt.getNullable(kSerializer), BuiltinSerializersKt.getNullable(kSerializer)};
     }
 
-    public final Object deserialize(Decoder decoder) throws UnknownFieldException {
-        String strDecodeStringElement;
-        int i;
+    public final Object deserialize(Decoder decoder) {
         String str;
+        int i;
         String str2;
-        Boolean bool;
         String str3;
+        Boolean bool;
         String str4;
+        String str5;
         boolean z;
         PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor = b;
-        CompositeDecoder compositeDecoderBeginStructure = decoder.beginStructure(pluginGeneratedSerialDescriptor);
-        if (compositeDecoderBeginStructure.decodeSequentially()) {
-            String strDecodeStringElement2 = compositeDecoderBeginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 0);
-            boolean zDecodeBooleanElement = compositeDecoderBeginStructure.decodeBooleanElement(pluginGeneratedSerialDescriptor, 1);
+        CompositeDecoder beginStructure = decoder.beginStructure(pluginGeneratedSerialDescriptor);
+        if (beginStructure.decodeSequentially()) {
+            String decodeStringElement = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 0);
+            boolean decodeBooleanElement = beginStructure.decodeBooleanElement(pluginGeneratedSerialDescriptor, 1);
             StringSerializer stringSerializer = StringSerializer.INSTANCE;
-            String str5 = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 2, stringSerializer, (Object) null);
-            String str6 = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 3, stringSerializer, (Object) null);
-            Boolean bool2 = (Boolean) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 4, BooleanSerializer.INSTANCE, (Object) null);
-            String str7 = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 5, stringSerializer, (Object) null);
-            strDecodeStringElement = strDecodeStringElement2;
-            str = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 6, stringSerializer, (Object) null);
-            str2 = str7;
-            str3 = str6;
+            String str6 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 2, stringSerializer, (Object) null);
+            String str7 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 3, stringSerializer, (Object) null);
+            Boolean bool2 = (Boolean) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 4, BooleanSerializer.INSTANCE, (Object) null);
+            String str8 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 5, stringSerializer, (Object) null);
+            str = decodeStringElement;
+            str2 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 6, stringSerializer, (Object) null);
+            str3 = str8;
+            str4 = str7;
             bool = bool2;
-            str4 = str5;
-            z = zDecodeBooleanElement;
+            str5 = str6;
+            z = decodeBooleanElement;
             i = 127;
         } else {
             boolean z2 = true;
-            boolean zDecodeBooleanElement2 = false;
-            strDecodeStringElement = null;
-            String str8 = null;
+            boolean z3 = false;
+            str = null;
             String str9 = null;
-            Boolean bool3 = null;
             String str10 = null;
-            i = 0;
+            Boolean bool3 = null;
             String str11 = null;
+            i = 0;
+            String str12 = null;
             while (z2) {
-                int iDecodeElementIndex = compositeDecoderBeginStructure.decodeElementIndex(pluginGeneratedSerialDescriptor);
-                switch (iDecodeElementIndex) {
+                int decodeElementIndex = beginStructure.decodeElementIndex(pluginGeneratedSerialDescriptor);
+                switch (decodeElementIndex) {
                     case -1:
                         z2 = false;
-                        continue;
                     case 0:
                         i |= 1;
-                        strDecodeStringElement = compositeDecoderBeginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 0);
-                        continue;
+                        str = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 0);
                     case 1:
-                        zDecodeBooleanElement2 = compositeDecoderBeginStructure.decodeBooleanElement(pluginGeneratedSerialDescriptor, 1);
+                        z3 = beginStructure.decodeBooleanElement(pluginGeneratedSerialDescriptor, 1);
                         i |= 2;
-                        continue;
                     case 2:
-                        str8 = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 2, StringSerializer.INSTANCE, str8);
+                        str9 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 2, StringSerializer.INSTANCE, str9);
                         i |= 4;
-                        break;
                     case 3:
-                        str9 = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 3, StringSerializer.INSTANCE, str9);
+                        str10 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 3, StringSerializer.INSTANCE, str10);
                         i |= 8;
-                        break;
                     case 4:
-                        bool3 = (Boolean) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 4, BooleanSerializer.INSTANCE, bool3);
+                        bool3 = (Boolean) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 4, BooleanSerializer.INSTANCE, bool3);
                         i |= 16;
-                        break;
                     case 5:
-                        str10 = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 5, StringSerializer.INSTANCE, str10);
+                        str11 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 5, StringSerializer.INSTANCE, str11);
                         i |= 32;
-                        break;
                     case 6:
-                        str11 = (String) compositeDecoderBeginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 6, StringSerializer.INSTANCE, str11);
+                        str12 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 6, StringSerializer.INSTANCE, str12);
                         i |= 64;
-                        break;
                     default:
-                        throw new UnknownFieldException(iDecodeElementIndex);
+                        throw new UnknownFieldException(decodeElementIndex);
                 }
             }
-            str = str11;
-            str2 = str10;
+            str2 = str12;
+            str3 = str11;
             bool = bool3;
-            str3 = str9;
-            str4 = str8;
-            z = zDecodeBooleanElement2;
+            str4 = str10;
+            str5 = str9;
+            z = z3;
         }
-        compositeDecoderBeginStructure.endStructure(pluginGeneratedSerialDescriptor);
-        return new z1(i, strDecodeStringElement, z, str4, str3, bool, str2, str);
+        beginStructure.endStructure(pluginGeneratedSerialDescriptor);
+        return new z1(i, str, z, str5, str4, bool, str3, str2);
     }
 
     public final SerialDescriptor getDescriptor() {
@@ -131,26 +124,26 @@ public final  class BrowserHooks implements GeneratedSerializer {
     public final void serialize(Encoder encoder, Object obj) {
         z1 z1Var = (z1) obj;
         PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor = b;
-        CompositeEncoder compositeEncoderBeginStructure = encoder.beginStructure(pluginGeneratedSerialDescriptor);
-        compositeEncoderBeginStructure.encodeStringElement(pluginGeneratedSerialDescriptor, 0, z1Var.a);
-        if (compositeEncoderBeginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 1) || z1Var.b) {
-            compositeEncoderBeginStructure.encodeBooleanElement(pluginGeneratedSerialDescriptor, 1, z1Var.b);
+        CompositeEncoder beginStructure = encoder.beginStructure(pluginGeneratedSerialDescriptor);
+        beginStructure.encodeStringElement(pluginGeneratedSerialDescriptor, 0, z1Var.a);
+        if (beginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 1) || z1Var.b) {
+            beginStructure.encodeBooleanElement(pluginGeneratedSerialDescriptor, 1, z1Var.b);
         }
-        if (compositeEncoderBeginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 2) || z1Var.c != null) {
-            compositeEncoderBeginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 2, StringSerializer.INSTANCE, z1Var.c);
+        if (beginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 2) || z1Var.c != null) {
+            beginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 2, StringSerializer.INSTANCE, z1Var.c);
         }
-        if (compositeEncoderBeginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 3) || z1Var.d != null) {
-            compositeEncoderBeginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 3, StringSerializer.INSTANCE, z1Var.d);
+        if (beginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 3) || z1Var.d != null) {
+            beginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 3, StringSerializer.INSTANCE, z1Var.d);
         }
-        if (compositeEncoderBeginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 4) || z1Var.e != null) {
-            compositeEncoderBeginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 4, BooleanSerializer.INSTANCE, z1Var.e);
+        if (beginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 4) || z1Var.e != null) {
+            beginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 4, BooleanSerializer.INSTANCE, z1Var.e);
         }
-        if (compositeEncoderBeginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 5) || z1Var.f != null) {
-            compositeEncoderBeginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 5, StringSerializer.INSTANCE, z1Var.f);
+        if (beginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 5) || z1Var.f != null) {
+            beginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 5, StringSerializer.INSTANCE, z1Var.f);
         }
-        if (compositeEncoderBeginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 6) || z1Var.g != null) {
-            compositeEncoderBeginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 6, StringSerializer.INSTANCE, z1Var.g);
+        if (beginStructure.shouldEncodeElementDefault(pluginGeneratedSerialDescriptor, 6) || z1Var.g != null) {
+            beginStructure.encodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 6, StringSerializer.INSTANCE, z1Var.g);
         }
-        compositeEncoderBeginStructure.endStructure(pluginGeneratedSerialDescriptor);
+        beginStructure.endStructure(pluginGeneratedSerialDescriptor);
     }
 }

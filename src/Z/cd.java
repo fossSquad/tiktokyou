@@ -1,9 +1,13 @@
 package Z;
 
+import ni.shikatu.kotlin.enums.EnumEntriesKt;
+
 public enum cd {
-    UP_TO_DATE,
-    OTA_AVAILABLE,
-    OTA_INSTALLED,
-    APK_AVAILABLE,
-    FAILED
+    a,b,c,d,f;
+
+    public static final cd[] e = values();
+
+    static {
+        EnumEntriesKt.enumEntries(e);
+    }
 }

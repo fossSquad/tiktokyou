@@ -2,7 +2,6 @@ package Z;
 
 import android.content.Context;
 import android.content.Intent;
-import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.AdaptiveIconDrawable;
@@ -10,7 +9,6 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
-import android.net.Uri;
 import android.os.Build;
 import android.text.TextUtils;
 import android.view.View;
@@ -25,15 +23,14 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import com.windukk.mod.Main;
 import com.windukk.mod.hooks.MandatoryLoginHooks;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntConsumer;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class x {
-    public static final int[] k;
+    public static final int[] k = {-12165909, -1424314, -12726936, -5616918, -1142217, -1226807, -12342807, -7763575};
     public final u a;
     public final hi b;
     public LinearLayout c;
@@ -44,10 +41,7 @@ public final class x {
     public LinearLayout h;
     public LinearLayout i;
     public TextView j;
-
-    static {
-        k = new int[]{-12165909, -1424314, -12726936, -5616918, -1142217, -1226807, -12342807, -7763575};
-    }
+    public final ArrayList l = new ArrayList();
 
     public x(u uVar, hi hiVar) {
         this.a = uVar;
@@ -80,13 +74,17 @@ public final class x {
         if (y5.a().k != z) {
             pj pjVar = pj.a;
             ac.a().getClass();
-            ac.e().k(z);
+            bc e = ac.e();
+            e.k = z;
+            cm.a("PulPrulbyH4yGf0S8jkw6gtAYEfeU+ccYJxAd/4wiys=", "iuOCZSgsUp1Iud1i", "aes", e.a.edit(), z);
             pj.i();
         }
         if (y5.a().l != z2) {
             pj pjVar2 = pj.a;
             ac.a().getClass();
-            ac.e().o(z2);
+            bc e2 = ac.e();
+            e2.l = z2;
+            cm.a("Qvdci3bxF5yYBTpB3Cv2DP9YUvTJoQIygamcgchuDnU=", "ADQhy5Ai8mSh42Ph", "aes", e2.a.edit(), z2);
             pj.i();
         }
         if (!z2 && y5.a().m) {
@@ -96,107 +94,80 @@ public final class x {
         l();
     }
 
-    public final LinearLayout c() {
-        LinearLayout linearLayoutC = this.b.c();
+    public final FrameLayout c() {
+        int a = this.b.a(44.0f);
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(a, a);
+        layoutParams.leftMargin = this.b.a(2.0f);
+        layoutParams.rightMargin = this.b.a(2.0f);
+        frameLayout.setLayoutParams(layoutParams);
+        View view = new View(this.a);
+        view.setVisibility(4);
+        frameLayout.addView(view, new FrameLayout.LayoutParams(a, a));
+        ImageView imageView = new ImageView(this.a);
+        imageView.setImageDrawable(this.b.b("ic_color_picker"));
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(this.b.a(36.0f), this.b.a(36.0f));
+        layoutParams2.gravity = 17;
+        frameLayout.addView(imageView, layoutParams2);
+        frameLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda12
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                x.this.c(view2);
+            }
+        });
+        this.l.add(new com.windukk.mod.ui.a(frameLayout, 0, 3));
+        return frameLayout;
+    }
+
+    public final LinearLayout d() {
+        LinearLayout c = this.b.c();
         RadioGroup radioGroup = new RadioGroup(this.a);
         radioGroup.setOrientation(1);
         ac.a().getClass();
-        String strF = ac.f();
+        String f = ac.f();
         final ArrayList arrayList = new ArrayList();
         arrayList.add(new String[]{"default", k7.a("font_default"), "ic_font"});
         arrayList.add(new String[]{"system", k7.a("font_system"), "ic_system_font"});
         int i = -1;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
             String[] strArr = (String[]) arrayList.get(i2);
-            RadioButton radioButtonA = this.b.a(i2, strArr[1], strArr[2]);
-            radioButtonA.setMinHeight(this.b.a(52.0f));
-            radioButtonA.setPadding(this.b.a(20.0f), 0, this.b.a(20.0f), 0);
-            radioGroup.addView(radioButtonA);
-            if (strArr[0].equals(strF)) {
+            RadioButton a = this.b.a(i2, strArr[1], strArr[2]);
+            a.setMinHeight(this.b.a(52.0f));
+            a.setPadding(this.b.a(20.0f), 0, this.b.a(20.0f), 0);
+            radioGroup.addView(a);
+            if (strArr[0].equals(f)) {
                 i = i2;
             }
         }
-        linearLayoutC.addView(radioGroup);
-        linearLayoutC.addView(d());
-        if (strF != null && strF.startsWith("file:")) {
+        c.addView(radioGroup);
+        c.addView(e());
+        if (f != null && f.startsWith("file:")) {
             radioGroup.clearCheck();
         } else if (i >= 0) {
             radioGroup.check(i);
         }
-        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
+        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() { // from class: Z.x$$ExternalSyntheticLambda9
+            @Override // android.widget.RadioGroup.OnCheckedChangeListener
             public final void onCheckedChanged(RadioGroup radioGroup2, int i3) {
                 x.this.a(arrayList, radioGroup2, i3);
             }
         });
-        return linearLayoutC;
-    }
-
-    public final LinearLayout d() {
-        this.f = new TextView(this.a);
-        LinearLayout linearLayoutA = this.b.a("ic_font_file", k7.a("font_pick_file"), this.f, new Runnable() {
-            @Override
-            public final void run() {
-                x.this.h();
-            }
-        });
-        linearLayoutA.setMinimumHeight(this.b.a(52.0f));
-        linearLayoutA.setPadding(this.b.a(20.0f), 0, this.b.a(20.0f), 0);
-        k();
-        return linearLayoutA;
+        return c;
     }
 
     public final LinearLayout e() {
-        LinearLayout linearLayoutC = this.b.c();
-        linearLayoutC.setPadding(0, this.b.a(16.0f), 0, this.b.a(16.0f));
-        linearLayoutC.setClipToPadding(false);
-        linearLayoutC.setClipChildren(false);
-        final GridLayout gridLayout = new GridLayout(this.a);
-        gridLayout.setColumnCount(4);
-        gridLayout.setClipToPadding(false);
-        gridLayout.setClipChildren(false);
-        this.d = gridLayout;
-        this.e = j7.a();
-        ArrayList arrayListA = j7.a((Context) this.a);
-        int size = arrayListA.size();
-        i7 i7Var = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayListA.get(i);
-            i++;
-            i7 i7Var2 = (i7) obj;
-            if ("md".equals(i7Var2.a)) {
-                i7Var = i7Var2;
-            } else {
-                LinearLayout linearLayoutA = a(i7Var2, i7Var2.a.equals(this.e));
-                GridLayout.LayoutParams layoutParams = new GridLayout.LayoutParams();
-                layoutParams.width = 0;
-                layoutParams.height = -2;
-                layoutParams.columnSpec = GridLayout.spec(Integer.MIN_VALUE, 1.0f);
-                layoutParams.setGravity(55);
-                layoutParams.topMargin = gridLayout.getChildCount() >= gridLayout.getColumnCount() ? this.b.a(12.0f) : 0;
-                gridLayout.addView(linearLayoutA, layoutParams);
-            }
-        }
-        if (i7Var != null) {
-            LinearLayout linearLayoutA2 = a(i7Var, "md".equals(this.e));
-            GridLayout.LayoutParams layoutParams2 = new GridLayout.LayoutParams();
-            layoutParams2.width = 0;
-            layoutParams2.height = -2;
-            layoutParams2.columnSpec = GridLayout.spec(Integer.MIN_VALUE, 1.0f);
-            layoutParams2.setGravity(55);
-            layoutParams2.topMargin = gridLayout.getChildCount() >= gridLayout.getColumnCount() ? this.b.a(12.0f) : 0;
-            gridLayout.addView(linearLayoutA2, layoutParams2);
-        }
-        final LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
-        linearLayoutC.addView(gridLayout, layoutParams3);
-        linearLayoutC.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
-            @Override
-            public final void onLayoutChange(View view, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-                x.this.a(gridLayout, layoutParams3, view, i2, i3, i4, i5, i6, i7, i8, i9);
+        this.f = new TextView(this.a);
+        LinearLayout a = this.b.a("ic_font_file", k7.a("font_pick_file"), this.f, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda6
+            @Override // java.lang.Runnable
+            public final void run() {
+                x.this.i();
             }
         });
-        return linearLayoutC;
+        a.setMinimumHeight(this.b.a(52.0f));
+        a.setPadding(this.b.a(20.0f), 0, this.b.a(20.0f), 0);
+        k();
+        return a;
     }
 
     public final void g() {
@@ -206,7 +177,60 @@ public final class x {
         ac.e().a(0);
     }
 
-    public final  void h() {
+    public final LinearLayout h() {
+        LinearLayout c = this.b.c();
+        c.setPadding(0, this.b.a(16.0f), 0, this.b.a(16.0f));
+        c.setClipToPadding(false);
+        c.setClipChildren(false);
+        final GridLayout gridLayout = new GridLayout(this.a);
+        gridLayout.setColumnCount(4);
+        gridLayout.setClipToPadding(false);
+        gridLayout.setClipChildren(false);
+        this.d = gridLayout;
+        this.e = j7.a();
+        ArrayList a = j7.a((Context) this.a);
+        int size = a.size();
+        i7 i7Var = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = a.get(i);
+            i++;
+            i7 i7Var2 = (i7) obj;
+            if ("md".equals(i7Var2.a)) {
+                i7Var = i7Var2;
+            } else {
+                LinearLayout a2 = a(i7Var2, i7Var2.a.equals(this.e));
+                GridLayout.LayoutParams layoutParams = new GridLayout.LayoutParams();
+                layoutParams.width = 0;
+                layoutParams.height = -2;
+                layoutParams.columnSpec = GridLayout.spec(Integer.MIN_VALUE, 1.0f);
+                layoutParams.setGravity(55);
+                layoutParams.topMargin = gridLayout.getChildCount() >= gridLayout.getColumnCount() ? this.b.a(12.0f) : 0;
+                gridLayout.addView(a2, layoutParams);
+            }
+        }
+        if (i7Var != null) {
+            LinearLayout a3 = a(i7Var, "md".equals(this.e));
+            GridLayout.LayoutParams layoutParams2 = new GridLayout.LayoutParams();
+            layoutParams2.width = 0;
+            layoutParams2.height = -2;
+            layoutParams2.columnSpec = GridLayout.spec(Integer.MIN_VALUE, 1.0f);
+            layoutParams2.setGravity(55);
+            layoutParams2.topMargin = gridLayout.getChildCount() >= gridLayout.getColumnCount() ? this.b.a(12.0f) : 0;
+            gridLayout.addView(a3, layoutParams2);
+        }
+        final LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
+        c.addView(gridLayout, layoutParams3);
+        c.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: Z.x$$ExternalSyntheticLambda7
+            @Override // android.view.View.OnLayoutChangeListener
+            public final void onLayoutChange(View view, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
+                x.this.a(gridLayout, layoutParams3, view, i2, i3, i4, i5, i6, i7, i8, i9);
+            }
+        });
+        return c;
+    }
+
+    public final /* synthetic */ void i() {
         Intent intent = new Intent("android.intent.action.OPEN_DOCUMENT");
         intent.addCategory("android.intent.category.OPENABLE");
         intent.setType("*/*");
@@ -214,73 +238,10 @@ public final class x {
         this.a.startActivityForResult(intent, 1001);
     }
 
-    public final LinearLayout i() {
-        LinearLayout linearLayoutC = this.b.c();
-        linearLayoutC.setPadding(this.b.a(20.0f), this.b.a(16.0f), this.b.a(20.0f), this.b.a(16.0f));
-        LinearLayout linearLayout = new LinearLayout(this.a);
-        linearLayout.setOrientation(0);
-        this.g = a(0, "ui_hide_mode_default");
-        this.h = a(1, "ui_hide_mode_simple");
-        LinearLayout linearLayoutA = a(2, "ui_hide_mode_selected");
-        this.i = linearLayoutA;
-        LinearLayout[] linearLayoutArr = {this.g, this.h, linearLayoutA};
-        int i = 0;
-        while (i < 3) {
-            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
-            layoutParams.leftMargin = i > 0 ? this.b.a(16.0f) : 0;
-            linearLayout.addView(linearLayoutArr[i], layoutParams);
-            i++;
-        }
-        linearLayoutC.addView(linearLayout);
-        l();
-        LinearLayout linearLayout2 = new LinearLayout(this.a);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(16);
-        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams2.topMargin = this.b.a(16.0f);
-        linearLayoutC.addView(linearLayout2, layoutParams2);
-        TextView textView = new TextView(this.a);
-        this.j = textView;
-        textView.setGravity(17);
-        this.j.setTextSize(2, 16.0f);
-        this.j.setTypeface(hi.f());
-        this.j.setSingleLine(true);
-        this.j.setEllipsize(TextUtils.TruncateAt.END);
-        this.j.setPadding(this.b.a(16.0f), 0, this.b.a(16.0f), 0);
-        this.j.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                x.this.a(view);
-            }
-        });
-        linearLayout2.addView(this.j, new LinearLayout.LayoutParams(0, this.b.a(52.0f), 1.0f));
-        j();
-        ImageView imageView = new ImageView(this.a);
-        imageView.setImageDrawable(new w(this.b.e(), this.b.a(1.0f)));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int color = this.b.b ? -13882322 : Color.parseColor("#F1F1F2");
-        float fA = this.b.a(26.0f);
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(color);
-        gradientDrawable.setCornerRadius(fA);
-        imageView.setBackground(gradientDrawable);
-        imageView.setContentDescription(k7.a("ui_hide_section"));
-        imageView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                x.this.b(view);
-            }
-        });
-        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(this.b.a(52.0f), this.b.a(52.0f));
-        layoutParams3.leftMargin = this.b.a(12.0f);
-        linearLayout2.addView(imageView, layoutParams3);
-        return linearLayoutC;
-    }
-
     public final void j() {
         String str;
         String str2;
-        int iA;
+        int a;
         if (this.j == null) {
             return;
         }
@@ -291,44 +252,44 @@ public final class x {
         TextView textView2 = this.j;
         hi hiVar = this.b;
         if (z) {
-            iA = hiVar.b ? -13882322 : Color.parseColor("#F1F1F2");
+            a = hiVar.b ? -13882322 : Color.parseColor("#F1F1F2");
         } else {
             hiVar.getClass();
-            iA = hi.a();
+            a = hi.a();
         }
-        float fA = this.b.a(26.0f);
+        float a2 = this.b.a(26.0f);
         hiVar.getClass();
         GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(iA);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setColor(a);
+        gradientDrawable.setCornerRadius(a2);
         textView2.setBackground(gradientDrawable);
     }
 
     public final void k() {
-        String strReplaceAll;
+        String str;
         if (this.f == null) {
             return;
         }
         ac.a().getClass();
-        String strF = ac.f();
-        if (strF == null || !strF.startsWith("file:")) {
-            this.f.setText("");
-            this.f.setVisibility(8);
+        String f = ac.f();
+        if (f != null && f.startsWith("file:")) {
+            Typeface typeface = MandatoryLoginHooks.a;
+            if ("default".equals(f) || "system".equals(f)) {
+                str = null;
+            } else {
+                if (f.startsWith("file:")) {
+                    f = f.substring("file:".length());
+                } else if (f.startsWith("asset:")) {
+                    f = f.substring("asset:".length());
+                }
+                str = f.replaceAll("(?i)\\.(ttf|otf)$", "");
+            }
+            this.f.setText(str != null ? str : "");
+            this.f.setVisibility(0);
             return;
         }
-        Typeface typeface = MandatoryLoginHooks.a;
-        if ("default".equals(strF) || "system".equals(strF)) {
-            strReplaceAll = null;
-        } else {
-            if (strF.startsWith("file:")) {
-                strF = strF.substring("file:".length());
-            } else if (strF.startsWith("asset:")) {
-                strF = strF.substring("asset:".length());
-            }
-            strReplaceAll = strF.replaceAll("(?i)\\.(ttf|otf)$", "");
-        }
-        this.f.setText(strReplaceAll != null ? strReplaceAll : "");
-        this.f.setVisibility(0);
+        this.f.setText("");
+        this.f.setVisibility(8);
     }
 
     public final void l() {
@@ -338,13 +299,218 @@ public final class x {
         } else {
             c = y5.a().k ? (char) 1 : (char) 0;
         }
-        try {
-            a(this.g, c == 0);
-            a(this.h, c == 1);
-            a(this.i, c == 2);
-        } catch (Throwable th) {
-            g7.a(6, "Failed to apply sections", th);
+        a(this.g, c == 0);
+        a(this.h, c == 1);
+        a(this.i, c == 2);
+    }
+
+    public final void m() {
+        int i;
+        if (ac.a().g()) {
+            i = ac.e().r;
+            if (i == 0) {
+                Context a = Main.getApplicationContext();
+                i = a == null ? -16524603 : zh.a(a);
+            }
+        } else {
+            i = -119980;
         }
+        cl.a(this.a, this.b, i, new IntConsumer() { // from class: Z.x$$ExternalSyntheticLambda0
+            @Override // java.util.function.IntConsumer
+            public final void accept(int i2) {
+                x.this.c(i2);
+            }
+        });
+    }
+
+    public final LinearLayout n() {
+        int i;
+        LinearLayout c = this.b.c();
+        c.setPadding(this.b.a(20.0f), this.b.a(16.0f), this.b.a(20.0f), this.b.a(16.0f));
+        LinearLayout linearLayout = new LinearLayout(this.a);
+        linearLayout.setOrientation(0);
+        this.g = a(0, "ui_hide_mode_default");
+        this.h = a(1, "ui_hide_mode_simple");
+        LinearLayout a = a(2, "ui_hide_mode_selected");
+        this.i = a;
+        LinearLayout[] linearLayoutArr = {this.g, this.h, a};
+        for (int i2 = 0; i2 < 3; i2++) {
+            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+            if (i2 <= 0) {
+                i = 0;
+            } else {
+                i = this.b.a(16.0f);
+            }
+            layoutParams.leftMargin = i;
+            linearLayout.addView(linearLayoutArr[i2], layoutParams);
+        }
+        c.addView(linearLayout);
+        l();
+        LinearLayout linearLayout2 = new LinearLayout(this.a);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(16);
+        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
+        layoutParams2.topMargin = this.b.a(16.0f);
+        c.addView(linearLayout2, layoutParams2);
+        TextView textView = new TextView(this.a);
+        this.j = textView;
+        textView.setGravity(17);
+        this.j.setTextSize(2, 16.0f);
+        this.j.setTypeface(hi.f());
+        this.j.setSingleLine(true);
+        this.j.setEllipsize(TextUtils.TruncateAt.END);
+        this.j.setPadding(this.b.a(16.0f), 0, this.b.a(16.0f), 0);
+        this.j.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda4
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                x.this.a(view);
+            }
+        });
+        linearLayout2.addView(this.j, new LinearLayout.LayoutParams(0, this.b.a(52.0f), 1.0f));
+        j();
+        ImageView imageView = new ImageView(this.a);
+        imageView.setImageDrawable(new w(this.b.e(), this.b.a(1.0f)));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int parseColor = this.b.b ? -13882322 : Color.parseColor("#F1F1F2");
+        float a2 = this.b.a(26.0f);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(parseColor);
+        gradientDrawable.setCornerRadius(a2);
+        imageView.setBackground(gradientDrawable);
+        imageView.setContentDescription(k7.a("ui_hide_section"));
+        imageView.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda5
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                x.this.b(view);
+            }
+        });
+        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(this.b.a(52.0f), this.b.a(52.0f));
+        layoutParams3.leftMargin = this.b.a(12.0f);
+        linearLayout2.addView(imageView, layoutParams3);
+        return c;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x002f, code lost:
+    
+        if (r1 == r6.b) goto L27;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x004d, code lost:
+    
+        if (r1 == 0) goto L27;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public final void o() {
+        /*
+            r13 = this;
+            Z.ac r0 = Z.ac.a()
+            boolean r0 = r0.g()
+            Z.bc r1 = Z.y5.a()
+            int r1 = r1.r
+            java.util.ArrayList r2 = r13.l
+            int r3 = r2.size()
+            r4 = 0
+            r5 = r4
+        L16:
+            if (r5 >= r3) goto Lba
+            java.lang.Object r6 = r2.get(r5)
+            int r5 = r5 + 1
+            com.windukk.mod.ui.a r6 = (com.windukk.mod.ui.a) r6
+            int r7 = r6.c
+            r8 = 3
+            r9 = 1
+            if (r7 == r9) goto L53
+            r10 = 2
+            if (r7 == r10) goto L4b
+            if (r7 == r8) goto L32
+            if (r0 == 0) goto L51
+            int r7 = r6.b
+            if (r1 != r7) goto L51
+            goto L4f
+        L32:
+            if (r0 == 0) goto L51
+            if (r1 == 0) goto L51
+            r7 = -119980(0xfffffffffffe2b54, float:NaN)
+            if (r1 != r7) goto L3c
+            goto L51
+        L3c:
+            int[] r7 = Z.x.k
+            r10 = r4
+        L3f:
+            r11 = 8
+            if (r10 >= r11) goto L4f
+            r11 = r7[r10]
+            if (r11 != r1) goto L48
+            goto L51
+        L48:
+            int r10 = r10 + 1
+            goto L3f
+        L4b:
+            if (r0 == 0) goto L51
+            if (r1 != 0) goto L51
+        L4f:
+            r7 = r9
+            goto L55
+        L51:
+            r7 = r4
+            goto L55
+        L53:
+            r7 = r0 ^ 1
+        L55:
+            int r10 = r6.c
+            r11 = 4
+            r12 = 1073741824(0x40000000, float:2.0)
+            if (r10 != r8) goto L89
+            android.widget.FrameLayout r6 = r6.a
+            android.view.View r6 = r6.getChildAt(r4)
+            android.graphics.drawable.GradientDrawable r8 = new android.graphics.drawable.GradientDrawable
+            r8.<init>()
+            r8.setColor(r4)
+            Z.hi r9 = r13.b
+            r10 = 1095761920(0x41500000, float:13.0)
+            int r9 = r9.a(r10)
+            float r9 = (float) r9
+            r8.setCornerRadius(r9)
+            Z.hi r9 = r13.b
+            int r9 = r9.a(r12)
+            r8.setStroke(r9, r1)
+            r6.setBackground(r8)
+            if (r7 == 0) goto L85
+            r11 = r4
+        L85:
+            r6.setVisibility(r11)
+            goto L16
+        L89:
+            android.widget.FrameLayout r6 = r6.a
+            android.view.View r8 = r6.getChildAt(r4)
+            android.view.View r6 = r6.getChildAt(r9)
+            android.graphics.drawable.Drawable r6 = r6.getBackground()
+            android.graphics.drawable.GradientDrawable r6 = (android.graphics.drawable.GradientDrawable) r6
+            if (r7 == 0) goto La5
+            Z.hi r9 = r13.b
+            r10 = 1092616192(0x41200000, float:10.0)
+            int r9 = r9.a(r10)
+            float r9 = (float) r9
+            goto Laf
+        La5:
+            Z.hi r9 = r13.b
+            r10 = 1108344832(0x42100000, float:36.0)
+            int r9 = r9.a(r10)
+            float r9 = (float) r9
+            float r9 = r9 / r12
+        Laf:
+            r6.setCornerRadius(r9)
+            if (r7 == 0) goto Lb5
+            r11 = r4
+        Lb5:
+            r8.setVisibility(r11)
+            goto L16
+        Lba:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: Z.x.o():void");
     }
 
     public final void a(int i, View view) {
@@ -359,28 +525,26 @@ public final class x {
         }
     }
 
-    public final  void b(View view) {
-        this.a.startActivity(new Intent((Context) this.a, (Class<?>) qj.class));
+    public final /* synthetic */ void c(View view) {
+        m();
     }
 
-    public final View b() {
-        View view = new View(this.a);
-        hi hiVar = this.b;
-        int i = hiVar.b ? -12961220 : -3289651;
-        float fA = hiVar.a(1.0f);
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(fA);
-        view.setBackground(gradientDrawable);
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(this.b.a(2.0f), this.b.a(12.0f));
-        layoutParams.leftMargin = this.b.a(6.0f);
-        layoutParams.rightMargin = this.b.a(6.0f);
-        view.setLayoutParams(layoutParams);
-        return view;
+    public final void c(int i) {
+        ac.a().getClass();
+        ac.e().f(true);
+        ac.a().getClass();
+        ac.e().a(i);
+        zh.a = 0;
+        zh.b = 0;
+        o();
+        Runnable runnable = this.b.c;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
     public final void a(i7 i7Var, View view) {
-        int iA;
+        int i;
         if (i7Var.a.equals(this.e)) {
             return;
         }
@@ -388,8 +552,8 @@ public final class x {
         this.e = str;
         j7.a((Context) this.a, str);
         if (this.d != null) {
-            for (int i = 0; i < this.d.getChildCount(); i++) {
-                View childAt = this.d.getChildAt(i);
+            for (int i2 = 0; i2 < this.d.getChildCount(); i2++) {
+                View childAt = this.d.getChildAt(i2);
                 if (childAt instanceof ViewGroup) {
                     ViewGroup viewGroup = (ViewGroup) childAt;
                     if (viewGroup.getChildCount() >= 2) {
@@ -407,11 +571,11 @@ public final class x {
                             TextView textView = (TextView) childAt3;
                             if (z) {
                                 this.b.getClass();
-                                iA = hi.a();
+                                i = hi.a();
                             } else {
-                                iA = hi.f;
+                                i = hi.f;
                             }
-                            textView.setTextColor(iA);
+                            textView.setTextColor(i);
                         }
                     }
                 }
@@ -423,14 +587,34 @@ public final class x {
         }
     }
 
-    public final void a(LinearLayout linearLayout) throws Throwable {
-        linearLayout.addView(i());
+    public final /* synthetic */ void b(View view) {
+        this.a.startActivity(new Intent((Context) this.a, (Class<?>) qj.class));
+    }
+
+    public final View b() {
+        View view = new View(this.a);
+        hi hiVar = this.b;
+        int i = hiVar.b ? -12961220 : -3289651;
+        float a = hiVar.a(1.0f);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadius(a);
+        view.setBackground(gradientDrawable);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(this.b.a(2.0f), this.b.a(12.0f));
+        layoutParams.leftMargin = this.b.a(6.0f);
+        layoutParams.rightMargin = this.b.a(6.0f);
+        view.setLayoutParams(layoutParams);
+        return view;
+    }
+
+    public final void a(LinearLayout linearLayout) {
+        linearLayout.addView(n());
         linearLayout.addView(a(k7.a("app_icon")));
-        linearLayout.addView(e());
+        linearLayout.addView(h());
         linearLayout.addView(a(k7.a("section_colors")));
         linearLayout.addView(a());
         linearLayout.addView(a(k7.a("section_font")));
-        linearLayout.addView(c());
+        linearLayout.addView(d());
     }
 
     public final TextView a(String str) {
@@ -462,8 +646,8 @@ public final class x {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
         layoutParams.topMargin = this.b.a(8.0f);
         linearLayout.addView(textView, layoutParams);
-        linearLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
+        linearLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda10
+            @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 x.this.a(i, view);
             }
@@ -471,167 +655,64 @@ public final class x {
         return linearLayout;
     }
 
-    public final void a(LinearLayout linearLayout, boolean z) throws Throwable {
-        int iA;
+    public final void a(LinearLayout linearLayout, boolean z) {
+        int i;
         if (linearLayout == null) {
             return;
         }
         sj sjVar = (sj) linearLayout.getChildAt(0);
         this.b.getClass();
-        int iA2 = hi.a();
+        int a = hi.a();
         sjVar.n = z;
-        sjVar.m = iA2;
+        sjVar.m = a;
         sjVar.invalidate();
         TextView textView = (TextView) linearLayout.getChildAt(1);
         if (z) {
             this.b.getClass();
-            iA = hi.a();
+            i = hi.a();
         } else {
-            iA = hi.f;
+            i = hi.f;
         }
-        textView.setTextColor(iA);
+        textView.setTextColor(i);
     }
 
-    public final void a(int i, int i2, Intent intent) throws Throwable {
-        Throwable thU = null;
-        Uri data;
-        String strDecrypt;
-        int columnIndex;
-        if (i != 1001 || i2 != -1 || intent == null || (data = intent.getData()) == null) {
-            return;
-        }
-        try {
-            Cursor cursorQuery = this.a.getContentResolver().query(data, null, null, null, null);
-            if (cursorQuery == null) {
-                strDecrypt = null;
-            } else {
-                try {
-                    if (!cursorQuery.moveToFirst() || (columnIndex = cursorQuery.getColumnIndex("_display_name")) < 0) {
-                        strDecrypt = null;
-                    } else {
-                        strDecrypt = cursorQuery.getString(columnIndex);
-                    }
-                } catch (Throwable th) {
-                    try {
-                        cursorQuery.close();
-                        throw th;
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                        throw th;
-                    }
-                }
-            }
-            if (cursorQuery != null) {
-                try {
-                    cursorQuery.close();
-                } catch (Exception e) {
-                }
-            }
-        } catch (Exception e2) {
-            strDecrypt = null;
-        }
-        if (strDecrypt == null) {
-            strDecrypt = "custom_font.ttf";
-        }
-        String lowerCase = strDecrypt.toLowerCase();
-        if (lowerCase.endsWith(".ttf") || lowerCase.endsWith(".otf")) {
-            File file = new File(this.a.getFilesDir(), "fonts");
-            if (!file.exists()) {
-                file.mkdirs();
-            }
-            File file2 = new File(file, strDecrypt);
-            try {
-                InputStream inputStreamOpenInputStream = this.a.getContentResolver().openInputStream(data);
-                try {
-                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                    if (inputStreamOpenInputStream == null) {
-                        fileOutputStream.close();
-                        if (inputStreamOpenInputStream != null) {
-                            inputStreamOpenInputStream.close();
-                            return;
-                        }
-                        return;
-                    }
-                    try {
-                        byte[] bArr = new byte[8192];
-                        while (true) {
-                            int i3 = inputStreamOpenInputStream.read(bArr);
-                            if (i3 <= 0) {
-                                break;
-                            } else {
-                                fileOutputStream.write(bArr, 0, i3);
-                            }
-                            if (inputStreamOpenInputStream != null) {
-                                try {
-                                    inputStreamOpenInputStream.close();
-                                    throw thU;
-                                } catch (Throwable th3) {
-                                    thU.addSuppressed(th3);
-                                    throw thU;
-                                }
-                            }
-                            throw thU;
-                        }
-                        fileOutputStream.close();
-                        inputStreamOpenInputStream.close();
-                        ac acVarA = ac.a();
-                        String strA = "file:" + strDecrypt;
-                        acVarA.getClass();
-                        ac.e().c(strA);
-                        MandatoryLoginHooks.a = null;
-                        MandatoryLoginHooks.b = null;
-                        MandatoryLoginHooks.c.clear();
-                        k();
-                        Runnable runnable = this.b.c;
-                        if (runnable != null) {
-                            runnable.run();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th4) {
-                        try {
-                            fileOutputStream.close();
-                            throw th4;
-                        } catch (Throwable th5) {
-                            th4.addSuppressed(th5);
-                            throw th4;
-                        }
-                    }
-                } catch (Throwable th6) {
-                    if (inputStreamOpenInputStream != null) {
-                        inputStreamOpenInputStream.close();
-                        throw th6;
-                    }
-                    throw th6;
-                }
-            } catch (IOException e3) {
-                String strDecrypt2 = "Failed to copy font: %s";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(strDecrypt2), e3);
-            }
-        }
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x009b  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00b4 A[Catch: all -> 0x0118, TRY_LEAVE, TryCatch #4 {all -> 0x0118, blocks: (B:29:0x00ad, B:31:0x00b4, B:43:0x00ce, B:60:0x0117, B:59:0x0114, B:54:0x010e, B:38:0x00c1, B:39:0x00c3, B:41:0x00c9), top: B:28:0x00ad, outer: #3, inners: #1, #5 }] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x004e A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public final void a(int r9, int r10, android.content.Intent r11) {
+        /*
+            Method dump skipped, instructions count: 315
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: Z.x.a(int, int, android.content.Intent):void");
     }
 
-    public final  void a(final GridLayout gridLayout, final LinearLayout.LayoutParams layoutParams, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    public final /* synthetic */ void a(final GridLayout gridLayout, final LinearLayout.LayoutParams layoutParams, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         final int i9 = i3 - i;
         if (i9 == i7 - i5) {
             return;
         }
         final int columnCount = gridLayout.getColumnCount();
-        final int iA = this.b.a(20.0f);
+        final int a = this.b.a(20.0f);
         float f = i9;
         float f2 = columnCount;
-        final int iRound = Math.round(((((this.b.a(48.0f) / 2.0f) + iA) - (f / (f2 * 2.0f))) * f2) / (f2 - 1.0f));
-        final float f3 = (f - (iRound * 2.0f)) / f2;
-        gridLayout.post(new Runnable() {
-            @Override
+        final int round = Math.round(((((this.b.a(48.0f) / 2.0f) + a) - (f / (f2 * 2.0f))) * f2) / (f2 - 1.0f));
+        final float f3 = (f - (round * 2.0f)) / f2;
+        gridLayout.post(new Runnable() { // from class: Z.x$$ExternalSyntheticLambda11
+            @Override // java.lang.Runnable
             public final void run() {
-                x.a(layoutParams, iRound, gridLayout, f3, columnCount, iA, i9);
+                x.a(layoutParams, round, gridLayout, f3, columnCount, a, i9);
             }
         });
     }
 
-    public static  void a(LinearLayout.LayoutParams layoutParams, int i, GridLayout gridLayout, float f, int i2, int i3, int i4) {
+    public static /* synthetic */ void a(LinearLayout.LayoutParams layoutParams, int i, GridLayout gridLayout, float f, int i2, int i3, int i4) {
         layoutParams.leftMargin = i;
         layoutParams.rightMargin = i;
         for (int i5 = 0; i5 < gridLayout.getChildCount(); i5++) {
@@ -648,32 +729,31 @@ public final class x {
     }
 
     public final LinearLayout a(final i7 i7Var, boolean z) {
-        int iA;
-        int iA2 = this.b.a(48.0f);
-        int iA3 = this.b.a(4.0f);
-        int i = (iA3 * 2) + iA2;
-        int iA4 = this.b.a(12.0f);
+        int i;
+        int a = this.b.a(48.0f);
+        int a2 = (this.b.a(4.0f) * 2) + a;
+        int a3 = this.b.a(12.0f);
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
         linearLayout.setTag(i7Var.a);
         linearLayout.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         FrameLayout frameLayout = new FrameLayout(this.a);
-        frameLayout.setLayoutParams(new LinearLayout.LayoutParams(i, i));
+        frameLayout.setLayoutParams(new LinearLayout.LayoutParams(a2, a2));
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(0);
-        gradientDrawable.setCornerRadius(iA3 + iA4);
-        int iA5 = this.b.a(2.0f);
+        gradientDrawable.setCornerRadius(r3 + a3);
+        int a4 = this.b.a(2.0f);
         this.b.getClass();
-        gradientDrawable.setStroke(iA5, hi.a());
+        gradientDrawable.setStroke(a4, hi.a());
         View view = new View(this.a);
         view.setBackground(gradientDrawable);
         view.setVisibility(z ? 0 : 4);
-        frameLayout.addView(view, new FrameLayout.LayoutParams(i, i));
+        frameLayout.addView(view, new FrameLayout.LayoutParams(a2, a2));
         ImageView imageView = new ImageView(this.a);
-        Drawable drawableA = j7.a(this.a, i7Var);
-        if (drawableA instanceof AdaptiveIconDrawable) {
-            AdaptiveIconDrawable adaptiveIconDrawable = (AdaptiveIconDrawable) drawableA;
+        Drawable a5 = j7.a(this.a, i7Var);
+        if (a5 instanceof AdaptiveIconDrawable) {
+            AdaptiveIconDrawable adaptiveIconDrawable = (AdaptiveIconDrawable) a5;
             Drawable background = adaptiveIconDrawable.getBackground();
             Drawable foreground = adaptiveIconDrawable.getForeground();
             if (background == null) {
@@ -682,15 +762,15 @@ public final class x {
             if (foreground == null) {
                 foreground = new ColorDrawable(0);
             }
-            drawableA = new LayerDrawable(new Drawable[]{background, foreground});
+            a5 = new LayerDrawable(new Drawable[]{background, foreground});
         }
-        if (drawableA != null) {
-            imageView.setImageDrawable(drawableA);
+        if (a5 != null) {
+            imageView.setImageDrawable(a5);
         }
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setClipToOutline(true);
-        imageView.setOutlineProvider(new v(iA4));
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(iA2, iA2);
+        imageView.setOutlineProvider(new v(a3));
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(a, a);
         layoutParams.gravity = 17;
         frameLayout.addView(imageView, layoutParams);
         linearLayout.addView(frameLayout);
@@ -703,16 +783,16 @@ public final class x {
         textView.setGravity(17);
         if (z) {
             this.b.getClass();
-            iA = hi.a();
+            i = hi.a();
         } else {
-            iA = hi.f;
+            i = hi.f;
         }
-        textView.setTextColor(iA);
+        textView.setTextColor(i);
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
         layoutParams2.topMargin = this.b.a(8.0f);
         linearLayout.addView(textView, layoutParams2);
-        linearLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
+        linearLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda8
+            @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 x.this.a(i7Var, view2);
             }
@@ -721,10 +801,10 @@ public final class x {
     }
 
     public final LinearLayout a() {
-        LinearLayout linearLayoutC = this.b.c();
-        linearLayoutC.setPadding(0, this.b.a(16.0f), 0, this.b.a(16.0f));
-        linearLayoutC.setClipToPadding(false);
-        linearLayoutC.setClipChildren(false);
+        LinearLayout c = this.b.c();
+        c.setPadding(0, this.b.a(16.0f), 0, this.b.a(16.0f));
+        c.setClipToPadding(false);
+        c.setClipChildren(false);
         HorizontalScrollView horizontalScrollView = new HorizontalScrollView(this.a);
         horizontalScrollView.setHorizontalScrollBarEnabled(false);
         horizontalScrollView.setClipToPadding(false);
@@ -735,11 +815,12 @@ public final class x {
         this.c = linearLayout;
         linearLayout.setOrientation(0);
         this.c.setGravity(16);
-        boolean zG = ac.a().g();
+        this.l.clear();
+        boolean g = ac.a().g();
         int i = y5.a().r;
         zh.d = false;
-        this.c.addView(a(-119980, "ic_tiktok", !zG, new Runnable() {
-            @Override
+        this.c.addView(a(-119980, "ic_tiktok", 1, !g, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda1
+            @Override // java.lang.Runnable
             public final void run() {
                 x.f();
             }
@@ -747,9 +828,9 @@ public final class x {
         this.c.addView(b());
         if (Build.VERSION.SDK_INT >= 31) {
             LinearLayout linearLayout2 = this.c;
-            Context contextA = Main.getApplicationContext();
-            linearLayout2.addView(a(contextA == null ? -16524603 : zh.a(contextA), "ic_android", zG && i == 0, new Runnable() {
-                @Override
+            Context a = Main.getApplicationContext();
+            linearLayout2.addView(a(a == null ? -16524603 : zh.a(a), "ic_android", 2, g && i == 0, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda2
+                @Override // java.lang.Runnable
                 public final void run() {
                     x.this.g();
                 }
@@ -757,20 +838,21 @@ public final class x {
             this.c.addView(b());
         }
         int[] iArr = k;
-        int length = iArr.length;
-        for (int i2 = 0; i2 < length; i2++) {
+        for (int i2 = 0; i2 < 8; i2++) {
             final int i3 = iArr[i2];
-            this.c.addView(a(i3, null, zG && i3 == i, new Runnable() {
-                @Override
+            this.c.addView(a(i3, null, 0, g && i3 == i, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda3
+                @Override // java.lang.Runnable
                 public final void run() {
                     x.this.a(i3);
                 }
             }));
         }
+        this.c.addView(c());
+        o();
         zh.d = true;
         horizontalScrollView.addView(this.c);
-        linearLayoutC.addView(horizontalScrollView);
-        return linearLayoutC;
+        c.addView(horizontalScrollView);
+        return c;
     }
 
     public final void a(int i) {
@@ -780,12 +862,11 @@ public final class x {
         ac.e().a(i);
     }
 
-    public final FrameLayout a(int i, String str, boolean z, final Runnable runnable) {
-        int iA = this.b.a(36.0f);
-        int iA2 = this.b.a(44.0f);
-        final FrameLayout frameLayout = new FrameLayout(this.a);
-        frameLayout.setTag("accent_swatch");
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(iA2, iA2);
+    public final FrameLayout a(int i, String str, int i2, boolean z, final Runnable runnable) {
+        int a = this.b.a(36.0f);
+        int a2 = this.b.a(44.0f);
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(a2, a2);
         layoutParams.leftMargin = this.b.a(2.0f);
         layoutParams.rightMargin = this.b.a(2.0f);
         frameLayout.setLayoutParams(layoutParams);
@@ -796,46 +877,38 @@ public final class x {
         View view = new View(this.a);
         view.setBackground(gradientDrawable);
         view.setVisibility(z ? 0 : 4);
-        frameLayout.addView(view, new FrameLayout.LayoutParams(iA2, iA2));
+        frameLayout.addView(view, new FrameLayout.LayoutParams(a2, a2));
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         gradientDrawable2.setColor(i);
-        gradientDrawable2.setCornerRadius(z ? this.b.a(10.0f) : iA / 2.0f);
+        gradientDrawable2.setCornerRadius(z ? this.b.a(10.0f) : a / 2.0f);
         View view2 = new View(this.a);
         view2.setBackground(gradientDrawable2);
-        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(iA, iA);
+        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(a, a);
         layoutParams2.gravity = 17;
         frameLayout.addView(view2, layoutParams2);
         if (str != null) {
             ImageView imageView = new ImageView(this.a);
-            imageView.setImageDrawable(this.b.b(-1, str));
+            imageView.setImageDrawable(this.b.a(-1, str));
             FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f));
             layoutParams3.gravity = 17;
             frameLayout.addView(imageView, layoutParams3);
         }
-        frameLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
+        frameLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda13
+            @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
-                x.this.a(runnable, frameLayout, view3);
+                x.this.a(runnable, view3);
             }
         });
+        this.l.add(new com.windukk.mod.ui.a(frameLayout, i, i2));
         return frameLayout;
     }
 
-    public final void a(Runnable runnable, FrameLayout frameLayout, View view) {
+    public final void a(Runnable runnable, View view) {
         runnable.run();
         zh.a = 0;
         zh.b = 0;
         zh.d = false;
-        for (int i = 0; i < this.c.getChildCount(); i++) {
-            View childAt = this.c.getChildAt(i);
-            if ("accent_swatch".equals(childAt.getTag())) {
-                FrameLayout frameLayout2 = (FrameLayout) childAt;
-                boolean z = childAt == frameLayout;
-                View childAt2 = frameLayout2.getChildAt(0);
-                ((GradientDrawable) frameLayout2.getChildAt(1).getBackground()).setCornerRadius(z ? this.b.a(10.0f) : this.b.a(36.0f) / 2.0f);
-                childAt2.setVisibility(z ? 0 : 4);
-            }
-        }
+        o();
         zh.d = true;
         Runnable runnable2 = this.b.c;
         if (runnable2 != null) {
@@ -847,9 +920,9 @@ public final class x {
         if (i < 0 || i >= list.size()) {
             return;
         }
-        ac acVarA = ac.a();
+        ac a = ac.a();
         String str = ((String[]) list.get(i))[0];
-        acVarA.getClass();
+        a.getClass();
         ac.e().c(str);
         MandatoryLoginHooks.a = null;
         MandatoryLoginHooks.b = null;

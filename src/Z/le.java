@@ -12,6 +12,8 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.random.Random;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class le {
     public static final le a;
     public static final boolean b;
@@ -49,14 +51,14 @@ public final class le {
             try {
                 Result.Companion companion = Result.Companion;
                 v9 v9Var = pa.a;
-                Class<?> cls = Class.forName("X.069e");
-                Method methodA = pa.c.a(cls, new Class[0]);
-                Field fieldA = pa.d.a(cls);
-                Method methodA2 = pa.a.a(cls, new Class[0]);
-                HookBridge.hookMethod(methodA2, new le$after$1(leVar));
-                Method methodA3 = pa.b.a(cls, new Class[0]);
-                HookMethod.Unhook unhookHookMethod = HookBridge.hookMethod(methodA3, new le$after$2(methodA, fieldA, leVar));
-                obj = ResultCompat.constructor(unhookHookMethod);
+                Class<?> cls = Class.forName("X.05dO");
+                Method a2 = pa.c.a(cls, new Class[0]);
+                Field a3 = pa.d.a(cls);
+                Method a4 = pa.a.a(cls, new Class[0]);
+                HookBridge.hookMethod(a4, new le$after$1(leVar));
+                Method a5 = pa.b.a(cls, new Class[0]);
+                HookMethod.Unhook hookMethod = HookBridge.hookMethod(a5, new le$after$2(a2, a3, leVar));
+                obj = ResultCompat.constructor(hookMethod);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
                 obj = ResultCompat.constructor(ResultKt.createFailure(th));

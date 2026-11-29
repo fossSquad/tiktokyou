@@ -8,10 +8,10 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
 import android.view.KeyEvent;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import com.windukk.mod.Main;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -21,6 +21,8 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.jvm.internal.StringCompanionObject;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class dg {
     public static final dg a;
     public static final Handler b;
@@ -69,103 +71,93 @@ public final class dg {
         Process.killProcess(Process.myPid());
     }
 
-    public static final void a() {
-        dd.a.getClass();
-        dd.a(false, (bd) null);
-    }
-
     public final void a(final Activity activity) {
         Object obj;
+        final fc a2;
+        final cg cgVar;
         ac.a.getClass();
-        if (ac.e().H || !c.compareAndSet(false, true)) {
-            return;
-        }
-        try {
-            Result.Companion companion = Result.Companion;
-            final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
-            booleanRef.element = true;
-            final Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
-            booleanRef2.element = true;
-            final Ref.IntRef intRef = new Ref.IntRef();
-            intRef.element = 4;
-            final fc fcVarA = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
-            fcVarA.v = false;
-            fcVarA.b.setCancelable(false);
-            LinearLayout linearLayoutA = fcVarA.a(12);
-            LinearLayout linearLayoutA2 = fcVarA.a(4);
-            String strDecrypt = "ic_startup_faq";
-            String strA = k7.a("startup_faq", "Ознакомьтесь с нашим FAQ");
-            ImageView imageViewA = fcVarA.a(fcVarA.k, "ic_startup_chevron");
-            imageViewA.setLayoutParams(new LinearLayout.LayoutParams(Main.dp(20.0f), Main.dp(20.0f)));
-            linearLayoutA2.addView(fcVarA.a(strDecrypt, strA, null, imageViewA, new Runnable() {
-                @Override
-                public final void run() {
-                    dg.a(dg.this, activity);
-                }
-            }));
-            String strDecrypt2 = "ic_startup_legal";
-            String strA2 = k7.a("privacy_information", "Правовая информация");
-            ImageView imageViewA2 = fcVarA.a(fcVarA.k, "ic_startup_chevron");
-            imageViewA2.setLayoutParams(new LinearLayout.LayoutParams(Main.dp(20.0f), Main.dp(20.0f)));
-            linearLayoutA2.addView(fcVarA.a(strDecrypt2, strA2, null, imageViewA2, new Runnable() {
-                @Override
-                public final void run() {
-                    dg.b(dg.this, activity);
-                }
-            }));
-            linearLayoutA.addView(linearLayoutA2);
-            LinearLayout linearLayoutA3 = fcVarA.a(4);
-            final ImageView imageViewA3 = fcVarA.a(booleanRef.element);
-            final ImageView imageViewA4 = fcVarA.a(booleanRef2.element);
-            linearLayoutA3.addView(fcVarA.a("ic_download", k7.a("startup_auto_updates", "Автоматические обновления"), k7.a("startup_auto_updates_desc", "Получать и устанавливать их"), imageViewA3, new Runnable() {
-                @Override
-                public final void run() {
-                    dg.a(booleanRef, fcVarA, imageViewA3);
-                }
-            }));
-            linearLayoutA3.addView(fcVarA.a("ic_startup_stats", k7.a("startup_statistics", "Делиться анонимной статистикой"), k7.a("startup_statistics_desc", "Помогите улучшить приложение"), imageViewA4, new Runnable() {
-                @Override
-                public final void run() {
-                    dg.b(booleanRef2, fcVarA, imageViewA4);
-                }
-            }));
-            linearLayoutA.addView(linearLayoutA3);
-            fcVarA.a().addView(fcVarA.a(linearLayoutA, 0.45f));
-            TextView textViewA = fcVarA.a("", new Runnable() {
-                @Override
-                public final void run() {
-                    dg.this.a(intRef, dg.this, booleanRef, booleanRef2, fcVarA);
-                }
-            });
-            fcVarA.c(k7.a("startup_close", "Закрыть приложение"), new Runnable() {
-                @Override
-                public final void run() {
-                    dg.c(dg.this, activity);
-                }
-            });
-            a(intRef, textViewA);
-            final cg cgVar = new cg(fcVarA, intRef, textViewA);
-            fcVarA.b.setCanceledOnTouchOutside(false);
-            fcVarA.b.setOnKeyListener(new DialogInterface.OnKeyListener() {
-                @Override
-                public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-                    return dg.a(dialogInterface, i, keyEvent);
-                }
-            });
-            fcVarA.x = new Runnable() {
-                @Override
-                public final void run() {
-                    dg.a(cgVar);
-                }
-            };
-            if (fcVarA.g()) {
+        if (!ac.e().H && c.compareAndSet(false, true)) {
+            try {
+                Result.Companion companion = Result.Companion;
+                final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
+                booleanRef.element = true;
+                final Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
+                final Ref.IntRef intRef = new Ref.IntRef();
+                intRef.element = 4;
+                a2 = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
+                a2.v = false;
+                a2.b.setCancelable(false);
+                LinearLayout a3 = a2.a(12);
+                LinearLayout a4 = a2.a(4);
+                a4.addView(a2.a("ic_startup_faq", k7.a("startup_faq", "Ознакомьтесь с нашим FAQ"), null, a2.i(), new Runnable() {
+                    @Override
+                    public final void run() {
+                        dg.a(dgVar, activity);
+                    }
+                }));
+                a4.addView(a2.a("ic_startup_legal", k7.a("privacy_information", "Правовая информация"), null, a2.i(), new Runnable() {
+                    @Override
+                    public final void run() {
+                        dg.b(dgVar, activity);
+                    }
+                }));
+                a3.addView(a4);
+                LinearLayout a5 = a2.a(4);
+                final ImageView a6 = a2.a(booleanRef.element);
+                final ImageView a7 = a2.a(booleanRef2.element);
+                a5.addView(a2.a("ic_download", k7.a("startup_auto_updates", "Автоматические обновления"), k7.a("startup_auto_updates_desc", "Получать и устанавливать их"), a6, new Runnable() {
+                    @Override
+                    public final void run() {
+                        dg.a(booleanRef, a2, a6);
+                    }
+                }));
+                a5.addView(a2.a("ic_startup_stats", k7.a("startup_statistics", "Делиться анонимной статистикой"), k7.a("startup_statistics_desc", "Время загрузки и результаты проверок, без идентификаторов"), a7, new Runnable() {
+                    @Override
+                    public final void run() {
+                        dg.b(booleanRef2, a2, a7);
+                    }
+                }));
+                a3.addView(a5);
+                a2.a().addView(a2.a((View) a3, 0.45f));
+                TextView a8 = a2.a("", new Runnable() {
+                    @Override
+                    public final void run() {
+                        dg.a(intRef, this, booleanRef, booleanRef2, a2);
+                    }
+                });
+                a2.c(k7.a("startup_close", "Закрыть приложение"), new Runnable() {
+                    @Override
+                    public final void run() {
+                        dg.c(dgVar, activity);
+                    }
+                });
+                a(intRef, a8);
+                cgVar = new cg(a2, intRef, a8);
+                a2.b.setCanceledOnTouchOutside(false);
+                a2.b.setOnKeyListener(new DialogInterface.OnKeyListener() {
+                    @Override
+                    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+                        return dg.a(dialogInterface, i, keyEvent);
+                    }
+                });
+                a2.x = new Runnable() {
+                    @Override
+                    public final void run() {
+                        dg.a(cg.this);
+                    }
+                };
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                obj = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            if (a2.g()) {
                 b.postDelayed(cgVar, 1000L);
-                g7.a(4, g7.a("Shown", new Object[0]), (Throwable) null);
+                g7.a(4, g7.a("Shown", new Object[0]), null);
                 obj = ResultCompat.constructor(Boolean.TRUE);
-                Throwable th = ResultCompat.exceptionOrNull(obj);
-                if (th != null) {
+                Throwable th2 = ResultCompat.exceptionOrNull(obj);
+                if (th2 != null) {
                     c.set(false);
-                    g7.a(6, g7.a("Show failed", new Object[0]), th);
+                    g7.a(6, g7.a("Show failed", new Object[0]), th2);
                 }
                 Boolean bool = Boolean.FALSE;
                 if (ResultCompat.isFailure(obj)) {
@@ -175,16 +167,13 @@ public final class dg {
                 return;
             }
             throw new IllegalStateException("sheet not shown".toString());
-        } catch (Throwable th2) {
-            Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
         }
     }
 
     public static final void b(dg dgVar, Activity activity) {
-        String strDecrypt = "https://tiktokyou.ru/legal.html";
+        String decrypt = "https://ttyou.app/legal.html";
         dgVar.getClass();
-        a(activity, strDecrypt);
+        a(activity, decrypt);
     }
 
     public static final void b(Ref.BooleanRef booleanRef, fc fcVar, ImageView imageView) {
@@ -194,9 +183,9 @@ public final class dg {
     }
 
     public static final void a(dg dgVar, Activity activity) {
-        String strDecrypt = "https://tiktokyou.ru/knowledge.html";
+        String decrypt = "https://ttyou.app/kb";
         dgVar.getClass();
-        a(activity, strDecrypt);
+        a(activity, decrypt);
     }
 
     public static final void a(Ref.BooleanRef booleanRef, fc fcVar, ImageView imageView) {
@@ -224,16 +213,20 @@ public final class dg {
         });
     }
 
+    public static final void a() {
+        dd.a();
+    }
+
     public static final void a(Ref.IntRef intRef, TextView textView) {
         if (intRef.element > 0) {
             StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
-            String str = String.format(Locale.getDefault(), k7.a("startup_accept_countdown", "Принять через %d..."), Arrays.copyOf(new Object[]{Integer.valueOf(intRef.element)}, 1));
-            textView.setText(str);
-            fc.a(textView, false);
+            String format = String.format(Locale.getDefault(), k7.a("startup_accept_countdown", "Принять через %d..."), Arrays.copyOf(new Object[]{Integer.valueOf(intRef.element)}, 1));
+            textView.setText(format);
+            fc.a((View) textView, false);
             return;
         }
         textView.setText(k7.a("startup_accept", "Принимаю"));
-        fc.a(textView, true);
+        fc.a((View) textView, true);
     }
 
     public static final boolean a(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {

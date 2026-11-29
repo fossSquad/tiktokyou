@@ -12,22 +12,20 @@ import android.os.SystemClock;
 import com.windukk.mod.Main;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicBoolean;
-import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
-import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class b0 {
     public static final b0 a;
     public static final Handler b;
@@ -66,13 +64,13 @@ public final class b0 {
         }
         Context context = (Context) obj;
         if (context == null) {
-            g7.a(6, g7.a("Init skipped: context is null", new Object[0]), (Throwable) null);
+            g7.a(6, g7.a("Init skipped: context is null", new Object[0]), null);
             return;
         }
         b0 b0Var = a;
-        String strDecrypt = "init";
+        String decrypt = "init";
         b0Var.getClass();
-        a(context, strDecrypt, 20000L);
+        a(context, decrypt, 20000L);
     }
 
     public static final void b() {
@@ -92,9 +90,9 @@ public final class b0 {
             return;
         }
         b0 b0Var = a;
-        String strDecrypt = "settings";
+        String decrypt = "settings";
         b0Var.getClass();
-        a(context, strDecrypt, 20000L);
+        a(context, decrypt, 20000L);
     }
 
     public static final void b(Context context, String str) {
@@ -124,7 +122,6 @@ public final class b0 {
         }
         a.getClass();
         a(context, str);
-        d.set(false);
     }
 
     public static final Thread a(Runnable runnable) {
@@ -151,11 +148,13 @@ public final class b0 {
     public static void b(final Context context, final String str, long j) {
         if (d.compareAndSet(false, true)) {
             Context applicationContext = context.getApplicationContext();
-            final Context contextF = applicationContext != null ? applicationContext : context;
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
             b.postDelayed(new Runnable() {
                 @Override
                 public final void run() {
-                    b0.b(contextF, str);
+                    b0.b(context, str);
                 }
             }, j);
         }
@@ -175,204 +174,9 @@ public final class b0 {
         }
     }
 
-    public static void b(Context context, String str, LocalDate localDate) {
-        Throwable thU = null;
-        boolean z = false;
-        String str2 = null;
-        Object obj;
-        LocalDate localDate2;
-        boolean z2;
-        long jElapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-        long jThreadCpuTimeNanos = Debug.threadCpuTimeNanos();
-        Debug.getPss();
-        String r7 = null;
-        try {
-            l0 l0VarC = Z.z.c();
-            if (l0VarC instanceof k0) {
-                try {
-                    g7.a(4, g7.a("Will retry later: failed to fetch streak data", new Object[0]), (Throwable) null);
-                    a(jElapsedRealtimeNanos, jThreadCpuTimeNanos);
-                    return;
-                } catch (Throwable th) {
-                    th = th;
-                    str2 = str;
-                    z = false;
-                }
-            } else {
-                if (!(l0VarC instanceof j0)) {
-                    try {
-                        throw new NoWhenBranchMatchedException();
-                    } catch (Throwable th2) {
-                        thU = th2;
-                        z = false;
-                        str2 = str;
-                        g7.a(6, g7.a("Failed (%s)", new Object[]{str2}), thU);
-                        if (!z) {
-                            String strA = g7.a("Will retry later: failed to fetch streak data", new Object[0]);
-                        }
-                    }
-                }
-                try {
-                    u0.a.getClass();
-                    synchronized (u0.c) {
-                        try {
-                            u0.d = false;
-                            u0.e = null;
-                            Unit unit = Unit.INSTANCE;
-                        } catch (Throwable th3) {
-                            thU = th3;
-                        }
-                    }
-                    HashSet hashSet = CollectionsKt.toHashSet(a(context, localDate));
-                    ArrayList arrayList = ((j0) l0VarC).a;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj2 = arrayList.get(i);
-                        i++;
-                        d0 d0Var = (d0) obj2;
-                        g0.a.getClass();
-                        g0.a(d0Var.c, d0Var.a, false);
-                    }
-                    g0 g0Var = g0.a;
-                    ArrayList arrayList2 = ((j0) l0VarC).a;
-                    g0Var.getClass();
-                    g0.a((List) arrayList2);
-                    ArrayList arrayList3 = ((j0) l0VarC).a;
-                    int size2 = arrayList3.size();
-                    int i2 = 0;
-                    int i3 = 0;
-                    int i4 = 0;
-                    while (true) {
-                        if (i2 >= size2) {
-                            l0VarC = l0VarC;
-                            break;
-                        }
-                        i2++;
-                        d0 d0Var2 = (d0) arrayList3.get(i2);
-                        ZonedDateTime zonedDateTimeNow = ZonedDateTime.now();
-                        ac acVar = ac.a;
-                        acVar.getClass();
-                        arrayList3 = arrayList3;
-                        ZonedDateTime zonedDateTimeWithNano = zonedDateTimeNow.withHour(ac.e().u).withMinute(ac.e().v).withSecond(0).withNano(0);
-                        size2 = size2;
-                        l0VarC = l0VarC;
-                        if (!zonedDateTimeNow.isBefore(zonedDateTimeWithNano) && zonedDateTimeNow.isBefore(zonedDateTimeWithNano.plusHours(12L))) {
-                            localDate2 = zonedDateTimeWithNano.toLocalDate();
-                        } else {
-                            ZonedDateTime zonedDateTimeMinusDays = zonedDateTimeWithNano.minusDays(1L);
-                            if (zonedDateTimeNow.isBefore(zonedDateTimeMinusDays) || !zonedDateTimeNow.isBefore(zonedDateTimeMinusDays.plusHours(12L))) {
-                                localDate2 = null;
-                            } else {
-                                localDate2 = zonedDateTimeMinusDays.toLocalDate();
-                            }
-                            if (localDate2 != null) {
-                                break;
-                            }
-                            String str3 = d0Var2.a;
-                            acVar.getClass();
-                            if (ac.c() && (str3 == null || ac.b().contains(str3))) {
-                                z2 = false;
-                            } else {
-                                z2 = true;
-                            }
-                            if (!z2 && hashSet.add(d0Var2.b)) {
-                                i3++;
-                                u0 u0Var = u0.a;
-                                String str4 = d0Var2.a;
-                                String str5 = d0Var2.b;
-                                u0Var.getClass();
-                                if (u0.a(str4, str5)) {
-                                    a(context, localDate, hashSet);
-                                    i4++;
-                                    try {
-                                        Thread.sleep(3000L);
-                                    } catch (InterruptedException e2) {
-                                        Thread.currentThread().interrupt();
-                                    }
-                                } else {
-                                    hashSet.remove(d0Var2.b);
-                                }
-                            }
-                            thU = thU;
-                            r7 = str;
-                            z = true;
-                            str2 = r7;
-                        }
-                        if (localDate2 != null) {
-                            break;
-                        }
-                        String str6 = d0Var2.a;
-                        acVar.getClass();
-                        if (ac.c()) {
-                            z2 = true;
-                        } else {
-                            z2 = true;
-                        }
-                        if (!z2) {
-                        }
-                        thU = thU;
-                        r7 = str;
-                        z = true;
-                        str2 = r7;
-                    }
-                    ArrayList arrayList4 = ((j0) l0VarC).a;
-                    ArrayList arrayList5 = new ArrayList();
-                    int size3 = arrayList4.size();
-                    int i5 = 0;
-                    while (i5 < size3) {
-                        Object obj3 = arrayList4.get(i5);
-                        i5++;
-                        ac acVar2 = ac.a;
-                        String str7 = ((d0) obj3).a;
-                        acVar2.getClass();
-                        if (ac.c() || !(str7 == null || ac.b().contains(str7))) {
-                            arrayList5.add(obj3);
-                        }
-                    }
-                    Set setA = a(context, localDate);
-                    if (!arrayList5.isEmpty() && !arrayList5.isEmpty()) {
-                        int size4 = arrayList5.size();
-                        int i6 = 0;
-                        do {
-                            if (i6 >= size4) {
-                                ac acVar3 = ac.a;
-                                String string = localDate.toString();
-                                acVar3.getClass();
-                                ac.e().a(string);
-                                break;
-                            }
-                            obj = arrayList5.get(i6);
-                            i6++;
-                        } while (setA.contains(((d0) obj).b));
-                    } else {
-                        ac acVar4 = ac.a;
-                        String string2 = localDate.toString();
-                        acVar4.getClass();
-                        ac.e().a(string2);
-                    }
-                    g7.a(4, g7.a("Finished (%s): eligible=%d sent=%d", new Object[]{str, Integer.valueOf(i3), Integer.valueOf(i4)}), (Throwable) null);
-                    a(jElapsedRealtimeNanos, jThreadCpuTimeNanos);
-                    return;
-                } catch (Throwable th4) {
-                    thU = th4;
-                    r7 = str;
-                }
-            }
-        } catch (Throwable th5) {
-            thU = th5;
-        }
-        try {
-            g7.a(6, g7.a("Failed (%s)", new Object[]{str2}), thU);
-            if (!z) {
-                String strA2 = g7.a("Will retry later: failed to fetch streak data", new Object[0]);
-            }
-        } finally {
-            if (!z) {
-                g7.a(4, g7.a("Will retry later: failed to fetch streak data", new Object[0]), (Throwable) null);
-            }
-            a(jElapsedRealtimeNanos, jThreadCpuTimeNanos);
-        }
+    public static void b(android.content.Context r21, java.lang.String r22, java.time.LocalDate r23) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.b0.b(android.content.Context, java.lang.String, java.time.LocalDate):void");
     }
 
     public static void a(Context context, LocalDate localDate, HashSet hashSet) {
@@ -410,33 +214,31 @@ public final class b0 {
         ac acVar = ac.a;
         acVar.getClass();
         if (ac.e().t) {
-            ZonedDateTime zonedDateTimeNow = ZonedDateTime.now();
+            ZonedDateTime now = ZonedDateTime.now();
             acVar.getClass();
-            ZonedDateTime zonedDateTimeWithNano = zonedDateTimeNow.withHour(ac.e().u).withMinute(ac.e().v).withSecond(0).withNano(0);
-            LocalDate localDate2 = null;
-            if (!zonedDateTimeNow.isBefore(zonedDateTimeWithNano) && zonedDateTimeNow.isBefore(zonedDateTimeWithNano.plusHours(12L))) {
-                localDate = zonedDateTimeWithNano.toLocalDate();
+            ZonedDateTime withNano = now.withHour(ac.e().u).withMinute(ac.e().v).withSecond(0).withNano(0);
+            final LocalDate localDate2 = null;
+            if (!now.isBefore(withNano) && now.isBefore(withNano.plusHours(12L))) {
+                localDate = withNano.toLocalDate();
             } else {
-                ZonedDateTime zonedDateTimeMinusDays = zonedDateTimeWithNano.minusDays(1L);
-                localDate = (zonedDateTimeNow.isBefore(zonedDateTimeMinusDays) || !zonedDateTimeNow.isBefore(zonedDateTimeMinusDays.plusHours(12L))) ? null : zonedDateTimeMinusDays.toLocalDate();
+                ZonedDateTime minusDays = withNano.minusDays(1L);
+                localDate = (now.isBefore(minusDays) || !now.isBefore(minusDays.plusHours(12L))) ? null : minusDays.toLocalDate();
             }
             if (localDate != null) {
-                String string = localDate.toString();
-                acVar.getClass();
+                String localDate3 = localDate.toString();
                 String str2 = ac.e().w;
                 if (str2 == null) {
                     str2 = "";
                 }
-                if (!Intrinsics.areEqual(string, str2)) {
+                if (!Intrinsics.areEqual(localDate3, str2)) {
                     localDate2 = localDate;
                 }
             }
-            final LocalDate localDateF = localDate2;
-            if (localDateF != null && e.compareAndSet(false, true)) {
+            if (localDate2 != null && e.compareAndSet(false, true)) {
                 f.execute(new Runnable() {
                     @Override
                     public final void run() {
-                        b0.a(context, str, localDateF);
+                        b0.a(context, str, localDate2);
                     }
                 });
             }
@@ -468,14 +270,14 @@ public final class b0 {
             if (alarmManager == null) {
                 return;
             }
-            ZonedDateTime zonedDateTimeNow = ZonedDateTime.now();
+            ZonedDateTime now = ZonedDateTime.now();
             ac.a.getClass();
             int i = ac.e().u;
-            ZonedDateTime zonedDateTimeWithNano = zonedDateTimeNow.withHour(i).withMinute(ac.e().v).withSecond(0).withNano(0);
-            if (!zonedDateTimeNow.isBefore(zonedDateTimeWithNano)) {
-                zonedDateTimeWithNano = zonedDateTimeWithNano.plusDays(1L);
+            ZonedDateTime withNano = now.withHour(i).withMinute(ac.e().v).withSecond(0).withNano(0);
+            if (!now.isBefore(withNano)) {
+                withNano = withNano.plusDays(1L);
             }
-            long epochMilli = zonedDateTimeWithNano.toInstant().toEpochMilli();
+            long epochMilli = withNano.toInstant().toEpochMilli();
             try {
                 alarmManager.setExactAndAllowWhileIdle(0, epochMilli, a(context, "com.windukk.mod.AUTO_STREAK_NUDGE", 44021));
             } catch (SecurityException e2) {

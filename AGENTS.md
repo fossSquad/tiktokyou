@@ -6,7 +6,7 @@
 - Use JDK 21 for both Gradle and `JAVA_HOME`. Python support compilation hardcodes Java 21, so `-PjavaToolchain` alone does not change the full pipeline.
 - Set `ANDROID_HOME` or `ANDROID_SDK_ROOT`; use `ANDROID_JAR` and `ANDROID_BUILD_TOOLS` to pin SDK files. Python tools do not read `local.properties`, and `supportJar` does not receive Gradle's `-PandroidJar` or `-Pjavac` overrides.
 - Python dependencies: `python3 -m pip install -r requirements.txt`. Host generation needs dex2jar (`DEX2JAR`); extraction needs jadx (`JADX`). Vanilla APK patching requires `tools/bin/apktool.jar` specifically.
-- Generate the ignored host library from a vanilla APK matching the mod's base version: `./gradlew libGen -Papk=/path/to/vanilla.apk`. The recovered version is TikTok You 4.4 / TikTok 46.8.3; README specifies the arm7+arm8 APK.
+- Generate the ignored host library from a vanilla APK matching the mod's base version: `./gradlew libGen -Papk=/path/to/vanilla.apk`. The recovered version is TikTok You 5.2 / TikTok 47.9.3; README specifies the arm7+arm8 APK.
 - Compile verification: `./gradlew classes`. Full DEX verification: `./gradlew buildDex`, producing `build/mod/stable.dex` and `build/mod/payload.dex`. Both automatically build support and Maven dependencies; `libGen` is not automatic.
 - Focused support build: `./gradlew supportJar`. Inspect `build/support-jar/vendored-files.txt`: the script can exclude failing sources and use vendored classes, so task success alone does not prove edited sources compiled.
 - DEX-only stage selection: `./gradlew buildDex -Pstages=payload` or `-Pstages=stable`. Both still run Gradle's `classes` dependency; neither verifies the omitted DEX stage.

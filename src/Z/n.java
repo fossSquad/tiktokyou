@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.WeakHashMap;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class n {
     public static final String[] a;
     public static final WeakHashMap b;
@@ -35,7 +37,7 @@ public abstract class n {
     public static Bitmap l;
 
     static {
-        a = new String[]{"widget_container", "zej", "onp", "gradual_bottom", "title_shadow", "video_sticker_container_area", "video_seek_bar", "cnj"};
+        a = new String[]{"widget_container", "zy2", "oxr", "gradual_bottom", "title_shadow", "video_sticker_container_area", "video_seek_bar", "ctt"};
         b = new WeakHashMap();
         c = new WeakHashMap();
         d = new WeakHashMap();
@@ -56,9 +58,9 @@ public abstract class n {
             HookBridge.hookMethod(FeedFragment.class.getMethod("onViewCreated", View.class, Bundle.class), new e());
             HookBridge.hookMethod(View.class.getDeclaredMethod("setVisibility", Integer.TYPE), new d());
         } catch (Throwable th) {
-            String strDecrypt = "Initialization error";
+            String decrypt = "Initialization error";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -101,10 +103,7 @@ public abstract class n {
         if (id != -1 && id != 0) {
             for (int i4 = 0; i4 < g; i4++) {
                 if (f[i4] == id) {
-                    if ((id == -1 || id == 0 || !(id == h || id == i)) && !c(view)) {
-                        a(view, mVar);
-                        return;
-                    } else {
+                    if ((id != -1 && id != 0 && (id == h || id == i)) || c(view)) {
                         if (view instanceof ViewGroup) {
                             ViewGroup viewGroup = (ViewGroup) view;
                             while (i3 < viewGroup.getChildCount()) {
@@ -115,6 +114,8 @@ public abstract class n {
                         }
                         return;
                     }
+                    a(view, mVar);
+                    return;
                 }
             }
         }
@@ -163,7 +164,11 @@ public abstract class n {
             while (it.hasNext()) {
                 View view2 = (View) ((WeakReference) it.next()).get();
                 if (view2 != null && view2 != view) {
-                    for (Object parent = view.getParent(); parent instanceof View; parent = ((View) parent).getParent()) {
+                    Object parent = view.getParent();
+                    while (true) {
+                        if (!(parent instanceof View)) {
+                            break;
+                        }
                         if (parent == view2) {
                             Float f2 = (Float) mVar.c.get(view2);
                             view2.animate().cancel();
@@ -171,7 +176,8 @@ public abstract class n {
                             mVar.c.remove(view2);
                             it.remove();
                             z = true;
-                            break;
+                        } else {
+                            parent = ((View) parent).getParent();
                         }
                     }
                 }
@@ -189,7 +195,7 @@ public abstract class n {
     public static void f(View view) {
         int i2;
         Bitmap bitmap;
-        boolean zB = b();
+        boolean b2 = b();
         if (view.getVisibility() != 0) {
             view.setVisibility(0);
         }
@@ -198,40 +204,40 @@ public abstract class n {
             Context context = view.getContext();
             if (context == null) {
                 bitmap = null;
-            } else if (zB) {
+            } else if (b2) {
                 if (k == null) {
-                    String strDecrypt = "ic_settings_burn-in-on";
-                    int i3 = sf.h;
-                    k = hi.a(context, strDecrypt);
+                    String decrypt = "ic_settings_burn-in-on";
+                    boolean z = sf.j;
+                    k = hi.a(context, decrypt);
                 }
                 bitmap = k;
             } else {
                 if (l == null) {
-                    String strDecrypt2 = "ic_settings_burn-in-off";
-                    int i4 = sf.h;
-                    l = hi.a(context, strDecrypt2);
+                    String decrypt2 = "ic_settings_burn-in-off";
+                    boolean z2 = sf.j;
+                    l = hi.a(context, decrypt2);
                 }
                 bitmap = l;
             }
             if (bitmap != null) {
                 imageView.setImageBitmap(bitmap);
                 imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-                int iA = Main.dp(14.0f);
-                imageView.setPadding(iA, iA, iA, iA);
+                int a2 = Main.dp(14.0f);
+                imageView.setPadding(a2, a2, a2, a2);
             }
         }
-        float fMax = 1.0f;
-        if (zB) {
+        float f2 = 1.0f;
+        if (b2) {
             if (ac.a() == null || (i2 = ac.e().s) >= 100) {
-                fMax = 0.0f;
+                f2 = 0.0f;
             } else if (i2 > 0) {
-                fMax = (100 - i2) / 100.0f;
+                f2 = (100 - i2) / 100.0f;
             }
-            fMax = Float.max(0.2f, fMax);
+            f2 = Float.max(0.2f, f2);
         }
-        view.setAlpha(fMax);
-        view.setActivated(zB);
-        view.setSelected(zB);
+        view.setAlpha(f2);
+        view.setActivated(b2);
+        view.setSelected(b2);
     }
 
     public static void g(View view) {
@@ -240,14 +246,14 @@ public abstract class n {
                 WeakHashMap weakHashMap = d;
                 ObjectAnimator objectAnimator = (ObjectAnimator) weakHashMap.get(view);
                 if (objectAnimator == null || !objectAnimator.isStarted()) {
-                    float fA = Main.dp(5.0f);
-                    ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(view, "translationY", -fA, fA);
-                    objectAnimatorOfFloat.setDuration(40000L);
-                    objectAnimatorOfFloat.setRepeatCount(-1);
-                    objectAnimatorOfFloat.setRepeatMode(2);
-                    objectAnimatorOfFloat.setInterpolator(new AccelerateDecelerateInterpolator());
-                    objectAnimatorOfFloat.start();
-                    weakHashMap.put(view, objectAnimatorOfFloat);
+                    float a2 = Main.dp(5.0f);
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, "translationY", -a2, a2);
+                    ofFloat.setDuration(40000L);
+                    ofFloat.setRepeatCount(-1);
+                    ofFloat.setRepeatMode(2);
+                    ofFloat.setInterpolator(new AccelerateDecelerateInterpolator());
+                    ofFloat.start();
+                    weakHashMap.put(view, ofFloat);
                 }
             }
         }
@@ -280,14 +286,13 @@ public abstract class n {
                         int i4 = g;
                         iArr3[i4] = identifier;
                         g = i4 + 1;
-                        break;
                     }
                 }
             }
         }
         h = context.getResources().getIdentifier("widget_container", "id", context.getPackageName());
-        i = context.getResources().getIdentifier("zej", "id", context.getPackageName());
-        j = context.getResources().getIdentifier("k_d", "id", context.getPackageName());
+        i = context.getResources().getIdentifier("zy2", "id", context.getPackageName());
+        j = context.getResources().getIdentifier("kga", "id", context.getPackageName());
         e = true;
     }
 
@@ -384,9 +389,9 @@ public abstract class n {
         if (viewGroup2 == null || g == 0) {
             return;
         }
-        long jUptimeMillis = SystemClock.uptimeMillis();
-        if (z || jUptimeMillis - mVar.l >= 60) {
-            mVar.l = jUptimeMillis;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (z || uptimeMillis - mVar.l >= 60) {
+            mVar.l = uptimeMillis;
             a(mVar);
             c(viewGroup2, mVar);
             boolean z2 = false;
@@ -394,8 +399,8 @@ public abstract class n {
                 a(mVar, false);
             }
             if (mVar.i && (viewGroup = (ViewGroup) mVar.a.get()) != null) {
-                ac acVarA = ac.a();
-                if (mVar.h && acVarA != null && ac.e().i) {
+                ac a2 = ac.a();
+                if (mVar.h && a2 != null && ac.e().i) {
                     z2 = true;
                 }
                 if (z2 || mVar.j) {
@@ -437,36 +442,32 @@ public abstract class n {
     }
 
     public static void a(View view, m mVar, boolean z) {
-        float fFloatValue;
+        float floatValue;
         if (ac.a() != null && ac.e().f) {
-            if (mVar.e) {
-                fFloatValue = 1.0f;
-            } else {
+            if (!mVar.e) {
                 int i2 = ac.e().s;
                 if (i2 >= 100) {
-                    fFloatValue = 0.0f;
-                } else if (i2 <= 0) {
-                    fFloatValue = 1.0f;
-                } else {
-                    fFloatValue = (100 - i2) / 100.0f;
+                    floatValue = 0.0f;
+                } else if (i2 > 0) {
+                    floatValue = (100 - i2) / 100.0f;
                 }
             }
+            floatValue = 1.0f;
         } else {
             Float f2 = (Float) mVar.c.get(view);
-            if (f2 == null) {
-                fFloatValue = 1.0f;
-            } else {
-                fFloatValue = f2.floatValue();
+            if (f2 != null) {
+                floatValue = f2.floatValue();
             }
+            floatValue = 1.0f;
         }
-        if (Math.abs(view.getAlpha() - fFloatValue) < 0.01f) {
+        if (Math.abs(view.getAlpha() - floatValue) < 0.01f) {
             return;
         }
         view.animate().cancel();
         if (z) {
-            view.animate().alpha(fFloatValue).setDuration(fFloatValue > view.getAlpha() ? 120L : 220L).start();
+            view.animate().alpha(floatValue).setDuration(floatValue > view.getAlpha() ? 120L : 220L).start();
         } else {
-            view.setAlpha(fFloatValue);
+            view.setAlpha(floatValue);
         }
     }
 

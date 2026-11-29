@@ -68,8 +68,8 @@ public abstract class f {
 
     public static void a(b bVar, String str) throws IOException {
         if (str.equals(bVar.a)) {
-            if (1792428213 != bVar.f1c) {
-                throw new IOException("Stable API mismatch: expected " + 1792428213 + ", package is " + bVar.f1c);
+            if (1795797831 != bVar.f1c) {
+                throw new IOException("Stable API mismatch: expected " + 1795797831 + ", package is " + bVar.f1c);
             }
             return;
         }
@@ -275,21 +275,21 @@ public abstract class f {
                 if (!strReplace.isEmpty() && !strReplace.startsWith("/") && !strReplace.contains("\u0000")) {
                     for (String str : strReplace.split("/", -1)) {
                         if (str.isEmpty() || str.equals(".") || str.equals("..")) {
-                            throw new IOException(a.(new StringBuilder()).append("Unsafe ZIP entry: ").append(strReplace).toString());
+                            throw new IOException((new StringBuilder()).append("Unsafe ZIP entry: ").append(strReplace).toString());
                         }
                     }
                     if (!strReplace.equals("manifest.json") && !strReplace.equals("signature.der") && !strReplace.matches("classes(?:[2-9][0-9]*)?\\.dex") && !strReplace.startsWith("resources/")) {
-                        throw new IOException(a.(new StringBuilder()).append("Unsupported package entry: ").append(strReplace).toString());
+                        throw new IOException((new StringBuilder()).append("Unsupported package entry: ").append(strReplace).toString());
                     }
                     if (zipEntryNextElement.getSize() <= 134217728) {
                         if (linkedHashMap.put(strReplace, zipEntryNextElement) != null) {
-                            throw new IOException(a.(new StringBuilder()).append("Duplicate package entry: ").append(strReplace).toString());
+                            throw new IOException((new StringBuilder()).append("Duplicate package entry: ").append(strReplace).toString());
                         }
                     } else {
-                        throw new IOException(a.(new StringBuilder()).append("Entry is too large: ").append(strReplace).toString());
+                        throw new IOException((new StringBuilder()).append("Entry is too large: ").append(strReplace).toString());
                     }
                 } else {
-                    throw new IOException(a.(new StringBuilder()).append("Unsafe ZIP entry: ").append(strReplace).toString());
+                    throw new IOException((new StringBuilder()).append("Unsafe ZIP entry: ").append(strReplace).toString());
                 }
             }
         }

@@ -109,7 +109,8 @@ def literal(text: str) -> str:
 
 LITERAL = re.compile(r'"(?:[^"\\]|\\.)*"')
 CALL3 = re.compile(
-    r'StringFogRuntime\.decrypt\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*"(aes|xor)"\s*\)'
+    r'StringFogRuntime\.decrypt\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*'
+    r'(?:"(aes|xor)"|StringFogRuntime\.ALGORITHM_(AES|XOR))\s*\)'
 )
 CALL1 = re.compile(r'StringFogRuntime\.decrypt\(\s*"((?:[^"\\]|\\.)*)"\s*\)')
 DECRYPT_OPEN = re.compile(r"StringFogRuntime\.decrypt\(")
@@ -360,7 +361,8 @@ def arg_literal(s: str, idx: int, arg: str) -> str | None:
 
 def transform_direct(src: str, counts: Counter) -> str:
     def r3(m: re.Match) -> str:
-        b64, key, algo = unescape_java(m.group(1)), unescape_java(m.group(2)), m.group(3)
+        b64, key = unescape_java(m.group(1)), unescape_java(m.group(2))
+        algo = m.group(3) or m.group(4).lower()
         try:
             counts["3arg"] += 1
             return literal(decrypt(algo, b64, key))

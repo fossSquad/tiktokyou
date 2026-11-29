@@ -1,14 +1,13 @@
 package Z;
 
+import ni.shikatu.kotlin.enums.EnumEntriesKt;
+
 public enum s4 {
-    OFFICIAL_SELECTED,
-    NO_WATERMARK_ADDRESS,
-    DOWNLOAD_ADDRESS,
-    NEW_DOWNLOAD_ADDRESS,
-    MISC_SCENE,
-    PROGRESSIVE_BITRATE,
-    WEB_PROGRESSIVE,
-    PLAYBACK,
-    DASH,
-    AUDIO
+    a,b,c,d,e,f,g,h,i,j;
+
+    public static final s4[] k = values();
+
+    static {
+        EnumEntriesKt.enumEntries(k);
+    }
 }

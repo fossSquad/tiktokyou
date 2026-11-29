@@ -13,6 +13,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.Objects;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class zf {
     public final sf a;
     public final hi b;
@@ -57,29 +59,29 @@ public final class zf {
     }
 
     public final LinearLayout a(String str, String str2, TextView textView, final Runnable runnable) {
-        LinearLayout linearLayoutA = a(str, str2);
-        linearLayoutA.setClickable(true);
-        linearLayoutA.setFocusable(true);
-        linearLayoutA.setOnClickListener(new View.OnClickListener() {
+        LinearLayout a = a(str, str2);
+        a.setClickable(true);
+        a.setFocusable(true);
+        a.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 runnable.run();
             }
         });
-        this.b.a(linearLayoutA);
+        this.b.a(a);
         if (textView != null) {
             ViewGroup.LayoutParams layoutParams = textView.getLayoutParams();
             LinearLayout.LayoutParams layoutParams2 = layoutParams instanceof LinearLayout.LayoutParams ? (LinearLayout.LayoutParams) layoutParams : new LinearLayout.LayoutParams(-2, -2);
             layoutParams2.leftMargin = this.b.a(12.0f);
-            linearLayoutA.addView(textView, layoutParams2);
+            a.addView(textView, layoutParams2);
         }
         ImageView imageView = new ImageView(this.a);
         imageView.setImageBitmap(hi.a(this.b.a, "ic_arrow_right"));
         imageView.setColorFilter(-5461328);
         LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f));
         layoutParams3.leftMargin = this.b.a(12.0f);
-        linearLayoutA.addView(imageView, layoutParams3);
-        return linearLayoutA;
+        a.addView(imageView, layoutParams3);
+        return a;
     }
 
     public final TextView a() {
@@ -107,14 +109,14 @@ public final class zf {
         } else {
             checkBox.setPadding(this.b.a(20.0f), this.b.a(16.0f), this.b.a(20.0f), this.b.a(16.0f));
         }
-        int iA = this.b.a(20.0f);
-        BitmapDrawable bitmapDrawableB = this.b.b(str);
-        if (bitmapDrawableB != null) {
-            bitmapDrawableB.setBounds(0, 0, iA, iA);
+        int a = this.b.a(20.0f);
+        BitmapDrawable b = this.b.b(str);
+        if (b != null) {
+            b.setBounds(0, 0, a, a);
         }
-        StateListDrawable stateListDrawableA = hi.a((Context) this.a, this.b.b, hi.a());
-        stateListDrawableA.setBounds(0, 0, iA, iA);
-        checkBox.setCompoundDrawables(bitmapDrawableB, null, stateListDrawableA, null);
+        StateListDrawable a2 = hi.a((Context) this.a, this.b.b, hi.a());
+        a2.setBounds(0, 0, a, a);
+        checkBox.setCompoundDrawables(b, null, a2, null);
         checkBox.setCompoundDrawablePadding(this.b.a(12.0f));
         checkBox.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         checkBox.setChecked(z);
@@ -139,17 +141,17 @@ public final class zf {
     }
 
     public final LinearLayout a(String str, String str2, boolean z, final gi giVar) {
-        LinearLayout linearLayoutC = this.b.c();
-        linearLayoutC.setOrientation(0);
-        linearLayoutC.setGravity(16);
-        linearLayoutC.setPadding(this.b.a(20.0f), this.b.a(16.0f), this.b.a(20.0f), this.b.a(16.0f));
+        LinearLayout c = this.b.c();
+        c.setOrientation(0);
+        c.setGravity(16);
+        c.setPadding(this.b.a(20.0f), this.b.a(16.0f), this.b.a(20.0f), this.b.a(16.0f));
         ImageView imageView = new ImageView(this.a);
         imageView.setImageBitmap(hi.a(this.b.a, str));
-        linearLayoutC.addView(imageView, new LinearLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f)));
+        c.addView(imageView, new LinearLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f)));
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams.leftMargin = this.b.a(12.0f);
         layoutParams.rightMargin = this.b.a(12.0f);
-        linearLayoutC.addView(b(str2), layoutParams);
+        c.addView(b(str2), layoutParams);
         final yf yfVar = new yf(this.a, this.b, z);
         yfVar.setListener(new gi() {
             @Override
@@ -157,14 +159,14 @@ public final class zf {
                 zf.this.a(giVar, z2);
             }
         });
-        linearLayoutC.addView(yfVar, new LinearLayout.LayoutParams(this.b.a(48.0f), this.b.a(26.0f)));
-        linearLayoutC.setOnClickListener(new View.OnClickListener() {
+        c.addView(yfVar, new LinearLayout.LayoutParams(this.b.a(48.0f), this.b.a(26.0f)));
+        c.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 zf.a(yfVar, view);
             }
         });
-        return linearLayoutC;
+        return c;
     }
 
     public final void a(gi giVar, boolean z) {
@@ -190,17 +192,17 @@ public final class zf {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams.leftMargin = this.b.a(12.0f);
         linearLayout2.addView(b(str2), layoutParams);
-        final TextView textViewA = a();
-        textViewA.setText(i + "%");
+        final TextView a = a();
+        a.setText(i + "%");
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
         layoutParams2.leftMargin = this.b.a(12.0f);
-        linearLayout2.addView(textViewA, layoutParams2);
+        linearLayout2.addView(a, layoutParams2);
         linearLayout.addView(linearLayout2);
         xf xfVar = new xf(this.a, this.b, i);
         xfVar.setListener(new fi() {
             @Override
             public final void a(int i2) {
-                zf.a(textViewA, fiVar, i2);
+                zf.a(a, fiVar, i2);
             }
         });
         final hi hiVar = this.b;
@@ -214,6 +216,9 @@ public final class zf {
         LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, this.b.a(31.0f));
         layoutParams3.topMargin = this.b.a(4.0f);
         linearLayout.addView(xfVar, layoutParams3);
+        if (str3 == null) {
+            return linearLayout;
+        }
         TextView textView = new TextView(this.a);
         textView.setText(str3);
         textView.setTextSize(2, 12.0f);
@@ -232,12 +237,12 @@ public final class zf {
         }
     }
 
-    public static void a(boolean z, View view) {
+    public static void a(View view, boolean z) {
         view.setEnabled(z);
         if (view instanceof ViewGroup) {
             ViewGroup viewGroup = (ViewGroup) view;
             for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                a(z, viewGroup.getChildAt(i));
+                a(viewGroup.getChildAt(i), z);
             }
         }
     }

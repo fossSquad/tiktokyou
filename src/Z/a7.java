@@ -24,6 +24,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.function.Consumer;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class a7 {
     public final Activity a;
     public final hi b;
@@ -40,19 +42,19 @@ public final class a7 {
     }
 
     public final void a(View view) {
-        int iA = this.b.a(16.0f);
+        int a = this.b.a(16.0f);
         FrameLayout frameLayout = new FrameLayout(this.a);
-        frameLayout.setPadding(iA, iA, iA, iA);
+        frameLayout.setPadding(a, a, a, a);
         frameLayout.setClipToPadding(false);
         final LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
         linearLayout.setPadding(0, this.b.a(8.0f), 0, this.b.a(8.0f));
         hi hiVar = this.b;
         int i = hiVar.b ? -13882322 : -1;
-        float fA = hiVar.a(22.0f);
+        float a2 = hiVar.a(22.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setCornerRadius(a2);
         linearLayout.setBackground(gradientDrawable);
         linearLayout.setClipToOutline(true);
         linearLayout.setElevation(this.b.a(12.0f));
@@ -77,8 +79,8 @@ public final class a7 {
         }));
         linearLayout.addView(a(consumer, "ic_settings", k7.a("hub_menu_debug"), this.e));
         linearLayout.measure(View.MeasureSpec.makeMeasureSpec(0, 0), View.MeasureSpec.makeMeasureSpec(0, 0));
-        int iMax = Math.max(linearLayout.getMeasuredWidth(), this.b.a(240.0f));
-        frameLayout.addView(linearLayout, new FrameLayout.LayoutParams(iMax, -2));
+        int max = Math.max(linearLayout.getMeasuredWidth(), this.b.a(240.0f));
+        frameLayout.addView(linearLayout, new FrameLayout.LayoutParams(max, -2));
         popupWindow.setTouchInterceptor(new View.OnTouchListener() {
             @Override
             public final boolean onTouch(View view2, MotionEvent motionEvent) {
@@ -87,9 +89,9 @@ public final class a7 {
         });
         int[] iArr = new int[2];
         view.getLocationInWindow(iArr);
-        int width = ((view.getWidth() + iArr[0]) - iMax) - iA;
-        int i2 = iArr[1] - iA;
-        linearLayout.setPivotX(iMax);
+        int width = ((view.getWidth() + iArr[0]) - max) - a;
+        int i2 = iArr[1] - a;
+        linearLayout.setPivotX(max);
         linearLayout.setPivotY(0.0f);
         linearLayout.setAlpha(0.0f);
         linearLayout.setScaleX(0.6f);
@@ -98,7 +100,7 @@ public final class a7 {
             View childAt = linearLayout.getChildAt(i3);
             childAt.setAlpha(0.0f);
             childAt.setTranslationY(-this.b.a(8.0f));
-            childAt.animate().alpha(1.0f).translationY(0.0f).setStartDelay((((long) i3) * 30) + 60).setDuration(220L).setInterpolator(new DecelerateInterpolator(2.0f)).start();
+            childAt.animate().alpha(1.0f).translationY(0.0f).setStartDelay((i3 * 30) + 60).setDuration(220L).setInterpolator(new DecelerateInterpolator(2.0f)).start();
         }
         popupWindow.showAtLocation(view, 51, width, i2);
         linearLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(new OvershootInterpolator(0.8f)).start();
@@ -113,7 +115,7 @@ public final class a7 {
         if (bcVar != null) {
             int i = 0;
             HashSet hashSet = new HashSet(Arrays.asList("spoofed_device_id", "random_android_id", "launched_first_time", "startup_consent_accepted", "update_notice_snooze_until", "auto_streak_nudge_last_run_date"));
-            SharedPreferences.Editor editorEdit = bcVar.a.edit();
+            SharedPreferences.Editor edit = bcVar.a.edit();
             ArrayList arrayList = new ArrayList(bcVar.a.getAll().keySet());
             int size = arrayList.size();
             while (i < size) {
@@ -121,10 +123,10 @@ public final class a7 {
                 i++;
                 String str = (String) obj;
                 if (!hashSet.contains(str)) {
-                    editorEdit.remove(str);
+                    edit.remove(str);
                 }
             }
-            editorEdit.commit();
+            edit.commit();
             bcVar.a();
         }
         n3.a(this.a);
@@ -202,10 +204,10 @@ public final class a7 {
         linearLayout.setOrientation(1);
         hi hiVar = this.b;
         int i = hiVar.b ? -14935010 : -1;
-        float fA = hiVar.a(24.0f);
+        float a = hiVar.a(24.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setCornerRadius(a);
         linearLayout.setBackground(gradientDrawable);
         linearLayout.setPadding(this.b.a(22.0f), this.b.a(24.0f), this.b.a(22.0f), this.b.a(20.0f));
         linearLayout.setGravity(1);
@@ -220,7 +222,7 @@ public final class a7 {
         textView.setGravity(17);
         textView.setTextSize(2, 18.0f);
         textView.setTextColor(this.b.b ? -1 : Color.parseColor("#161823"));
-        (textView).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
+        x5.a("7fsevyRWwZUH1UCkWQEPr6YPVFMscG3c6M3IYrVKhbSiWSPipJkMPy4OjTf8hfan", "rn9khQlo7NAX3sJT", "aes", 1, textView);
         linearLayout.addView(textView);
         TextView textView2 = new TextView(this.a);
         textView2.setText(k7.a("reset_settings_desc"));
@@ -240,12 +242,12 @@ public final class a7 {
         textView3.setGravity(17);
         textView3.setTextColor(this.b.e());
         textView3.setTextSize(2, 15.0f);
-        (textView3).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
-        int color = this.b.b ? -13882322 : Color.parseColor("#F1F1F2");
-        float fA2 = this.b.a(26.0f);
+        x5.a("BlG2neU8Kuka3bYl3GgnzBKp16DRFh49tJd0z3Nx9B1/dNMixp3jEo0kXnHTYc4+", "2oKOTRhASfTEnh8r", "aes", 1, textView3);
+        int parseColor = this.b.b ? -13882322 : Color.parseColor("#F1F1F2");
+        float a2 = this.b.a(26.0f);
         GradientDrawable gradientDrawable2 = new GradientDrawable();
-        gradientDrawable2.setColor(color);
-        gradientDrawable2.setCornerRadius(fA2);
+        gradientDrawable2.setColor(parseColor);
+        gradientDrawable2.setCornerRadius(a2);
         textView3.setBackground(gradientDrawable2);
         textView3.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -261,13 +263,13 @@ public final class a7 {
         textView4.setGravity(17);
         textView4.setTextColor(-1);
         textView4.setTextSize(2, 15.0f);
-        (textView4).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
+        x5.a("qx8F/WbjclZS5+cL3R57jqnhtPCjlQkPLmLPHscZ/bFYvufP0qhUZvST7QoxA8eg", "NR76HYvFAV460r9C", "aes", 1, textView4);
         this.b.getClass();
-        int iA = hi.a();
-        float fA3 = this.b.a(26.0f);
+        int a3 = hi.a();
+        float a4 = this.b.a(26.0f);
         GradientDrawable gradientDrawable3 = new GradientDrawable();
-        gradientDrawable3.setColor(iA);
-        gradientDrawable3.setCornerRadius(fA3);
+        gradientDrawable3.setColor(a3);
+        gradientDrawable3.setCornerRadius(a4);
         textView4.setBackground(gradientDrawable3);
         textView4.setOnClickListener(new View.OnClickListener() {
             @Override

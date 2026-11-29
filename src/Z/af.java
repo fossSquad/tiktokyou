@@ -29,6 +29,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class af extends BaseActivity {
     public static final int q = Color.parseColor("#F5F5F5");
     public static final int r = Color.parseColor("#1E1E1E");
@@ -69,6 +71,7 @@ public class af extends BaseActivity {
         finish();
     }
 
+    /* renamed from: c, reason: merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
     public final void b(ScrollView scrollView, TextView textView) {
         if (this.h == null || this.j == null || this.i == null) {
             return;
@@ -123,9 +126,6 @@ public class af extends BaseActivity {
 
     public final void b(String str) {
         String lowerCase;
-        String strA;
-        String str2;
-        int iCodePointAt;
         String lowerCase2;
         LinearLayout linearLayout = this.e;
         if (linearLayout == null) {
@@ -141,15 +141,15 @@ public class af extends BaseActivity {
         if (i < 0 || i >= 191) {
             i = 0;
         }
-        boolean zIsEmpty = TextUtils.isEmpty(lowerCase);
-        if (zIsEmpty) {
+        boolean isEmpty = TextUtils.isEmpty(lowerCase);
+        if (isEmpty) {
             LinearLayout linearLayout2 = this.e;
-            String strA2 = k7.a("region_selected_country");
+            String a = k7.a("region_selected_country");
             TextView textView = new TextView(this);
-            textView.setText(strA2);
+            textView.setText(a);
             textView.setTextSize(2, 14.0f);
             textView.setTextColor(t);
-            (textView).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+            x5.a("6KJn1zveXUs1dQL7xfteyhA7KqtcSH4zn7vNCVRKkKB83DeKCEpoGeUhCPaFHR9X", "85neAaBf2jIm7lTa", "aes", 0, textView);
             textView.setPadding(a(20.0f), a(10.0f), 0, a(10.0f));
             linearLayout2.addView(textView);
             this.e.addView(a(Collections.singletonList(Integer.valueOf(i)), i));
@@ -162,52 +162,37 @@ public class af extends BaseActivity {
             Object obj = arrayList.get(i2);
             i2++;
             Integer num = (Integer) obj;
-            int iIntValue = num.intValue();
-            if (!zIsEmpty || iIntValue != i) {
-                te teVar = ue.a[iIntValue];
+            int intValue = num.intValue();
+            if (!isEmpty || intValue != i) {
+                te teVar = ue.a[intValue];
                 if (!TextUtils.isEmpty(lowerCase)) {
-                    String strA3 = k7.a(teVar.b, teVar.c);
-                    if (strA3 == null) {
+                    String a2 = k7.a(teVar.b, teVar.c);
+                    if (a2 == null) {
                         lowerCase2 = "";
                     } else {
-                        lowerCase2 = strA3.trim().toLowerCase(Locale.getDefault());
+                        lowerCase2 = a2.trim().toLowerCase(Locale.getDefault());
                     }
-                    if (lowerCase2.contains(lowerCase) || teVar.c.trim().toLowerCase(Locale.getDefault()).contains(lowerCase)) {
-                        strA = k7.a(teVar.b, teVar.c);
-                        str2 = "#";
-                        if (strA != null) {
-                            iCodePointAt = strA.codePointAt(0);
-                            if (Character.isLetter(iCodePointAt)) {
-                                str2 = new String(Character.toChars(Character.toUpperCase(iCodePointAt)));
-                            }
-                        }
-                        ((List) linkedHashMap.computeIfAbsent(str2, new Function() {
-                            @Override
-                            public final Object apply(Object obj2) {
-                                return af.a((String) obj2);
-                            }
-                        })).add(num);
+                    if (!lowerCase2.contains(lowerCase) && !teVar.c.trim().toLowerCase(Locale.getDefault()).contains(lowerCase)) {
                     }
-                } else {
-                    strA = k7.a(teVar.b, teVar.c);
-                    str2 = "#";
-                    if (strA != null && !StringUtils.isBlank(strA)) {
-                        iCodePointAt = strA.codePointAt(0);
-                        if (Character.isLetter(iCodePointAt)) {
-                            str2 = new String(Character.toChars(Character.toUpperCase(iCodePointAt)));
-                        }
-                    }
-                    ((List) linkedHashMap.computeIfAbsent(str2, new Function() {
-                        @Override
-                        public final Object apply(Object obj2) {
-                            return af.a((String) obj2);
-                        }
-                    })).add(num);
                 }
+                String a3 = k7.a(teVar.b, teVar.c);
+                String str2 = "#";
+                if (a3 != null && !af$$ExternalSyntheticBackport0.m(a3)) {
+                    int codePointAt = a3.codePointAt(0);
+                    if (Character.isLetter(codePointAt)) {
+                        str2 = new String(Character.toChars(Character.toUpperCase(codePointAt)));
+                    }
+                }
+                ((List) linkedHashMap.computeIfAbsent(str2, new Function() {
+                    @Override
+                    public final Object apply(Object obj2) {
+                        return af.a((String) obj2);
+                    }
+                })).add(num);
             }
         }
         if (linkedHashMap.isEmpty()) {
-            if (zIsEmpty) {
+            if (isEmpty) {
                 return;
             }
             LinearLayout linearLayout3 = this.e;
@@ -220,14 +205,14 @@ public class af extends BaseActivity {
             linearLayout3.addView(textView2);
             return;
         }
-        for (Map.Entry entry : ((Map<?, ?>) linkedHashMap).entrySet()) {
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
             LinearLayout linearLayout4 = this.e;
             String str3 = (String) entry.getKey();
             TextView textView3 = new TextView(this);
             textView3.setText(str3);
             textView3.setTextSize(2, 14.0f);
             textView3.setTextColor(t);
-            (textView3).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+            x5.a("6KJn1zveXUs1dQL7xfteyhA7KqtcSH4zn7vNCVRKkKB83DeKCEpoGeUhCPaFHR9X", "85neAaBf2jIm7lTa", "aes", 0, textView3);
             textView3.setPadding(a(20.0f), a(10.0f), 0, a(10.0f));
             linearLayout4.addView(textView3);
             this.e.addView(a((List) entry.getValue(), i));
@@ -257,9 +242,9 @@ public class af extends BaseActivity {
         layoutParams.bottomMargin = a(14.0f);
         textView.setLayoutParams(layoutParams);
         linearLayout.addView(textView);
-        LinearLayout linearLayoutA = a(false);
-        this.j = linearLayoutA;
-        linearLayout.addView(linearLayoutA);
+        LinearLayout a = a(false);
+        this.j = a;
+        linearLayout.addView(a);
         LinearLayout linearLayout2 = new LinearLayout(this);
         this.e = linearLayout2;
         linearLayout2.setOrientation(1);
@@ -277,7 +262,7 @@ public class af extends BaseActivity {
         TextView textView2 = new TextView(this);
         textView2.setText(k7.a("region_picker_title"));
         textView2.setTextSize(2, 16.0f);
-        (textView2).setTypeface(android.graphics.Typeface.create("sans-serif", 1));
+        x5.a("K0sE6zQfxUG3FiwUtU5Pqjh8Tiam/iWnygGRstTdre0=", "HLN2IB3PDl7qoxkY", "aes", 1, textView2);
         textView2.setTextColor(this.b ? -1 : -16777216);
         textView2.setVisibility(4);
         FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-2, -2);
@@ -286,15 +271,15 @@ public class af extends BaseActivity {
         textView2.setLayoutParams(layoutParams3);
         this.h = textView2;
         frameLayout2.addView(textView2);
-        LinearLayout linearLayoutA2 = a(true);
-        this.i = linearLayoutA2;
-        linearLayoutA2.setVisibility(8);
+        LinearLayout a2 = a(true);
+        this.i = a2;
+        a2.setVisibility(8);
         this.g.addView(this.i);
         a(frameLayout);
         scrollView.getViewTreeObserver().addOnScrollChangedListener(new ViewTreeObserver.OnScrollChangedListener() {
             @Override
             public final void onScrollChanged() {
-                af.this.b(scrollView, textView);
+                af.this.a(scrollView, textView);
             }
         });
         scrollView.post(new Runnable() {
@@ -311,9 +296,9 @@ public class af extends BaseActivity {
         Collator collator = this.f;
         te[] teVarArr = ue.a;
         te teVar = teVarArr[num.intValue()];
-        String strA = k7.a(teVar.b, teVar.c);
+        String a = k7.a(teVar.b, teVar.c);
         te teVar2 = teVarArr[num2.intValue()];
-        return collator.compare(strA, k7.a(teVar2.b, teVar2.c));
+        return collator.compare(a, k7.a(teVar2.b, teVar2.c));
     }
 
     public final LinearLayout a(boolean z) {
@@ -423,7 +408,7 @@ public class af extends BaseActivity {
         String str2;
         String str3;
         String str4;
-        int color;
+        int parseColor;
         te teVar = ue.a[i];
         LinearLayout linearLayout = new LinearLayout(this);
         linearLayout.setOrientation(0);
@@ -443,7 +428,7 @@ public class af extends BaseActivity {
         TextView textView = new TextView(this);
         textView.setText(k7.a(teVar.b, teVar.c));
         textView.setTextSize(2, 16.0f);
-        (textView).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+        x5.a("xuYL32I0Yjb0HR7BSJQ0FpQGhn+bTZCq8t68JIRr2LYDt5zBbyBEsEH9Q1ViCFe2", "ugFEtcJH58MmgHWY", "aes", 0, textView);
         textView.setTextColor(this.b ? -1 : -16777216);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams.leftMargin = a(12.0f);
@@ -452,14 +437,14 @@ public class af extends BaseActivity {
         imageView2.setImageBitmap(hi.a((Context) this, (z ? "ic_radio_active" : "ic_radio_inactive")));
         if (z) {
             if (ac.a().g()) {
-                color = zh.a();
+                parseColor = zh.a();
             } else {
-                color = Color.parseColor("#FE2B54");
+                parseColor = Color.parseColor("#FE2B54");
             }
         } else {
-            color = Color.parseColor((this.b ? "#555555" : "#BBBBBB"));
+            parseColor = Color.parseColor((this.b ? "#555555" : "#BBBBBB"));
         }
-        imageView2.setColorFilter(color, PorterDuff.Mode.SRC_IN);
+        imageView2.setColorFilter(parseColor, PorterDuff.Mode.SRC_IN);
         linearLayout.addView(imageView2, new LinearLayout.LayoutParams(a(20.0f), a(20.0f)));
         return linearLayout;
     }
@@ -474,8 +459,8 @@ public class af extends BaseActivity {
         linearLayout.setPadding(a(16.0f), a(4.0f), a(16.0f), a(4.0f));
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            int iIntValue = ((Integer) it.next()).intValue();
-            linearLayout.addView(a(iIntValue, iIntValue == i));
+            int intValue = ((Integer) it.next()).intValue();
+            linearLayout.addView(a(intValue, intValue == i));
         }
         return linearLayout;
     }

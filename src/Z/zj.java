@@ -19,21 +19,23 @@ import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.kotlinx.serialization.json.Json;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class zj {
     public static final void a(yj yjVar, EditText editText, Ref.BooleanRef booleanRef, String str, wj wjVar, Activity activity, Ref.BooleanRef booleanRef2, fc fcVar, String str2) {
         String str3 = yjVar.a;
-        String string = StringsKt.trim(editText.getText().toString()).toString();
-        String str4 = string.length() == 0 ? str2 : string;
+        String obj = StringsKt.trim(editText.getText().toString()).toString();
+        String str4 = obj.length() == 0 ? str2 : obj;
         String str5 = booleanRef.element ? "alpha" : "gone";
         String str6 = yjVar.b;
         wj wjVar2 = new wj(str3, str4, str5, str, str6, wjVar != null ? wjVar.f : true);
         Json json = xj.a;
         if (str6.length() != 0) {
-            List listA = xj.a();
+            List a = xj.a();
             ArrayList arrayList = new ArrayList();
-            for (Object obj : listA) {
-                if (!((wj) obj).a(wjVar2)) {
-                    arrayList.add(obj);
+            for (Object obj2 : a) {
+                if (!((wj) obj2).a(wjVar2)) {
+                    arrayList.add(obj2);
                 }
             }
             xj.a(CollectionsKt.plus(arrayList, wjVar2));
@@ -73,32 +75,32 @@ public abstract class zj {
         return Unit.INSTANCE;
     }
 
-    public static void a(final Activity activity, final yj yjVar, final Function0 function0, final Function0 function1) {
-        Object next;
+    public static void a(final Activity activity, final yj yjVar, final Function0 function0, final Function0 function02) {
+        Object obj;
         if (activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
-        final String strB = xj.b();
+        final String b = xj.b();
         Iterator it = xj.a().iterator();
         while (true) {
             if (!it.hasNext()) {
-                next = null;
+                obj = null;
                 break;
             }
-            next = it.next();
-            wj wjVar = (wj) next;
-            if (Intrinsics.areEqual(wjVar.a, yjVar.a) && Intrinsics.areEqual(wjVar.e, yjVar.b) && Intrinsics.areEqual(wjVar.d, strB)) {
+            obj = it.next();
+            wj wjVar = (wj) obj;
+            if (Intrinsics.areEqual(wjVar.a, yjVar.a) && Intrinsics.areEqual(wjVar.e, yjVar.b) && Intrinsics.areEqual(wjVar.d, b)) {
                 break;
             }
         }
-        final wj wjVar2 = (wj) next;
-        final String strA = a(yjVar.a, yjVar.b);
+        final wj wjVar2 = (wj) obj;
+        final String a = a(yjVar.a, yjVar.b);
         fc fcVar = new fc(activity);
         fcVar.c.setTag("UiHideSheet");
-        final fc fcVarA = fcVar.b((CharSequence) k7.a("ui_hide_sheet_title")).a((CharSequence) strA);
-        fcVarA.r.setMaxLines(1);
-        fcVarA.r.setEllipsize(TextUtils.TruncateAt.END);
-        ec ecVar = new ec(fcVarA);
+        final fc a2 = fcVar.b((CharSequence) k7.a("ui_hide_sheet_title")).a((CharSequence) a);
+        a2.r.setMaxLines(1);
+        a2.r.setEllipsize(TextUtils.TruncateAt.END);
+        ec ecVar = new ec(a2);
         final EditText editText = ecVar.b;
         editText.setInputType(16385);
         String str = wjVar2 != null ? wjVar2.b : null;
@@ -113,50 +115,50 @@ public abstract class zj {
         ecVar.b.setTextSize(2, z2 ? 14.0f : 16.0f);
         ecVar.b.setTypeface(z2 ? fc.b() : fc.f());
         editText.setSelection(editText.getText().length());
-        fcVarA.a().addView(ecVar.a);
+        a2.a().addView(ecVar.a);
         final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
         if (wjVar2 != null && !wjVar2.a()) {
             z = true;
         }
         booleanRef.element = z;
         boolean z3 = true ^ z;
-        final ImageView imageView = new ImageView(fcVarA.a);
+        final ImageView imageView = new ImageView(a2.a);
         ImageView.ScaleType scaleType = ImageView.ScaleType.FIT_CENTER;
         imageView.setScaleType(scaleType);
         imageView.setLayoutParams(new LinearLayout.LayoutParams(Main.dp(20.0f), Main.dp(20.0f)));
-        fcVarA.b(imageView, z3);
+        a2.b(imageView, z3);
         boolean z4 = booleanRef.element;
-        final ImageView imageView2 = new ImageView(fcVarA.a);
+        final ImageView imageView2 = new ImageView(a2.a);
         imageView2.setScaleType(scaleType);
         imageView2.setLayoutParams(new LinearLayout.LayoutParams(Main.dp(20.0f), Main.dp(20.0f)));
-        fcVarA.b(imageView2, z4);
-        LinearLayout linearLayoutA = fcVarA.a(4);
-        linearLayoutA.addView(a(fcVarA, "ic_delete", k7.a("ui_hide_type_gone"), imageView, new Function0() {
+        a2.b(imageView2, z4);
+        LinearLayout a3 = a2.a(4);
+        a3.addView(a(a2, "ic_delete", k7.a("ui_hide_type_gone"), imageView, new Function0() {
             public final Object invoke() {
-                return zj.a(booleanRef, fcVarA, imageView, imageView2);
+                return zj.a(booleanRef, a2, imageView, imageView2);
             }
         }));
-        linearLayoutA.addView(a(fcVarA, "ic_hideui_opacity", k7.a("ui_hide_type_alpha"), imageView2, new Function0() {
+        a3.addView(a(a2, "ic_hideui_opacity", k7.a("ui_hide_type_alpha"), imageView2, new Function0() {
             public final Object invoke() {
-                return zj.b(booleanRef, fcVarA, imageView, imageView2);
+                return zj.b(booleanRef, a2, imageView, imageView2);
             }
         }));
-        fcVarA.a().addView(linearLayoutA);
+        a2.a().addView(a3);
         final Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
-        fcVarA.a(k7.a("filter_save"), new Runnable() {
+        a2.a(k7.a("filter_save"), new Runnable() {
             @Override
             public final void run() {
-                zj.a(yjVar, editText, booleanRef, strB, wjVar2, activity, booleanRef2, fcVarA, strA);
+                zj.a(yjVar, editText, booleanRef, b, wjVar2, activity, booleanRef2, a2, a);
             }
         });
-        fcVarA.d(k7.a("filter_cancel"), null);
-        fcVarA.x = new Runnable() {
+        a2.d(k7.a("filter_cancel"), null);
+        a2.x = new Runnable() {
             @Override
             public final void run() {
-                zj.a(booleanRef2, function0, function1);
+                zj.a(booleanRef2, function0, function02);
             }
         };
-        fcVarA.g();
+        a2.g();
     }
 
     public static final Unit a(Ref.BooleanRef booleanRef, fc fcVar, ImageView imageView, ImageView imageView2) {
@@ -166,28 +168,28 @@ public abstract class zj {
         return Unit.INSTANCE;
     }
 
-    public static final void a(Ref.BooleanRef booleanRef, Function0 function0, Function0 function1) {
+    public static final void a(Ref.BooleanRef booleanRef, Function0 function0, Function0 function02) {
         if (booleanRef.element) {
             function0.invoke();
         } else {
-            function1.invoke();
+            function02.invoke();
         }
     }
 
     public static LinearLayout a(fc fcVar, String str, String str2, ImageView imageView, final Function0 function0) {
-        LinearLayout linearLayoutE = fcVar.e();
-        linearLayoutE.addView(fcVar.a(fcVar.k, str));
-        TextView textViewA = fcVar.a(16.0f, true, fcVar.h);
-        textViewA.setText(str2);
-        linearLayoutE.addView(textViewA, fc.h());
-        linearLayoutE.addView(imageView);
-        fcVar.a(linearLayoutE, new Runnable() {
+        LinearLayout e = fcVar.e();
+        e.addView(fcVar.a(fcVar.k, str));
+        TextView a = fcVar.a(16.0f, true, fcVar.h);
+        a.setText(str2);
+        e.addView(a, fc.h());
+        e.addView(imageView);
+        fcVar.a(e, new Runnable() {
             @Override
             public final void run() {
                 zj.a(function0);
             }
         });
-        return linearLayoutE;
+        return e;
     }
 
     public static final void a(Function0 function0) {
@@ -195,8 +197,8 @@ public abstract class zj {
     }
 
     public static String a(String str, String str2) {
-        List listSplit$default = StringsKt.split$default(StringsKt.substringAfterLast$default(str2, '/', (String) null, 2, (Object) null), new char[]{':'}, false, 0, 6, (Object) null);
-        String str3 = (String) CollectionsKt.getOrNull(listSplit$default, 1);
+        List split$default = StringsKt.split$default(StringsKt.substringAfterLast$default(str2, '/', (String) null, 2, (Object) null), new char[]{':'}, false, 0, 6, (Object) null);
+        String str3 = (String) CollectionsKt.getOrNull(split$default, 1);
         if (str3 == null) {
             return str;
         }
@@ -206,7 +208,7 @@ public abstract class zj {
         if (str3 == null) {
             return str;
         }
-        String str4 = (String) CollectionsKt.getOrNull(listSplit$default, 2);
+        String str4 = (String) CollectionsKt.getOrNull(split$default, 2);
         if (str4 != null) {
             String str5 = str4.length() > 0 ? str4 : null;
             if (str5 != null) {

@@ -17,6 +17,8 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class d4 {
     public static final AtomicBoolean a = new AtomicBoolean(false);
     public static final ThreadLocal b = new ThreadLocal();
@@ -25,26 +27,26 @@ public final class d4 {
     public static void a(ContentValues contentValues, q4 q4Var, Uri uri) {
         String asString = contentValues.getAsString("_display_name");
         if (q4Var.c) {
-            String strDecrypt = q4Var.d;
-            if (strDecrypt == null) {
-                strDecrypt = ".m4a";
+            String str = q4Var.d;
+            if (str == null) {
+                str = ".m4a";
             }
-            String strDecrypt2 = "mime_type";
-            String strDecrypt3 = q4Var.e;
-            if (strDecrypt3 == null) {
-                strDecrypt3 = "audio/mp4";
+            String decrypt = "mime_type";
+            String str2 = q4Var.e;
+            if (str2 == null) {
+                str2 = "audio/mp4";
             }
-            contentValues.put(strDecrypt2, strDecrypt3);
-            if (asString != null && !StringsKt.endsWith(asString, strDecrypt, true)) {
-                contentValues.put("_display_name", StringsKt.substringBeforeLast$default(asString, '.', (String) null, 2, (Object) null) + strDecrypt);
+            contentValues.put(decrypt, str2);
+            if (asString != null && !StringsKt.endsWith(asString, str, true)) {
+                contentValues.put("_display_name", StringsKt.substringBeforeLast$default(asString, '.', (String) null, 2, (Object) null) + str);
             }
         }
         w3.a(contentValues, uri, q4Var.c);
     }
 
-    public static void b() throws ClassNotFoundException {
+    public static void b() {
         v9 v9Var = t9.a;
-        Class<?> cls = Class.forName("X.01BZ");
+        Class<?> cls = Class.forName("X.01Dc");
         String str = t9.a.c[0];
         HookBridge.hookAllMethods(cls, str, new d4$before$1());
         String str2 = t9.b.c[0];
@@ -82,17 +84,17 @@ public final class d4 {
             if (th4 != null) {
                 g7.a(6, g7.a("Photo gallery temp-dir redirect unavailable", new Object[0]), th4);
             }
-            g7.a(4, g7.a("Hooked download MediaStore routing to Download/TikTokYou", new Object[0]), (Throwable) null);
+            g7.a(4, g7.a("Hooked download MediaStore routing to Download/TikTokYou", new Object[0]), null);
         }
     }
 
     public static final void a(HookMethod.HookMethodParam hookMethodParam, ContentValues contentValues, Uri uri) {
         if (Build.VERSION.SDK_INT >= 29 && w3.a(contentValues.getAsString("relative_path"))) {
-            Uri uriA = w3.a(uri);
-            if (Intrinsics.areEqual(uri, uriA)) {
+            Uri a2 = w3.a(uri);
+            if (Intrinsics.areEqual(uri, a2)) {
                 return;
             }
-            hookMethodParam.args[0] = uriA;
+            hookMethodParam.args[0] = a2;
         }
     }
 
@@ -107,18 +109,18 @@ public final class d4 {
         String str2 = obj2 instanceof String ? (String) obj2 : null;
         Object obj3 = objArr[3];
         String str3 = obj3 instanceof String ? (String) obj3 : null;
-        String strA = !w3.a(str3, str) ? str3 : w3.a(str2, false, null, str3);
-        if (strA == null || Intrinsics.areEqual(strA, str3)) {
+        String a2 = !w3.a(str3, str) ? str3 : w3.a(str2, false, null, str3);
+        if (a2 == null || Intrinsics.areEqual(a2, str3)) {
             return;
         }
-        hookMethodParam.args[3] = strA;
+        hookMethodParam.args[3] = a2;
     }
 
-    public static void a() throws NoSuchFieldException, ClassNotFoundException {
+    public static void a() {
         e9 e9Var = da.a;
-        Class<?> cls = Class.forName("X.1IG3");
-        Field fieldA = da.a.a(cls);
-        fieldA.setAccessible(true);
-        HookBridge.hookAllConstructors(cls, new d4$hookPhotoGalleryTempDir$1(new File(Main.getApplicationContext().getCacheDir(), "tiktokyou_photo_save"), fieldA));
+        Class<?> cls = Class.forName("X.14b0");
+        Field a2 = da.a.a(cls);
+        a2.setAccessible(true);
+        HookBridge.hookAllConstructors(cls, new d4$hookPhotoGalleryTempDir$1(new File(Main.getApplicationContext().getCacheDir(), "tiktokyou_photo_save"), a2));
     }
 }

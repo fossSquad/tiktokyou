@@ -1,7 +1,6 @@
 package com.windukk.mod.hooks;
 import Z.*;
 
-
 import android.R;
 import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
@@ -9,39 +8,41 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
-import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class EdgeSpeedupHooks {
-    public static void a(jc jcVar, LinearLayout linearLayout, int i, float f) {
+    public static void a(jc jcVar, LinearLayout linearLayout, int i, float f, View view, com.windukk.mod.utils.a aVar) {
         if (jcVar == null || linearLayout == null) {
             return;
         }
+        int i2 = view != null ? 0 : i;
         try {
             jcVar.a = linearLayout;
             jcVar.c = Math.max(0.0f, f);
-            a(linearLayout, jcVar);
+            jcVar.h = new com.windukk.mod.utils.b(jcVar, linearLayout, aVar);
             linearLayout.getViewTreeObserver().addOnPreDrawListener(new hc(linearLayout, jcVar));
-            a(jcVar.getWindow(), i, 0.0f);
-            a(linearLayout);
-            linearLayout.addOnAttachStateChangeListener(new gc(jcVar, i, 0.0f));
+            a(jcVar.getWindow(), i, i2, 0.0f);
+            if (view == null) {
+                view = linearLayout;
+            }
+            a(view);
+            linearLayout.addOnAttachStateChangeListener(new gc(jcVar, i, i2, 0.0f));
         } catch (Throwable th) {
-            String strDecrypt = "Sheet window bind failed";
+            String decrypt = "Sheet window bind failed";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
-    public static FrameLayout a(Context context, LinearLayout linearLayout, View.OnClickListener onClickListener) {
+    public static FrameLayout a(Context context, LinearLayout linearLayout, int i, View.OnClickListener onClickListener) {
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setFitsSystemWindows(false);
         frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
@@ -49,7 +50,7 @@ public abstract class EdgeSpeedupHooks {
             frameLayout.setOnClickListener(onClickListener);
         }
         linearLayout.setClickable(true);
-        frameLayout.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2, 80));
+        frameLayout.addView(linearLayout, new FrameLayout.LayoutParams(-1, i, 80));
         return frameLayout;
     }
 
@@ -58,18 +59,18 @@ public abstract class EdgeSpeedupHooks {
         if (valueAnimator != null) {
             valueAnimator.cancel();
         }
-        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(jcVar.d, f);
-        valueAnimatorOfFloat.setDuration(j);
-        valueAnimatorOfFloat.setInterpolator(timeInterpolator);
-        valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(jcVar.d, f);
+        ofFloat.setDuration(j);
+        ofFloat.setInterpolator(timeInterpolator);
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 EdgeSpeedupHooks.a(jcVar, ((Float) valueAnimator2.getAnimatedValue()).floatValue());
             }
         });
-        valueAnimatorOfFloat.addListener(new ic(jcVar, runnable));
-        jcVar.g = valueAnimatorOfFloat;
-        valueAnimatorOfFloat.start();
+        ofFloat.addListener(new ic(jcVar, runnable));
+        jcVar.g = ofFloat;
+        ofFloat.start();
     }
 
     public static void a(jc jcVar, float f) {
@@ -78,133 +79,23 @@ public abstract class EdgeSpeedupHooks {
             return;
         }
         jcVar.d = f;
-        int iMax = Math.max(1, view.getHeight());
+        int max = Math.max(1, view.getHeight());
         if (f >= 0.0f) {
             view.setTranslationY(f);
             view.setScaleY(1.0f);
         } else {
-            float f2 = view.getResources().getDisplayMetrics().density * 28.0f;
-            float fExp = (1.0f - ((float) Math.exp(f / (2.0f * f2)))) * f2;
+            float exp = (1.0f - ((float) Math.exp(f / (2.0f * r3)))) * view.getResources().getDisplayMetrics().density * 28.0f;
             view.setTranslationY(0.0f);
-            float f3 = iMax;
-            view.setPivotY(f3);
-            view.setScaleY((fExp / f3) + 1.0f);
+            float f2 = max;
+            view.setPivotY(f2);
+            view.setScaleY((exp / f2) + 1.0f);
         }
         if (jcVar.b != null) {
-            jcVar.b.setAlpha(Math.round(jcVar.c * 255.0f * (1.0f - Math.max(0.0f, Math.min(1.0f, f / iMax)))));
+            jcVar.b.setAlpha(Math.round(jcVar.c * 255.0f * (1.0f - Math.max(0.0f, Math.min(1.0f, f / max)))));
         }
     }
 
-    public static void a(final View view, final jc jcVar) {
-        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
-        final int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-        final float scaledMinimumFlingVelocity = viewConfiguration.getScaledMinimumFlingVelocity() * 4.0f;
-        final float f = view.getResources().getDisplayMetrics().density * 40.0f;
-        final float[] fArr = {0.0f};
-        final float[] fArr2 = {0.0f};
-        final boolean[] zArr = {false};
-        final boolean[] zArr2 = {false};
-        final VelocityTracker[] velocityTrackerArr = {null};
-        view.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public final boolean onTouch(View view2, MotionEvent motionEvent) {
-                return EdgeSpeedupHooks.a(jcVar, f, zArr, zArr2, fArr, fArr2, velocityTrackerArr, scaledTouchSlop, view, scaledMinimumFlingVelocity, view2, motionEvent);
-            }
-        });
-    }
-
-    public static boolean a(jc jcVar, float f, boolean[] zArr, boolean[] zArr2, float[] fArr, float[] fArr2, VelocityTracker[] velocityTrackerArr, int i, View view, float f2, View view2, MotionEvent motionEvent) {
-        float yVelocity;
-        boolean z = false;
-        switch (motionEvent.getActionMasked()) {
-            case 0:
-                if (!jcVar.f && motionEvent.getY() <= f) {
-                    ValueAnimator valueAnimator = jcVar.g;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    zArr[0] = true;
-                    zArr2[0] = false;
-                    fArr[0] = motionEvent.getRawY();
-                    fArr2[0] = jcVar.d;
-                    VelocityTracker velocityTrackerObtain = VelocityTracker.obtain();
-                    velocityTrackerArr[0] = velocityTrackerObtain;
-                    if (velocityTrackerObtain != null) {
-                        MotionEvent motionEventObtain = MotionEvent.obtain(motionEvent);
-                        motionEventObtain.setLocation(motionEvent.getRawX(), motionEvent.getRawY());
-                        velocityTrackerObtain.addMovement(motionEventObtain);
-                        motionEventObtain.recycle();
-                    }
-                    if (view2.getParent() != null) {
-                        view2.getParent().requestDisallowInterceptTouchEvent(true);
-                    }
-                    return true;
-                }
-                zArr[0] = false;
-                return false;
-            case 1:
-            case 3:
-                if (!zArr[0]) {
-                    return false;
-                }
-                zArr[0] = false;
-                VelocityTracker velocityTracker = velocityTrackerArr[0];
-                if (velocityTracker == null) {
-                    yVelocity = 0.0f;
-                } else {
-                    MotionEvent motionEventObtain2 = MotionEvent.obtain(motionEvent);
-                    motionEventObtain2.setLocation(motionEvent.getRawX(), motionEvent.getRawY());
-                    velocityTracker.addMovement(motionEventObtain2);
-                    motionEventObtain2.recycle();
-                    velocityTrackerArr[0].computeCurrentVelocity(1000);
-                    yVelocity = velocityTrackerArr[0].getYVelocity();
-                    velocityTrackerArr[0].recycle();
-                    velocityTrackerArr[0] = null;
-                }
-                boolean z2 = motionEvent.getActionMasked() == 1;
-                if (jcVar.d > view.getHeight() * 0.3f && yVelocity > (-f2)) {
-                    z = true;
-                }
-                if (z2 && jcVar.e && (z || yVelocity > f2)) {
-                    jcVar.dismiss();
-                } else if (jcVar.d != 0.0f) {
-                    a(jcVar, 0.0f, 320L, new OvershootInterpolator(1.5f), null);
-                }
-                return true;
-            case 2:
-                if (!zArr[0]) {
-                    return false;
-                }
-                VelocityTracker velocityTracker2 = velocityTrackerArr[0];
-                if (velocityTracker2 != null) {
-                    MotionEvent motionEventObtain3 = MotionEvent.obtain(motionEvent);
-                    motionEventObtain3.setLocation(motionEvent.getRawX(), motionEvent.getRawY());
-                    velocityTracker2.addMovement(motionEventObtain3);
-                    motionEventObtain3.recycle();
-                }
-                float rawY = motionEvent.getRawY() - fArr[0];
-                if (!zArr2[0]) {
-                    float f3 = i;
-                    if (Math.abs(rawY) > f3) {
-                        zArr2[0] = true;
-                        fArr[0] = (Math.signum(rawY) * f3) + fArr[0];
-                        rawY = motionEvent.getRawY() - fArr[0];
-                    }
-                }
-                if (zArr2[0]) {
-                    float f4 = fArr2[0] + rawY;
-                    if (!jcVar.e && f4 > 0.0f) {
-                        f4 *= 0.25f;
-                    }
-                    a(jcVar, f4);
-                }
-                return true;
-            default:
-                return zArr[0];
-        }
-    }
-
-    public static void a(Window window, int i, float f) {
+    public static void a(Window window, int i, int i2, float f) {
         WindowInsetsController insetsController;
         if (window == null) {
             return;
@@ -219,8 +110,8 @@ public abstract class EdgeSpeedupHooks {
             attributes.dimAmount = f;
         }
         attributes.flags = (attributes.flags | (-2147483392)) & (-201327105);
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 28) {
+        int i3 = Build.VERSION.SDK_INT;
+        if (i3 >= 28) {
             attributes.layoutInDisplayCutoutMode = 1;
         }
         window.setAttributes(attributes);
@@ -231,14 +122,14 @@ public abstract class EdgeSpeedupHooks {
         }
         View decorView = window.getDecorView();
         decorView.setFitsSystemWindows(false);
-        if (i2 >= 30) {
+        if (i3 >= 30) {
             window.setDecorFitsSystemWindows(false);
         }
-        View viewFindViewById = window.findViewById(R.id.content);
-        if (viewFindViewById != null) {
-            viewFindViewById.setFitsSystemWindows(false);
-            if (viewFindViewById instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) viewFindViewById;
+        View findViewById = window.findViewById(R.id.content);
+        if (findViewById != null) {
+            findViewById.setFitsSystemWindows(false);
+            if (findViewById instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) findViewById;
                 viewGroup.setClipToPadding(false);
                 viewGroup.setClipChildren(false);
             }
@@ -246,14 +137,14 @@ public abstract class EdgeSpeedupHooks {
         boolean z = Color.luminance(i) > 0.5f;
         decorView.setSystemUiVisibility(z ? 1808 : 1792);
         window.setStatusBarColor(0);
-        window.setNavigationBarColor(i);
-        if (i2 >= 27) {
-            window.setNavigationBarDividerColor(i);
+        window.setNavigationBarColor(i2);
+        if (i3 >= 27) {
+            window.setNavigationBarDividerColor(i2);
         }
-        if (i2 >= 29) {
+        if (i3 >= 29) {
             window.setNavigationBarContrastEnforced(false);
         }
-        if (i2 < 30 || (insetsController = window.getInsetsController()) == null) {
+        if (i3 < 30 || (insetsController = window.getInsetsController()) == null) {
             return;
         }
         insetsController.setSystemBarsAppearance(z ? 16 : 0, 16);

@@ -26,3 +26,8 @@ __pycache__/
 
 # Generated support jar (built from sources, not tracked)
 src/proprietary/hook.jar
+
+# Generated extraction artifacts (recreated by ./gradlew extract)
+src/proprietary/classes*.dex
+src/proprietary/resources.arsc
+src/proprietary/res/

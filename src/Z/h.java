@@ -3,6 +3,8 @@ package Z;
 import android.os.SystemClock;
 import android.view.ViewTreeObserver;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class h implements ViewTreeObserver.OnPreDrawListener {
     public final  m a;
 
@@ -13,28 +15,28 @@ public final class h implements ViewTreeObserver.OnPreDrawListener {
     @Override
     public final boolean onPreDraw() {
         m mVar = this.a;
-        boolean zB = n.b();
-        if (zB != mVar.h) {
-            if (zB) {
+        boolean b = n.b();
+        if (b != mVar.h) {
+            if (b) {
                 n.b(mVar);
             }
-            mVar.h = zB;
+            mVar.h = b;
             mVar.e = false;
             n.b(mVar, true);
             n.a(mVar, true);
             n.c();
         }
-        if (zB) {
+        if (b) {
             if (mVar.g) {
                 mVar.g = false;
                 n.b(mVar, true);
             }
-            long jUptimeMillis = SystemClock.uptimeMillis();
-            if (!mVar.e || jUptimeMillis < mVar.k) {
-                n.a(mVar, false);
-            } else {
+            long uptimeMillis = SystemClock.uptimeMillis();
+            if (mVar.e && uptimeMillis >= mVar.k) {
                 mVar.e = false;
                 n.a(mVar, true);
+            } else {
+                n.a(mVar, false);
             }
         }
         return true;

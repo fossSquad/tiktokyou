@@ -18,6 +18,8 @@ import android.widget.TextView;
 import com.bytedance.ies.foundation.activity.BaseActivity;
 import java.util.ArrayList;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class b7 extends BaseActivity {
     public static final int f = Color.parseColor("#F5F5F5");
     public static final int g = Color.parseColor("#1E1E1E");
@@ -33,8 +35,8 @@ public class b7 extends BaseActivity {
         String str2;
         String str3;
         String str4;
-        int color;
-        boolean zEquals = i7Var.a.equals(this.e);
+        int parseColor;
+        boolean equals = i7Var.a.equals(this.e);
         LinearLayout linearLayout = new LinearLayout(this);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
@@ -48,9 +50,9 @@ public class b7 extends BaseActivity {
             }
         });
         ImageView imageView = new ImageView(this);
-        Drawable drawableA = j7.a(this, i7Var);
-        if (drawableA != null) {
-            imageView.setImageDrawable(drawableA);
+        Drawable a = j7.a(this, i7Var);
+        if (a != null) {
+            imageView.setImageDrawable(a);
         }
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(a(44.0f), a(44.0f));
         layoutParams.topMargin = a(8.0f);
@@ -59,19 +61,23 @@ public class b7 extends BaseActivity {
         TextView textView = new TextView(this);
         textView.setText(i7Var.a());
         textView.setTextSize(2, 16.0f);
-        (textView).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+        x5.a("B7shKvQ6rHOQSD4ckHBzWqkm3Ae39YHnq35MKcEnDGNgqxfu9xxHvDRpNGnmPEij", "JG7h9avb9lrZAYdQ", "aes", 0, textView);
         textView.setTextColor(this.a ? -1 : -16777216);
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams2.leftMargin = a(14.0f);
         linearLayout.addView(textView, layoutParams2);
         ImageView imageView2 = new ImageView(this);
-        imageView2.setImageBitmap(hi.a((Context) this, (zEquals ? "ic_radio_active" : "ic_radio_inactive")));
-        if (zEquals) {
-            color = ac.a().g() ? zh.a() : Color.parseColor("#FE2B54");
+        imageView2.setImageBitmap(hi.a((Context) this, (equals ? "ic_radio_active" : "ic_radio_inactive")));
+        if (equals) {
+            if (ac.a().g()) {
+                parseColor = zh.a();
+            } else {
+                parseColor = Color.parseColor("#FE2B54");
+            }
         } else {
-            color = Color.parseColor((this.a ? "#555555" : "#BBBBBB"));
+            parseColor = Color.parseColor((this.a ? "#555555" : "#BBBBBB"));
         }
-        imageView2.setColorFilter(color, PorterDuff.Mode.SRC_IN);
+        imageView2.setColorFilter(parseColor, PorterDuff.Mode.SRC_IN);
         linearLayout.addView(imageView2, new LinearLayout.LayoutParams(a(20.0f), a(20.0f)));
         return linearLayout;
     }
@@ -132,7 +138,7 @@ public class b7 extends BaseActivity {
         TextView textView2 = new TextView(this);
         textView2.setText(k7.a("icon_picker_title"));
         textView2.setTextSize(2, 16.0f);
-        (textView2).setTypeface(android.graphics.Typeface.create("sans-serif", 1));
+        x5.a("/bePy6hwQ4yezlqHMO2WloT7KE6Ty9T2pQDI5gJuxm4=", "m4cAuXI2feqJnbwA", "aes", 1, textView2);
         textView2.setTextColor(this.a ? -1 : -16777216);
         FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-2, -2);
         layoutParams3.gravity = 49;
@@ -162,9 +168,9 @@ public class b7 extends BaseActivity {
             return;
         }
         linearLayout.removeAllViews();
-        ArrayList arrayListA = j7.a((Context) this);
+        ArrayList a = j7.a((Context) this);
         int i = 0;
-        if (arrayListA.isEmpty()) {
+        if (a.isEmpty()) {
             LinearLayout linearLayout2 = this.d;
             TextView textView = new TextView(this);
             textView.setText(k7.a("icon_picker_empty"));
@@ -182,9 +188,9 @@ public class b7 extends BaseActivity {
         gradientDrawable.setCornerRadius(a(12.0f));
         linearLayout3.setBackground(gradientDrawable);
         linearLayout3.setPadding(a(16.0f), a(4.0f), a(16.0f), a(4.0f));
-        int size = arrayListA.size();
+        int size = a.size();
         while (i < size) {
-            Object obj = arrayListA.get(i);
+            Object obj = a.get(i);
             i++;
             linearLayout3.addView(a((i7) obj));
         }

@@ -25,6 +25,8 @@ import com.windukk.mod.hooks.CleanLinkHooks;
 import com.windukk.mod.hooks.FrameMetricsLeakHooks;
 import com.windukk.mod.hooks.SimpleModeHooks;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class zh {
     public static volatile int a;
     public static volatile int b;
@@ -42,13 +44,13 @@ public abstract class zh {
         if (i2 != 0) {
             return i2;
         }
-        Context contextA = Main.getApplicationContext();
-        if (contextA == null) {
+        Context a2 = Main.getApplicationContext();
+        if (a2 == null) {
             return -16524603;
         }
-        int iA = a(contextA);
-        b = iA;
-        return iA;
+        int a3 = a(a2);
+        b = a3;
+        return a3;
     }
 
     public static void b() {
@@ -67,9 +69,9 @@ public abstract class zh {
                 HookBridge.hookAllMethods(TuxIconView.class, "setTintColor", new vg());
                 HookBridge.hookAllMethods(TuxIconView.class, "setColor", new wg());
             } catch (Exception e2) {
-                String strDecrypt = "TuxIconView not found";
+                String decrypt = "TuxIconView not found";
                 Object obj = g7.a;
-                g7.a(6, String.valueOf(strDecrypt), e2);
+                g7.a(6, String.valueOf(decrypt), e2);
             }
             HookBridge.hookAllConstructors(ForegroundColorSpan.class, new xg());
             HookBridge.hookAllMethods(ImageView.class, "setImageTintList", new yg());
@@ -82,17 +84,17 @@ public abstract class zh {
             try {
                 HookBridge.hookAllMethods(ImageViewCompat.class, "setImageTintList", new CleanLinkHooks());
             } catch (NoClassDefFoundError e4) {
-                String strDecrypt2 = "ImageViewCompat not found";
+                String decrypt2 = "ImageViewCompat not found";
                 Object obj2 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt2), e4);
+                g7.a(6, String.valueOf(decrypt2), e4);
             }
             try {
                 HookBridge.hookAllMethods(DrawableCompat.class, "setTint", new dh());
                 HookBridge.hookAllMethods(DrawableCompat.class, "setTintList", new SimpleModeHooks());
             } catch (NoClassDefFoundError e5) {
-                String strDecrypt3 = "DrawableCompat not found";
+                String decrypt3 = "DrawableCompat not found";
                 Object obj3 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt3), e5);
+                g7.a(6, String.valueOf(decrypt3), e5);
             }
             HookBridge.hookAllMethods(TypedArray.class, "getColor", new gh());
             HookBridge.hookAllMethods(TypedArray.class, "getColorStateList", new hh());
@@ -104,35 +106,35 @@ public abstract class zh {
                 HookBridge.hookAllMethods(ContextCompat.class, "getColor", new mh());
                 HookBridge.hookAllMethods(ContextCompat.class, "getColorStateList", new nh());
             } catch (NoClassDefFoundError e6) {
-                String strDecrypt4 = "ContextCompat not found";
+                String decrypt4 = "ContextCompat not found";
                 Object obj4 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt4), e6);
+                g7.a(6, String.valueOf(decrypt4), e6);
             }
             try {
                 HookBridge.hookAllMethods(ResourcesCompat.class, "getColor", new oh());
                 HookBridge.hookAllMethods(ResourcesCompat.class, "getColorStateList", new qh());
             } catch (NoClassDefFoundError e7) {
-                String strDecrypt5 = "ResourcesCompat not found";
+                String decrypt5 = "ResourcesCompat not found";
                 Object obj5 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt5), e7);
+                g7.a(6, String.valueOf(decrypt5), e7);
             }
             try {
                 v9 v9Var = r9.a;
-                Class<?> cls = Class.forName("X.01ea");
+                Class<?> cls = Class.forName("X.01er");
                 e9 e9Var = s9.a;
-                Class<?> cls2 = Class.forName("X.00RN");
-                rh rhVar = new rh(Class.forName("X.1OvV"), cls2, s9.a.c[0], true, Class.forName("X.00R1"), Class.forName("X.01Pv"));
+                Class<?> cls2 = Class.forName("X.00Rg");
+                rh rhVar = new rh(Class.forName("X.1RMo"), cls2, s9.a.c[0], true, Class.forName("X.00RK"), Class.forName("X.01Rw"));
                 HookBridge.hookAllMethods(cls, r9.a.c[0], rhVar);
                 HookBridge.hookAllMethods(cls, r9.b.c[0], rhVar);
             } catch (ClassNotFoundException e8) {
-                String strDecrypt6 = "Lottie classes not found";
+                String decrypt6 = "Lottie classes not found";
                 Object obj6 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt6), e8);
+                g7.a(6, String.valueOf(decrypt6), e8);
             }
         } catch (Exception e9) {
-            String strDecrypt7 = "ThemeHelper init error";
+            String decrypt7 = "ThemeHelper init error";
             Object obj7 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt7), e9);
+            g7.a(6, String.valueOf(decrypt7), e9);
         }
     }
 
@@ -153,9 +155,9 @@ public abstract class zh {
                 }
             }
         } catch (Exception e2) {
-            String strDecrypt = "getMonetAccentColor error";
+            String decrypt = "getMonetAccentColor error";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), e2);
+            g7.a(6, String.valueOf(decrypt), e2);
         } finally {
             d = z;
             e = false;
@@ -188,9 +190,9 @@ public abstract class zh {
         }
         try {
             int defaultColor = colorStateList.getDefaultColor();
-            int iA = a(defaultColor);
-            if (iA != defaultColor) {
-                return ColorStateList.valueOf(iA);
+            int a2 = a(defaultColor);
+            if (a2 != defaultColor) {
+                return ColorStateList.valueOf(a2);
             }
         } catch (Exception e2) {
         }

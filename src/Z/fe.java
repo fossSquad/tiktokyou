@@ -2,14 +2,9 @@ package Z;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.ViewTreeObserver;
+import com.windukk.mod.Main;
 import com.windukk.stable.ResourceOverlay;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -30,6 +25,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.ToLongFunction;
 import ni.shikatu.kotlin.collections.MapsKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class fe {
     public static final char[] a;
     public static final ConcurrentHashMap b;
@@ -52,135 +49,9 @@ public abstract class fe {
         g = Collections.synchronizedMap(new WeakHashMap());
     }
 
-    public static void a(View view) {
-        String string = null;
-        String str;
-        ViewGroup viewGroup;
-        ce ceVar;
-        Object objInvoke;
-        Object objInvoke2;
-        Object objInvoke3;
-        int width = view.getWidth();
-        int height = view.getHeight();
-        if (width <= 0 || height <= 0) {
-            return;
-        }
-        try {
-            Method methodA = a();
-            string = (methodA == null || (objInvoke = methodA.invoke(null, view)) == null || (objInvoke2 = objInvoke.getClass().getMethod("getUser", null).invoke(objInvoke, null)) == null || (objInvoke3 = objInvoke2.getClass().getMethod("getUid", null).invoke(objInvoke2, null)) == null) ? null : objInvoke3.toString();
-        } catch (Throwable th) {
-        }
-        if (TextUtils.isEmpty(string)) {
-            str = null;
-        } else {
-            str = (String) b.get(string);
-            if (TextUtils.isEmpty(str)) {
-                str = null;
-            }
-        }
-        if (str == null) {
-            WeakReference weakReference = (WeakReference) f.remove(view);
-            View view2 = weakReference != null ? (View) weakReference.get() : null;
-            if (view2 != null) {
-                if (view2.getBackground() instanceof de) {
-                    view2.setBackground(((de) view2.getBackground()).a);
-                } else if (view2.getBackground() instanceof ce) {
-                    view2.setBackground(null);
-                }
-            }
-            e.remove(view);
-            g.remove(view);
-            return;
-        }
-        Bitmap bitmap = (Bitmap) c.get(str);
-        if (bitmap == null) {
-            a(view.getContext(), str, view);
-            return;
-        }
-        int[] iArr = new int[2];
-        ViewParent parent = view.getParent();
-        while (true) {
-            if (parent instanceof ViewGroup) {
-                viewGroup = (ViewGroup) parent;
-                if (viewGroup.getId() != 16908290 && !viewGroup.getClass().getName().contains("DecorView")) {
-                    viewGroup.getLocationInWindow(iArr);
-                    if (iArr[1] <= 24) {
-                        break;
-                    } else {
-                        parent = viewGroup.getParent();
-                    }
-                }
-            }
-            viewGroup = null;
-            break;
-        }
-        if (viewGroup == null) {
-            if ((view.getBackground() instanceof ce) && str.equals(e.get(view))) {
-                return;
-            }
-            view.setBackground(new ce(bitmap, b()));
-            e.put(view, str);
-            f.put(view, new WeakReference(view));
-            return;
-        }
-        int[] iArr2 = new int[2];
-        int[] iArr3 = new int[2];
-        view.getLocationInWindow(iArr2);
-        viewGroup.getLocationInWindow(iArr3);
-        int i2 = iArr2[1] - iArr3[1];
-        ee eeVarB = b();
-        Map map = g;
-        Integer numValueOf = (Integer) map.get(view);
-        if (numValueOf == null) {
-            numValueOf = Integer.valueOf(i2);
-            map.put(view, numValueOf);
-        }
-        int iMin = Math.min(0, i2 - numValueOf.intValue());
-        float width2 = viewGroup.getWidth();
-        eeVarB.getClass();
-        int iMax = Math.max(1, Math.round(width2 * 0.9292929f)) + iMin;
-        Map map2 = f;
-        WeakReference weakReference2 = (WeakReference) map2.get(view);
-        View view3 = weakReference2 != null ? (View) weakReference2.get() : null;
-        if (view3 != null && view3 != viewGroup) {
-            if (view3.getBackground() instanceof de) {
-                view3.setBackground(((de) view3.getBackground()).a);
-            } else if (view3.getBackground() instanceof ce) {
-                view3.setBackground(null);
-            }
-            map.remove(view);
-        }
-        Drawable background = viewGroup.getBackground();
-        boolean z = background instanceof de;
-        if (z) {
-            ceVar = ((de) background).b;
-            if (ceVar.a != bitmap) {
-                if (z) {
-                    background = ((de) background).a;
-                }
-                ceVar = new ce(bitmap, eeVarB);
-                viewGroup.setBackground(new de(background, ceVar));
-            }
-        } else {
-            if (z) {
-                background = ((de) background).a;
-            }
-            ceVar = new ce(bitmap, eeVarB);
-            viewGroup.setBackground(new de(background, ceVar));
-        }
-        if (ceVar.f != eeVarB) {
-            ceVar.f = eeVarB;
-            ceVar.invalidateSelf();
-        }
-        if (!ceVar.g || ceVar.h != iMin || ceVar.i != iMax) {
-            ceVar.g = true;
-            ceVar.h = iMin;
-            ceVar.i = iMax;
-            ceVar.invalidateSelf();
-        }
-        e.put(view, str + "@" + System.identityHashCode(viewGroup));
-        map2.put(view, new WeakReference(viewGroup));
-        h(view);
+    public static void a(android.view.View r12) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.fe.a(android.view.View):void");
     }
 
     public static void b(final View view) {
@@ -216,52 +87,93 @@ public abstract class fe {
         return true;
     }
 
-    public static void h(View view) {
-        int i2;
-        int iAlpha;
-        int i3;
-        WeakReference weakReference = (WeakReference) f.get(view);
-        View view2 = null;
-        View view3 = weakReference != null ? (View) weakReference.get() : null;
-        if ((view3 instanceof ViewGroup) && (view3.getBackground() instanceof de)) {
-            ce ceVar = ((de) view3.getBackground()).b;
-            View viewFindViewById = view3.findViewById(2131383579);
-            if (viewFindViewById == null) {
-                viewFindViewById = view3.getRootView().findViewById(2131383579);
-            }
-            if (viewFindViewById != null) {
-                Object parent = viewFindViewById.getParent();
-                if (parent instanceof View) {
-                    view2 = (View) parent;
-                    if (!"com.bytedance.tux.navigation.TuxNavBar".equals(view2.getClass().getName())) {
-                        view2 = viewFindViewById;
-                    }
-                } else {
-                    view2 = viewFindViewById;
-                }
-            }
-            if (view2 == null || !(view2.getBackground() instanceof ColorDrawable)) {
-                i2 = 0;
-                iAlpha = 0;
-                i3 = 0;
-            } else {
-                int color = ((ColorDrawable) view2.getBackground()).getColor();
-                i2 = (-16777216) | color;
-                iAlpha = Color.alpha(color);
-                int[] iArr = new int[2];
-                view2.getLocationInWindow(iArr);
-                int i4 = iArr[1];
-                view3.getLocationInWindow(iArr);
-                i3 = i4 - iArr[1];
-            }
-            if (ceVar.j == i2 && ceVar.k == iAlpha && ceVar.l == i3) {
-                return;
-            }
-            ceVar.j = i2;
-            ceVar.k = iAlpha;
-            ceVar.l = i3;
-            ceVar.invalidateSelf();
-        }
+    public static void h(android.view.View r6) {
+        /*
+            java.util.Map r0 = Z.fe.f
+            java.lang.Object r6 = r0.get(r6)
+            java.lang.ref.WeakReference r6 = (java.lang.ref.WeakReference) r6
+            r0 = 0
+            if (r6 == 0) goto L12
+            java.lang.Object r6 = r6.get()
+            android.view.View r6 = (android.view.View) r6
+            goto L13
+        L12:
+            r6 = r0
+        L13:
+            boolean r1 = r6 instanceof android.view.ViewGroup
+            if (r1 == 0) goto La4
+            android.graphics.drawable.Drawable r1 = r6.getBackground()
+            boolean r1 = r1 instanceof Z.de
+            if (r1 != 0) goto L21
+            goto La4
+        L21:
+            android.graphics.drawable.Drawable r1 = r6.getBackground()
+            Z.de r1 = (Z.de) r1
+            Z.ce r1 = r1.b
+            r2 = 2131383804(0x7f0a55fc, float:1.8387992E38)
+            android.view.View r3 = r6.findViewById(r2)
+            if (r3 != 0) goto L3a
+            android.view.View r3 = r6.getRootView()
+            android.view.View r3 = r3.findViewById(r2)
+        L3a:
+            if (r3 != 0) goto L3d
+            goto L61
+        L3d:
+            android.view.ViewParent r0 = r3.getParent()
+            boolean r2 = r0 instanceof android.view.View
+            if (r2 == 0) goto L60
+            android.view.View r0 = (android.view.View) r0
+            java.lang.String r2 = "oX2xiHYtAyV3U2JI"
+            java.lang.String r4 = "aes"
+            java.lang.String r5 = "dVqAMdXhmeBOFA5lQgzdmDtfKXjU+SddgDwHRpOdF9Y4/hYH0w0MUFKjqiVpJpDxb1M/aNyrOUAyo5qCFs6haQ=="
+            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r2, r4)
+            java.lang.Class r4 = r0.getClass()
+            java.lang.String r4 = r4.getName()
+            boolean r2 = r2.equals(r4)
+            if (r2 == 0) goto L60
+            goto L61
+        L60:
+            r0 = r3
+        L61:
+            if (r0 == 0) goto L8c
+            android.graphics.drawable.Drawable r2 = r0.getBackground()
+            boolean r2 = r2 instanceof android.graphics.drawable.ColorDrawable
+            if (r2 == 0) goto L8c
+            android.graphics.drawable.Drawable r2 = r0.getBackground()
+            android.graphics.drawable.ColorDrawable r2 = (android.graphics.drawable.ColorDrawable) r2
+            int r2 = r2.getColor()
+            r3 = -16777216(0xffffffffff000000, float:-1.7014118E38)
+            r3 = r3 | r2
+            int r2 = android.graphics.Color.alpha(r2)
+            r4 = 2
+            int[] r4 = new int[r4]
+            r0.getLocationInWindow(r4)
+            r0 = 1
+            r5 = r4[r0]
+            r6.getLocationInWindow(r4)
+            r6 = r4[r0]
+            int r5 = r5 - r6
+            goto L8f
+        L8c:
+            r3 = 0
+            r2 = r3
+            r5 = r2
+        L8f:
+            int r6 = r1.j
+            if (r6 != r3) goto L9b
+            int r6 = r1.k
+            if (r6 != r2) goto L9b
+            int r6 = r1.l
+            if (r6 == r5) goto La4
+        L9b:
+            r1.j = r3
+            r1.k = r2
+            r1.l = r5
+            r1.invalidateSelf()
+        La4:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: Z.fe.h(android.view.View):void");
     }
 
     public static ee b() {
@@ -276,63 +188,60 @@ public abstract class fe {
                 eeVar = ee.e;
                 try {
                     e9 e9Var = ma.a;
-                    w7 w7Var = e9Var.a;
-                    if (w7Var != null) {
-                        if (Boolean.TRUE.equals(e9Var.a(Class.forName(w7Var.b)).get(null))) {
-                            eeVar = ee.d;
-                        }
-                        j = eeVar;
-                    } else {
-                        throw new IllegalStateException("Field mapping has no owner: " + e9Var.b);
+                    if (Boolean.TRUE.equals(e9Var.a(Class.forName(e9Var.a.b)).get(null))) {
+                        eeVar = ee.d;
                     }
                 } catch (Throwable th) {
-                    String strDecrypt = "Failed to resolve profile_left_align; using centered profile";
+                    String decrypt = "Failed to resolve profile_left_align; using centered profile";
                     Object obj = g7.a;
-                    g7.a(6, String.valueOf(strDecrypt), th);
+                    g7.a(6, String.valueOf(decrypt), th);
                 }
+                j = eeVar;
             }
         }
         return eeVar;
     }
 
     public static byte[] b(String str) {
-        String strDecrypt = "TTMod-ProfileBanner/5.0";
+        String a2 = Main.userAgent("ProfileBanner");
         AtomicBoolean atomicBoolean = t.a;
-        return t.a(str, strDecrypt, 25165824, MapsKt.emptyMap(), (String) null).b;
+        return t.a(str, a2, null, 25165824, MapsKt.emptyMap()).b;
     }
 
     public static void b(File file) {
         File parentFile = file != null ? file.getParentFile() : null;
-        File[] fileArrListFiles = parentFile != null ? parentFile.listFiles(new FileFilter() {
+        File[] listFiles = parentFile != null ? parentFile.listFiles(new FileFilter() {
             @Override
             public final boolean accept(File file2) {
                 return fe.a(file2);
             }
         }) : null;
-        if (fileArrListFiles == null || fileArrListFiles.length == 0) {
+        if (listFiles == null || listFiles.length == 0) {
             return;
         }
-        long jMax = 0;
-        for (File file2 : fileArrListFiles) {
-            jMax += Math.max(0L, file2.length());
+        long j2 = 0;
+        for (File file2 : listFiles) {
+            j2 += Math.max(0L, file2.length());
         }
-        if (jMax <= 67108864) {
+        if (j2 <= 67108864) {
             return;
         }
-        Arrays.sort(fileArrListFiles, Comparator.comparingLong(new ToLongFunction() {
+        Arrays.sort(listFiles, Comparator.comparingLong(new ToLongFunction() {
             @Override
             public final long applyAsLong(Object obj) {
-                return ((File) obj).lastModified();
+                long lastModified;
+                lastModified = ((File) obj).lastModified();
+                return lastModified;
             }
         }));
-        for (File file3 : fileArrListFiles) {
-            if (jMax <= 67108864) {
+        for (File file3 : listFiles) {
+            if (j2 <= 67108864) {
                 return;
             }
             if (file == null || !file.equals(file3)) {
-                long jMax2 = Math.max(0L, file3.length());
+                long max = Math.max(0L, file3.length());
                 if (file3.delete()) {
-                    jMax -= jMax2;
+                    j2 -= max;
                 }
             }
         }
@@ -369,48 +278,44 @@ public abstract class fe {
 
     public static void a(String str, Context context, WeakReference weakReference) {
         final View view;
-        Bitmap bitmapA = null;
+        Bitmap bitmap = null;
         try {
             if (str.startsWith("asset:")) {
-                InputStream inputStreamOpen = ResourceOverlay.open(context, str.substring("asset:".length()));
+                InputStream open = ResourceOverlay.open(context, str.substring("asset:".length()));
                 try {
-                    Bitmap bitmapA2 = w4.a(a(inputStreamOpen), 1280);
-                    inputStreamOpen.close();
-                    bitmapA = bitmapA2;
-                } catch (Throwable th) {
-                    if (inputStreamOpen != null) {
-                        try {
-                            inputStreamOpen.close();
-                        } catch (Throwable th2) {
-                            th.addSuppressed(th2);
-                        }
-                    }
-                    throw th;
+                    Bitmap a2 = w4.a(a(open), 1280);
+                    open.close();
+                    bitmap = a2;
+                } finally {
                 }
             } else {
-                bitmapA = a(context, str);
+                bitmap = a(context, str);
             }
-            if (bitmapA != null) {
-                c.put(str, bitmapA);
+            if (bitmap != null) {
+                c.put(str, bitmap);
             }
-        } catch (Throwable th3) {
+        } finally {
             try {
-                g7.a(6, g7.a("Load failed for %s", new Object[]{str}), th3);
-            } catch (Throwable th4) {
-                d.remove(str);
-                throw th4;
+                if (bitmap == null) {
+                    return;
+                }
+                view.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        fe.a(view);
+                    }
+                });
+            } finally {
             }
         }
-        d.remove(str);
-        if (bitmapA == null || (view = (View) weakReference.get()) == null) {
-            return;
+        if (bitmap == null && (view = (View) weakReference.get()) != null) {
+            view.post(new Runnable() {
+                @Override
+                public final void run() {
+                    fe.a(view);
+                }
+            });
         }
-        view.post(new Runnable() {
-            @Override
-            public final void run() {
-                fe.a(view);
-            }
-        });
     }
 
     public static byte[] a(final String str) {
@@ -422,49 +327,49 @@ public abstract class fe {
         });
     }
 
-    public static Bitmap a(Context context, String str) throws Exception {
+    public static Bitmap a(Context context, String str) {
         File cacheDir = context.getCacheDir() != null ? context.getCacheDir() : context.getFilesDir();
-        Bitmap bitmapA = null;
+        Bitmap bitmap = null;
         File file = cacheDir == null ? null : new File(new File(cacheDir, "tty_banners"), r6.a(str.getBytes(StandardCharsets.UTF_8)) + new String(a));
         boolean z = file != null && file.exists() && file.length() > 0;
         if (z && System.currentTimeMillis() - file.lastModified() < 10800000) {
-            Bitmap bitmapA2 = w4.a(file, 1280);
-            if (bitmapA2 != null) {
+            Bitmap a2 = w4.a(file, 1280);
+            if (a2 != null) {
                 b(file);
             }
-            if (bitmapA2 != null) {
-                return bitmapA2;
+            if (a2 != null) {
+                return a2;
             }
         }
         try {
-            byte[] bArrA = a(str);
-            if (bArrA == null || bArrA.length == 0) {
+            byte[] a3 = a(str);
+            if (a3 == null || a3.length == 0) {
                 if (!z) {
                     return null;
                 }
-                Bitmap bitmapA3 = w4.a(file, 1280);
-                if (bitmapA3 != null) {
+                Bitmap a4 = w4.a(file, 1280);
+                if (a4 != null) {
                     b(file);
                 }
-                return bitmapA3;
+                return a4;
             }
-            Bitmap bitmapA4 = w4.a(bArrA, 1280);
-            if (bitmapA4 != null && file != null) {
+            Bitmap a5 = w4.a(a3, 1280);
+            if (a5 != null && file != null) {
                 try {
-                    w4.a(file, bitmapA4);
+                    w4.a(file, a5);
                     b(file);
-                    return bitmapA4;
+                    return a5;
                 } catch (IOException e2) {
-                    g7.a(6, g7.a("Cache write failed for %s: %s", new Object[]{r6.a(str.getBytes(StandardCharsets.UTF_8)), e2.getMessage()}), (Throwable) null);
+                    g7.a(6, g7.a("Cache write failed for %s: %s", new Object[]{r6.a(str.getBytes(StandardCharsets.UTF_8)), e2.getMessage()}), null);
                 }
             }
-            return bitmapA4;
+            return a5;
         } catch (Exception e3) {
-            if (z && (bitmapA = w4.a(file, 1280)) != null) {
+            if (z && (bitmap = w4.a(file, 1280)) != null) {
                 b(file);
             }
-            if (bitmapA != null) {
-                return bitmapA;
+            if (bitmap != null) {
+                return bitmap;
             }
             throw e3;
         }
@@ -474,16 +379,16 @@ public abstract class fe {
         return file.isFile() && file.getName().endsWith(new String(a));
     }
 
-    public static byte[] a(InputStream inputStream) throws IOException {
+    public static byte[] a(InputStream inputStream) {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         byte[] bArr = new byte[16384];
         while (true) {
-            int i2 = inputStream.read(bArr);
-            if (i2 != -1) {
-                if (byteArrayOutputStream.size() <= 25165824 - i2) {
-                    byteArrayOutputStream.write(bArr, 0, i2);
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                if (byteArrayOutputStream.size() <= 25165824 - read) {
+                    byteArrayOutputStream.write(bArr, 0, read);
                 } else {
-                    throw new IOException((new StringBuilder().append("Banner image exceeds ").append(25165824)).append(" bytes").toString());
+                    throw new IOException(d3.a("lsW8oallhODsQeo4cPI36s+6rDDG3KMXlmp42oPNpFc=", "iu4LEplXp7iJCGWY", "aes", new StringBuilder().append("Banner image exceeds ").append(25165824)));
                 }
             } else {
                 return byteArrayOutputStream.toByteArray();

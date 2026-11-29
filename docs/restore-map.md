@@ -1,4 +1,29 @@
-# Restore map — R8 deobfuscation of TikTok You 4.4 (base TikTok 46.8.3)
+# Restore map — R8 deobfuscation of TikTok You 5.2 (base TikTok 47.9.3)
+
+## 0. 5.2 extraction notes (current tree)
+
+The 5.2 sources were extracted with jadx 1.5.0 (`--no-res`) because newer
+jadx releases inline anonymous classes as `this.f$0`, which does not compile.
+Post-processing adds:
+
+- StringFog calls using `StringFogRuntime.ALGORITHM_AES` are resolved by
+  `deobf_stringfog.py` (3-argument pattern).
+- Hook renames use the same names as 5.0 except `BadgeHooks`, which moved
+  from `l1` to `k1`. `FeedHooks` (`a5`) is deferred because `a5` is also a
+  common local variable; the move is applied manually.
+- `RegionHooks`, `SavePhotoHooks`, and `CommentHooks` no longer exist in 5.2.
+- 11 Kotlin enums are not restored by jadx and are written as plain Java
+  enums (`cd, ci, dk, eg, k4, s4, ti, ui, xn, ym, zc`).
+- `Z.ni` is renamed to `Z.niDrawable` so the `ni.shikatu` package is not
+  shadowed inside package `Z`.
+- `com.android.tools.r8.RecordTag` is a compile-only stub; `build_dex.py`
+  excludes it from the payload DEX.
+
+The 5.2 source tree still contains jadx decompiler artifacts (mostly
+`f$0`/anonymous-class and generic-cast residue); `./gradlew classes` reports
+them and does not yet pass.
+
+## Historical map — TikTok You 4.4 (base TikTok 46.8.3)
 
 Records every naming/structure change applied to `tty-src/src` during the R8
 restoration pipeline, with the evidence that backs each rename.

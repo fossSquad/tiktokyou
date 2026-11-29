@@ -6,6 +6,8 @@ import android.widget.LinearLayout;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class qj extends sf {
     public rj i;
 
@@ -19,8 +21,8 @@ public final class qj extends sf {
                 qj.this.a((FrameLayout) obj);
             }
         });
-        String strDecrypt = "ic_restart";
-        String strA = k7.a("ui_hide_clear_all");
+        String decrypt = "ic_restart";
+        String a = k7.a("ui_hide_clear_all");
         final rj rjVar = this.i;
         Objects.requireNonNull(rjVar);
         Runnable runnable = new Runnable() {
@@ -29,13 +31,13 @@ public final class qj extends sf {
                 rjVar.a();
             }
         };
-        agVar.f = strDecrypt;
-        agVar.g = strA;
+        agVar.f = decrypt;
+        agVar.g = a;
         agVar.h = runnable;
-        String strA2 = k7.a("ui_hide_section");
+        String a2 = k7.a("ui_hide_section");
         final rj rjVar2 = this.i;
         Objects.requireNonNull(rjVar2);
-        setContentView(agVar.a(strA2, new Consumer() {
+        setContentView(agVar.a(a2, new Consumer() {
             @Override
             public final void accept(Object obj) {
                 rjVar2.a((LinearLayout) obj);
@@ -51,6 +53,7 @@ public final class qj extends sf {
         return true;
     }
 
+    @Override
     public final void onResume() {
         super.onResume();
         rj rjVar = this.i;

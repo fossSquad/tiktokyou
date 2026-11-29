@@ -12,6 +12,8 @@ import java.util.List;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlinx.serialization.json.Json;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class rj {
     public final qj a;
     public final hi b;
@@ -39,9 +41,9 @@ public final class rj {
         if (imageView != null) {
             imageView.setVisibility(xj.a().isEmpty() ? 8 : 0);
         }
-        List<wj> listA = xj.a();
+        List<wj> a = xj.a();
         boolean z = true;
-        if (listA.isEmpty()) {
+        if (a.isEmpty()) {
             LinearLayout linearLayout2 = this.c;
             LinearLayout linearLayout3 = new LinearLayout(this.a);
             linearLayout3.setOrientation(1);
@@ -49,10 +51,10 @@ public final class rj {
             linearLayout3.setPadding(this.b.a(16.0f), this.b.a(16.0f), this.b.a(16.0f), this.b.a(16.0f));
             hi hiVar = this.b;
             int i = hiVar.b ? hi.e : -1;
-            float fA = hiVar.a(16.0f);
+            float a2 = hiVar.a(16.0f);
             GradientDrawable gradientDrawable = new GradientDrawable();
             gradientDrawable.setColor(i);
-            gradientDrawable.setCornerRadius(fA);
+            gradientDrawable.setCornerRadius(a2);
             linearLayout3.setBackground(gradientDrawable);
             TextView textView = new TextView(this.a);
             textView.setText(k7.a("ui_hide_empty_title"));
@@ -75,11 +77,11 @@ public final class rj {
             linearLayout2.addView(linearLayout3);
             return;
         }
-        String strB = xj.b();
+        String b = xj.b();
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        for (wj wjVar : listA) {
-            if (strB.equals(wjVar.d)) {
+        for (wj wjVar : a) {
+            if (b.equals(wjVar.d)) {
                 arrayList.add(wjVar);
             } else {
                 arrayList2.add(wjVar);
@@ -90,21 +92,21 @@ public final class rj {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            LinearLayout linearLayoutA = a((wj) obj, z);
+            LinearLayout a3 = a((wj) obj, z);
             LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
             if (this.c.getChildCount() > 0) {
                 layoutParams2.topMargin = this.b.a(4.0f);
             }
-            this.c.addView(linearLayoutA, layoutParams2);
+            this.c.addView(a3, layoutParams2);
             z = true;
         }
         if (arrayList2.isEmpty()) {
             return;
         }
         LinearLayout linearLayout4 = this.c;
-        String strA = k7.a("ui_hide_inactive");
+        String a4 = k7.a("ui_hide_inactive");
         TextView textView3 = new TextView(this.a);
-        textView3.setText(strA);
+        textView3.setText(a4);
         textView3.setTextSize(2, 13.0f);
         textView3.setTextColor(hi.f);
         textView3.setPadding(this.b.a(16.0f), this.b.a(12.0f), this.b.a(16.0f), this.b.a(12.0f));
@@ -114,12 +116,12 @@ public final class rj {
         while (i3 < size2) {
             Object obj2 = arrayList2.get(i3);
             i3++;
-            LinearLayout linearLayoutA2 = a((wj) obj2, false);
+            LinearLayout a5 = a((wj) obj2, false);
             LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
             if (this.c.getChildCount() > 0) {
                 layoutParams3.topMargin = this.b.a(4.0f);
             }
-            this.c.addView(linearLayoutA2, layoutParams3);
+            this.c.addView(a5, layoutParams3);
         }
     }
 
@@ -174,11 +176,11 @@ public final class rj {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         linearLayout2.addView(textView);
-        String strDecrypt = (wjVar.a() ? "ic_delete" : "ic_hideui_opacity");
+        String decrypt = (wjVar.a() ? "ic_delete" : "ic_hideui_opacity");
         ImageView imageView = new ImageView(this.a);
         ImageView.ScaleType scaleType = ImageView.ScaleType.FIT_CENTER;
         imageView.setScaleType(scaleType);
-        imageView.setImageDrawable(this.b.b(-5723992, strDecrypt));
+        imageView.setImageDrawable(this.b.a(-5723992, decrypt));
         imageView.setContentDescription(k7.a((wjVar.a() ? "ui_hide_type_gone_short" : "ui_hide_type_alpha_short")));
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(this.b.a(12.0f), this.b.a(12.0f));
         layoutParams.setMarginStart(this.b.a(4.0f));
@@ -199,10 +201,10 @@ public final class rj {
             linearLayout.addView(imageView2, layoutParams2);
         }
         linearLayout.addView(linearLayout2, new LinearLayout.LayoutParams(0, -2, 1.0f));
-        String strDecrypt2 = "ic_close";
+        String decrypt2 = "ic_close";
         ImageView imageView3 = new ImageView(this.a);
         imageView3.setScaleType(scaleType);
-        imageView3.setImageDrawable(this.b.b(-5723992, strDecrypt2));
+        imageView3.setImageDrawable(this.b.a(-5723992, decrypt2));
         imageView3.setContentDescription(k7.a("ui_hide_restore"));
         imageView3.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -226,11 +228,11 @@ public final class rj {
     }
 
     public final void a(ImageView imageView, wj wjVar, LinearLayout linearLayout, View view) {
-        boolean zIsSelected = imageView.isSelected();
-        boolean z = !zIsSelected;
-        List<wj> listA = xj.a();
-        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listA, 10));
-        for (wj wjVar2 : listA) {
+        boolean isSelected = imageView.isSelected();
+        boolean z = !isSelected;
+        List<wj> a = xj.a();
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(a, 10));
+        for (wj wjVar2 : a) {
             if (wjVar2.a(wjVar)) {
                 wjVar2 = new wj(wjVar2.a, wjVar2.b, wjVar2.c, wjVar2.d, wjVar2.e, z);
             }
@@ -239,20 +241,20 @@ public final class rj {
         xj.a(arrayList);
         pj.i();
         a(imageView, z);
-        linearLayout.setAlpha(!zIsSelected ? 1.0f : 0.5f);
+        linearLayout.setAlpha(!isSelected ? 1.0f : 0.5f);
     }
 
     public final void a(ImageView imageView, boolean z) {
         String str;
         String str2;
         hi hiVar = this.b;
-        int iA = hiVar.b ? -11184811 : -4473925;
-        String strDecrypt = (z ? "ic_check_active" : "ic_check_inactive");
+        int i = hiVar.b ? -11184811 : -4473925;
+        String decrypt = (z ? "ic_check_active" : "ic_check_inactive");
         if (z) {
             this.b.getClass();
-            iA = hi.a();
+            i = hi.a();
         }
-        imageView.setImageDrawable(hiVar.b(iA, strDecrypt));
+        imageView.setImageDrawable(hiVar.a(i, decrypt));
         imageView.setSelected(z);
     }
 }

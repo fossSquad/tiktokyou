@@ -18,25 +18,19 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class we {
     public static Bitmap a(Context context, String str) {
         try {
-            InputStream inputStreamOpen = ResourceOverlay.open(context, str);
+            InputStream open = ResourceOverlay.open(context, str);
             try {
-                Bitmap bitmapDecodeStream = BitmapFactory.decodeStream(inputStreamOpen);
-                if (inputStreamOpen != null) {
-                    inputStreamOpen.close();
+                Bitmap decodeStream = BitmapFactory.decodeStream(open);
+                if (open != null) {
+                    open.close();
                 }
-                return bitmapDecodeStream;
-            } catch (Throwable th) {
-                if (inputStreamOpen != null) {
-                    try {
-                        inputStreamOpen.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                }
-                throw th;
+                return decodeStream;
+            } finally {
             }
         } catch (IOException e) {
             return null;
@@ -44,7 +38,7 @@ public abstract class we {
     }
 
     public static Drawable a(BaseActivity baseActivity, te teVar, int i) {
-        String strDecrypt;
+        String str;
         if (teVar == null) {
             GradientDrawable gradientDrawable = new GradientDrawable();
             gradientDrawable.setShape(1);
@@ -52,49 +46,77 @@ public abstract class we {
             gradientDrawable.setSize(i, i);
             return gradientDrawable;
         }
-        String str = teVar.d;
-        Bitmap bitmapA = null;
-        Bitmap bitmapA2 = StringUtils.isBlank(str) ? null : a(baseActivity, "mod_icons/flags_new/ic_flag_" + str.toLowerCase(Locale.ROOT) + ".png");
-        if (bitmapA2 != null) {
-            bitmapA = bitmapA2;
+        String str2 = teVar.d;
+        Bitmap bitmap = null;
+        Bitmap a = af$$ExternalSyntheticBackport0.m(str2) ? null : a(baseActivity, "mod_icons/flags_new/ic_flag_" + str2.toLowerCase(Locale.ROOT) + ".png");
+        if (a != null) {
+            bitmap = a;
         } else {
-            String str2 = teVar.b;
-            if (!StringUtils.isBlank(str2)) {
-                switch (str2.hashCode()) {
+            String str3 = teVar.b;
+            if (!af$$ExternalSyntheticBackport0.m(str3)) {
+                switch (str3.hashCode()) {
                     case -1990164040:
-                        strDecrypt = !str2.equals("region_usa") ? null : "ic_flag_usa";
+                        if (str3.equals("region_usa")) {
+                            str = "ic_flag_usa";
+                            break;
+                        }
+                        str = null;
                         break;
                     case -1394777067:
-                        strDecrypt = !str2.equals("region_poland") ? null : "ic_flag_poland";
+                        if (str3.equals("region_poland")) {
+                            str = "ic_flag_poland";
+                            break;
+                        }
+                        str = null;
                         break;
                     case -1302302896:
-                        strDecrypt = !str2.equals("region_egypt") ? null : "ic_flag_egypt";
+                        if (str3.equals("region_egypt")) {
+                            str = "ic_flag_egypt";
+                            break;
+                        }
+                        str = null;
                         break;
                     case -743130581:
-                        strDecrypt = !str2.equals("region_finland") ? null : "ic_flag_finland";
+                        if (str3.equals("region_finland")) {
+                            str = "ic_flag_finland";
+                            break;
+                        }
+                        str = null;
                         break;
                     case -254844880:
-                        strDecrypt = !str2.equals("region_ukraine") ? null : "ic_flag_ukraine";
+                        if (str3.equals("region_ukraine")) {
+                            str = "ic_flag_ukraine";
+                            break;
+                        }
+                        str = null;
                         break;
                     case -114852787:
-                        strDecrypt = !str2.equals("region_belarus") ? null : "ic_flag_belarus";
+                        if (str3.equals("region_belarus")) {
+                            str = "ic_flag_belarus";
+                            break;
+                        }
+                        str = null;
                         break;
                     case 1093032083:
-                        strDecrypt = !str2.equals("region_kazakhstan") ? null : "ic_flag_kazakhstan";
+                        if (str3.equals("region_kazakhstan")) {
+                            str = "ic_flag_kazakhstan";
+                            break;
+                        }
+                        str = null;
                         break;
                     default:
-                        strDecrypt = null;
+                        str = null;
                         break;
                 }
-                if (strDecrypt != null) {
-                    bitmapA = a(baseActivity, (new StringBuilder()).append("mod_icons/").append(strDecrypt).append(".png").toString());
+                if (str != null) {
+                    bitmap = a(baseActivity, io.a("PHVCVKoNX9WLDPQJkfcUvuuUREK7p7yQLr3PPCoJYFA=", "RLuNsHvIy6xKFxFw", "aes", new StringBuilder(), str).append(".png").toString());
                 }
             }
         }
-        if (bitmapA == null) {
-            bitmapA = a(baseActivity, "mod_icons/ic_flag_custom.png");
+        if (bitmap == null) {
+            bitmap = a(baseActivity, "mod_icons/ic_flag_custom.png");
         }
-        if (bitmapA == null) {
+        if (bitmap == null) {
             GradientDrawable gradientDrawable2 = new GradientDrawable();
             gradientDrawable2.setShape(1);
             gradientDrawable2.setColor(Color.parseColor("#444444"));
@@ -102,15 +124,15 @@ public abstract class we {
             return gradientDrawable2;
         }
         Resources resources = baseActivity.getResources();
-        Bitmap bitmapCreateScaledBitmap = Bitmap.createScaledBitmap(bitmapA, i, i, true);
-        Bitmap bitmapCreateBitmap = Bitmap.createBitmap(i, i, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmapCreateBitmap);
+        Bitmap createScaledBitmap = Bitmap.createScaledBitmap(bitmap, i, i, true);
+        Bitmap createBitmap = Bitmap.createBitmap(i, i, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
         Paint paint = new Paint();
         paint.setAntiAlias(true);
         float f = i / 2.0f;
         canvas.drawCircle(f, f, f, paint);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        canvas.drawBitmap(bitmapCreateScaledBitmap, 0.0f, 0.0f, paint);
-        return new BitmapDrawable(resources, bitmapCreateBitmap);
+        canvas.drawBitmap(createScaledBitmap, 0.0f, 0.0f, paint);
+        return new BitmapDrawable(resources, createBitmap);
     }
 }

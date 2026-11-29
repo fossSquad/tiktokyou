@@ -1,6 +1,5 @@
 package Z;
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -11,70 +10,65 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class z {
-    public static String a() throws IllegalAccessException, NoSuchFieldException, NoSuchMethodException, ClassNotFoundException, InvocationTargetException {
-        Object objInvoke;
+    public static String a() {
+        Object invoke;
         e9 e9Var = l9.a;
-        Class<?> cls = Class.forName("X.03Rm");
+        Class<?> cls = Class.forName("X.03sH");
         v9 v9Var = l9.b;
-        Method methodA = v9Var.a(cls, new Class[0]);
-        if (Modifier.isStatic(methodA.getModifiers())) {
-            objInvoke = methodA.invoke(null, null);
+        Method a = v9Var.a(cls, new Class[0]);
+        if (Modifier.isStatic(a.getModifiers())) {
+            invoke = a.invoke(null, null);
         } else {
-            Field fieldA = l9.a.a(cls);
-            fieldA.setAccessible(true);
-            Object obj = fieldA.get(null);
+            Field a2 = l9.a.a(cls);
+            a2.setAccessible(true);
+            Object obj = a2.get(null);
             if (obj == null) {
                 return null;
             }
-            objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
+            invoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
         }
-        if (objInvoke == null || !Intrinsics.areEqual(se.a(objInvoke.getClass(), "isLogin", new Class[0]).invoke(objInvoke, null), Boolean.TRUE)) {
+        if (invoke == null || !Intrinsics.areEqual(se.a(invoke.getClass(), "isLogin", new Class[0]).invoke(invoke, null), Boolean.TRUE)) {
             return null;
         }
-        Object objInvoke2 = se.a(objInvoke.getClass(), "getCurUserId", new Class[0]).invoke(objInvoke, null);
-        String str = objInvoke2 instanceof String ? (String) objInvoke2 : null;
+        Object invoke2 = se.a(invoke.getClass(), "getCurUserId", new Class[0]).invoke(invoke, null);
+        String str = invoke2 instanceof String ? (String) invoke2 : null;
         if (str == null || StringsKt.isBlank(str)) {
             return null;
         }
         return str;
     }
 
-    public static List b() throws IllegalAccessException, NoSuchFieldException, NoSuchMethodException, ClassNotFoundException, InvocationTargetException {
+    public static List b() {
         Object obj;
         e9 e9Var = mb.a;
-        Field fieldA = mb.a.a(Class.forName("X.0Bh7"));
-        fieldA.setAccessible(true);
-        Object obj2 = fieldA.get(null);
+        Field a = mb.a.a(Class.forName("X.0Dh8"));
+        a.setAccessible(true);
+        Object obj2 = a.get(null);
         if (obj2 == null) {
             return null;
         }
-        Class<?> cls = Class.forName("X.0CXa");
+        Class<?> cls = Class.forName("X.0DwE");
         ArrayList arrayList = new ArrayList(2);
         String[] strArr = {"USER", "CONVERSATION"};
         int i = 0;
         for (int i2 = 2; i < i2; i2 = 2) {
             String str = strArr[i];
             Object[] enumConstants = cls.getEnumConstants();
-            if (enumConstants == null) {
-                obj = null;
-                break;
-            }
-            int length = enumConstants.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    obj = null;
-                    break;
+            if (enumConstants != null) {
+                int length = enumConstants.length;
+                for (int i3 = 0; i3 < length; i3++) {
+                    obj = enumConstants[i3];
+                    if (Intrinsics.areEqual(((Enum) obj).name(), str)) {
+                        break;
+                    }
                 }
-                obj = enumConstants[i3];
-                if (Intrinsics.areEqual(((Enum) obj).name(), str)) {
-                    break;
-                }
-                i3++;
             }
+            obj = null;
             if (obj == null) {
-                g7.a(6, g7.a("Target type unavailable: %s", new Object[]{str}), (Throwable) null);
+                g7.a(6, g7.a("Target type unavailable: %s", new Object[]{str}), null);
             } else {
                 arrayList.add(obj);
             }
@@ -83,37 +77,37 @@ public abstract class z {
         if (arrayList.isEmpty()) {
             return null;
         }
-        Object objInvoke = lb.a.a(obj2.getClass(), List.class).invoke(obj2, arrayList);
-        if (objInvoke instanceof List) {
-            return (List) objInvoke;
+        Object invoke = lb.a.a(obj2.getClass(), List.class).invoke(obj2, arrayList);
+        if (invoke instanceof List) {
+            return (List) invoke;
         }
         return null;
     }
 
     public static l0 c() {
-        Object k0Var;
+        Object obj;
         Object j0Var;
-        String strA;
+        String a;
         try {
             Result.Companion companion = Result.Companion;
-            String strA2 = a();
-            if (strA2 == null) {
+            String a2 = a();
+            if (a2 == null) {
                 j0Var = new k0("current user is unavailable");
             } else {
-                List listB = b();
-                if (listB == null) {
+                List b = b();
+                if (b == null) {
                     j0Var = new k0("streak list is null");
                 } else {
-                    ArrayList arrayList = new ArrayList(listB.size());
-                    HashSet hashSet = new HashSet(listB.size());
-                    for (Object obj : listB) {
-                        if (obj != null && a(obj)) {
-                            Object obj2 = se.a((Class) obj.getClass(), "convId").get(obj);
-                            String str = obj2 instanceof String ? (String) obj2 : null;
+                    ArrayList arrayList = new ArrayList(b.size());
+                    HashSet hashSet = new HashSet(b.size());
+                    for (Object obj2 : b) {
+                        if (obj2 != null && a(obj2)) {
+                            Object obj3 = se.a((Class) obj2.getClass(), "convId").get(obj2);
+                            String str = obj3 instanceof String ? (String) obj3 : null;
                             if (str != null) {
                                 String str2 = StringsKt.isBlank(str) ? null : str;
-                                if (str2 != null && (strA = a(obj, strA2)) != null && hashSet.add(str2)) {
-                                    arrayList.add(new d0(obj, strA, str2));
+                                if (str2 != null && (a = a(obj2, a2)) != null && hashSet.add(str2)) {
+                                    arrayList.add(new d0(obj2, a, str2));
                                 }
                             }
                         }
@@ -121,28 +115,28 @@ public abstract class z {
                     j0Var = new j0(arrayList);
                 }
             }
-            k0Var = ResultCompat.constructor(j0Var);
+            obj = ResultCompat.constructor(j0Var);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            k0Var = ResultCompat.constructor(ResultKt.createFailure(th));
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        Throwable th2 = ResultCompat.exceptionOrNull(k0Var);
+        Throwable th2 = ResultCompat.exceptionOrNull(obj);
         if (th2 != null) {
             g7.a(6, g7.a("Streak snapshot failed", new Object[0]), th2);
             String message = th2.getMessage();
             if (message == null) {
                 message = "snapshot failed";
             }
-            k0Var = new k0(message);
+            obj = new k0(message);
         }
-        return (l0) k0Var;
+        return (l0) obj;
     }
 
     public static boolean a(Object obj) {
         Object obj2;
         try {
             Result.Companion companion = Result.Companion;
-            obj2 = ResultCompat.constructor(Boolean.valueOf(Intrinsics.areEqual(nb.a.a(Class.forName("X.0IT2"), obj.getClass()).invoke(null, obj), Boolean.TRUE)));
+            obj2 = ResultCompat.constructor(Boolean.valueOf(Intrinsics.areEqual(nb.a.a(Class.forName("X.0I0F"), obj.getClass()).invoke(null, obj), Boolean.TRUE)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
@@ -154,7 +148,7 @@ public abstract class z {
         return ((Boolean) obj2).booleanValue();
     }
 
-    public static String a(Object obj, String str) throws IllegalAccessException, NoSuchFieldException {
+    public static String a(Object obj, String str) {
         Object obj2;
         Object obj3 = se.a((Class) obj.getClass(), "userStreak").get(obj);
         List list = obj3 instanceof List ? (List) obj3 : null;

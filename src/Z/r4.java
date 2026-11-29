@@ -17,6 +17,8 @@ import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.text.StringsKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class r4 {
     public static final AtomicLong a = new AtomicLong(1);
     public static final Map b = Collections.synchronizedMap(new WeakHashMap());
@@ -36,9 +38,12 @@ public abstract class r4 {
         p4 p4Var2 = (p4) threadLocal.get();
         threadLocal.set(p4Var);
         try {
-            return function0.invoke();
-        } finally {
+            Object invoke = function0.invoke();
+            threadLocal.set(p4Var2);
+            return invoke;
+        } catch (Throwable th) {
             c.set(p4Var2);
+            throw th;
         }
     }
 
@@ -51,9 +56,9 @@ public abstract class r4 {
         }
         String asString2 = contentValues.getAsString("relative_path");
         String str = asString2 != null ? asString2 : "";
-        Collection collectionValues = d.values();
+        Collection values = d.values();
         ArrayList arrayList = new ArrayList();
-        for (Object obj : collectionValues) {
+        for (Object obj : values) {
             q4 q4Var = (q4) obj;
             if (StringsKt.contains$default(asString, q4Var.b, false, 2, (Object) null) || StringsKt.contains$default(str, q4Var.b, false, 2, (Object) null)) {
                 arrayList.add(obj);
@@ -90,14 +95,14 @@ public abstract class r4 {
     }
 
     public static void a() {
-        final long jElapsedRealtime = SystemClock.elapsedRealtime();
-        Set setEntrySet = d.entrySet();
+        final long elapsedRealtime = SystemClock.elapsedRealtime();
+        Set entrySet = d.entrySet();
         final Function1 function1 = new Function1() {
             public final Object invoke(Object obj) {
-                return Boolean.valueOf(r4.a(jElapsedRealtime, (Map.Entry) obj));
+                return Boolean.valueOf(r4.a(elapsedRealtime, (Map.Entry) obj));
             }
         };
-        setEntrySet.removeIf(new Predicate() {
+        entrySet.removeIf(new Predicate() {
             @Override
             public final boolean test(Object obj) {
                 return r4.a(function1, obj);

@@ -11,6 +11,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.function.Consumer;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ag {
     public final sf a;
     public final hi b;
@@ -63,7 +65,7 @@ public final class ag {
         final TextView textView2 = new TextView(this.a);
         textView2.setText(str);
         textView2.setTextSize(2, 16.0f);
-        (textView2).setTypeface(android.graphics.Typeface.create("sans-serif", 1));
+        x5.a("F2vwctlcGol1IYrMtWcl/xRmcfKa9MvNcakKU6TY3Rs=", "ezRqywcki51rB36l", "aes", 1, textView2);
         textView2.setTextColor(this.b.e());
         textView2.setVisibility(4);
         FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-2, -2);

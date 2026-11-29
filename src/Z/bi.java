@@ -12,6 +12,8 @@ import android.view.ViewConfiguration;
 import android.widget.OverScroller;
 import java.util.Locale;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class bi extends View {
     public final Paint a;
     public final Paint b;
@@ -38,9 +40,9 @@ public final class bi extends View {
         this.b = paint2;
         this.c = new RectF();
         this.i = i;
-        int iA = hiVar.a(37.0f);
-        this.e = iA;
-        this.f = hiVar.a(8.0f) + iA;
+        int a = hiVar.a(37.0f);
+        this.e = a;
+        this.f = hiVar.a(8.0f) + a;
         this.g = hiVar.a(4.0f);
         this.d = new OverScroller(i0Var);
         this.h = ViewConfiguration.get(i0Var).getScaledTouchSlop();
@@ -53,38 +55,37 @@ public final class bi extends View {
     }
 
     public final void a(int i) {
-        int iMax = Math.max(0, Math.min(this.i - 1, i));
-        int iRound = Math.round(this.l);
-        this.l = iRound;
-        int i2 = (iMax * this.f) - iRound;
-        this.d.startScroll(0, iRound, 0, i2, Math.max(220, Math.min(900, (Math.abs(i2) * 60) / this.f)));
+        int max = Math.max(0, Math.min(this.i - 1, i));
+        int round = Math.round(this.l);
+        this.l = round;
+        int i2 = (max * this.f) - round;
+        this.d.startScroll(0, round, 0, i2, Math.max(220, Math.min(900, (Math.abs(i2) * 60) / this.f)));
     }
 
     @Override
     public final void computeScroll() {
-        int iRound;
-        int iRound2;
-        if (!this.d.computeScrollOffset()) {
-            if ((!this.o || this.j == null) && (iRound = Math.round(this.l / this.f)) != this.p && Math.abs(this.l - (this.f * iRound)) < 1.0f) {
-                this.p = iRound;
-                ai aiVar = this.k;
-                if (aiVar != null) {
-                    aiVar.a(iRound);
-                    return;
-                }
+        int round;
+        int round2;
+        if (this.d.computeScrollOffset()) {
+            this.l = this.d.getCurrY();
+            postInvalidateOnAnimation();
+            if (!this.d.isFinished() || (round2 = Math.round(this.l / this.f)) == this.p || Math.abs(this.l - (this.f * round2)) >= 1.0f) {
+                return;
+            }
+            this.p = round2;
+            ai aiVar = this.k;
+            if (aiVar != null) {
+                aiVar.a(round2);
                 return;
             }
             return;
         }
-        this.l = this.d.getCurrY();
-        postInvalidateOnAnimation();
-        if (!this.d.isFinished() || (iRound2 = Math.round(this.l / this.f)) == this.p || Math.abs(this.l - (this.f * iRound2)) >= 1.0f) {
-            return;
-        }
-        this.p = iRound2;
-        ai aiVar2 = this.k;
-        if (aiVar2 != null) {
-            aiVar2.a(iRound2);
+        if ((!this.o || this.j == null) && (round = Math.round(this.l / this.f)) != this.p && Math.abs(this.l - (this.f * round)) < 1.0f) {
+            this.p = round;
+            ai aiVar2 = this.k;
+            if (aiVar2 != null) {
+                aiVar2.a(round);
+            }
         }
     }
 
@@ -100,14 +101,13 @@ public final class bi extends View {
         float f2 = this.g;
         canvas.drawRoundRect(rectF, f2, f2, this.b);
         float f3 = this.l / this.f;
-        double d = f3;
-        int iMin = Math.min(this.i - 1, ((int) Math.ceil(d)) + 4);
+        int min = Math.min(this.i - 1, ((int) Math.ceil(f3)) + 4);
         float width = getWidth() / 2.0f;
-        float fAscent = (this.a.ascent() + this.a.descent()) / 2.0f;
-        for (int iMax = Math.max(0, ((int) Math.floor(d)) - 3); iMax <= iMin; iMax++) {
-            float f4 = ((iMax + 2) - f3) * this.f;
+        float ascent = (this.a.ascent() + this.a.descent()) / 2.0f;
+        for (int max = Math.max(0, ((int) Math.floor(r1)) - 3); max <= min; max++) {
+            float f4 = ((max + 2) - f3) * this.f;
             if (this.e + f4 >= 0.0f && f4 <= getHeight()) {
-                canvas.drawText(String.format(Locale.US, "%02d", Integer.valueOf(iMax)), width, ((this.e / 2.0f) + f4) - fAscent, this.a);
+                canvas.drawText(String.format(Locale.US, "%02d", Integer.valueOf(max)), width, ((this.e / 2.0f) + f4) - ascent, this.a);
             }
         }
     }

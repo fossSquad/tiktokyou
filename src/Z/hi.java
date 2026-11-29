@@ -1,16 +1,14 @@
 package Z;
 
 import android.R;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
@@ -30,33 +28,34 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.TextView;
-import com.windukk.mod.Main;
 import com.windukk.stable.ResourceOverlay;
 import java.io.IOException;
 import java.io.InputStream;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class hi {
-    public static final int d;
-    public static final int e;
-    public static final int f;
-    public static final int g;
-    public static final int h;
+    public static final int d = Color.parseColor("#F5F5F5");
+    public static final int e = Color.parseColor("#1E1E1E");
+    public static final int f = Color.parseColor("#858585");
+    public static final int g = Color.parseColor("#888888");
+    public static final int h = Color.parseColor("#777778");
     public final Context a;
     public final boolean b;
     public final Runnable c;
-
-    static {
-        d = Color.parseColor("#F5F5F5");
-        e = Color.parseColor("#1E1E1E");
-        f = Color.parseColor("#858585");
-        g = Color.parseColor("#888888");
-        h = Color.parseColor("#777778");
-    }
 
     public hi(Context context, boolean z, Runnable runnable) {
         this.a = context;
         this.b = z;
         this.c = runnable;
+    }
+
+    public static int b(Context context) {
+        int identifier = context.getResources().getIdentifier("navigation_bar_height", "dimen", "android");
+        if (identifier > 0) {
+            return context.getResources().getDimensionPixelSize(identifier);
+        }
+        return 0;
     }
 
     public static int c(Context context) {
@@ -68,29 +67,14 @@ public final class hi {
     }
 
     public static Typeface f() {
-        return Build.VERSION.SDK_INT >= 28 ? Typeface.create(Typeface.SANS_SERIF, 600, false) : Typeface.create("sans-serif-medium", 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            return Typeface.create(Typeface.SANS_SERIF, 600, false);
+        }
+        return Typeface.create("sans-serif-medium", 0);
     }
 
     public final int a(float f2) {
         return (int) TypedValue.applyDimension(1, f2, this.a.getResources().getDisplayMetrics());
-    }
-
-    public final int b() {
-        if (ac.a() == null || ac.e().r != 0) {
-            return -185258;
-        }
-        try {
-            int identifier = this.a.getResources().getIdentifier("system_accent3_400", "color", "android");
-            if (identifier != 0) {
-                return this.a.getResources().getColor(identifier, null);
-            }
-        } catch (Throwable th) {
-        }
-        Context contextA = Main.getApplicationContext();
-        if (contextA == null) {
-            return -16524603;
-        }
-        return zh.a(contextA);
     }
 
     public final void d() {
@@ -102,6 +86,14 @@ public final class hi {
 
     public final int e() {
         return this.b ? -1 : -16777216;
+    }
+
+    public final BitmapDrawable b(String str) {
+        Bitmap a = a(this.a, str);
+        if (a != null) {
+            return new BitmapDrawable(this.a.getResources(), a);
+        }
+        return null;
     }
 
     public final LinearLayout c() {
@@ -121,12 +113,28 @@ public final class hi {
         return Color.parseColor("#FE2B54");
     }
 
+    public static Bitmap b(Context context, String str) {
+        try {
+            InputStream open = ResourceOverlay.open(context, str);
+            try {
+                Bitmap decodeStream = BitmapFactory.decodeStream(open);
+                if (open != null) {
+                    open.close();
+                }
+                return decodeStream;
+            } finally {
+            }
+        } catch (IOException e2) {
+            return null;
+        }
+    }
+
     public static boolean a(Context context) {
         return (context.getResources().getConfiguration().uiMode & 48) == 32;
     }
 
-    public static void a(sf sfVar, boolean z) {
-        Window window = sfVar.getWindow();
+    public static void a(Activity activity, boolean z) {
+        Window window = activity.getWindow();
         window.addFlags(Integer.MIN_VALUE);
         window.setStatusBarColor(0);
         window.setNavigationBarColor(0);
@@ -137,48 +145,16 @@ public final class hi {
         window.getDecorView().setSystemUiVisibility(i);
     }
 
-    public static int b(Context context) {
-        int identifier = context.getResources().getIdentifier("navigation_bar_height", "dimen", "android");
-        if (identifier > 0) {
-            return context.getResources().getDimensionPixelSize(identifier);
-        }
-        return 0;
-    }
-
-    public final BitmapDrawable b(String str) {
-        Bitmap bitmapA = a(this.a, str);
-        if (bitmapA != null) {
-            return new BitmapDrawable(this.a.getResources(), bitmapA);
-        }
-        return null;
-    }
-
-    public final BitmapDrawable b(int i, String str) {
-        BitmapDrawable bitmapDrawableB = b(str);
-        if (bitmapDrawableB != null) {
-            bitmapDrawableB.setColorFilter(i, PorterDuff.Mode.SRC_IN);
-        }
-        return bitmapDrawableB;
-    }
-
     public static Bitmap a(Context context, String str) {
         try {
-            InputStream inputStreamOpen = ResourceOverlay.open(context, "mod_icons/" + str + ".png");
+            InputStream open = ResourceOverlay.open(context, "mod_icons/" + str + ".png");
             try {
-                Bitmap bitmapDecodeStream = BitmapFactory.decodeStream(inputStreamOpen);
-                if (inputStreamOpen != null) {
-                    inputStreamOpen.close();
+                Bitmap decodeStream = BitmapFactory.decodeStream(open);
+                if (open != null) {
+                    open.close();
                 }
-                return bitmapDecodeStream;
-            } catch (Throwable th) {
-                if (inputStreamOpen != null) {
-                    try {
-                        inputStreamOpen.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                }
-                throw th;
+                return decodeStream;
+            } finally {
             }
         } catch (IOException e2) {
             return null;
@@ -189,20 +165,20 @@ public final class hi {
         String str;
         String str2;
         BitmapDrawable bitmapDrawable;
-        int color = Color.parseColor((z ? "#555555" : "#BBBBBB"));
+        int parseColor = Color.parseColor((z ? "#555555" : "#BBBBBB"));
         StateListDrawable stateListDrawable = new StateListDrawable();
-        Bitmap bitmapA = a(context, "ic_check_active");
+        Bitmap a = a(context, "ic_check_active");
         BitmapDrawable bitmapDrawable2 = null;
-        if (bitmapA == null) {
+        if (a == null) {
             bitmapDrawable = null;
         } else {
-            bitmapDrawable = new BitmapDrawable(context.getResources(), bitmapA);
+            bitmapDrawable = new BitmapDrawable(context.getResources(), a);
             bitmapDrawable.setColorFilter(i, PorterDuff.Mode.SRC_IN);
         }
-        Bitmap bitmapA2 = a(context, "ic_check_inactive");
-        if (bitmapA2 != null) {
-            bitmapDrawable2 = new BitmapDrawable(context.getResources(), bitmapA2);
-            bitmapDrawable2.setColorFilter(color, PorterDuff.Mode.SRC_IN);
+        Bitmap a2 = a(context, "ic_check_inactive");
+        if (a2 != null) {
+            bitmapDrawable2 = new BitmapDrawable(context.getResources(), a2);
+            bitmapDrawable2.setColorFilter(parseColor, PorterDuff.Mode.SRC_IN);
         }
         if (bitmapDrawable != null) {
             stateListDrawable.addState(new int[]{R.attr.state_checked}, bitmapDrawable);
@@ -211,6 +187,14 @@ public final class hi {
             stateListDrawable.addState(new int[0], bitmapDrawable2);
         }
         return stateListDrawable;
+    }
+
+    public final BitmapDrawable a(int i, String str) {
+        BitmapDrawable b = b(str);
+        if (b != null) {
+            b.setColorFilter(i, PorterDuff.Mode.SRC_IN);
+        }
+        return b;
     }
 
     public final CheckBox a(String str, String str2, boolean z, final gi giVar) {
@@ -225,14 +209,14 @@ public final class hi {
         checkBox.setButtonDrawable((Drawable) null);
         checkBox.setBackground(null);
         checkBox.setPadding(a(16.0f), 0, a(16.0f), 0);
-        StateListDrawable stateListDrawableA = a(this.a, this.b, a());
-        BitmapDrawable bitmapDrawableB = b(str2);
-        int iA = a(20.0f);
-        if (bitmapDrawableB != null) {
-            bitmapDrawableB.setBounds(0, 0, iA, iA);
+        StateListDrawable a = a(this.a, this.b, a());
+        BitmapDrawable b = b(str2);
+        int a2 = a(20.0f);
+        if (b != null) {
+            b.setBounds(0, 0, a2, a2);
         }
-        stateListDrawableA.setBounds(0, 0, iA, iA);
-        checkBox.setCompoundDrawables(bitmapDrawableB, null, stateListDrawableA, null);
+        a.setBounds(0, 0, a2, a2);
+        checkBox.setCompoundDrawables(b, null, a, null);
         checkBox.setCompoundDrawablePadding(a(12.0f));
         checkBox.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         checkBox.setChecked(z);
@@ -271,17 +255,17 @@ public final class hi {
         radioButton.setButtonDrawable((Drawable) null);
         radioButton.setBackground(null);
         radioButton.setPadding(a(16.0f), 0, a(16.0f), 0);
-        int color = Color.parseColor((this.b ? "#555555" : "#BBBBBB"));
+        int parseColor = Color.parseColor((this.b ? "#555555" : "#BBBBBB"));
         StateListDrawable stateListDrawable = new StateListDrawable();
-        stateListDrawable.addState(new int[]{R.attr.state_checked}, b(a(), "ic_radio_active"));
-        stateListDrawable.addState(new int[0], b(color, "ic_radio_inactive"));
-        BitmapDrawable bitmapDrawableB = b(str2);
-        int iA = a(20.0f);
-        if (bitmapDrawableB != null) {
-            bitmapDrawableB.setBounds(0, 0, iA, iA);
+        stateListDrawable.addState(new int[]{R.attr.state_checked}, a(a(), "ic_radio_active"));
+        stateListDrawable.addState(new int[0], a(parseColor, "ic_radio_inactive"));
+        BitmapDrawable b = b(str2);
+        int a = a(20.0f);
+        if (b != null) {
+            b.setBounds(0, 0, a, a);
         }
-        stateListDrawable.setBounds(0, 0, iA, iA);
-        radioButton.setCompoundDrawables(bitmapDrawableB, null, stateListDrawable, null);
+        stateListDrawable.setBounds(0, 0, a, a);
+        radioButton.setCompoundDrawables(b, null, stateListDrawable, null);
         radioButton.setCompoundDrawablePadding(a(12.0f));
         radioButton.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         a(radioButton);
@@ -330,10 +314,10 @@ public final class hi {
     }
 
     public final FrameLayout a(BitmapDrawable bitmapDrawable, String str, final String str2, int i, View.OnClickListener onClickListener) {
-        int iA;
+        int a;
         FrameLayout frameLayout = new FrameLayout(this.a);
-        int iA2 = a(14.0f);
-        frameLayout.setPadding(0, iA2, 0, iA2);
+        int a2 = a(14.0f);
+        frameLayout.setPadding(0, a2, 0, a2);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(this.b ? e : -1);
         gradientDrawable.setCornerRadii(a(i));
@@ -374,11 +358,11 @@ public final class hi {
         FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-1, -2);
         layoutParams2.leftMargin = a(48.0f);
         if (!z) {
-            iA = a(16.0f);
+            a = a(16.0f);
         } else {
-            iA = a(52.0f);
+            a = a(52.0f);
         }
-        layoutParams2.rightMargin = iA;
+        layoutParams2.rightMargin = a;
         layoutParams2.gravity = 19;
         frameLayout.addView(linearLayout, layoutParams2);
         if (z) {
@@ -425,57 +409,16 @@ public final class hi {
     }
 
     public final float[] a(int i) {
-        float fA = a(8.0f);
+        float a = a(8.0f);
         if (i == 0) {
-            return new float[]{fA, fA, fA, fA, 0.0f, 0.0f, 0.0f, 0.0f};
+            return new float[]{a, a, a, a, 0.0f, 0.0f, 0.0f, 0.0f};
         }
         if (i == 1) {
-            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, fA, fA, fA, fA};
+            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, a, a, a, a};
         }
         if (i != 2) {
             return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
         }
-        return new float[]{fA, fA, fA, fA, fA, fA, fA, fA};
-    }
-
-    public final BitmapDrawable a(int i, String str) {
-        Bitmap bitmapDecodeStream;
-        try {
-            InputStream inputStreamOpen = ResourceOverlay.open(this.a, str);
-            try {
-                bitmapDecodeStream = BitmapFactory.decodeStream(inputStreamOpen);
-                if (inputStreamOpen != null) {
-                    inputStreamOpen.close();
-                }
-            } catch (Throwable th) {
-                if (inputStreamOpen != null) {
-                    try {
-                        inputStreamOpen.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                }
-                throw th;
-            }
-        } catch (IOException e2) {
-            bitmapDecodeStream = null;
-        }
-        if (bitmapDecodeStream == null) {
-            return null;
-        }
-        Bitmap bitmapCreateBitmap = Bitmap.createBitmap(bitmapDecodeStream.getWidth(), bitmapDecodeStream.getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmapCreateBitmap);
-        Paint paint = new Paint(3);
-        boolean z = zh.d;
-        zh.d = false;
-        try {
-            paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            zh.d = z;
-            canvas.drawBitmap(bitmapDecodeStream, 0.0f, 0.0f, paint);
-            return new BitmapDrawable(this.a.getResources(), bitmapCreateBitmap);
-        } catch (Throwable th3) {
-            zh.d = z;
-            throw th3;
-        }
+        return new float[]{a, a, a, a, a, a, a, a};
     }
 }

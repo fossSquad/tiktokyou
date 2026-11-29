@@ -1,18 +1,57 @@
 package Z;
 
-public abstract class a9 {
-    public static final v9 a;
-    public static final v9 b;
-    public static final v9 c;
-    public static final v9 d;
-    public static final v9 e;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
+public final class a9 extends View.AccessibilityDelegate {
+    public final  fn a;
 
-    static {
-        w7 w7Var = new w7("FEED_PAGER_FYP_LIST_INDEXED", "X.0aPf");
-        a = new v9(w7Var, "FEED_PAGER_FYP_LIST_INDEXED_SET_DATA", new String[]{"setData"});
-        b = new v9(w7Var, "FEED_PAGER_FYP_LIST_INDEXED_APPEND", new String[]{"LJ"});
-        c = new v9(w7Var, "FEED_PAGER_FYP_LIST_INDEXED_INSERT_ALL", new String[]{"LJI"});
-        d = new v9(w7Var, "FEED_PAGER_FYP_LIST_INDEXED_INSERT", new String[]{"LIZIZ"});
-        e = new v9(w7Var, "FEED_PAGER_FYP_LIST_INDEXED_REPLACE_ONE", new String[]{"LJIIIIZZ"});
+    public a9(fn fnVar) {
+        this.a = fnVar;
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction;
+        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        fn fnVar = this.a;
+        if (fnVar.M > fnVar.L) {
+            if (fnVar.N) {
+                accessibilityAction = AccessibilityNodeInfo.AccessibilityAction.ACTION_COLLAPSE;
+            } else {
+                accessibilityAction = AccessibilityNodeInfo.AccessibilityAction.ACTION_EXPAND;
+            }
+            accessibilityNodeInfo.addAction(accessibilityAction);
+        }
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        if (i == 262144) {
+            fn fnVar = this.a;
+            int i2 = fnVar.M;
+            if (i2 == fnVar.L || fnVar.N) {
+                return false;
+            }
+            fnVar.O = false;
+            fnVar.N = true;
+            fnVar.a(i2);
+            return true;
+        }
+        if (i != 524288) {
+            return super.performAccessibilityAction(view, i, bundle);
+        }
+        fn fnVar2 = this.a;
+        int i3 = fnVar2.M;
+        int i4 = fnVar2.L;
+        if (i3 == i4 || !fnVar2.N) {
+            return false;
+        }
+        fnVar2.O = false;
+        fnVar2.N = false;
+        fnVar2.a(i4);
+        return true;
     }
 }

@@ -85,6 +85,7 @@ sourceSets {
                 "androidx/**",
                 "com/ss/android/ugc/aweme/friendstab/repo/**",
                 "com/bytedance/ies/foundation/activity/BaseActivity.java",
+                "com/android/tools/r8/RecordTag.java",
             )
         }
     }

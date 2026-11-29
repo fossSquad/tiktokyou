@@ -1,8 +1,13 @@
 package Z;
 
+import ni.shikatu.kotlin.enums.EnumEntriesKt;
+
 public enum ci {
-    MUXED,
-    REMOVED_1,
-    AUDIO_ONLY,
-    DASH_VIDEO_AUDIO
+    a,b,c;
+
+    public static final ci[] d = values();
+
+    static {
+        EnumEntriesKt.enumEntries(d);
+    }
 }

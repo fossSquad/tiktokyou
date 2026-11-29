@@ -17,6 +17,8 @@ import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class o0 {
     public final i0 a;
     public final LinearLayout b;
@@ -40,26 +42,28 @@ public final class o0 {
     }
 
     public final void a(List list, boolean z) {
-        int height;
+        int i;
         Object parent = this.b.getParent();
         View view = parent instanceof View ? (View) parent : null;
-        if (view == null) {
-            height = 0;
-        } else {
+        if (view != null) {
             View view2 = view.isLaidOut() ? view : null;
             if (view2 != null) {
-                height = view2.getHeight();
-            } else {
-                height = 0;
+                i = view2.getHeight();
+                this.h = list;
+                this.j = z;
+                b(list, z);
+                if (view != null || i <= 0) {
+                }
+                a(i, view);
+                return;
             }
         }
+        i = 0;
         this.h = list;
         this.j = z;
         b(list, z);
-        if (view == null || height <= 0) {
-            return;
+        if (view != null) {
         }
-        a(height, view);
     }
 
     public final void b(List list, boolean z) {
@@ -84,14 +88,14 @@ public final class o0 {
         u0.a.getClass();
         ac.a.getClass();
         SharedPreferences sharedPreferences = ac.b;
-        String strDecrypt = "";
+        String str = "";
         if (sharedPreferences != null && (string = sharedPreferences.getString("auto_streak_sticker", "")) != null) {
-            strDecrypt = string;
+            str = string;
         }
-        if (StringsKt.isBlank(strDecrypt)) {
-            strDecrypt = "spark_v1";
+        if (StringsKt.isBlank(str)) {
+            str = "spark_v1";
         }
-        r0.a(i0Var, linearLayout2, list, strDecrypt, this.d, this.e, new Function2() {
+        r0.a(i0Var, linearLayout2, list, str, this.d, this.e, new Function2() {
             public final Object invoke(Object obj, Object obj2) {
                 return o0.a(o0.this, (View) obj, (m0) obj2);
             }
@@ -114,22 +118,22 @@ public final class o0 {
 
     public static final void a(m0 m0Var, o0 o0Var, View view) {
         int i;
-        String strDecrypt;
+        String str;
         u0.a.getClass();
         ac acVar = ac.a;
-        String str = m0Var.a;
+        String str2 = m0Var.a;
         acVar.getClass();
-        ac.b(str);
-        String str2 = m0Var.b;
-        if (str2 == null) {
-            str2 = "";
-        }
-        ac.a(str2);
-        String str3 = m0Var.d;
+        ac.b(str2);
+        String str3 = m0Var.b;
         if (str3 == null) {
             str3 = "";
         }
-        ac.c(str3);
+        ac.a(str3);
+        String str4 = m0Var.d;
+        if (str4 == null) {
+            str4 = "";
+        }
+        ac.c(str4);
         synchronized (u0.c) {
             i = 0;
             u0.d = false;
@@ -138,11 +142,11 @@ public final class o0 {
         }
         acVar.getClass();
         SharedPreferences sharedPreferences = ac.b;
-        if (sharedPreferences == null || (strDecrypt = sharedPreferences.getString("auto_streak_sticker", "")) == null) {
-            strDecrypt = "";
+        if (sharedPreferences == null || (str = sharedPreferences.getString("auto_streak_sticker", "")) == null) {
+            str = "";
         }
-        if (StringsKt.isBlank(strDecrypt)) {
-            strDecrypt = "spark_v1";
+        if (StringsKt.isBlank(str)) {
+            str = "spark_v1";
         }
         ArrayList arrayList = o0Var.c;
         int size = arrayList.size();
@@ -153,7 +157,7 @@ public final class o0 {
             View view2 = (View) pair.component1();
             m0 m0Var2 = (m0) pair.component2();
             d2 d2Var = r0.a;
-            r0.a(view2, o0Var.d, o0Var.e, Intrinsics.areEqual(m0Var2.a, strDecrypt));
+            r0.a(view2, o0Var.d, o0Var.e, Intrinsics.areEqual(m0Var2.a, str));
         }
         o0Var.g.run();
     }
@@ -176,18 +180,18 @@ public final class o0 {
         }
         layoutParams.height = i;
         view.requestLayout();
-        ValueAnimator valueAnimatorOfInt = ValueAnimator.ofInt(i, measuredHeight);
-        valueAnimatorOfInt.setDuration(300L);
-        valueAnimatorOfInt.setInterpolator(new DecelerateInterpolator(1.6f));
-        valueAnimatorOfInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+        ValueAnimator ofInt = ValueAnimator.ofInt(i, measuredHeight);
+        ofInt.setDuration(300L);
+        ofInt.setInterpolator(new DecelerateInterpolator(1.6f));
+        ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 o0.a(layoutParams, view, valueAnimator2);
             }
         });
-        valueAnimatorOfInt.addListener(new n0(this, layoutParams, view));
-        this.i = valueAnimatorOfInt;
-        valueAnimatorOfInt.start();
+        ofInt.addListener(new n0(this, layoutParams, view));
+        this.i = ofInt;
+        ofInt.start();
     }
 
     public static final void a(ViewGroup.LayoutParams layoutParams, View view, ValueAnimator valueAnimator) {

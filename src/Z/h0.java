@@ -16,12 +16,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.windukk.mod.Main;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -34,10 +28,11 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
-import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class h0 {
     public static final d2 a = new d2(2097152);
     public static final ExecutorService b = Executors.newFixedThreadPool(2, new ThreadFactory() {
@@ -60,49 +55,49 @@ public abstract class h0 {
     }
 
     public static void b(Activity activity, List list, final Runnable runnable) {
-        fc fcVarA = new fc(activity).b((CharSequence) k7.a("auto_streak_recipients_title")).a((CharSequence) k7.a("auto_streak_recipients_desc"));
+        fc a2 = new fc(activity).b((CharSequence) k7.a("auto_streak_recipients_title")).a((CharSequence) k7.a("auto_streak_recipients_desc"));
         ac.a.getClass();
         final Set mutableSet = CollectionsKt.toMutableSet(ac.b());
         final ArrayList arrayList = new ArrayList();
-        fcVarA.a().addView(fcVarA.a(new String[]{k7.a("auto_streak_recipients_mode_all"), k7.a("auto_streak_recipients_mode_selected")}, !ac.c() ? 1 : 0, new IntConsumer() {
+        a2.a().addView(a2.a(new String[]{k7.a("auto_streak_recipients_mode_all"), k7.a("auto_streak_recipients_mode_selected")}, !ac.c() ? 1 : 0, new IntConsumer() {
             @Override
             public final void accept(int i) {
                 h0.a(runnable, arrayList, i);
             }
         }));
-        LinearLayout linearLayoutA = fcVarA.a(4);
+        LinearLayout a3 = a2.a(4);
         if (list.isEmpty()) {
-            CharSequence charSequenceA = k7.a("auto_streak_recipients_empty");
-            TextView textViewA = fcVarA.a(14.0f, false, fcVarA.i);
-            textViewA.setLineSpacing(Main.dp(2.0f), 1.0f);
-            textViewA.setText(charSequenceA);
-            textViewA.setGravity(17);
-            textViewA.setPadding(Main.dp(8.0f), Main.dp(16.0f), Main.dp(8.0f), Main.dp(16.0f));
-            linearLayoutA.addView(textViewA);
+            CharSequence a4 = k7.a("auto_streak_recipients_empty");
+            TextView a5 = a2.a(14.0f, false, a2.i);
+            a5.setLineSpacing(Main.dp(2.0f), 1.0f);
+            a5.setText(a4);
+            a5.setGravity(17);
+            a5.setPadding(Main.dp(8.0f), Main.dp(16.0f), Main.dp(8.0f), Main.dp(16.0f));
+            a3.addView(a5);
         } else {
             Iterator it = list.iterator();
             while (it.hasNext()) {
                 final e0 e0Var = (e0) it.next();
-                LinearLayout linearLayoutA2 = a(fcVarA, e0Var, !mutableSet.contains(e0Var.a), new Function1() {
+                LinearLayout a6 = a(a2, e0Var, !mutableSet.contains(e0Var.a), new Function1() {
                     public final Object invoke(Object obj) {
                         return h0.a(mutableSet, e0Var, runnable, ((Boolean) obj).booleanValue());
                     }
                 });
-                linearLayoutA.addView(linearLayoutA2);
-                arrayList.add(linearLayoutA2);
+                a3.addView(a6);
+                arrayList.add(a6);
             }
         }
         ac.a.getClass();
         a(arrayList, ac.c());
-        fcVarA.a().addView(fcVarA.a(linearLayoutA, 0.55f));
-        fcVarA.b(k7.a("filter_save"), (Runnable) null);
-        fcVarA.x = new Runnable() {
+        a2.a().addView(a2.a((View) a3, 0.55f));
+        a2.b(k7.a("filter_save"), (Runnable) null);
+        a2.x = new Runnable() {
             @Override
             public final void run() {
                 h0.a();
             }
         };
-        fcVarA.g();
+        a2.g();
     }
 
     public static void a(final Activity activity, final e0 e0Var, final ImageView imageView) {
@@ -137,7 +132,7 @@ public abstract class h0 {
         g0 g0Var = g0.a;
         Function0 function0 = new Function0() {
             public final Object invoke() {
-                return h0.a((Activity) i0Var, runnable);
+                return h0.a(i0Var, runnable);
             }
         };
         g0Var.getClass();
@@ -145,11 +140,11 @@ public abstract class h0 {
     }
 
     public static final Unit a(final Activity activity, final Runnable runnable) {
-        final List listA = g0.a();
+        final List a2 = g0.a();
         activity.runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                h0.a(activity, listA, runnable);
+                h0.a(activity, a2, runnable);
             }
         });
         return Unit.INSTANCE;
@@ -207,51 +202,51 @@ public abstract class h0 {
     }
 
     public static LinearLayout a(final fc fcVar, e0 e0Var, boolean z, final Function1 function1) {
-        CharSequence charSequenceA;
+        CharSequence a2;
         Activity activity = fcVar.a;
-        final LinearLayout linearLayoutE = fcVar.e();
+        final LinearLayout e = fcVar.e();
         ImageView imageView = new ImageView(activity);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         int i = fcVar.d ? -12961220 : -1710619;
-        float fA = Main.dp(12.0f);
+        float a3 = Main.dp(12.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setCornerRadius(a3);
         imageView.setBackground(gradientDrawable);
-        linearLayoutE.addView(imageView, new LinearLayout.LayoutParams(Main.dp(24.0f), Main.dp(24.0f)));
+        e.addView(imageView, new LinearLayout.LayoutParams(Main.dp(24.0f), Main.dp(24.0f)));
         String str = e0Var.b;
-        if (str == null || (charSequenceA = v1.a(e0Var.a, str)) == null) {
-            charSequenceA = e0Var.a();
+        if (str == null || (a2 = v1.a(e0Var.a, str)) == null) {
+            a2 = e0Var.a();
         }
-        TextView textViewA = fcVar.a(14.0f, true, fcVar.h);
-        textViewA.setText(charSequenceA);
-        textViewA.setMaxLines(1);
-        textViewA.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayoutE.addView(textViewA, fc.h());
+        TextView a4 = fcVar.a(14.0f, true, fcVar.h);
+        a4.setText(a2);
+        a4.setMaxLines(1);
+        a4.setEllipsize(TextUtils.TruncateAt.END);
+        e.addView(a4, fc.h());
         if (e0Var.d > 0) {
             LinearLayout linearLayout = new LinearLayout(activity);
             linearLayout.setOrientation(0);
             linearLayout.setGravity(16);
             linearLayout.addView(fcVar.a(fcVar.k, "ic_fire"), new LinearLayout.LayoutParams(Main.dp(16.0f), Main.dp(16.0f)));
-            TextView textViewA2 = fcVar.a(12.0f, false, fcVar.k);
-            textViewA2.setText(String.valueOf(e0Var.d));
+            TextView a5 = fcVar.a(12.0f, false, fcVar.k);
+            a5.setText(String.valueOf(e0Var.d));
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
             layoutParams.setMarginStart(Main.dp(4.0f));
             Unit unit = Unit.INSTANCE;
-            linearLayout.addView(textViewA2, layoutParams);
-            linearLayoutE.addView(linearLayout);
+            linearLayout.addView(a5, layoutParams);
+            e.addView(linearLayout);
         }
-        final ImageView imageViewA = fcVar.a(z);
-        imageViewA.setContentDescription(e0Var.a());
-        linearLayoutE.addView(imageViewA);
-        fcVar.a(linearLayoutE, new Runnable() {
+        final ImageView a6 = fcVar.a(z);
+        a6.setContentDescription(e0Var.a());
+        e.addView(a6);
+        fcVar.a(e, new Runnable() {
             @Override
             public final void run() {
-                h0.a(linearLayoutE, imageViewA, fcVar, function1);
+                h0.a(e, a6, fcVar, function1);
             }
         });
         a(activity, e0Var, imageView);
-        return linearLayoutE;
+        return e;
     }
 
     public static final void a(LinearLayout linearLayout, ImageView imageView, fc fcVar, Function1 function1) {
@@ -266,8 +261,8 @@ public abstract class h0 {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
-            Bitmap bitmapA = a(str);
-            obj = ResultCompat.constructor(bitmapA != null ? a(bitmapA) : null);
+            Bitmap a2 = a(str);
+            obj = ResultCompat.constructor(a2 != null ? a(a2) : null);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
@@ -297,52 +292,66 @@ public abstract class h0 {
         imageView.setBackground(null);
     }
 
-    public static Bitmap a(String str) throws IOException {
-        byte[] byteArray;
-        URLConnection uRLConnectionOpenConnection = new URL(str).openConnection();
-        HttpURLConnection httpURLConnection = (HttpURLConnection) uRLConnectionOpenConnection;
-        try {
-            httpURLConnection.setConnectTimeout(8000);
-            httpURLConnection.setReadTimeout(8000);
-            httpURLConnection.setInstanceFollowRedirects(true);
-            InputStream inputStream = httpURLConnection.getInputStream();
-            try {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.min(524288, 16384));
-                byte[] bArr = new byte[8192];
-                int i = 0;
-                while (true) {
-                    int i2 = inputStream.read(bArr);
-                    if (i2 < 0) {
-                        byteArray = byteArrayOutputStream.toByteArray();
-                        break;
-                    }
-                    i += i2;
-                    if (i > 524288) {
-                        byteArray = null;
-                        break;
-                    }
-                    byteArrayOutputStream.write(bArr, 0, i2);
-                }
-                CloseableKt.closeFinally(inputStream, (Throwable) null);
-                if (byteArray == null) {
-                    httpURLConnection.disconnect();
-                    return null;
-                }
-                Bitmap bitmapA = a(byteArray);
-                httpURLConnection.disconnect();
-                return bitmapA;
-            } catch (Throwable th) {
-                try {
-                    throw th;
-                } catch (Throwable th2) {
-                    CloseableKt.closeFinally(inputStream, th);
-                    throw th2;
-                }
-            }
-        } catch (Throwable th3) {
-            httpURLConnection.disconnect();
-            throw th3;
-        }
+    public static android.graphics.Bitmap a(java.lang.String r8) {
+        /*
+            java.net.URL r0 = new java.net.URL
+            r0.<init>(r8)
+            java.net.URLConnection r8 = r0.openConnection()
+            java.lang.String r0 = "Zgiz5yoH8AyiKF3V"
+            java.lang.String r1 = "aes"
+            java.lang.String r2 = "ixozYfgRvncUrYzAjiNh3aNslTylhXTXN/OoF3WufkwpDiTFRsDtsqJDh+PQF/OH3E2ZXTzC0mbNpGshBwKB9cPwayGBr1wrMIIlpHeIzDo="
+            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r0, r1)
+            java.net.HttpURLConnection r8 = (java.net.HttpURLConnection) r8
+            r0 = 8000(0x1f40, float:1.121E-41)
+            r8.setConnectTimeout(r0)     // Catch: java.lang.Throwable -> L63
+            r8.setReadTimeout(r0)     // Catch: java.lang.Throwable -> L63
+            r0 = 1
+            r8.setInstanceFollowRedirects(r0)     // Catch: java.lang.Throwable -> L63
+            java.io.InputStream r0 = r8.getInputStream()     // Catch: java.lang.Throwable -> L63
+            java.io.ByteArrayOutputStream r1 = new java.io.ByteArrayOutputStream     // Catch: java.lang.Throwable -> L5c
+            r2 = 16384(0x4000, float:2.2959E-41)
+            r3 = 524288(0x80000, float:7.34684E-40)
+            int r2 = java.lang.Math.min(r3, r2)     // Catch: java.lang.Throwable -> L5c
+            r1.<init>(r2)     // Catch: java.lang.Throwable -> L5c
+            r2 = 8192(0x2000, float:1.148E-41)
+            byte[] r2 = new byte[r2]     // Catch: java.lang.Throwable -> L5c
+            r4 = 0
+            r5 = r4
+        L37:
+            int r6 = r0.read(r2)     // Catch: java.lang.Throwable -> L5c
+            r7 = 0
+            if (r6 < 0) goto L47
+            int r5 = r5 + r6
+            if (r5 <= r3) goto L43
+            r1 = r7
+            goto L4b
+        L43:
+            r1.write(r2, r4, r6)     // Catch: java.lang.Throwable -> L5c
+            goto L37
+        L47:
+            byte[] r1 = r1.toByteArray()     // Catch: java.lang.Throwable -> L5c
+        L4b:
+            ni.shikatu.kotlin.io.CloseableKt.closeFinally(r0, r7)     // Catch: java.lang.Throwable -> L63
+            if (r1 != 0) goto L54
+            r8.disconnect()
+            return r7
+        L54:
+            android.graphics.Bitmap r0 = a(r1)     // Catch: java.lang.Throwable -> L63
+            r8.disconnect()
+            return r0
+        L5c:
+            r1 = move-exception
+            throw r1     // Catch: java.lang.Throwable -> L5e
+        L5e:
+            r2 = move-exception
+            ni.shikatu.kotlin.io.CloseableKt.closeFinally(r0, r1)     // Catch: java.lang.Throwable -> L63
+            throw r2     // Catch: java.lang.Throwable -> L63
+        L63:
+            r0 = move-exception
+            r8.disconnect()
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: Z.h0.a(java.lang.String):android.graphics.Bitmap");
     }
 
     public static Bitmap a(byte[] bArr) {
@@ -359,27 +368,27 @@ public abstract class h0 {
             }
             options2.inSampleSize = i;
             options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
-            Bitmap bitmapDecodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, bArr.length, options2);
-            if (bitmapDecodeByteArray != null && bitmapDecodeByteArray.getWidth() > 0 && bitmapDecodeByteArray.getHeight() > 0) {
-                return bitmapDecodeByteArray;
+            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, bArr.length, options2);
+            if (decodeByteArray != null && decodeByteArray.getWidth() > 0 && decodeByteArray.getHeight() > 0) {
+                return decodeByteArray;
             }
         }
         return null;
     }
 
     public static Bitmap a(Bitmap bitmap) {
-        int iMin = Math.min(bitmap.getWidth(), bitmap.getHeight());
-        if (iMin <= 0) {
+        int min = Math.min(bitmap.getWidth(), bitmap.getHeight());
+        if (min <= 0) {
             return null;
         }
-        Bitmap bitmapCreateBitmap = Bitmap.createBitmap(iMin, iMin, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmapCreateBitmap);
+        Bitmap createBitmap = Bitmap.createBitmap(min, min, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
         Paint paint = new Paint(1);
-        float f = iMin / 2.0f;
+        float f = min / 2.0f;
         canvas.drawCircle(f, f, f, paint);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        canvas.drawBitmap(bitmap, (iMin - bitmap.getWidth()) / 2.0f, (iMin - bitmap.getHeight()) / 2.0f, paint);
-        return bitmapCreateBitmap;
+        canvas.drawBitmap(bitmap, (min - bitmap.getWidth()) / 2.0f, (min - bitmap.getHeight()) / 2.0f, paint);
+        return createBitmap;
     }
 
     public static final void a(List list, boolean z) {

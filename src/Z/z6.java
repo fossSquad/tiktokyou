@@ -9,6 +9,8 @@ import android.graphics.Shader;
 import android.os.SystemClock;
 import android.view.View;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class z6 extends View {
     public static final int[] k = {-32616, -53161, -3601089};
     public static final float[] l = {0.0f, 0.42f, 1.0f};
@@ -37,51 +39,50 @@ public final class z6 extends View {
     }
 
     public static int[] a(int[] iArr, int i) {
+        float f;
+        float f2;
         if ((i | (-16777216)) == -119980) {
             return iArr;
         }
-        float[] fArrA = a(-119980);
-        float[] fArrA2 = a(i);
+        float[] a = a(-119980);
+        float[] a2 = a(i);
         int[] iArr2 = new int[iArr.length];
         for (int i2 = 0; i2 < iArr.length; i2++) {
-            float[] fArrA3 = a(iArr[i2]);
-            float f2 = (((fArrA2[0] + fArrA3[0]) - fArrA[0]) + 360.0f) % 360.0f;
-            float f3 = fArrA[1];
-            float fMax = f3 > 0.0f ? Math.max(0.0f, Math.min(1.0f, (fArrA2[1] * fArrA3[1]) / f3)) : fArrA2[1];
-            float fMax2 = Math.max(0.04f, Math.min(0.97f, (fArrA2[2] + fArrA3[2]) - fArrA[2]));
-            int i3 = iArr[i2] & (-16777216);
-            float fAbs = (1.0f - Math.abs((fMax2 * 2.0f) - 1.0f)) * fMax;
-            float fAbs2 = (1.0f - Math.abs(((f2 / 60.0f) % 2.0f) - 1.0f)) * fAbs;
-            float f5 = fMax2 - (fAbs / 2.0f);
-            float r;
-            float g;
-            float b;
-            if (f2 < 60.0f) {
-                r = fAbs;
-                g = fAbs2;
-                b = 0.0f;
-            } else if (f2 < 120.0f) {
-                r = fAbs2;
-                g = fAbs;
-                b = 0.0f;
-            } else if (f2 < 180.0f) {
-                r = 0.0f;
-                g = fAbs;
-                b = fAbs2;
-            } else if (f2 < 240.0f) {
-                r = 0.0f;
-                g = fAbs2;
-                b = fAbs;
-            } else if (f2 < 300.0f) {
-                r = fAbs2;
-                g = 0.0f;
-                b = fAbs;
+            float[] a3 = a(iArr[i2]);
+            float f3 = (((a2[0] + a3[0]) - a[0]) + 360.0f) % 360.0f;
+            float f4 = a[1];
+            if (f4 > 0.0f) {
+                f = Math.max(0.0f, Math.min(1.0f, (a2[1] * a3[1]) / f4));
             } else {
-                r = fAbs;
-                g = 0.0f;
-                b = fAbs2;
+                f = a2[1];
             }
-            iArr2[i2] = Math.round((r + f5) * 255.0f) << 16 | Math.round((g + f5) * 255.0f) << 8 | Math.round((b + f5) * 255.0f) | i3;
+            float max = Math.max(0.04f, Math.min(0.97f, (a2[2] + a3[2]) - a[2]));
+            int i3 = iArr[i2] & (-16777216);
+            float abs = (1.0f - Math.abs((max * 2.0f) - 1.0f)) * f;
+            float abs2 = (1.0f - Math.abs(((f3 / 60.0f) % 2.0f) - 1.0f)) * abs;
+            float f5 = max - (abs / 2.0f);
+            if (f3 < 60.0f) {
+                abs2 = 0.0f;
+                r11 = abs;
+                abs = abs2;
+            } else {
+                if (f3 < 120.0f) {
+                    f2 = abs2;
+                    abs2 = 0.0f;
+                } else if (f3 >= 180.0f) {
+                    if (f3 < 240.0f) {
+                        f2 = abs;
+                        abs = abs2;
+                    } else {
+                        f2 = abs;
+                        abs = 0.0f;
+                        r11 = f3 < 300.0f ? abs2 : 0.0f;
+                    }
+                    abs2 = f2;
+                }
+                r11 = f2;
+            }
+            iArr2[i2] = Math.round((abs2 + f5) * 255.0f) | (Math.round((r11 + f5) * 255.0f) << 16) | (Math.round((abs + f5) * 255.0f) << 8) | i3;
         }
         return iArr2;
     }
@@ -109,21 +110,20 @@ public final class z6 extends View {
         if (width <= 0 || height <= 0 || shader == null || shader2 == null) {
             return;
         }
-        float fUptimeMillis = (SystemClock.uptimeMillis() - this.j) * 3.926991E-4f;
         float f = width;
-        float fSin = ((float) Math.sin(fUptimeMillis)) * f * 0.07f;
+        float sin = ((float) Math.sin(((float) (SystemClock.uptimeMillis() - this.j)) * 3.926991E-4f)) * f * 0.07f;
         float f2 = height;
-        float fCos = ((float) Math.cos(0.65f * fUptimeMillis)) * f2 * 0.025f;
-        float fSin2 = (((float) Math.sin(fUptimeMillis * 1.4f)) * 0.06f) + 0.94f;
-        this.e.setTranslate(0.0f, -fCos);
+        float cos = ((float) Math.cos(0.65f * r4)) * f2 * 0.025f;
+        float sin2 = (((float) Math.sin(r4 * 1.4f)) * 0.06f) + 0.94f;
+        this.e.setTranslate(0.0f, -cos);
         shader.setLocalMatrix(this.e);
-        float f3 = 1.0f / fSin2;
+        float f3 = 1.0f / sin2;
         this.e.setScale(f3, f3);
         Matrix matrix = this.e;
         float f4 = this.f;
-        float f5 = f4 - ((fSin + f4) * f3);
+        float f5 = f4 - ((sin + f4) * f3);
         float f6 = this.g;
-        matrix.postTranslate(f5, f6 - ((fCos + f6) * f3));
+        matrix.postTranslate(f5, f6 - ((cos + f6) * f3));
         shader2.setLocalMatrix(this.e);
         canvas.drawRect(0.0f, 0.0f, f, f2, this.c);
         canvas.drawRect(0.0f, 0.0f, f, f2, this.d);
@@ -170,28 +170,22 @@ public final class z6 extends View {
     }
 
     public static float[] a(int i) {
-        float f;
-        float f2 = ((i >> 16) & 255) / 255.0f;
-        float f3 = ((i >> 8) & 255) / 255.0f;
-        float f4 = (i & 255) / 255.0f;
-        float fMax = Math.max(f2, Math.max(f3, f4));
-        float fMin = Math.min(f2, Math.min(f3, f4));
-        float f5 = fMax - fMin;
-        float f6 = (fMin + fMax) / 2.0f;
-        if (f5 == 0.0f) {
-            return new float[]{0.0f, 0.0f, f6};
+        float f = ((i >> 16) & 255) / 255.0f;
+        float f2 = ((i >> 8) & 255) / 255.0f;
+        float f3 = (i & 255) / 255.0f;
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = Math.min(f, Math.min(f2, f3));
+        float f4 = max - min;
+        float f5 = (min + max) / 2.0f;
+        if (f4 == 0.0f) {
+            return new float[]{0.0f, 0.0f, f5};
         }
-        float fAbs = f5 / (1.0f - Math.abs((f6 * 2.0f) - 1.0f));
-        if (fMax == f2) {
-            f = ((f3 - f4) / f5) % 6.0f;
-        } else {
-            f = fMax == f3 ? ((f4 - f2) / f5) + 2.0f : ((f2 - f3) / f5) + 4.0f;
+        float abs = f4 / (1.0f - Math.abs((f5 * 2.0f) - 1.0f));
+        float f6 = (max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? ((f3 - f) / f4) + 2.0f : ((f - f2) / f4) + 4.0f) * 60.0f;
+        if (f6 < 0.0f) {
+            f6 += 360.0f;
         }
-        float f7 = f * 60.0f;
-        if (f7 < 0.0f) {
-            f7 += 360.0f;
-        }
-        return new float[]{f7, fAbs, f6};
+        return new float[]{f6, abs, f5};
     }
 
     public final void a() {

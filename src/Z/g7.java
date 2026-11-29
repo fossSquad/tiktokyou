@@ -1,12 +1,8 @@
 package Z;
 
-import android.content.ContentValues;
 import android.content.Context;
-import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
 import android.os.Process;
-import android.provider.MediaStore;
 import android.util.Log;
 import com.windukk.hook.HookBridge;
 import com.windukk.mod.Main;
@@ -15,7 +11,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FilenameFilter;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -26,6 +21,8 @@ import java.util.function.Function;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class g7 {
     public static final Object a = new Object();
     public static File b;
@@ -43,7 +40,7 @@ public abstract class g7 {
         if (c == null) {
             return;
         }
-        a("========== begin of log ==========\nTime: " + d.format(new Date()) + "\nDevice: " + Build.MANUFACTURER + " " + Build.MODEL + "\nAndroid OS: " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\nDisplay: " + Build.DISPLAY + "\nBoard: " + Build.BOARD + "\nHardware: " + Build.HARDWARE + "\nABIs: " + Arrays.toString(Build.SUPPORTED_ABIS) + "\nVersion: " + Main.MOD_VERSION + "\nVersion code: 1793047881\n");
+        a("========== begin of log ==========\nTime: " + d.format(new Date()) + "\nDevice: " + Build.MANUFACTURER + " " + Build.MODEL + "\nAndroid OS: " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\nDisplay: " + Build.DISPLAY + "\nBoard: " + Build.BOARD + "\nHardware: " + Build.HARDWARE + "\nABIs: " + Arrays.toString(Build.SUPPORTED_ABIS) + "\nVersion: " + Main.MOD_VERSION + "\nVersion code: 1795797831\n");
     }
 
     public static void b(final File file) {
@@ -67,10 +64,10 @@ public abstract class g7 {
 
     public static void c(File file) {
         synchronized (a) {
-            File[] fileArrD = d(file);
-            long jCurrentTimeMillis = System.currentTimeMillis() - 432000000;
-            for (File file2 : fileArrD) {
-                if (file2.lastModified() < jCurrentTimeMillis) {
+            File[] d2 = d(file);
+            long currentTimeMillis = System.currentTimeMillis() - 432000000;
+            for (File file2 : d2) {
+                if (file2.lastModified() < currentTimeMillis) {
                     file2.delete();
                 }
             }
@@ -81,22 +78,24 @@ public abstract class g7 {
         if (file == null) {
             return new File[0];
         }
-        File[] fileArrListFiles = file.listFiles(new FilenameFilter() {
+        File[] listFiles = file.listFiles(new FilenameFilter() {
             @Override
             public final boolean accept(File file2, String str) {
                 return g7.a(file2, str);
             }
         });
-        if (fileArrListFiles == null) {
+        if (listFiles == null) {
             return new File[0];
         }
-        Arrays.sort(fileArrListFiles, Comparator.comparing(new Function() {
+        Arrays.sort(listFiles, Comparator.comparing(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return ((File) obj).getName();
+                String name;
+                name = ((File) obj).getName();
+                return name;
             }
         }));
-        return fileArrListFiles;
+        return listFiles;
     }
 
     public static String a(String str, Object[] objArr) {
@@ -113,70 +112,21 @@ public abstract class g7 {
         }
     }
 
-    public static String b(Context context, File file, String str) throws Throwable {
-        Throwable thU = null;
-        ContentValues contentValues = new ContentValues();
-        contentValues.put("_display_name", str);
-        contentValues.put("mime_type", "application/zip");
-        contentValues.put("relative_path", Environment.DIRECTORY_DOWNLOADS + "/TikTokYou");
-        boolean z = true;
-        contentValues.put("is_pending", (Integer) 1);
-        Uri uriInsert = context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues);
-        if (uriInsert != null) {
-            try {
-                OutputStream outputStreamOpenOutputStream = context.getContentResolver().openOutputStream(uriInsert);
-                if (outputStreamOpenOutputStream != null) {
-                    try {
-                        FileInputStream fileInputStream = new FileInputStream(file);
-                        try {
-                            byte[] bArr = new byte[65536];
-                            while (true) {
-                                int i = fileInputStream.read(bArr);
-                                if (i != -1) {
-                                    outputStreamOpenOutputStream.write(bArr, 0, i);
-                                } else {
-                                    fileInputStream.close();
-                                    outputStreamOpenOutputStream.close();
-                                    ContentValues contentValues2 = new ContentValues();
-                                    contentValues2.put("is_pending", (Integer) 0);
-                                    context.getContentResolver().update(uriInsert, contentValues2, null, null);
-                                    try {
-                                        return Environment.DIRECTORY_DOWNLOADS + "/TikTokYou/" + str;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                    }
-                                }
-                                try {
-                                    outputStreamOpenOutputStream.close();
-                                } catch (Throwable th2) {
-                                    thU.addSuppressed(th2);
-                                }
-                                throw thU;
-                            }
-                        } catch (Throwable th3) {
-                            try {
-                                fileInputStream.close();
-                            } catch (Throwable th4) {
-                                th3.addSuppressed(th4);
-                            }
-                            throw th3;
-                        }
-                    } catch (Throwable th5) {
-                        outputStreamOpenOutputStream.close();
-                        throw th5;
-                    }
-                }
-                throw new IOException("MediaStore output stream is null");
-            } catch (Throwable th6) {
-                thU = th6;
-                z = false;
-            }
-            if (!z) {
-                context.getContentResolver().delete(uriInsert, null, null);
-            }
-            throw thU;
+    public static File b(Context context) {
+        String format;
+        synchronized (a) {
+            format = e.format(new Date());
         }
-        throw new IOException("MediaStore insert returned null");
+        File file = new File(jn.a(context), "ttmod_logs_" + format + ".zip");
+        boolean pauseNativeLoggingForSnapshot = HookBridge.pauseNativeLoggingForSnapshot();
+        try {
+            a(file);
+            return file;
+        } finally {
+            if (pauseNativeLoggingForSnapshot) {
+                HookBridge.resumeNativeLoggingAfterSnapshot();
+            }
+        }
     }
 
     public static void a(int i, String str, Throwable th) {
@@ -188,22 +138,25 @@ public abstract class g7 {
         } else {
             str2 = "TTU_unk";
         }
+        if (i == 6) {
+            ao.b(str2);
+        }
         if (th != null) {
             str = str + '\n' + Log.getStackTraceString(th);
         }
         if (str != null && !str.isEmpty()) {
             StringBuilder sb = null;
             for (int i2 = 0; i2 < str.length(); i2++) {
-                char cCharAt = str.charAt(i2);
-                char c2 = (cCharAt == '\n' || cCharAt == '\t' || !Character.isISOControl(cCharAt)) ? cCharAt : '?';
-                if (c2 != cCharAt) {
+                char charAt = str.charAt(i2);
+                char c2 = (charAt == '\n' || charAt == '\t' || !Character.isISOControl(charAt)) ? charAt : '?';
+                if (c2 != charAt) {
                     if (sb == null) {
                         sb = new StringBuilder(str.length());
                         sb.append((CharSequence) str, 0, i2);
                     }
                     sb.append(c2);
                 } else if (sb != null) {
-                    sb.append(cCharAt);
+                    sb.append(charAt);
                 }
             }
             if (sb != null) {
@@ -213,7 +166,7 @@ public abstract class g7 {
         Log.println(i, str2, str);
         synchronized (a) {
             if (c != null) {
-                String str4 = d.format(new Date());
+                String format = d.format(new Date());
                 if (i == 3) {
                     str3 = "D";
                 } else if (i == 4) {
@@ -221,40 +174,40 @@ public abstract class g7 {
                 } else {
                     str3 = "E";
                 }
-                StringBuilder sb2 = new StringBuilder(str4.length() + str2.length() + str.length() + 8);
-                sb2.append(str4).append(' ').append(str3).append('/').append(str2).append(": ").append(str).append('\n');
+                StringBuilder sb2 = new StringBuilder(format.length() + str2.length() + str.length() + 8);
+                sb2.append(format).append(' ').append(str3).append('/').append(str2).append(": ").append(str).append('\n');
                 a(sb2.toString());
             }
         }
     }
 
     public static void a(String str) {
+        FileOutputStream fileOutputStream;
         synchronized (a) {
             if (c == null) {
                 return;
             }
             try {
-                FileOutputStream fileOutputStream = new FileOutputStream(c, true);
-                try {
-                    fileOutputStream.write(str.getBytes(StandardCharsets.UTF_8));
-                    fileOutputStream.close();
-                } catch (Throwable th) {
-                    try {
-                        fileOutputStream.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                    throw th;
-                }
+                fileOutputStream = new FileOutputStream(c, true);
             } catch (IOException e2) {
+            }
+            try {
+                fileOutputStream.write(str.getBytes(StandardCharsets.UTF_8));
+                fileOutputStream.close();
+            } catch (Throwable th) {
+                try {
+                    fileOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
             }
         }
     }
 
-    public static f7 a(Context context) throws Throwable {
+    public static f7 a(Context context) {
         File filesDir;
-        String str;
-        String strA;
+        String format;
         Context applicationContext = context.getApplicationContext();
         if (applicationContext.getCacheDir() != null) {
             filesDir = applicationContext.getCacheDir();
@@ -266,86 +219,60 @@ public abstract class g7 {
             throw new IOException("Cannot create log export directory");
         }
         synchronized (a) {
-            str = e.format(new Date());
+            format = e.format(new Date());
         }
-        String str2 = "ttmod_logs_" + str + ".zip";
-        File file2 = new File(file, str2);
+        String str = "ttmod_logs_" + format + ".zip";
+        File file2 = new File(file, str);
         try {
-            boolean zPauseNativeLoggingForSnapshot = HookBridge.pauseNativeLoggingForSnapshot();
+            boolean pauseNativeLoggingForSnapshot = HookBridge.pauseNativeLoggingForSnapshot();
             try {
-                int iA = a(file2);
-                if (zPauseNativeLoggingForSnapshot) {
+                return new f7(a(applicationContext, file2, str, "application/zip"), file2.length(), a(file2));
+            } finally {
+                if (pauseNativeLoggingForSnapshot) {
                     HookBridge.resumeNativeLoggingAfterSnapshot();
                 }
-                long length = file2.length();
-                if (Build.VERSION.SDK_INT >= 29) {
-                    strA = b(applicationContext, file2, str2);
-                } else {
-                    strA = a(applicationContext, file2, str2);
-                }
-                f7 f7Var = new f7(strA, length, iA);
-                if (file2.exists() && !file2.delete()) {
-                    Log.e("TTU_L", "Failed to delete temporary log archive: " + file2.getAbsolutePath());
-                }
-                return f7Var;
-            } catch (Throwable th) {
-                if (zPauseNativeLoggingForSnapshot) {
-                    HookBridge.resumeNativeLoggingAfterSnapshot();
-                }
-                throw th;
             }
-        } catch (Throwable th2) {
+        } finally {
             if (file2.exists() && !file2.delete()) {
                 Log.e("TTU_L", "Failed to delete temporary log archive: " + file2.getAbsolutePath());
             }
-            throw th2;
         }
     }
 
-    public static int a(File file) throws Throwable {
-        Throwable thU = null;
+    public static java.lang.String a(android.content.Context r9, java.io.File r10, java.lang.String r11, java.lang.String r12) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.g7.a(android.content.Context, java.io.File, java.lang.String, java.lang.String):java.lang.String");
+    }
+
+    public static int a(File file) {
         int length;
         synchronized (a) {
-            File[] fileArrD = d(b);
-            if (fileArrD.length != 0) {
+            File[] d2 = d(b);
+            if (d2.length != 0) {
                 byte[] bArr = new byte[65536];
                 ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(file));
                 try {
-                    for (File file2 : fileArrD) {
+                    for (File file2 : d2) {
                         ZipEntry zipEntry = new ZipEntry(file2.getName());
                         zipEntry.setTime(file2.lastModified());
                         zipOutputStream.putNextEntry(zipEntry);
                         FileInputStream fileInputStream = new FileInputStream(file2);
                         while (true) {
                             try {
-                                int i = fileInputStream.read(bArr);
-                                if (i == -1) {
+                                int read = fileInputStream.read(bArr);
+                                if (read == -1) {
                                     break;
                                 }
-                                zipOutputStream.write(bArr, 0, i);
-                            } catch (Throwable th) {
-                                try {
-                                    fileInputStream.close();
-                                } catch (Throwable th2) {
-                                    th.addSuppressed(th2);
-                                }
-                                throw th;
+                                zipOutputStream.write(bArr, 0, read);
+                            } finally {
                             }
-                            try {
-                                zipOutputStream.close();
-                            } catch (Throwable th3) {
-                                thU.addSuppressed(th3);
-                            }
-                            throw thU;
                         }
                         fileInputStream.close();
                         zipOutputStream.closeEntry();
                     }
                     zipOutputStream.close();
-                    length = fileArrD.length;
-                } catch (Throwable th4) {
-                    zipOutputStream.close();
-                    throw th4;
+                    length = d2.length;
+                } finally {
                 }
             } else {
                 throw new IOException("No log files found");
@@ -356,51 +283,5 @@ public abstract class g7 {
 
     public static  boolean a(File file, String str) {
         return str.startsWith("session_") && str.endsWith(".log");
-    }
-
-    public static String a(Context context, File file, String str) throws Throwable {
-        Throwable thU = null;
-        File externalFilesDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-        if (externalFilesDir == null) {
-            externalFilesDir = context.getFilesDir();
-        }
-        File file2 = new File(externalFilesDir, "TikTokYou");
-        if (!file2.exists() && !file2.mkdirs()) {
-            throw new IOException("Cannot create " + file2.getAbsolutePath());
-        }
-        File file3 = new File(file2, str);
-        FileInputStream fileInputStream = new FileInputStream(file);
-        try {
-            FileOutputStream fileOutputStream = new FileOutputStream(file3);
-            try {
-                byte[] bArr = new byte[65536];
-                while (true) {
-                    int i = fileInputStream.read(bArr);
-                    if (i != -1) {
-                        fileOutputStream.write(bArr, 0, i);
-                    } else {
-                        fileOutputStream.close();
-                        fileInputStream.close();
-                        return file3.getAbsolutePath();
-                    }
-                    try {
-                        fileInputStream.close();
-                    } catch (Throwable th) {
-                        th.addSuppressed(th);
-                    }
-                    throw thU;
-                }
-            } catch (Throwable th2) {
-                try {
-                    fileOutputStream.close();
-                } catch (Throwable th3) {
-                    th2.addSuppressed(th3);
-                }
-                throw th2;
-            }
-        } catch (Throwable th4) {
-            fileInputStream.close();
-            throw th4;
-        }
     }
 }

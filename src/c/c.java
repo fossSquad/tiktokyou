@@ -118,7 +118,7 @@ public final class c {
                     }
                     String strB = b();
                     if (linkedHashMap.containsKey(strB)) {
-                        a(a.(new StringBuilder()).append("Duplicate key: ").append(strB).toString());
+                        a((new StringBuilder()).append("Duplicate key: ").append(strB).toString());
                         throw null;
                     }
                     a();

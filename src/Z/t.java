@@ -5,22 +5,27 @@ import android.os.SystemClock;
 import com.windukk.mod.Main;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
-import ni.shikatu.kotlin.ExceptionsKt;
 import ni.shikatu.kotlin.Lazy;
 import ni.shikatu.kotlin.LazyKt;
+import ni.shikatu.kotlin.Pair;
+import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
+import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.io.FilesKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
-import ni.shikatu.kotlin.jvm.functions.Function1;
+import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.okhttp3.Cache;
@@ -30,12 +35,9 @@ import ni.shikatu.okhttp3.Request;
 import ni.shikatu.okhttp3.Response;
 import ni.shikatu.okhttp3.ResponseBody;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class t {
-    @SuppressWarnings("unchecked")
-    private static <T extends Throwable> RuntimeException sneakyThrow(Throwable th) throws T {
-        throw (T) th;
-    }
-
     public static final AtomicBoolean a = new AtomicBoolean();
     public static final ThreadLocal b = ThreadLocal.withInitial(new Supplier() {
         @Override
@@ -49,6 +51,11 @@ public abstract class t {
             return t.a();
         }
     });
+    public static final Lazy f = LazyKt.lazy(new Function0() {
+        public final Object invoke() {
+            return t.d();
+        }
+    });
     public static final Lazy e = LazyKt.lazy(new Function0() {
         public final Object invoke() {
             return t.b();
@@ -59,95 +66,25 @@ public abstract class t {
         Dispatcher dispatcher = new Dispatcher();
         dispatcher.setMaxRequests(16);
         dispatcher.setMaxRequestsPerHost(4);
-        OkHttpClient.Builder builderDispatcher = new OkHttpClient.Builder().dispatcher(dispatcher);
+        OkHttpClient.Builder dispatcher2 = new OkHttpClient.Builder().dispatcher(dispatcher);
         File cacheDir = Main.getApplicationContext().getCacheDir();
-        OkHttpClient.Builder builderCache = builderDispatcher.cache(new Cache(FilesKt.resolve(cacheDir, "tty_http"), 8388608L));
+        OkHttpClient.Builder cache = dispatcher2.cache(new Cache(FilesKt.resolve(cacheDir, "tty_http"), 8388608L));
         TimeUnit timeUnit = TimeUnit.SECONDS;
-        return builderCache.connectTimeout(8L, timeUnit).readTimeout(8L, timeUnit).followRedirects(true).followSslRedirects(true).retryOnConnectionFailure(true).build();
+        return cache.connectTimeout(8L, timeUnit).readTimeout(8L, timeUnit).followRedirects(true).followSslRedirects(true).retryOnConnectionFailure(true).build();
     }
 
     public static final OkHttpClient b() {
-        OkHttpClient.Builder builderCache = ((OkHttpClient) d.getValue()).newBuilder().cache((Cache) null);
+        OkHttpClient.Builder cache = ((OkHttpClient) d.getValue()).newBuilder().cache((Cache) null);
         TimeUnit timeUnit = TimeUnit.SECONDS;
-        return builderCache.connectTimeout(15L, timeUnit).readTimeout(120L, timeUnit).writeTimeout(30L, timeUnit).build();
+        return cache.connectTimeout(15L, timeUnit).readTimeout(120L, timeUnit).writeTimeout(30L, timeUnit).build();
     }
 
     public static final Boolean c() {
         return Boolean.FALSE;
     }
 
-    public static final s b(String str, String str2, int i, Map map, String str3) {
-        Request.Builder builder = new Request.Builder().url(str3).get();
-        if (str != null && str.length() != 0) {
-            builder.header("User-Agent", str);
-        }
-        if (str2 != null && str2.length() != 0) {
-            builder.header("If-None-Match", str2);
-        }
-        for (Map.Entry entry : ((Map<?, ?>) map).entrySet()) {
-            builder.header((String) entry.getKey(), (String) entry.getValue());
-        }
-        Response responseExecute;
-        try {
-            responseExecute = ((OkHttpClient) d.getValue()).newCall(builder.build()).execute();
-        } catch (IOException e) {
-            throw t.sneakyThrow(e);
-        }
-        try {
-            if (a.compareAndSet(false, true)) {
-                responseExecute.protocol();
-            }
-            int iCode = responseExecute.code();
-            String strHeader$default = Response.header$default(responseExecute, "ETag", (String) null, 2, (Object) null);
-            String string = responseExecute.request().url().toString();
-            if (iCode == 304) {
-                s sVar = new s(iCode, null, strHeader$default, string, responseExecute.headers());
-                CloseableKt.closeFinally(responseExecute, (Throwable) null);
-                return sVar;
-            }
-            if (responseExecute.isSuccessful()) {
-                ResponseBody responseBodyBody = responseExecute.body();
-                long jContentLength = responseBodyBody.contentLength();
-                long j = i;
-                if (jContentLength <= j) {
-                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream((1 > jContentLength || jContentLength > j) ? 8192 : (int) jContentLength);
-                    InputStream inputStreamByteStream = responseBodyBody.byteStream();
-                    try {
-                        byte[] bArr = new byte[8192];
-                        while (true) {
-                            int i2 = inputStreamByteStream.read(bArr);
-                            if (i2 >= 0) {
-                                if (byteArrayOutputStream.size() + i2 <= i) {
-                                    byteArrayOutputStream.write(bArr, 0, i2);
-                                } else {
-                                    throw new IOException("Response exceeds " + i + " bytes");
-                                }
-                            } else {
-                                Unit unit = Unit.INSTANCE;
-                                CloseableKt.closeFinally(inputStreamByteStream, (Throwable) null);
-                                s sVar2 = new s(iCode, byteArrayOutputStream.toByteArray(), strHeader$default, string, responseExecute.headers());
-                                CloseableKt.closeFinally(responseExecute, (Throwable) null);
-                                return sVar2;
-                            }
-                        }
-                    } catch (Throwable th) {
-                        try {
-                            throw th;
-                        } catch (Throwable th2) {
-                            CloseableKt.closeFinally(inputStreamByteStream, th);
-                            throw th2;
-                        }
-                    }
-                } else {
-                    throw new IOException("Response too large: " + jContentLength);
-                }
-            } else {
-                throw new r(iCode, str3);
-            }
-        } catch (Throwable th3) {
-            CloseableKt.closeFinally(responseExecute, th3);
-            throw t.sneakyThrow(th3);
-        }
+    public static final OkHttpClient d() {
+        return ((OkHttpClient) d.getValue()).newBuilder().connectTimeout(4L, TimeUnit.SECONDS).build();
     }
 
     public static final Object a(Callable callable) {
@@ -155,178 +92,197 @@ public abstract class t {
         Boolean bool = (Boolean) threadLocal.get();
         threadLocal.set(Boolean.TRUE);
         try {
-            return callable.call();
+            Object call = callable.call();
+            threadLocal.set(bool);
+            return call;
         } catch (Throwable th) {
-            throw t.sneakyThrow(th);
-        } finally {
             b.set(bool);
+            throw th;
         }
     }
 
-    public static final s a(String str, final String str2, final int i, final Map map, final String str3) {
-        return (s) a(str, new Function1() {
-            public final Object invoke(Object obj) {
-                return t.b(str2, str3, i, map, (String) obj);
+    public static final s a(String str, final String str2, final String str3, final int i, final Map map) {
+        return (s) a(str, new Function2() {
+            public final Object invoke(Object obj, Object obj2) {
+                return t.a(str2, str3, i, map, (OkHttpClient) obj, (String) obj2);
             }
         });
     }
 
-    public static final void a(String str, final File file, final String str2, final Map map) throws IOException {
-        final long j = 201326592;
-        a(str, new Function1() {
-            public final Object invoke(Object obj) {
+    public static final void a(String str, String str2) {
+        a(zm.b("api/v1/ping"), Main.userAgent("Stats"), null, 1024, MapsKt.mapOf(new Pair[]{TuplesKt.to("X-TTY-Ping", str), TuplesKt.to("X-SSAID", str2)}));
+    }
+
+    public static final s a(String str, String str2, int i, Map map, OkHttpClient okHttpClient, String str3) {
+        Request.Builder builder = new Request.Builder().url(str3).get();
+        if (str != null && str.length() != 0) {
+            builder.header("User-Agent", str);
+        }
+        if (str2 != null && str2.length() != 0) {
+            builder.header("If-None-Match", str2);
+        }
+        for (Map.Entry entry : map.entrySet()) {
+            builder.header((String) entry.getKey(), (String) entry.getValue());
+        }
+        Response execute = okHttpClient.newCall(builder.build()).execute();
+        try {
+            if (a.compareAndSet(false, true)) {
+                execute.protocol();
+            }
+            int code = execute.code();
+            String header$default = Response.header$default(execute, "ETag", (String) null, 2, (Object) null);
+            String httpUrl = execute.request().url().toString();
+            if (code == 304) {
+                s sVar = new s(code, null, header$default, httpUrl, execute.headers());
+                CloseableKt.closeFinally(execute, (Throwable) null);
+                return sVar;
+            }
+            if (!execute.isSuccessful()) {
+                throw new r(code, str3);
+            }
+            ResponseBody body = execute.body();
+            long contentLength = body.contentLength();
+            long j = i;
+            if (contentLength <= j) {
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream((1 > contentLength || contentLength > j) ? 8192 : (int) contentLength);
+                InputStream byteStream = body.byteStream();
                 try {
-                    return t.a(file, str2, j, map, (String) obj);
-                } catch (IOException e) {
-                    throw t.sneakyThrow(e);
-                }
-            }
-        });
-    }
-
-    public static final Unit a(File file, String str, long j, Map map, String str2) throws IOException {
-        if (j > 0) {
-            File parentFile = file.getParentFile();
-            if (parentFile != null && !parentFile.isDirectory() && !parentFile.mkdirs()) {
-                throw new IOException("Cannot create download directory");
-            }
-            Request.Builder builder = new Request.Builder().url(str2).get();
-            if (str != null && str.length() != 0) {
-                builder.header("User-Agent", str);
-            }
-            for (Map.Entry entry : ((Map<?, ?>) map).entrySet()) {
-                builder.header((String) entry.getKey(), (String) entry.getValue());
-            }
-            Response responseExecute = ((OkHttpClient) e.getValue()).newCall(builder.build()).execute();
-            try {
-                if (responseExecute.isSuccessful()) {
-                    if (Intrinsics.areEqual(responseExecute.request().url().scheme(), "https")) {
-                        ResponseBody responseBodyBody = responseExecute.body();
-                        long jContentLength = responseBodyBody.contentLength();
-                        if (jContentLength <= j) {
-                            File file2 = new File(file.getParentFile(), file.getName() + ".part");
-                            try {
-                                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                try {
-                                    InputStream inputStreamByteStream = responseBodyBody.byteStream();
-                                    try {
-                                        byte[] bArr = new byte[65536];
-                                        long j2 = 0;
-                                        while (true) {
-                                            int i = inputStreamByteStream.read(bArr);
-                                            if (i < 0) {
-                                                if (j2 > 0) {
-                                                    fileOutputStream.flush();
-                                                    fileOutputStream.getFD().sync();
-                                                    Unit unit = Unit.INSTANCE;
-                                                    CloseableKt.closeFinally(inputStreamByteStream, (Throwable) null);
-                                                    CloseableKt.closeFinally(fileOutputStream, (Throwable) null);
-                                                    if (file.exists() && !file.delete()) {
-                                                        throw new IOException("Cannot replace " + file.getName());
-                                                    }
-                                                    if (!file2.renameTo(file)) {
-                                                        FilesKt.copyTo$default(file2, file, true, 0, 4, (Object) null);
-                                                        if (!file2.delete()) {
-                                                            g7.a(6, g7.a("Cannot delete OTA staging file %s", new Object[]{file2.getAbsolutePath()}), (Throwable) null);
-                                                        }
-                                                    }
-                                                    CloseableKt.closeFinally(responseExecute, (Throwable) null);
-                                                    return unit;
-                                                }
-                                                throw new IOException("Empty download");
-                                            }
-                                            j2 += (long) i;
-                                            if (j2 <= j) {
-                                                fileOutputStream.write(bArr, 0, i);
-                                            } else {
-                                                throw new IOException("Response exceeds " + j + " bytes");
-                                            }
-                                        }
-                                    } catch (Throwable th) {
-                                        try {
-                                            throw th;
-                                        } catch (Throwable th2) {
-                                            CloseableKt.closeFinally(inputStreamByteStream, th);
-                                            throw th2;
-                                        }
-                                    }
-                                } catch (Throwable th3) {
-                                    try {
-                                        throw th3;
-                                    } catch (Throwable th4) {
-                                        CloseableKt.closeFinally(fileOutputStream, th3);
-                                        throw th4;
-                                    }
-                                }
-                            } catch (Throwable th5) {
-                                file2.delete();
-                                file.delete();
-                                throw th5;
+                    byte[] bArr = new byte[8192];
+                    while (true) {
+                        int read = byteStream.read(bArr);
+                        if (read >= 0) {
+                            if (byteArrayOutputStream.size() + read <= i) {
+                                byteArrayOutputStream.write(bArr, 0, read);
+                            } else {
+                                throw new IOException("Response exceeds " + i + " bytes");
                             }
                         } else {
-                            throw new IOException("Response too large: " + jContentLength);
+                            Unit unit = Unit.INSTANCE;
+                            CloseableKt.closeFinally(byteStream, (Throwable) null);
+                            s sVar2 = new s(code, byteArrayOutputStream.toByteArray(), header$default, httpUrl, execute.headers());
+                            CloseableKt.closeFinally(execute, (Throwable) null);
+                            return sVar2;
                         }
-                    } else {
-                        throw new IOException("Refusing non-HTTPS download");
                     }
-                } else {
-                    throw new r(responseExecute.code(), str2);
+                } finally {
                 }
-            } catch (Throwable th6) {
-                try {
-                    throw th6;
-                } catch (Throwable th7) {
-                    CloseableKt.closeFinally(responseExecute, th6);
-                    throw th7;
-                }
+            } else {
+                throw new IOException("Response too large: " + contentLength);
             }
-        } else {
-            throw new IOException("Invalid download size limit");
+        } finally {
         }
     }
 
-    public static Object a(String str, Function1 function1) {
+    public static final void a(String str, final File file, final String str2, final Map map) {
+        final long j = 201326592;
+        a(str, new Function2() {
+            public final Object invoke(Object obj, Object obj2) {
+                return t.a(file, str2, j, map, (OkHttpClient) obj, (String) obj2);
+            }
+        });
+    }
+
+    public static final ni.shikatu.kotlin.Unit a(java.io.File r15, java.lang.String r16, long r17, java.util.Map r19, ni.shikatu.okhttp3.OkHttpClient r20, java.lang.String r21) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.t.a(java.io.File, java.lang.String, long, java.util.Map, ni.shikatu.okhttp3.OkHttpClient, java.lang.String):ni.shikatu.kotlin.Unit");
+    }
+
+    public static Object a(String str, Function2 function2) {
+        Object obj;
         int i;
-        Looper mainLooper;
+        OkHttpClient okHttpClient;
         if (!Intrinsics.areEqual(b.get(), Boolean.TRUE)) {
-            int i2 = q.a;
-            if ((StringsKt.startsWith$default(str, "https://tiktokyou.yzewe.ru/", false, 2, (Object) null) || StringsKt.startsWith$default(str, "https://tiktokyou-fb.yzewe.ru/", false, 2, (Object) null)) && ((mainLooper = Looper.getMainLooper()) == null || mainLooper != Looper.myLooper())) {
-                Long l = (Long) c.get();
-                long jElapsedRealtime = SystemClock.elapsedRealtime();
-                if (l == null || jElapsedRealtime - l.longValue() >= 30000) {
-                    long jA = q.a();
-                    if (jA > 0) {
-                        try {
-                            Thread.sleep(jA);
-                        } catch (InterruptedException e2) {
-                            Thread.currentThread().interrupt();
+            zm zmVar = zm.a;
+            List list = zm.b;
+            if (!(list instanceof Collection) || !list.isEmpty()) {
+                Iterator it = list.iterator();
+                while (true) {
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    if (StringsKt.startsWith$default(str, (String) it.next(), false, 2, (Object) null)) {
+                        Looper mainLooper = Looper.getMainLooper();
+                        if (mainLooper == null || mainLooper != Looper.myLooper()) {
+                            Long l = (Long) c.get();
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            if (l == null || elapsedRealtime - l.longValue() >= 30000) {
+                                long a2 = q.a();
+                                if (a2 > 0) {
+                                    try {
+                                        Thread.sleep(a2);
+                                    } catch (InterruptedException e2) {
+                                        Thread.currentThread().interrupt();
+                                    }
+                                }
+                                c.set(Long.valueOf(SystemClock.elapsedRealtime()));
+                            }
                         }
                     }
-                    c.set(Long.valueOf(SystemClock.elapsedRealtime()));
                 }
             }
         }
-        try {
-            return function1.invoke(str);
-        } catch (Throwable thE) {
-            if (!(thE instanceof IOException)) {
-                throw t.sneakyThrow(thE);
+        zm zmVar2 = zm.a;
+        Iterator it2 = zm.b.iterator();
+        while (true) {
+            if (!it2.hasNext()) {
+                obj = null;
+                break;
             }
-            IOException e3 = (IOException) thE;
-            String strDecrypt = "https://tiktokyou.yzewe.ru/";
-            if (StringsKt.startsWith$default(str, strDecrypt, false, 2, (Object) null) && (!(e3 instanceof r) || (i = ((r) e3).a) == 408 || i == 429 || (500 <= i && i < 600))) {
-                try {
-                    return function1.invoke("https://tiktokyou-fb.yzewe.ru/" + StringsKt.removePrefix(str, strDecrypt));
-                } catch (Throwable thE2) {
-                    if (!(thE2 instanceof IOException)) {
-                        throw t.sneakyThrow(thE2);
+            obj = it2.next();
+            if (StringsKt.startsWith$default(str, (String) obj, false, 2, (Object) null)) {
+                break;
+            }
+        }
+        String str2 = (String) obj;
+        String removePrefix = str2 != null ? StringsKt.removePrefix(str, str2) : null;
+        if (removePrefix == null) {
+            try {
+                return function2.invoke((OkHttpClient) d.getValue(), str);
+            } catch (IOException e3) {
+                String str3 = yn.c(e3).a;
+                ao aoVar = ao.a;
+                ao.a.a(ao.e, str3, 10000);
+                throw e3;
+            }
+        }
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        for (String str4 : zm.a.c()) {
+            int i3 = i2 + 1;
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            try {
+                if (i2 == 0) {
+                    okHttpClient = (OkHttpClient) d.getValue();
+                } else {
+                    okHttpClient = (OkHttpClient) f.getValue();
+                }
+                Object invoke = function2.invoke(okHttpClient, str4 + removePrefix);
+                zm.a.a(str4);
+                if (i2 > 0) {
+                    String decrypt = "fallback_used";
+                    ao aoVar2 = ao.a;
+                    ao.a.a(ao.e, decrypt, 10000);
+                }
+                return invoke;
+            } catch (IOException e4) {
+                zm zmVar3 = zm.a;
+                zmVar3.getClass();
+                arrayList.add(new vn(StringsKt.trimEnd(StringsKt.removePrefix(str4, "https://"), new char[]{'/'}), e4, SystemClock.elapsedRealtime() - elapsedRealtime2));
+                String str5 = yn.c(e4).a;
+                ao aoVar3 = ao.a;
+                ao.a.a(ao.e, str5, 10000);
+                if ((e4 instanceof r) && (i = ((r) e4).a) != 408 && (500 > i || i >= 600)) {
+                    if (arrayList.size() == 1) {
+                        throw e4;
                     }
-                    IOException e4 = (IOException) thE2;
-                    ExceptionsKt.addSuppressed(e4, e3);
-                    throw t.sneakyThrow(e4);
+                    throw new un(arrayList);
+                }
+                synchronized (zmVar3) {
+                    zm.c.put(str4, Long.valueOf(System.currentTimeMillis() + 600000));
+                    i2 = i3;
                 }
             }
-            throw t.sneakyThrow(e3);
         }
+        throw new un(arrayList);
     }
 }

@@ -20,8 +20,12 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import com.bytedance.ies.foundation.activity.BaseActivity;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
+import java.util.Set;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class c6 extends BaseActivity {
     public static final int j = Color.parseColor("#1E1E1E");
     public static final int k = Color.parseColor("#F2F2F2");
@@ -38,6 +42,7 @@ public class c6 extends BaseActivity {
     public ScrollView i;
 
     public final FrameLayout a() {
+        int parseColor;
         FrameLayout frameLayout = new FrameLayout(this);
         frameLayout.setBackgroundColor(this.a ? -16777216 : -1);
         ScrollView scrollView = new ScrollView(this);
@@ -66,14 +71,18 @@ public class c6 extends BaseActivity {
         layoutParams2.topMargin = a(16.0f);
         linearLayout.addView(textView2, layoutParams2);
         int i2 = this.a ? j : k;
-        int iA = ac.a().g() ? zh.a() : Color.parseColor("#FE2B54");
+        if (ac.a().g()) {
+            parseColor = zh.a();
+        } else {
+            parseColor = Color.parseColor("#FE2B54");
+        }
         LinearLayout linearLayout2 = new LinearLayout(this);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        float fA = a(16.0f);
+        float a = a(16.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i2);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setCornerRadius(a);
         linearLayout2.setBackground(gradientDrawable);
         linearLayout2.setPadding(a(16.0f), 0, a(16.0f), 0);
         LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, a(48.0f));
@@ -96,8 +105,8 @@ public class c6 extends BaseActivity {
         TextView textView3 = new TextView(this);
         textView3.setText(k7.a("filter_words_add"));
         textView3.setTextSize(2, 14.0f);
-        textView3.setTextColor(iA);
-        (textView3).setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+        textView3.setTextColor(parseColor);
+        x5.a("dDu7fFOqsdlW1AR9jhz+9jPQCxC1dX9v8c0A06N6q28qn8LNMsm+Sr3pzTpCi7dU", "0GT9bq1DdOHERtaI", "aes", 0, textView3);
         textView3.setPadding(a(12.0f), a(8.0f), 0, a(8.0f));
         textView3.setVisibility(8);
         textView3.setOnClickListener(new View.OnClickListener() {
@@ -166,7 +175,9 @@ public class c6 extends BaseActivity {
         }
         this.e.removeAllViews();
         this.f.setText(String.valueOf(this.d.size()));
-        for (final String str : new LinkedHashSet<String>(this.d)) {
+        Iterator it = new LinkedHashSet(this.d).iterator();
+        while (it.hasNext()) {
+            final String str = (String) it.next();
             this.e.addView(a(str, new Runnable() {
                 @Override
                 public final void run() {
@@ -177,15 +188,15 @@ public class c6 extends BaseActivity {
     }
 
     public final void d() {
-        fc fcVarA = new fc(this).b((CharSequence) k7.a("filter_words_clear_title")).a((CharSequence) k7.a("filter_words_clear_desc"));
-        fcVarA.b(k7.a("filter_words_clear_confirm"), new Runnable() {
+        fc a = new fc(this).b((CharSequence) k7.a("filter_words_clear_title")).a((CharSequence) k7.a("filter_words_clear_desc"));
+        a.b(k7.a("filter_words_clear_confirm"), new Runnable() {
             @Override
             public final void run() {
                 c6.this.b();
             }
         });
-        fcVarA.d(k7.a("filter_cancel"), null);
-        fcVarA.g();
+        a.d(k7.a("filter_cancel"), null);
+        a.g();
     }
 
     public void onCreate(Bundle bundle) {
@@ -197,11 +208,11 @@ public class c6 extends BaseActivity {
         int identifier2 = getResources().getIdentifier("navigation_bar_height", "dimen", "android");
         this.c = identifier2 > 0 ? getResources().getDimensionPixelSize(identifier2) : 0;
         LinkedHashSet linkedHashSet = this.d;
-        bc bcVarA = y5.a();
-        if (bcVarA.A == null) {
-            bcVarA.A = new LinkedHashSet();
+        bc a = y5.a();
+        if (a.R == null) {
+            a.R = new LinkedHashSet();
         }
-        LinkedHashSet linkedHashSet2 = bcVarA.A;
+        LinkedHashSet linkedHashSet2 = a.R;
         linkedHashSet.addAll(linkedHashSet2);
         Window window = getWindow();
         window.setSoftInputMode(16);
@@ -213,13 +224,13 @@ public class c6 extends BaseActivity {
             i |= 16;
         }
         window.getDecorView().setSystemUiVisibility(i);
-        FrameLayout frameLayoutA = a();
-        setContentView(frameLayoutA);
-        frameLayoutA.getViewTreeObserver().addOnGlobalLayoutListener(new z5(this, frameLayoutA));
+        FrameLayout a2 = a();
+        setContentView(a2);
+        a2.getViewTreeObserver().addOnGlobalLayoutListener(new z5(this, a2));
     }
 
     public final void c(FrameLayout frameLayout) {
-        int color;
+        int parseColor;
         TextView textView = new TextView(this);
         this.h = textView;
         textView.setText(k7.a("filter_save"));
@@ -228,14 +239,14 @@ public class c6 extends BaseActivity {
         textView.setTextSize(2, 16.0f);
         textView.setTypeface(hi.f());
         if (ac.a().g()) {
-            color = zh.a();
+            parseColor = zh.a();
         } else {
-            color = Color.parseColor("#FE2B54");
+            parseColor = Color.parseColor("#FE2B54");
         }
-        float fA = a(24.0f);
+        float a = a(24.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(color);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setColor(parseColor);
+        gradientDrawable.setCornerRadius(a);
         textView.setBackground(gradientDrawable);
         textView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -256,28 +267,28 @@ public class c6 extends BaseActivity {
     public final void b() {
         this.d.clear();
         c();
-        ac acVarA = ac.a();
+        ac a = ac.a();
         LinkedHashSet linkedHashSet = this.d;
-        acVarA.getClass();
-        ac.e().a(linkedHashSet);
+        a.getClass();
+        ac.e().a((Set) linkedHashSet);
         setResult(-1);
     }
 
     public final void c(View view) {
-        ac acVarA = ac.a();
+        ac a = ac.a();
         LinkedHashSet linkedHashSet = this.d;
-        acVarA.getClass();
-        ac.e().a(linkedHashSet);
+        a.getClass();
+        ac.e().a((Set) linkedHashSet);
         setResult(-1);
         finish();
     }
 
     public final  void a(EditText editText, View view) {
-        String strTrim = editText.getText().toString().trim();
-        if (strTrim.isEmpty()) {
+        String trim = editText.getText().toString().trim();
+        if (trim.isEmpty()) {
             return;
         }
-        this.d.add(strTrim);
+        this.d.add(trim);
         editText.setText("");
         c();
     }
@@ -292,10 +303,10 @@ public class c6 extends BaseActivity {
         LinearLayout linearLayout = new LinearLayout(this);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
-        float fA = a(12.0f);
+        float a = a(12.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(fA);
+        gradientDrawable.setCornerRadius(a);
         linearLayout.setBackground(gradientDrawable);
         linearLayout.setPadding(a(12.0f), 0, a(12.0f), 0);
         linearLayout.setMinimumHeight(a(32.0f));

@@ -1,7 +1,13 @@
 package Z;
 
+import ni.shikatu.kotlin.enums.EnumEntriesKt;
+
 public enum k4 {
-    SHOWN,
-    SCHEDULED,
-    UNAVAILABLE
+    a,b,c;
+
+    public static final k4[] d = values();
+
+    static {
+        EnumEntriesKt.enumEntries(d);
+    }
 }

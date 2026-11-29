@@ -1,56 +1,68 @@
 package Z;
-import com.windukk.hook.HookMethod;
-import java.lang.reflect.Method;
 
-class v2 extends HookMethod {
+import com.ss.android.ugc.aweme.comment.model.CommentStickerStruct;
+import com.ss.android.ugc.aweme.comment.model.StickerUrlStruct;
+import com.windukk.hook.HookMethod;
+import java.lang.reflect.Field;
+
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
+public class v2 extends HookMethod {
+    final  Field a;
+
+    public v2(Field field) {
+        this.a = field;
+    }
+
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
+        if (hookMethodParam.hasThrowable()) {
+            String decrypt = "Sticker click failed";
+            Throwable throwable = hookMethodParam.getThrowable();
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), throwable);
+        }
         z2.a.remove();
     }
 
-    public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        Object[] objArr = hookMethodParam.args;
-        Object obj = (objArr == null || objArr.length <= 1) ? null : objArr[1];
+    public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws IllegalAccessException {
+        String a;
+        CommentStickerStruct commentStickerStruct = (CommentStickerStruct) this.a.get(hookMethodParam.thisObject);
+        if (commentStickerStruct != null) {
+            commentStickerStruct.getStickerType();
+        }
+        if (commentStickerStruct != null) {
+            commentStickerStruct.getSetId();
+        }
         ThreadLocal threadLocal = z2.a;
-        y2 y2Var = new y2();
-        if (obj != null) {
-            try {
-                Object objB = z2.b(obj);
-                if (objB != null) {
-                    Method method = objB.getClass().getMethod("getName", null);
-                    method.setAccessible(true);
-                    Object objInvoke = method.invoke(objB, null);
-                    y2Var.b = objInvoke == null ? null : objInvoke.toString();
-                    Method method2 = objB.getClass().getMethod("getAnimateUrl", null);
-                    method2.setAccessible(true);
-                    Object objInvoke2 = method2.invoke(objB, null);
-                    if (objInvoke2 == null) {
-                        Method method3 = objB.getClass().getMethod("getStaticUrl", null);
-                        method3.setAccessible(true);
-                        objInvoke2 = method3.invoke(objB, null);
+        String str = null;
+        if (commentStickerStruct != null) {
+            StickerUrlStruct animatedUrl = commentStickerStruct.getAnimatedUrl();
+            if (animatedUrl == null) {
+                a = null;
+            } else {
+                a = z2.a(animatedUrl.highResolutionUrl);
+                if (a == null) {
+                    a = z2.a(animatedUrl.midResolutionUrl);
+                }
+                if (a == null) {
+                    a = z2.a(animatedUrl.lowResolutionUrl);
+                }
+            }
+            if (a != null) {
+                str = a;
+            } else {
+                StickerUrlStruct staticUrl = commentStickerStruct.getStaticUrl();
+                if (staticUrl != null) {
+                    str = z2.a(staticUrl.highResolutionUrl);
+                    if (str == null) {
+                        str = z2.a(staticUrl.midResolutionUrl);
                     }
-                    if (objInvoke2 != null) {
-                        Method method4 = objInvoke2.getClass().getMethod("getHighResolutionUrl", null);
-                        method4.setAccessible(true);
-                        Object objInvoke3 = method4.invoke(objInvoke2, null);
-                        if (z2.a(objInvoke3) == null) {
-                            Method method5 = objInvoke2.getClass().getMethod("getMidResolutionUrl", null);
-                            method5.setAccessible(true);
-                            objInvoke3 = method5.invoke(objInvoke2, null);
-                        }
-                        if (z2.a(objInvoke3) == null) {
-                            Method method6 = objInvoke2.getClass().getMethod("getLowResolutionUrl", null);
-                            method6.setAccessible(true);
-                            objInvoke3 = method6.invoke(objInvoke2, null);
-                        }
-                        y2Var.a = objInvoke3;
+                    if (str == null) {
+                        str = z2.a(staticUrl.lowResolutionUrl);
                     }
                 }
-            } catch (Throwable th) {
-                String strDecrypt = "buildRef error";
-                Object obj2 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt), th);
             }
         }
-        threadLocal.set(y2Var);
+        threadLocal.set(new y2(commentStickerStruct, str));
     }
 }

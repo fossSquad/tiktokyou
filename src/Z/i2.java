@@ -1,8 +1,8 @@
 package Z;
 
 import com.ss.android.ugc.aweme.im.contacts.api.model.IMUser;
-import java.lang.reflect.InvocationTargetException;
-
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public interface i2 {
     public static final i2 a = new i2() {
         @Override
@@ -11,20 +11,16 @@ public interface i2 {
         }
     };
 
-    static String b(Object obj) {
-        try {
-            Object objInvoke = se.a(obj.getClass(), "getExtra", new Class[0]).invoke(obj, null);
-            if (objInvoke == null) {
-                return null;
-            }
-            Object objInvoke2 = se.a(objInvoke.getClass(), "getImUser", new Class[0]).invoke(objInvoke, null);
-            if (objInvoke2 instanceof IMUser) {
-                return ((IMUser) objInvoke2).getUid();
-            }
-            return null;
-        } catch (Throwable th) {
+    static  String b(Object obj) {
+        Object invoke = se.a(obj.getClass(), "getExtra", new Class[0]).invoke(obj, null);
+        if (invoke == null) {
             return null;
         }
+        Object invoke2 = se.a(invoke.getClass(), "getImUser", new Class[0]).invoke(invoke, null);
+        if (invoke2 instanceof IMUser) {
+            return ((IMUser) invoke2).getUid();
+        }
+        return null;
     }
 
     String a(Object obj);

@@ -4,18 +4,31 @@ import android.content.SharedPreferences;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class bc {
     public static final int I;
-    public LinkedHashSet A;
+    public boolean A;
     public long B;
     public long C;
     public long D;
-    public boolean E;
+    public volatile boolean E;
     public boolean F;
     public long G;
     public boolean H;
+    public int J;
+    public boolean K;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public boolean P;
+    public boolean Q;
+    public LinkedHashSet R;
+    public LinkedHashSet S;
     public final SharedPreferences a;
     public int b;
     public boolean c;
@@ -66,6 +79,7 @@ public final class bc {
 
     public final void a() {
         te teVar;
+        boolean z;
         this.a.getBoolean("region_spoof_enabled", true);
         String string = this.a.getString("selected_region_iso", null);
         int i = -1;
@@ -85,7 +99,9 @@ public final class bc {
             if (i < 0) {
                 i = I;
             }
-        } else if (this.a.contains("selected_region")) {
+        } else if (!this.a.contains("selected_region")) {
+            i = I;
+        } else {
             int i3 = this.a.getInt("selected_region", I);
             if (i3 >= 138) {
                 i3++;
@@ -123,12 +139,10 @@ public final class bc {
                 i = I;
             }
             this.a.edit().putInt("selected_region", i).putString("selected_region_iso", ue.a[i].d).apply();
-        } else {
-            i = I;
         }
         this.b = i;
         this.c = this.a.getBoolean("hide_lives", false);
-        this.d = this.a.getBoolean("hide_ads", true);
+        this.a.getBoolean("hide_ads", true);
         this.e = this.a.getBoolean("hide_photos", false);
         this.f = this.a.getBoolean("anti_burnout", false);
         this.g = this.a.getBoolean("anti_burnout_show_on_main", true);
@@ -143,16 +157,17 @@ public final class bc {
         this.n = this.a.getString("ui_hide_rules", "[]");
         this.o = this.a.getString("selected_font", "default");
         this.p = this.a.getBoolean("always_show_progress_bar", false);
+        this.d = this.a.getBoolean("caption_ad_skip", false);
         this.q = this.a.getBoolean("custom_colors_enabled", false);
         this.r = this.a.getInt("accent_color", 0);
         int i6 = 100;
         int i7 = this.a.getInt("feed_overlay_transparency", 100);
         if (i7 < 0) {
-            i6 = 0;
-        } else if (i7 <= 100) {
-            i6 = i7;
+            i7 = 0;
+        } else if (i7 > 100) {
+            i7 = 100;
         }
-        this.s = i6;
+        this.s = i7;
         this.a.getBoolean("comment_translation_enabled", false);
         this.t = this.a.getBoolean("auto_streak_nudge_enabled", true);
         int i8 = 12;
@@ -170,89 +185,46 @@ public final class bc {
         this.x = this.a.getBoolean("rainbow_mode_enabled", false);
         this.y = this.a.getString("launcher_icon", "default");
         this.z = this.a.getBoolean("skip_quality_picker", false);
+        this.A = this.a.getBoolean("keep_unsent_messages", true);
+        int i11 = this.a.getInt("unsent_message_transparency", 50);
+        if (i11 < 0) {
+            i6 = 0;
+        } else if (i11 <= 100) {
+            i6 = i11;
+        }
+        this.J = i6;
+        this.K = this.a.getBoolean("ghost_mode", false);
+        this.L = this.a.getBoolean("ghost_hide_online", true);
+        this.M = this.a.getBoolean("ghost_hide_typing", true);
+        this.N = this.a.getBoolean("ghost_hide_read", true);
+        this.O = this.a.getBoolean("ghost_hide_profile_views", true);
+        this.P = this.a.getBoolean("ghost_hide_story_views", true);
+        this.Q = this.a.getBoolean("profile_block_bypass", true);
         this.a.getString("spoofed_device_id", null);
         this.a.getString("random_android_id", null);
-        this.A = new LinkedHashSet(this.a.getStringSet("hide_by_words_filter", Collections.EMPTY_SET));
-        this.B = this.a.getLong("hide_by_likes", 0L);
-        this.C = this.a.getLong("hide_by_views", 0L);
-        this.D = this.a.getLong("hide_by_publish_date", 0L);
-        this.E = this.a.getBoolean("statistics_enable", false);
-        this.F = this.a.getBoolean("auto_updates_enable", true);
-        this.G = this.a.getLong("update_notice_snooze_until", 0L);
-        this.H = this.a.getBoolean("startup_consent_accepted", false);
-    }
-
-    public final void b(boolean z) {
-        this.h = z;
-        this.a.edit().putBoolean("anti_burnout_enable_on_start", z).apply();
-    }
-
-    public final void c(int i) {
-        if (i < 0 || i >= 191) {
-            i = I;
+        SharedPreferences sharedPreferences = this.a;
+        String decrypt = "hide_by_words_filter";
+        Set<String> set = Collections.EMPTY_SET;
+        this.R = new LinkedHashSet(sharedPreferences.getStringSet(decrypt, set));
+        this.S = new LinkedHashSet(this.a.getStringSet("caption_ad_phrases", set));
+        Map<String, ?> all = this.a.getAll();
+        this.B = a(all, "hide_by_likes");
+        this.C = a(all, "hide_by_views");
+        this.D = a(all, "hide_by_publish_date");
+        Object obj = all.get("mod_performance_enabled");
+        if (obj instanceof Boolean) {
+            z = ((Boolean) obj).booleanValue();
+        } else if (obj instanceof Number) {
+            z = ((Number) obj).intValue() != 0;
+        } else if (!(obj instanceof String)) {
+            z = false;
+        } else {
+            z = Boolean.parseBoolean(((String) obj).trim());
         }
-        this.b = i;
-        this.a.edit().putInt("selected_region", i).putString("selected_region_iso", ue.a[i].d).apply();
-    }
-
-    public final void d(boolean z) {
-        this.i = z;
-        this.a.edit().putBoolean("anti_burnout_hide_system_bars", z).apply();
-    }
-
-    public final void e(boolean z) {
-        this.F = z;
-        this.a.edit().putBoolean("auto_updates_enable", this.F).apply();
-    }
-
-    public final void f(boolean z) {
-        this.q = z;
-        this.a.edit().putBoolean("custom_colors_enabled", z).apply();
-    }
-
-    public final void g(boolean z) {
-        this.d = z;
-        this.a.edit().putBoolean("hide_ads", z).apply();
-    }
-
-    public final void h(boolean z) {
-        this.c = z;
-        this.a.edit().putBoolean("hide_lives", z).apply();
-    }
-
-    public final void i(boolean z) {
-        this.e = z;
-        this.a.edit().putBoolean("hide_photos", z).apply();
-    }
-
-    public final void j(boolean z) {
-        this.j = z;
-        this.a.edit().putBoolean("hide_stories", z).apply();
-    }
-
-    public final void k(boolean z) {
-        this.k = z;
-        this.a.edit().putBoolean("simple_mode", z).apply();
-    }
-
-    public final void l(boolean z) {
-        this.z = z;
-        this.a.edit().putBoolean("skip_quality_picker", z).apply();
-    }
-
-    public final void m(boolean z) {
         this.E = z;
-        this.a.edit().putBoolean("statistics_enable", this.E).apply();
-    }
-
-    public final void n(boolean z) {
-        this.m = z;
-        this.a.edit().putBoolean("ui_hide_edit_mode", z).apply();
-    }
-
-    public final void o(boolean z) {
-        this.l = z;
-        this.a.edit().putBoolean("ui_hide_enabled", z).apply();
+        this.F = this.a.getBoolean("auto_updates_enable", true);
+        this.G = a(all, "update_notice_snooze_until");
+        this.H = this.a.getBoolean("startup_consent_accepted", false);
     }
 
     public final void b(int i) {
@@ -265,12 +237,58 @@ public final class bc {
         this.a.edit().putInt("feed_overlay_transparency", this.s).apply();
     }
 
+    public final void c(int i) {
+        if (i < 0 || i >= 191) {
+            i = I;
+        }
+        this.b = i;
+        this.a.edit().putInt("selected_region", i).putString("selected_region_iso", ue.a[i].d).apply();
+    }
+
     public final void d(String str) {
         if (str == null) {
             str = "[]";
         }
         this.n = str;
         this.a.edit().putString("ui_hide_rules", this.n).apply();
+    }
+
+    public final void e(String str) {
+        if (this.S == null) {
+            this.S = new LinkedHashSet();
+        }
+        this.S.add(str);
+        this.a.edit().putStringSet("caption_ad_phrases", new HashSet(this.S)).apply();
+    }
+
+    public final void f(boolean z) {
+        this.q = z;
+        cm.a("r6DdZOjexO/Ax2o0VO3Sxsjf7Wi6nRDD8gEb6Ukt6N5jHqWW5V3lZX638HRiG9k3", "FmkAUwLsk7M4lKaw", "aes", this.a.edit(), z);
+    }
+
+    public final void m(boolean z) {
+        SharedPreferences.Editor edit;
+        SharedPreferences.Editor remove;
+        SharedPreferences.Editor remove2;
+        this.E = z;
+        if (!z) {
+            synchronized (ao.class) {
+                ao.d.clear();
+                ao.e.clear();
+                ao.f.clear();
+                ao.a.getClass();
+                SharedPreferences e = ao.e();
+                if (e != null && (edit = e.edit()) != null && (remove = edit.remove("crashes")) != null && (remove2 = remove.remove("last_payload")) != null) {
+                    remove2.apply();
+                }
+            }
+        }
+        this.a.edit().putBoolean("mod_performance_enabled", this.E).apply();
+    }
+
+    public final void n(boolean z) {
+        this.m = z;
+        cm.a("WGCOA0TmkP5UquKQVSZpo7O+J5L0jFyE6oIG6yQFLVTn8wUpZ5piD/2pyj2PbeqA", "HaMay3FfoJc5HH08", "aes", this.a.edit(), z);
     }
 
     public final void b(String str) {
@@ -291,29 +309,39 @@ public final class bc {
         this.a.edit().putLong("hide_by_publish_date", this.D).apply();
     }
 
-    public final void c(boolean z) {
-        this.f = z;
-        this.a.edit().putBoolean("anti_burnout", z).apply();
-    }
-
     public final void b() {
         this.H = true;
         this.a.edit().putBoolean("startup_consent_accepted", this.H).apply();
     }
 
-    public final void c(String str) {
-        this.o = str;
-        this.a.edit().putString("selected_font", str).apply();
+    public final void e(boolean z) {
+        this.F = z;
+        this.a.edit().putBoolean("auto_updates_enable", this.F).apply();
     }
 
-    public final void c(long j) {
-        this.C = j;
-        this.a.edit().putLong("hide_by_views", this.C).apply();
+    public final void c(boolean z) {
+        this.f = z;
+        cm.a("Bx6eDFUdlmOB3Vc8ZknnWv1WrdfLBKrg4tPiWfoq8Kk=", "4dhlXPVoCncLzfGV", "aes", this.a.edit(), z);
     }
 
-    public final void a(boolean z) {
-        this.p = z;
-        this.a.edit().putBoolean("always_show_progress_bar", z).apply();
+    public static long a(Map map, String str) {
+        Object obj = map.get(str);
+        if (obj instanceof Number) {
+            return ((Number) obj).longValue();
+        }
+        if (!(obj instanceof String)) {
+            return 0L;
+        }
+        try {
+            return Long.parseLong(((String) obj).trim());
+        } catch (NumberFormatException e) {
+            return 0L;
+        }
+    }
+
+    public final void a(LinkedHashSet linkedHashSet) {
+        this.S = new LinkedHashSet(linkedHashSet);
+        this.a.edit().putStringSet("caption_ad_phrases", new HashSet(this.S)).apply();
     }
 
     public final void a(int i) {
@@ -342,12 +370,22 @@ public final class bc {
     }
 
     public final void a(Set set) {
-        this.A = new LinkedHashSet(set);
-        this.a.edit().putStringSet("hide_by_words_filter", new HashSet(this.A)).apply();
+        this.R = new LinkedHashSet(set);
+        this.a.edit().putStringSet("hide_by_words_filter", new HashSet(this.R)).apply();
     }
 
     public final void a(long j) {
         this.B = j;
         this.a.edit().putLong("hide_by_likes", this.B).apply();
+    }
+
+    public final void c(String str) {
+        this.o = str;
+        this.a.edit().putString("selected_font", str).apply();
+    }
+
+    public final void c(long j) {
+        this.C = j;
+        this.a.edit().putLong("hide_by_views", this.C).apply();
     }
 }

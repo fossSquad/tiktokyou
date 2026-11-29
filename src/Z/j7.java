@@ -10,18 +10,23 @@ import com.bytedance.ies.foundation.activity.BaseActivity;
 import java.util.ArrayList;
 import java.util.Collections;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class j7 {
     public static String a() {
-        String strDecrypt = y5.a().y;
-        if (strDecrypt == null) {
-            strDecrypt = "default";
+        String str = y5.a().y;
+        if (str == null) {
+            str = "default";
         }
-        return (strDecrypt == null || strDecrypt.isEmpty()) ? "default" : strDecrypt;
+        return (str == null || str.isEmpty()) ? "default" : str;
     }
 
     public static ArrayList a(Context context) {
         ActivityInfo[] activityInfoArr;
         ArrayList arrayList = new ArrayList();
+        if (context == null) {
+            return arrayList;
+        }
         try {
             PackageManager packageManager = context.getPackageManager();
             String packageName = context.getPackageName();
@@ -42,31 +47,33 @@ public abstract class j7 {
     }
 
     public static void a(Context context, String str) {
-        Object obj;
-        if (str == null) {
+        if (context == null || str == null) {
             return;
         }
-        ArrayList arrayListA = a(context);
-        if (arrayListA.isEmpty()) {
+        ArrayList a = a(context);
+        if (a.isEmpty()) {
             return;
         }
-        int size = arrayListA.size();
+        int size = a.size();
         int i = 0;
         int i2 = 0;
-        do {
-            if (i2 >= size) {
+        while (true) {
+            if (i2 < size) {
+                Object obj = a.get(i2);
+                i2++;
+                if (((i7) obj).a.equals(str)) {
+                    break;
+                }
+            } else {
                 str = "default";
                 break;
-            } else {
-                obj = arrayListA.get(i2);
-                i2++;
             }
-        } while (!((i7) obj).a.equals(str));
+        }
         PackageManager packageManager = context.getPackageManager();
-        int size2 = arrayListA.size();
+        int size2 = a.size();
         int i3 = 0;
         while (i3 < size2) {
-            Object obj2 = arrayListA.get(i3);
+            Object obj2 = a.get(i3);
             i3++;
             i7 i7Var = (i7) obj2;
             if (i7Var.a.equals(str)) {
@@ -78,9 +85,9 @@ public abstract class j7 {
                 }
             }
         }
-        int size3 = arrayListA.size();
+        int size3 = a.size();
         while (i < size3) {
-            Object obj3 = arrayListA.get(i);
+            Object obj3 = a.get(i);
             i++;
             i7 i7Var2 = (i7) obj3;
             if (!i7Var2.a.equals(str)) {
@@ -97,25 +104,24 @@ public abstract class j7 {
     }
 
     public static Drawable a(BaseActivity baseActivity, i7 i7Var) {
-        if (i7Var == null) {
-            return null;
-        }
-        PackageManager packageManager = baseActivity.getPackageManager();
-        try {
-            return packageManager.getActivityInfo(i7Var.b, 512).loadIcon(packageManager);
-        } catch (Throwable th) {
+        if (baseActivity != null && i7Var != null) {
+            PackageManager packageManager = baseActivity.getPackageManager();
             try {
-                return packageManager.getApplicationIcon(baseActivity.getPackageName());
-            } catch (Throwable th2) {
-                return null;
+                return packageManager.getActivityInfo(i7Var.b, 512).loadIcon(packageManager);
+            } catch (Throwable th) {
+                try {
+                    return packageManager.getApplicationIcon(baseActivity.getPackageName());
+                } catch (Throwable th2) {
+                }
             }
         }
+        return null;
     }
 
     public static String a(String str) {
-        String[] strArrSplit = str.replace('-', '_').split("_");
+        String[] split = str.replace('-', '_').split("_");
         StringBuilder sb = new StringBuilder();
-        for (String str2 : strArrSplit) {
+        for (String str2 : split) {
             if (!str2.isEmpty()) {
                 if (sb.length() > 0) {
                     sb.append(' ');

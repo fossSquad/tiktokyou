@@ -1,25 +1,11 @@
 package Z;
-import com.windukk.hook.HookBridge;
-import com.windukk.hook.HookMethod;
-import java.util.ArrayList;
-import java.util.List;
 
-class n7 extends HookMethod {
-    public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        Object obj = hookMethodParam.args[0];
-        if (obj instanceof List) {
-            List list = (List) obj;
-            try {
-                hookMethodParam.setResult(HookBridge.invokeOriginalMethod(hookMethodParam.method, hookMethodParam.thisObject, new Object[]{new ArrayList(list)}));
-            } catch (Throwable e) {
-                Throwable cause = e.getCause() != null ? e.getCause() : e;
-                if (!(cause instanceof IndexOutOfBoundsException)) {
-                    throw new RuntimeException(e);
-                }
-                String str = "FavoriteListReorderGuard: reorder failed, keeping original order: " + cause;
-                g7.a(4, String.valueOf(str), (Throwable) null);
-                hookMethodParam.setResult(list);
-            }
-        }
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
+public abstract class n7 {
+
+    public static java.util.ArrayList a(Z.wk r41, java.lang.String[] r42) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.n7.a(Z.wk, java.lang.String[]):java.util.ArrayList");
     }
 }

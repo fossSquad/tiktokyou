@@ -1,7 +1,6 @@
 package com.windukk.mod.hooks;
 import Z.*;
 
-
 import android.os.Handler;
 import android.os.Looper;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
@@ -10,6 +9,8 @@ import com.windukk.hook.HookBridge;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class SearchHooks {
     public static Class a;
     public static Method b;
@@ -34,7 +35,7 @@ public abstract class SearchHooks {
     public static void a() {
         try {
             v9 v9Var = ha.a;
-            a = Class.forName("X.08HI");
+            a = Class.forName("X.07Zg");
             v9 v9Var2 = ha.a;
             b = v9Var2.a(a, Float.TYPE, Aweme.class, String.class, String.class);
             c = ha.b.a(a, Aweme.class);
@@ -50,26 +51,26 @@ public abstract class SearchHooks {
             a(ia.a, ia.b);
             a(ra.a, ra.b);
         } catch (Throwable th) {
-            String strDecrypt = "Init failed";
+            String decrypt = "Init failed";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
     public static void b(Aweme aweme) {
-        String aid;
+        String str;
         if (aweme == null) {
-            aid = null;
+            str = null;
         } else {
             try {
-                aid = aweme.getAid();
+                str = aweme.getAid();
             } catch (Throwable th) {
-                aid = null;
+                str = null;
             }
         }
-        String str = h;
-        if (str != null) {
-            if (aid == null || !str.equals(aid)) {
+        String str2 = h;
+        if (str2 != null) {
+            if (str == null || !str2.equals(str)) {
                 if (h != null || j != 0) {
                     h = null;
                     i = 1.0f;
@@ -91,9 +92,9 @@ public abstract class SearchHooks {
                 e.setFloat(null, f2);
             }
         } catch (Throwable th) {
-            String strDecrypt = "Native persist sync failed: %s";
+            String decrypt = "Native persist sync failed: %s";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -105,9 +106,9 @@ public abstract class SearchHooks {
             rdVar.set(Boolean.FALSE);
         } catch (Throwable th) {
             try {
-                String strDecrypt = "Controller apply failed";
+                String decrypt = "Controller apply failed";
                 Object obj2 = g7.a;
-                g7.a(6, String.valueOf(strDecrypt), th);
+                g7.a(6, String.valueOf(decrypt), th);
             } finally {
                 l.set(Boolean.FALSE);
             }
@@ -119,8 +120,13 @@ public abstract class SearchHooks {
             return false;
         }
         try {
-            Object objInvoke = c.invoke(null, aweme);
-            return (objInvoke instanceof Boolean) && ((Boolean) objInvoke).booleanValue();
+            Object invoke = c.invoke(null, aweme);
+            if (invoke instanceof Boolean) {
+                if (((Boolean) invoke).booleanValue()) {
+                    return true;
+                }
+            }
+            return false;
         } catch (Throwable th) {
             return false;
         }
@@ -156,9 +162,9 @@ public abstract class SearchHooks {
                 }
             }
         } catch (Throwable th2) {
-            String strDecrypt = "Controller skipped";
+            String decrypt = "Controller skipped";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th2);
+            g7.a(6, String.valueOf(decrypt), th2);
         }
     }
 }

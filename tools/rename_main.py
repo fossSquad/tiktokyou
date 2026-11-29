@@ -20,8 +20,8 @@ INTERNAL = [
     ("public static final int c;", "public static final int versionCode;"),
     ("public static Context d;", "public static Context appContext;"),
     ("public static Application e;", "public static Application mainApplication;"),
-    ('b = "v4.4";', 'MOD_VERSION = "v4.4";'),
-    ("c = 1790876728;", "versionCode = 1790876728;"),
+    ('b = "v5.2";', 'MOD_VERSION = "v5.2";'),
+    ("c = 1795797831;", "versionCode = 1795797831;"),
     ("public static final Context a()", "public static final Context getApplicationContext()"),
     ("Context context = d;", "Context context = appContext;"),
     ("Context applicationContext = e.getApplicationContext();", "Context applicationContext = mainApplication.getApplicationContext();"),
@@ -29,6 +29,7 @@ INTERNAL = [
     ("e = application;", "mainApplication = application;"),
     ("d = context;", "appContext = context;"),
     ("Main main = a;", "Main main = INSTANCE;"),
+    ("public static final String a(String str)", "public static final String userAgent(String str)"),
     ("public static final int a(float f)", "public static final int dp(float f)"),
     ("public static final void a(Context context)", "public static final void verifySignature(Context context)"),
     ("return (int) TypedValue.applyDimension(1, f, a().getResources().getDisplayMetrics());",
@@ -160,7 +161,12 @@ def main() -> int:
             changed += 1
             files[p] = t
 
-    leftovers = sum(len(re.findall(r"Main\.[a-e](?![\w$])", t)) for t in files.values())
+    leftovers = 0
+    for t in files.values():
+        mask = code_mask(t)
+        for m in re.finditer(r"Main\.[a-e](?![\w$])", t):
+            if mask[m.start()]:
+                leftovers += 1
     main_bare = sum(len(re.findall(r"(?<![\w$.])[a-e](?![\w$.])", t))
                     for p, t in files.items() if p == MAIN)
     errors = 0

@@ -9,6 +9,8 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class sj extends View {
     public final int a;
     public final float b;
@@ -96,9 +98,9 @@ public final class sj extends View {
             float f12 = this.b * 12.0f;
             canvas.drawRoundRect(rectF, f12, f12, this.f);
             if (this.h != null) {
-                int iRound = Math.round(this.b * 10.0f);
+                int round = Math.round(this.b * 10.0f);
                 this.h.setColorFilter(this.n ? this.j : this.i);
-                this.h.setBounds(Math.round(f9) - iRound, Math.round(f10) - iRound, Math.round(f9) + iRound, Math.round(f10) + iRound);
+                this.h.setBounds(Math.round(f9) - round, Math.round(f10) - round, Math.round(f9) + round, Math.round(f10) + round);
                 this.h.draw(canvas);
                 return;
             }
@@ -133,21 +135,21 @@ public final class sj extends View {
         float[] fArr = z2 ? new float[]{0.23f, 0.5f, 0.77f} : new float[]{0.16f, 0.33f, 0.5f, 0.67f, 0.84f};
         while (i2 < fArr.length) {
             float f23 = width * fArr[i2];
-            if (z2 || i2 != 2) {
-                float f24 = f21;
-                float f25 = f22;
-                a(canvas, f23, f24, f25, false);
-                f = f24;
-                f2 = f25;
-                float f26 = f20;
-                a(canvas, f23 - (f20 / 2.0f), (f2 * 1.9f) + f, f26, height * 0.008f, false);
-                f3 = f26;
-            } else {
-                float f27 = width * 0.14f;
-                a(canvas, f23 - (f27 / 2.0f), (0.6f * f22) + f21, f27, f22 * 1.6f, false);
+            if (!z2 && i2 == 2) {
+                float f24 = width * 0.14f;
+                a(canvas, f23 - (f24 / 2.0f), (0.6f * f22) + f21, f24, f22 * 1.6f, false);
                 f3 = f20;
                 f = f21;
                 f2 = f22;
+            } else {
+                float f25 = f21;
+                float f26 = f22;
+                a(canvas, f23, f25, f26, false);
+                f = f25;
+                f2 = f26;
+                float f27 = f20;
+                a(canvas, f23 - (f20 / 2.0f), (f2 * 1.9f) + f, f27, height * 0.008f, false);
+                f3 = f27;
             }
             i2++;
             f20 = f3;

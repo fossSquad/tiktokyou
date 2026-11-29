@@ -15,6 +15,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class h2 {
     public static final ConcurrentHashMap a;
     public static final String[] b;
@@ -28,20 +30,20 @@ public abstract class h2 {
         try {
             HookBridge.hookAllMethods(BioUserWebSiteComponent.class, t7.a.c[0], new f2());
         } catch (Throwable th) {
-            String strDecrypt = "Failed to hook profile bio links: %s";
+            String decrypt = "Failed to hook profile bio links: %s";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
     public static void b() {
         try {
             v9 v9Var = gb.a;
-            HookBridge.hookAllMethods(Class.forName("X.044H"), gb.a.c[0], new g2());
+            HookBridge.hookAllMethods(Class.forName("X.03uD"), gb.a.c[0], new g2());
         } catch (Throwable th) {
-            String strDecrypt = "Failed to hook SparkThird bio routes";
+            String decrypt = "Failed to hook SparkThird bio routes";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th);
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -49,13 +51,13 @@ public abstract class h2 {
         try {
             a();
             b();
-            String strDecrypt = "Initialized";
+            String decrypt = "Initialized";
             Object obj = g7.a;
-            g7.a(4, String.valueOf(strDecrypt), (Throwable) null);
+            g7.a(4, String.valueOf(decrypt), null);
         } catch (Throwable th) {
-            String strDecrypt2 = "Init failed: %s";
+            String decrypt2 = "Init failed: %s";
             Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt2), th);
+            g7.a(6, String.valueOf(decrypt2), th);
         }
     }
 
@@ -83,19 +85,19 @@ public abstract class h2 {
         if (context == null) {
             context = Main.getApplicationContext();
         }
-        Uri uriA = a(str, z);
-        if (uriA == null) {
+        Uri a2 = a(str, z);
+        if (a2 == null) {
             return false;
         }
-        String string = uriA.toString();
-        long jCurrentTimeMillis = System.currentTimeMillis();
+        String uri = a2.toString();
+        long currentTimeMillis = System.currentTimeMillis();
         ConcurrentHashMap concurrentHashMap = a;
-        Long l = (Long) concurrentHashMap.put(string, Long.valueOf(jCurrentTimeMillis));
-        if (l != null && jCurrentTimeMillis - l.longValue() < 1500) {
+        Long l = (Long) concurrentHashMap.put(uri, Long.valueOf(currentTimeMillis));
+        if (l != null && currentTimeMillis - l.longValue() < 1500) {
             return true;
         }
         try {
-            Intent intent = new Intent("android.intent.action.VIEW", uriA);
+            Intent intent = new Intent("android.intent.action.VIEW", a2);
             intent.addCategory("android.intent.category.BROWSABLE");
             if (!(context instanceof Activity)) {
                 intent.addFlags(268435456);
@@ -103,15 +105,15 @@ public abstract class h2 {
             a(context, intent);
             context.startActivity(intent);
             if (concurrentHashMap.size() >= 32) {
-                for (Map.Entry entry : ((Map<?, ?>) concurrentHashMap).entrySet()) {
-                    if (jCurrentTimeMillis - ((Long) entry.getValue()).longValue() > 1500) {
+                for (Map.Entry entry : concurrentHashMap.entrySet()) {
+                    if (currentTimeMillis - ((Long) entry.getValue()).longValue() > 1500) {
                         a.remove(entry.getKey(), entry.getValue());
                     }
                 }
             }
             return true;
         } catch (Throwable th) {
-            g7.a(6, g7.a("Failed to open external url: %s", new Object[]{string}), th);
+            g7.a(6, g7.a("Failed to open external url: %s", new Object[]{uri}), th);
             return false;
         }
     }
@@ -121,17 +123,20 @@ public abstract class h2 {
             return null;
         }
         try {
-            String strTrim = str.trim();
-            Uri uri = Uri.parse(strTrim);
-            String scheme = uri.getScheme();
+            String trim = str.trim();
+            Uri parse = Uri.parse(trim);
+            String scheme = parse.getScheme();
             if (TextUtils.isEmpty(scheme)) {
-                if ((TextUtils.isEmpty(strTrim) || strTrim.contains(" ") || strTrim.indexOf(46) <= 0 || strTrim.startsWith("/") || strTrim.startsWith("#")) ? false : true) {
-                    uri = Uri.parse("https://" + strTrim);
-                    scheme = uri.getScheme();
+                if ((TextUtils.isEmpty(trim) || trim.contains(" ") || trim.indexOf(46) <= 0 || trim.startsWith("/") || trim.startsWith("#")) ? false : true) {
+                    parse = Uri.parse("https://" + trim);
+                    scheme = parse.getScheme();
                 }
             }
-            if (("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) && uri.getHost() != null) {
-                return uri;
+            if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+                return null;
+            }
+            if (parse.getHost() != null) {
+                return parse;
             }
             return null;
         } catch (Throwable th) {
@@ -163,41 +168,63 @@ public abstract class h2 {
         }
     }
 
-    public static Uri a(String str, boolean z) {
-        Uri uriB;
-        Uri uriB2 = b(str);
-        if (uriB2 == null) {
-            try {
-                return c(Uri.parse(str));
-            } catch (Throwable th) {
-                return null;
-            }
-        }
-        if (z) {
-            String host = uriB2.getHost();
-            if (TextUtils.isEmpty(host) || !a(host.toLowerCase(Locale.US), "tiktoklinksafety.com")) {
-                uriB = null;
-            } else {
-                try {
-                    uriB = b(uriB2.getQueryParameter("target"));
-                } catch (Throwable th2) {
-                    uriB = null;
-                }
-            }
-        } else {
-            uriB = null;
-        }
-        if (uriB != null && b(uriB)) {
-            return uriB;
-        }
-        if (b(uriB2)) {
-            return uriB2;
-        }
-        Uri uriA = a(uriB2);
-        if (uriA == null || !b(uriA)) {
-            return null;
-        }
-        return uriA;
+    public static android.net.Uri a(java.lang.String r4, boolean r5) {
+        /*
+            android.net.Uri r0 = b(r4)
+            r1 = 0
+            if (r0 != 0) goto L12
+            android.net.Uri r4 = android.net.Uri.parse(r4)     // Catch: java.lang.Throwable -> L10
+            android.net.Uri r4 = c(r4)     // Catch: java.lang.Throwable -> L10
+            return r4
+        L10:
+            r4 = move-exception
+            return r1
+        L12:
+            if (r5 == 0) goto L47
+            java.lang.String r4 = r0.getHost()
+            boolean r5 = android.text.TextUtils.isEmpty(r4)
+            if (r5 != 0) goto L47
+            java.util.Locale r5 = java.util.Locale.US
+            java.lang.String r4 = r4.toLowerCase(r5)
+            java.lang.String r5 = "3lQ2rdmZ8Os/TUzCVkf5wThitp76v6shDiNYxXnGVD8RczlIc7EcDc6XVmt6Z7IK"
+            java.lang.String r2 = "EIx58DbcS5XTAuQG"
+            java.lang.String r3 = "aes"
+            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r2, r3)
+            boolean r4 = a(r4, r5)
+            if (r4 != 0) goto L35
+            goto L47
+        L35:
+            java.lang.String r4 = "qnQZeAoC1OW3W53zDVfqTOnxuZ6OnQ9ohEC7jdBg8Ng="
+            java.lang.String r5 = "dJoA35LGOXxyHqAk"
+            java.lang.String r4 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r3)     // Catch: java.lang.Throwable -> L46
+            java.lang.String r4 = r0.getQueryParameter(r4)     // Catch: java.lang.Throwable -> L46
+            android.net.Uri r4 = b(r4)     // Catch: java.lang.Throwable -> L46
+            goto L48
+        L46:
+            r4 = move-exception
+        L47:
+            r4 = r1
+        L48:
+            if (r4 == 0) goto L51
+            boolean r5 = b(r4)
+            if (r5 == 0) goto L51
+            return r4
+        L51:
+            boolean r4 = b(r0)
+            if (r4 == 0) goto L58
+            return r0
+        L58:
+            android.net.Uri r4 = a(r0)
+            if (r4 == 0) goto L66
+            boolean r5 = b(r4)
+            if (r5 == 0) goto L66
+            r1 = r4
+            goto L67
+        L66:
+        L67:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: Z.h2.a(java.lang.String, boolean):android.net.Uri");
     }
 
     public static boolean a(String str) {
@@ -211,9 +238,9 @@ public abstract class h2 {
     public static Uri a(Uri uri) {
         for (String str : b) {
             try {
-                Uri uriB = b(uri.getQueryParameter(str));
-                if (uriB != null && b(uriB)) {
-                    return uriB;
+                Uri b2 = b(uri.getQueryParameter(str));
+                if (b2 != null && b(b2)) {
+                    return b2;
                 }
             } catch (Throwable th) {
             }

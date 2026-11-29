@@ -22,6 +22,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
+/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class kg {
     public static final Map a = Collections.synchronizedMap(new WeakHashMap());
     public static final Map b = Collections.synchronizedMap(new WeakHashMap());
@@ -33,17 +35,17 @@ public abstract class kg {
         try {
             HookBridge.hookMethod(ImmersiveStoryDiggAssem.class.getDeclaredMethod("onViewCreated", View.class), new gg());
             v9 v9Var = jb.a;
-            Class<?> cls = Class.forName("kotlin.jvm.internal.AFwS262S0000000_30_I1");
+            Class<?> cls = Class.forName("kotlin.jvm.internal.AFwS250S0000000_31_I1");
             HookBridge.hookMethod(jb.a.a(cls, cls, Object.class, Object.class), new hg());
             HookBridge.hookMethod(StoryShareComponent.class.getDeclaredMethod("onViewCreated", View.class), new ThemeHooks());
             HookBridge.hookMethod(OfflineModeHooks.a.a(StoryShareComponent.class, Object.class), new jg());
-            String strDecrypt = "Story viewer engagement counts initialized";
+            String decrypt = "Story viewer engagement counts initialized";
             Object obj = g7.a;
-            g7.a(4, String.valueOf(strDecrypt), (Throwable) null);
+            g7.a(4, String.valueOf(decrypt), null);
         } catch (Throwable th) {
-            String strDecrypt2 = "Story viewer engagement count init failed";
+            String decrypt2 = "Story viewer engagement count init failed";
             Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt2), th);
+            g7.a(6, String.valueOf(decrypt2), th);
         }
     }
 
@@ -65,37 +67,37 @@ public abstract class kg {
             return;
         }
         ViewGroup viewGroup = (ViewGroup) parent;
-        int iIndexOfChild = viewGroup.indexOfChild(view);
-        if (iIndexOfChild < 0) {
+        int indexOfChild = viewGroup.indexOfChild(view);
+        if (indexOfChild < 0) {
             return;
         }
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
         int i = layoutParams != null ? layoutParams.width : 0;
         float f = 44;
-        int iA = Main.dp(f);
+        int a2 = Main.dp(f);
         if (i <= 0) {
-            i = iA;
+            i = a2;
         }
         int i2 = layoutParams != null ? layoutParams.height : 0;
-        int iA2 = Main.dp(f);
+        int a3 = Main.dp(f);
         if (i2 <= 0) {
-            i2 = iA2;
+            i2 = a3;
         }
         if (layoutParams == null) {
             layoutParams = new ViewGroup.LayoutParams(Main.dp(f), Main.dp(f));
         }
-        viewGroup.removeViewAt(iIndexOfChild);
+        viewGroup.removeViewAt(indexOfChild);
         FrameLayout frameLayout = new FrameLayout(view.getContext());
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
         frameLayout.setLayoutParams(layoutParams);
         frameLayout.addView(view, new FrameLayout.LayoutParams(i, i2, 17));
         view.setTranslationY(Main.dp(-8));
-        TextView textViewA = a(view);
-        frameLayout.addView(textViewA, new FrameLayout.LayoutParams(-1, Main.dp(16), 81));
-        viewGroup.addView(frameLayout, iIndexOfChild);
-        map.put(obj, textViewA);
-        b(textViewA, (String) d.get(obj));
+        TextView a4 = a(view);
+        frameLayout.addView(a4, new FrameLayout.LayoutParams(-1, Main.dp(16), 81));
+        viewGroup.addView(frameLayout, indexOfChild);
+        map.put(obj, a4);
+        b(a4, (String) d.get(obj));
     }
 
     public static void b(View view) {
@@ -133,7 +135,7 @@ public abstract class kg {
         if (!(view instanceof LinearLayout)) {
             String str = "Story digg root is not LinearLayout: " + view.getClass().getName();
             Object obj2 = g7.a;
-            g7.a(6, String.valueOf(str), (Throwable) null);
+            g7.a(6, String.valueOf(str), null);
             return;
         }
         Map map = a;
@@ -147,31 +149,31 @@ public abstract class kg {
                     b(childAt);
                     childAt.setTranslationY(Main.dp(-8));
                 }
-                TextView textViewA = a(view);
-                frameLayout.addView(textViewA, new FrameLayout.LayoutParams(-1, Main.dp(16), 81));
-                map.put(obj, textViewA);
-                b(textViewA, (String) c.get(obj));
+                TextView a2 = a(view);
+                frameLayout.addView(a2, new FrameLayout.LayoutParams(-1, Main.dp(16), 81));
+                map.put(obj, a2);
+                b(a2, (String) c.get(obj));
                 return;
             }
-            String strDecrypt = "Story digg icon container was not found";
+            String decrypt = "Story digg icon container was not found";
             Object obj3 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), (Throwable) null);
+            g7.a(6, String.valueOf(decrypt), null);
         }
     }
 
-    public static void a(ImmersiveStoryDiggAssem immersiveStoryDiggAssem, Object obj) throws IllegalAccessException, NoSuchFieldException {
+    public static void a(ImmersiveStoryDiggAssem immersiveStoryDiggAssem, Object obj) {
         if (obj == null) {
             return;
         }
-        Field fieldA = e;
-        if (fieldA == null || !fieldA.getDeclaringClass().isInstance(obj)) {
-            fieldA = sb.a.a(obj.getClass());
-            e = fieldA;
+        Field field = e;
+        if (field == null || !field.getDeclaringClass().isInstance(obj)) {
+            field = sb.a.a(obj.getClass());
+            e = field;
         }
-        Object obj2 = fieldA.get(obj);
-        String string = obj2 != null ? obj2.toString() : "0";
-        c.put(immersiveStoryDiggAssem, string);
-        b((TextView) a.get(immersiveStoryDiggAssem), string);
+        Object obj2 = field.get(obj);
+        String obj3 = obj2 != null ? obj2.toString() : "0";
+        c.put(immersiveStoryDiggAssem, obj3);
+        b((TextView) a.get(immersiveStoryDiggAssem), obj3);
     }
 
     public static TextView a(View view) {
