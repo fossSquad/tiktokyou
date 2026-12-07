@@ -30,6 +30,11 @@ import ni.shikatu.kotlin.io.FilesKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
+import java.lang.reflect.InvocationTargetException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import ni.shikatu.kotlin.collections.ArraysKt;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class qd {
@@ -296,56 +301,42 @@ public final class qd {
         q = a5;
     }
 
-    public static com.ss.android.ugc.aweme.base.model.UrlModel a(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel r4, boolean r5) {
-        /*
-            java.lang.reflect.Field r0 = Z.qd.i
-            java.lang.String r1 = "aes"
-            r2 = 0
-            if (r0 != 0) goto Lf
-            java.lang.String r0 = "tmKAzhbNOybc9C30thjaTeQa3bUkqqvBbA7kY82Vek0="
-            java.lang.String r3 = "HwUY1uSTxJuKlY3s"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r3, r1)
-            r0 = r2
-        Lf:
-            java.lang.Object r4 = r0.get(r4)
-            if (r4 != 0) goto L16
-            return r2
-        L16:
-            java.lang.reflect.Field r0 = Z.qd.k
-            if (r0 != 0) goto L22
-            java.lang.String r0 = "i6QrM8RNzReZYINteHhZrb73MpZ8JI+PjiM6btfZDnQXdkmuAbTgKZltz+ug8/Iv"
-            java.lang.String r3 = "12StsdqspYR1sVnf"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r3, r1)
-            r0 = r2
-        L22:
-            java.lang.Object r4 = r0.get(r4)
-            if (r4 != 0) goto L29
-            return r2
-        L29:
-            if (r5 == 0) goto L34
-            java.lang.reflect.Method r5 = Z.qd.m
-            if (r5 != 0) goto L40
-            java.lang.String r5 = "81brsZsbYXOaL84yzxlRgIGBzU28oZZL/o7KGO/pMm4m7+WOZW20s44BnWB2O7HyZ0biQc9nfLZP5PQuBSiDKA=="
-            java.lang.String r0 = "aiBKdD2xTSJjVvIh"
-            goto L3c
-        L34:
-            java.lang.reflect.Method r5 = Z.qd.l
-            if (r5 != 0) goto L40
-            java.lang.String r5 = "gGMu/Oagp6cpvT9LSEl5rJRZfQH7xamuw3zJwv5S5vZRrpMpNV4U+8q+T74Guoid"
-            java.lang.String r0 = "78fNX5JugJ5MfhrH"
-        L3c:
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r1)
-            r5 = r2
-        L40:
-            java.lang.Object r4 = r5.invoke(r4, r2)
-            boolean r5 = r4 instanceof com.ss.android.ugc.aweme.base.model.UrlModel
-            if (r5 == 0) goto L4b
-            com.ss.android.ugc.aweme.base.model.UrlModel r4 = (com.ss.android.ugc.aweme.base.model.UrlModel) r4
-            return r4
-        L4b:
-            return r2
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.qd.a(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel, boolean):com.ss.android.ugc.aweme.base.model.UrlModel");
+    public static UrlModel a(PhotoModeImageUrlModel photoModeImageUrlModel, boolean z) throws IllegalAccessException, InvocationTargetException {
+        Method method;
+        String str;
+        String str2;
+        Field field = i;
+        if (field == null) {
+            field = null;
+        }
+        Object obj = field.get(photoModeImageUrlModel);
+        if (obj == null) {
+            return null;
+        }
+        Field field2 = k;
+        if (field2 == null) {
+            field2 = null;
+        }
+        Object obj2 = field2.get(obj);
+        if (obj2 == null) {
+            return null;
+        }
+        if (z) {
+            method = m;
+            if (method == null) {
+                method = null;
+            }
+        } else {
+            method = l;
+            if (method == null) {
+                method = null;
+            }
+        }
+        Object objInvoke = method.invoke(obj2, null);
+        if (objInvoke instanceof UrlModel) {
+            return (UrlModel) objInvoke;
+        }
+        return null;
     }
 
     public static void b(Object obj) {
@@ -454,122 +445,51 @@ public final class qd {
         return null;
     }
 
-    public static void b(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel r10) {
-        /*
-            java.lang.String r0 = "aes"
-            if (r10 == 0) goto Lcb
-            java.util.Set r1 = Z.qd.d
-            boolean r1 = r1.contains(r10)
-            if (r1 == 0) goto Le
-            goto Lcb
-        Le:
-            com.ss.android.ugc.aweme.base.model.UrlModel r1 = a(r10)
-            r2 = 0
-            r3 = 0
-            if (r1 != 0) goto L17
-            goto L40
-        L17:
-            java.util.ArrayList r4 = a(r1)
-            java.util.ArrayList r5 = new java.util.ArrayList
-            r5.<init>()
-            int r6 = r4.size()
-            r7 = r2
-        L25:
-            if (r7 >= r6) goto L3a
-            java.lang.Object r8 = r4.get(r7)
-            int r7 = r7 + 1
-            r9 = r8
-            java.lang.String r9 = (java.lang.String) r9
-            boolean r9 = c(r9)
-            if (r9 != 0) goto L25
-            r5.add(r8)
-            goto L25
-        L3a:
-            boolean r4 = r5.isEmpty()
-            if (r4 == 0) goto L42
-        L40:
-            r1 = r3
-            goto L6c
-        L42:
-            java.util.List r4 = r1.urlList
-            boolean r4 = ni.shikatu.kotlin.jvm.internal.Intrinsics.areEqual(r5, r4)
-            if (r4 == 0) goto L4b
-            goto L6c
-        L4b:
-            com.ss.android.ugc.aweme.base.model.UrlModel r4 = new com.ss.android.ugc.aweme.base.model.UrlModel
-            r4.<init>()
-            java.util.ArrayList r6 = new java.util.ArrayList
-            r6.<init>(r5)
-            r4.urlList = r6
-            java.lang.String r5 = r1.uri
-            r4.uri = r5
-            java.lang.String r5 = r1.urlKey
-            r4.urlKey = r5
-            int r5 = r1.width
-            r4.width = r5
-            int r5 = r1.height
-            r4.height = r5
-            long r5 = r1.size
-            r4.size = r5
-            r1 = r4
-        L6c:
-            if (r1 != 0) goto L6f
-            goto Lcb
-        L6f:
-            java.lang.reflect.Field r4 = Z.qd.f     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto L7b
-            java.lang.String r4 = "PymWPaKqQgiNSy7magXmEBG82y/oVHM4M77+ES7GkiuOLaHid0RUCvP96A0RUcfK"
-            java.lang.String r5 = "LCzwmoHCmgDS96y4"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            r4 = r3
-        L7b:
-            java.lang.Object r4 = r4.get(r10)     // Catch: java.lang.Throwable -> Lb8
-            if (r4 == r1) goto L90
-            java.lang.reflect.Field r4 = Z.qd.f     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto L8d
-            java.lang.String r4 = "MHpLi1k4dqMuesb2QG28H2IE2TfZi3yRkvUkp/YO5naP7DZ544sDTV1KGMowHhd3"
-            java.lang.String r5 = "oCalDFwewGDN2qQW"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            r4 = r3
-        L8d:
-            r4.set(r10, r1)     // Catch: java.lang.Throwable -> Lb8
-        L90:
-            java.lang.reflect.Field r4 = Z.qd.g     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto L9c
-            java.lang.String r4 = "myDssTjQG3xGA3pTZaIN1lgNajI+ztR9acVZYcsHQb5mIO0XET0Vb2kkmGgTl3cv"
-            java.lang.String r5 = "WRWAA18EXK3eVgvf"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            r4 = r3
-        L9c:
-            java.lang.Object r4 = r4.get(r10)     // Catch: java.lang.Throwable -> Lb8
-            if (r4 == r1) goto Lb2
-            java.lang.reflect.Field r4 = Z.qd.g     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto Lae
-            java.lang.String r4 = "HLfyTTkmRmcSmXGVou6IfWTHmu/xznMO4oHB6GxdvQ+Z4OCTrYVDnYW/0QK6jeBd"
-            java.lang.String r5 = "2qUBplNAviRrootz"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            goto Laf
-        Lae:
-            r3 = r4
-        Laf:
-            r3.set(r10, r1)     // Catch: java.lang.Throwable -> Lb8
-        Lb2:
-            java.util.Set r1 = Z.qd.d     // Catch: java.lang.Throwable -> Lb8
-            r1.add(r10)     // Catch: java.lang.Throwable -> Lb8
-            return
-        Lb8:
-            r10 = move-exception
-            java.lang.String r1 = "CpguSFEIpMvDlQW6k9IFXxiyXqcwq/CX0V4Nx6x/syfX34acFvNstsW6lyFLgiVa2b0QEhQ6OnfI7jbz4KeyIQ=="
-            java.lang.String r3 = "gSIFQLmXbEhOZi69"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r1, r3, r0)
-            java.lang.Object[] r1 = new java.lang.Object[r2]
-            java.lang.String r0 = Z.g7.a(r0, r1)
-            r1 = 6
-            Z.g7.a(r1, r0, r10)
-        Lcb:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.qd.b(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel):void");
+    public static void b(PhotoModeImageUrlModel model) {
+        if (model == null || d.contains(model)) {
+            return;
+        }
+        UrlModel source = a(model);
+        UrlModel cleaned = null;
+        if (source != null) {
+            ArrayList urls = a(source);
+            ArrayList kept = new ArrayList();
+            int size = urls.size();
+            for (int idx = 0; idx < size; idx++) {
+                Object url = urls.get(idx);
+                if (!c((String) url)) {
+                    kept.add(url);
+                }
+            }
+            if (!kept.isEmpty()) {
+                if (Intrinsics.areEqual(kept, source.urlList)) {
+                    cleaned = source;
+                } else {
+                    UrlModel copy = new UrlModel();
+                    copy.urlList = new ArrayList(kept);
+                    copy.uri = source.uri;
+                    copy.urlKey = source.urlKey;
+                    copy.width = source.width;
+                    copy.height = source.height;
+                    copy.size = source.size;
+                    cleaned = copy;
+                }
+            }
+        }
+        if (cleaned == null) {
+            return;
+        }
+        try {
+            if (f.get(model) != cleaned) {
+                f.set(model, cleaned);
+            }
+            if (g.get(model) != cleaned) {
+                g.set(model, cleaned);
+            }
+            d.add(model);
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Watermark field normalize failed", new Object[0]), th);
+        }
     }
 
     public static ArrayList a(UrlModel urlModel) {
@@ -609,9 +529,83 @@ public final class qd {
         return (StringsKt.endsWith$default(str, "/", false, 2, (Object) null) ? new StringBuilder().append(str) : new StringBuilder().append(str).append("/")).append(str2).toString();
     }
 
-    public static final boolean a(java.lang.String r10) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.qd.a(java.lang.String):boolean");
+    public static final boolean a(String path) throws IOException {
+        qd self = a;
+        File file = new File(path);
+        if (!file.isFile() || file.length() < 12) {
+            return false;
+        }
+        byte[] header = new byte[16];
+        FileInputStream input = new FileInputStream(file);
+        int headerLength;
+        try {
+            headerLength = input.read(header);
+        } catch (Throwable th) {
+            CloseableKt.closeFinally(input, th);
+            throw th;
+        }
+        CloseableKt.closeFinally(input, null);
+        if (headerLength < 12) {
+            return false;
+        }
+        boolean heif = Arrays.equals(ArraysKt.copyOfRange(header, 4, 8), new byte[]{102, 116, 121, 112})
+                && v.contains(new String(header, 8, 4, StandardCharsets.US_ASCII).toLowerCase(Locale.ROOT));
+        if (!heif) {
+            return false;
+        }
+        byte[] bytes = FilesKt.readBytes(file);
+        Object decoded;
+        try {
+            self.a();
+            Object factory = u;
+            if (factory == null) {
+                return false;
+            }
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            Object value = t.invoke(factory, bytes, Integer.valueOf(0), Integer.valueOf(bytes.length), options);
+            decoded = ResultCompat.constructor(value instanceof Bitmap ? (Bitmap) value : null);
+        } catch (Throwable th) {
+            decoded = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable failure = ResultCompat.exceptionOrNull(decoded);
+        if (failure != null) {
+            g7.a(6, g7.a("HeifBitmapFactory decode failed", new Object[0]), failure);
+        }
+        final Bitmap bitmap = (Bitmap) (ResultCompat.isFailure(decoded) ? null : decoded);
+        if (bitmap == null) {
+            return false;
+        }
+        File temp = new File(file.getParentFile(), d3.a("h6xUvOb//wHlghZyijEPpiUnpxApEne1Czh7JPfQwSw=", "bbgT1DYeJKGSWlrZ", "aes", new StringBuilder().append(file.getName())));
+        boolean converted = false;
+        try {
+            FileOutputStream output = new FileOutputStream(temp);
+            boolean compressed;
+            try {
+                compressed = bitmap.compress(Bitmap.CompressFormat.JPEG, 95, output);
+            } catch (Throwable th) {
+                CloseableKt.closeFinally(output, th);
+                throw th;
+            }
+            CloseableKt.closeFinally(output, null);
+            if (compressed) {
+                if (!temp.renameTo(file)) {
+                    FilesKt.copyTo$default(temp, file, true, 0, 4, (Object) null);
+                    temp.delete();
+                }
+                converted = true;
+            }
+        } catch (Throwable th) {
+            try {
+                g7.a(6, g7.a("VVIC conversion failed for " + file.getName(), new Object[0]), th);
+                temp.delete();
+            } catch (Throwable th2) {
+                bitmap.recycle();
+                throw th2;
+            }
+        }
+        bitmap.recycle();
+        return converted;
     }
 
     public final synchronized void a() {

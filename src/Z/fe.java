@@ -25,6 +25,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.ToLongFunction;
 import ni.shikatu.kotlin.collections.MapsKt;
 
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.view.ViewGroup;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ViewParent;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class fe {
@@ -49,9 +55,126 @@ public abstract class fe {
         g = Collections.synchronizedMap(new WeakHashMap());
     }
 
-    public static void a(android.view.View r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fe.a(android.view.View):void");
+    public static void a(View view) {
+        if (view.getWidth() <= 0 || view.getHeight() <= 0) {
+            return;
+        }
+        String uid = null;
+        try {
+            Method profileGetter = a();
+            if (profileGetter != null) {
+                Object holder = profileGetter.invoke(null, view);
+                if (holder != null) {
+                    Object user = holder.getClass().getMethod("getUser", new Class[0]).invoke(holder, new Object[0]);
+                    if (user != null) {
+                        Object id = user.getClass().getMethod("getUid", new Class[0]).invoke(user, new Object[0]);
+                        if (id != null) {
+                            uid = id.toString();
+                        }
+                    }
+                }
+            }
+        } catch (Throwable th) {
+            uid = null;
+        }
+        String badge = null;
+        if (!TextUtils.isEmpty(uid)) {
+            String cached = (String) b.get(uid);
+            if (!TextUtils.isEmpty(cached)) {
+                badge = cached;
+            }
+        }
+        if (badge == null) {
+            WeakReference hostRef = (WeakReference) f.remove(view);
+            View host = hostRef != null ? (View) hostRef.get() : null;
+            if (host != null) {
+                if (host.getBackground() instanceof de) {
+                    host.setBackground(((de) host.getBackground()).a);
+                } else if (host.getBackground() instanceof ce) {
+                    host.setBackground(null);
+                }
+            }
+            e.remove(view);
+            g.remove(view);
+            return;
+        }
+        Bitmap bitmap = (Bitmap) c.get(badge);
+        if (bitmap == null) {
+            a(view.getContext(), badge, view);
+            return;
+        }
+        int[] location = new int[2];
+        ViewGroup container = null;
+        ViewParent parent = view.getParent();
+        while (parent instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) parent;
+            if (group.getId() == 16908290 || group.getClass().getName().contains("DecorView")) {
+                break;
+            }
+            group.getLocationInWindow(location);
+            if (location[1] <= 24) {
+                container = group;
+                break;
+            }
+            parent = group.getParent();
+        }
+        if (container == null) {
+            if (!(view.getBackground() instanceof ce) || !badge.equals(e.get(view))) {
+                view.setBackground(new ce(bitmap, b()));
+                e.put(view, badge);
+                f.put(view, new WeakReference(view));
+            }
+            return;
+        }
+        int[] viewLocation = new int[2];
+        int[] containerLocation = new int[2];
+        view.getLocationInWindow(viewLocation);
+        container.getLocationInWindow(containerLocation);
+        int offset = viewLocation[1] - containerLocation[1];
+        ee style = b();
+        Map baselines = g;
+        Integer baseline = (Integer) baselines.get(view);
+        if (baseline == null) {
+            baseline = Integer.valueOf(offset);
+            baselines.put(view, baseline);
+        }
+        int shift = Math.min(0, offset - baseline.intValue());
+        float width = container.getWidth();
+        style.getClass();
+        int height = Math.max(1, Math.round(width * 0.9292929f)) + shift;
+        Map hosts = f;
+        WeakReference previousRef = (WeakReference) hosts.get(view);
+        View previous = previousRef != null ? (View) previousRef.get() : null;
+        if (previous != null && previous != container) {
+            if (previous.getBackground() instanceof de) {
+                previous.setBackground(((de) previous.getBackground()).a);
+            } else if (previous.getBackground() instanceof ce) {
+                previous.setBackground(null);
+            }
+            baselines.remove(view);
+        }
+        Drawable current = container.getBackground();
+        ce layer;
+        if ((current instanceof de) && ((de) current).b.a == bitmap) {
+            layer = ((de) current).b;
+        } else {
+            Drawable original = current instanceof de ? ((de) current).a : current;
+            layer = new ce(bitmap, style);
+            container.setBackground(new de(original, layer));
+        }
+        if (layer.f != style) {
+            layer.f = style;
+            layer.invalidateSelf();
+        }
+        if (!layer.g || layer.h != shift || layer.i != height) {
+            layer.g = true;
+            layer.h = shift;
+            layer.i = height;
+            layer.invalidateSelf();
+        }
+        e.put(view, badge + "@" + System.identityHashCode(container));
+        hosts.put(view, new WeakReference(container));
+        h(view);
     }
 
     public static void b(final View view) {
@@ -87,93 +210,52 @@ public abstract class fe {
         return true;
     }
 
-    public static void h(android.view.View r6) {
-        /*
-            java.util.Map r0 = Z.fe.f
-            java.lang.Object r6 = r0.get(r6)
-            java.lang.ref.WeakReference r6 = (java.lang.ref.WeakReference) r6
-            r0 = 0
-            if (r6 == 0) goto L12
-            java.lang.Object r6 = r6.get()
-            android.view.View r6 = (android.view.View) r6
-            goto L13
-        L12:
-            r6 = r0
-        L13:
-            boolean r1 = r6 instanceof android.view.ViewGroup
-            if (r1 == 0) goto La4
-            android.graphics.drawable.Drawable r1 = r6.getBackground()
-            boolean r1 = r1 instanceof Z.de
-            if (r1 != 0) goto L21
-            goto La4
-        L21:
-            android.graphics.drawable.Drawable r1 = r6.getBackground()
-            Z.de r1 = (Z.de) r1
-            Z.ce r1 = r1.b
-            r2 = 2131383804(0x7f0a55fc, float:1.8387992E38)
-            android.view.View r3 = r6.findViewById(r2)
-            if (r3 != 0) goto L3a
-            android.view.View r3 = r6.getRootView()
-            android.view.View r3 = r3.findViewById(r2)
-        L3a:
-            if (r3 != 0) goto L3d
-            goto L61
-        L3d:
-            android.view.ViewParent r0 = r3.getParent()
-            boolean r2 = r0 instanceof android.view.View
-            if (r2 == 0) goto L60
-            android.view.View r0 = (android.view.View) r0
-            java.lang.String r2 = "oX2xiHYtAyV3U2JI"
-            java.lang.String r4 = "aes"
-            java.lang.String r5 = "dVqAMdXhmeBOFA5lQgzdmDtfKXjU+SddgDwHRpOdF9Y4/hYH0w0MUFKjqiVpJpDxb1M/aNyrOUAyo5qCFs6haQ=="
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r2, r4)
-            java.lang.Class r4 = r0.getClass()
-            java.lang.String r4 = r4.getName()
-            boolean r2 = r2.equals(r4)
-            if (r2 == 0) goto L60
-            goto L61
-        L60:
-            r0 = r3
-        L61:
-            if (r0 == 0) goto L8c
-            android.graphics.drawable.Drawable r2 = r0.getBackground()
-            boolean r2 = r2 instanceof android.graphics.drawable.ColorDrawable
-            if (r2 == 0) goto L8c
-            android.graphics.drawable.Drawable r2 = r0.getBackground()
-            android.graphics.drawable.ColorDrawable r2 = (android.graphics.drawable.ColorDrawable) r2
-            int r2 = r2.getColor()
-            r3 = -16777216(0xffffffffff000000, float:-1.7014118E38)
-            r3 = r3 | r2
-            int r2 = android.graphics.Color.alpha(r2)
-            r4 = 2
-            int[] r4 = new int[r4]
-            r0.getLocationInWindow(r4)
-            r0 = 1
-            r5 = r4[r0]
-            r6.getLocationInWindow(r4)
-            r6 = r4[r0]
-            int r5 = r5 - r6
-            goto L8f
-        L8c:
-            r3 = 0
-            r2 = r3
-            r5 = r2
-        L8f:
-            int r6 = r1.j
-            if (r6 != r3) goto L9b
-            int r6 = r1.k
-            if (r6 != r2) goto L9b
-            int r6 = r1.l
-            if (r6 == r5) goto La4
-        L9b:
-            r1.j = r3
-            r1.k = r2
-            r1.l = r5
-            r1.invalidateSelf()
-        La4:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.fe.h(android.view.View):void");
+    public static void h(View view) {
+        int i2;
+        int iAlpha;
+        int i3;
+        WeakReference weakReference = (WeakReference) f.get(view);
+        View view2 = null;
+        View view3 = weakReference != null ? (View) weakReference.get() : null;
+        if ((view3 instanceof ViewGroup) && (view3.getBackground() instanceof de)) {
+            ce ceVar = ((de) view3.getBackground()).b;
+            View viewFindViewById = view3.findViewById(2131383804);
+            if (viewFindViewById == null) {
+                viewFindViewById = view3.getRootView().findViewById(2131383804);
+            }
+            if (viewFindViewById != null) {
+                Object parent = viewFindViewById.getParent();
+                if (parent instanceof View) {
+                    view2 = (View) parent;
+                    if (!"com.bytedance.tux.navigation.TuxNavBar".equals(view2.getClass().getName())) {
+                        view2 = viewFindViewById;
+                    }
+                } else {
+                    view2 = viewFindViewById;
+                }
+            }
+            if (view2 == null || !(view2.getBackground() instanceof ColorDrawable)) {
+                i2 = 0;
+                iAlpha = 0;
+                i3 = 0;
+            } else {
+                int color = ((ColorDrawable) view2.getBackground()).getColor();
+                i2 = (-16777216) | color;
+                iAlpha = Color.alpha(color);
+                int[] iArr = new int[2];
+                view2.getLocationInWindow(iArr);
+                int i4 = iArr[1];
+                view3.getLocationInWindow(iArr);
+                i3 = i4 - iArr[1];
+            }
+            if (ceVar.j == i2 && ceVar.k == iAlpha && ceVar.l == i3) {
+                return;
+            }
+            ceVar.j = i2;
+            ceVar.k = iAlpha;
+            ceVar.l = i3;
+            ceVar.invalidateSelf();
+        }
     }
 
     public static ee b() {

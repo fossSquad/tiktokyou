@@ -8,6 +8,60 @@ made in 2 days with deepseek v4.1 flash & gemini 3.8 flash
 - fixed app icon rendering bugs
 - fixed runtime crashes and hook constructor issues
 
+### decompilation progress
+
+![89 unfinished methods went to 0, 52 rebuilt by hand, 9,853 Dalvik instructions turned into Java, 3 wrong class names found](docs/images/summary.svg)
+
+jadx could not decompile 89 methods and left stubs that only throw
+`UnsupportedOperationException("Method not decompiled: …")`. All 89 are now real Java.
+None is left in `src/`:
+
+```bash
+rg -c "Method not decompiled" src   # prints nothing
+```
+
+![Unfinished methods left after each round: 89, 50, 8, 0](docs/images/stubs-left.svg)
+
+![How the 89 methods were recovered, by count and by bytecode size](docs/images/how-recovered.svg)
+
+| round | how | methods | Dalvik instructions |
+|---|---|---:|---:|
+| 1 | jadx 1.5.7 output, kept only after a check against the bytecode (2 fixed by hand) | 39 | 1,974 |
+| 2 | rebuilt by hand from the raw bytecode listing, smallest first | 42 | 4,468 |
+| 3 | rebuilt by hand, the last 8 (all among the 10 biggest) | 8 | 3,411 |
+| | **total** | **89** | **9,853** |
+
+(Instruction counts are known for 81 of the 89 methods. The other 8, seven hook callbacks and `NativeCrashGuard.a`, are counted only in the method totals.)
+
+![The 10 biggest methods that had to be rebuilt](docs/images/biggest-methods.svg)
+
+![How each method was rebuilt: mod APK, raw bytecode, Java by hand, compile check, src updated](docs/images/pipeline.svg)
+
+How the work was checked:
+- jadx 1.5.7 output is used only where it matches the raw Dalvik listing (`jadx -m fallback`). On loops and
+  `finally` blocks it often produces code that compiles but behaves differently: wrong loop bounds, missing
+  `break`, and code moved into loops.
+- Lambdas are not in the fallback listing, so they were read with `dexdump -d` from `assets/tty/bundled/classes.dex`.
+  StringFog strings were decrypted.
+- Every method was compiled with `javac` against the original tree. For that check, TikTok's own classes
+  (`UrlModel`, `Video`, `Aweme`, …) were stubbed from the APK's dex files. Compared with the original tree, the
+  rebuilt code adds no type errors. It adds only 6 "unreported checked exception" errors, a kind the original
+  tree already has.
+- This check used a partial classpath. The full `./gradlew buildDex` (which needs `libGen`) and a run on a
+  phone were not repeated after these changes.
+
+Things found along the way:
+- The rename map in `tools/rename_hooks.py` was written for TikTok You 5.0, and with 5.2 it gives 3 classes
+  misleading names. They have not been renamed yet:
+
+  | file | what the class really is |
+  |---|---|
+  | `com.windukk.mod.hooks.BrowserHooks` | the `Z.y1` JSON serializer |
+  | `com.windukk.mod.hooks.PhotoHooks` | the `Z.cc` ScrollView with a maximum height |
+  | `com.windukk.mod.hooks.download.DownloadMediaStoreHooks` | the `Z.m3` DASH track: URL, file id, codec, format, bitrate, headers |
+- R8 overloads methods by return type, for example `v1.a(String)` returns `boolean` and `v1.a(CharSequence)`
+  returns `String`. Some calls cast their argument so that Java picks the same method as the bytecode.
+
 ### guide
 0. if you want update tiktokyou sources, run `./gradlew extract TikTok_You*.apk`
 1. download vanilla tiktok apk from apkmirror/apkpure.. _(if the TikTok You apk you downloaded is based on 47.9.3, download 47.9.3 (arm7+arm8 ver!!!))_

@@ -22,6 +22,11 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 
+import java.io.FilenameFilter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import ni.shikatu.kotlin.jvm.internal.LongCompanionObject;
 /* compiled from: r8-map-id-69448eb6f2504119d311518b317409d872b3ae8e2f56c21957484f4f1da54b46 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\classes58.dex */
 public final class NativeCrashGuard {
@@ -162,9 +167,76 @@ public final class NativeCrashGuard {
         }
     }
 
-    public static boolean a(android.content.Context r16, java.io.File r17, java.lang.String r18, java.lang.String r19, java.io.File r20, java.util.HashMap r21, java.util.HashMap r22, java.lang.Object r23) {
-
-        throw new UnsupportedOperationException("Method not decompiled: com.windukk.stable.NativeCrashGuard.a(android.content.Context, java.io.File, java.lang.String, java.lang.String, java.io.File, java.util.HashMap, java.util.HashMap, java.lang.Object):boolean");
+    public static boolean a(Context context, File file, String str, String str2, File file2, HashMap map, HashMap map2, Object obj) throws IOException {
+        boolean zEquals;
+        int pid;
+        boolean z = true;
+        if (map != null) {
+            zEquals = "1".equals(map.get("hooks"));
+        } else {
+            zEquals = map2 != null && "1".equals(map2.get("hooks"));
+        }
+        boolean z2 = map == null || "1".equals(map.get("startup"));
+        boolean z3 = map != null && "1".equals(map.get("ttmod_frame"));
+        if (!zEquals || (!z2 && !z3)) {
+            z = false;
+        }
+        File file3 = new File(file, "reports");
+        File file4 = new File(file3, new SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(new Date()) + "_" + str);
+        if (!file4.isDirectory() && !file4.mkdirs()) {
+            throw new IOException("Cannot create " + file4);
+        }
+        File file5 = new File(file4, "report.txt");
+        if (map != null && !file2.renameTo(file5)) {
+            a(file2, file5, LongCompanionObject.MAX_VALUE);
+        }
+        String str3 = map != null ? (String) map.get("pid") : null;
+        if (str3 != null) {
+            try {
+                pid = Integer.parseInt(str3.trim());
+            } catch (NumberFormatException e) {
+                pid = -1;
+            }
+        } else {
+            pid = -1;
+        }
+        if (obj != null && Build.VERSION.SDK_INT >= 30) {
+            ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
+            if (pid <= 0) {
+                pid = applicationExitInfo.getPid();
+            }
+            a(new File(file4, "exit_info.txt"), applicationExitInfo.toString() + "\n");
+            if (map == null) {
+                a(file5, "signal=?\npid=" + applicationExitInfo.getPid() + "\nstartup=1\nhooks=" + (zEquals ? "1" : "0") + "\ncontext=no in-process report, see " + "tombstone.pb" + "\n\n" + applicationExitInfo.getDescription() + "\n");
+            }
+            a(applicationExitInfo, new File(file4, "tombstone.pb"));
+        }
+        File file6 = new File(context.getFilesDir(), "tiktokyoulogs");
+        if (pid > 0) {
+            final String str4 = "_pid" + pid + ".log";
+            File[] fileArrListFiles = file6.listFiles(new FilenameFilter() {
+                @Override
+                public final boolean accept(File file7, String str5) {
+                    return NativeCrashGuard.a(str4, file7, str5);
+                }
+            });
+            if (fileArrListFiles != null && fileArrListFiles.length > 0) {
+                Arrays.sort(fileArrListFiles, new Comparator() {
+                    @Override
+                    public final int compare(Object obj2, Object obj3) {
+                        return ((File) obj3).getName().compareTo(((File) obj2).getName());
+                    }
+                });
+                a(fileArrListFiles[0], new File(file4, "session.log"), 524288L);
+            }
+        }
+        File file7 = new File(file6, "ttmod-native.log");
+        if (file7.isFile()) {
+            a(file7, new File(file4, "ttmod-native.log"), 524288L);
+        }
+        a(new File(file4, "meta.txt"), "process=" + str2 + "\nsafe_mode=" + (z ? "1" : "0") + "\nstable_version=" + 1795797831 + "\nandroid=" + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\ndevice=" + Build.MANUFACTURER + " " + Build.MODEL + "\nfingerprint=" + Build.FINGERPRINT + "\nabis=" + Arrays.toString(Build.SUPPORTED_ABIS) + "\n");
+        b(file3);
+        return z;
     }
 
     public static void b(File file) {

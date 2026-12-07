@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="166" viewBox="0 0 960 166" role="img" aria-labelledby="t d"><title id="t">Decompilation progress at a glance</title><desc id="d">89 unfinished methods went to 0; 52 rebuilt by hand; 9,853 Dalvik instructions turned into Java; 3 wrong class names found.</desc><style>
+.bg{fill:#ffffff}.ring{fill:none;stroke:rgba(11,11,11,0.10)}
+.t1{fill:#191919}.t2{fill:#666666}.ti{fill:#ffffff}
+.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.arrow{stroke:#666666;fill:none}.ahead{fill:#666666}
+.box{fill:#f9f9f9;stroke:rgba(11,11,11,0.10)}
+.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.mute{fill:#c2c2c2}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.h{font-size:18px;font-weight:600}.sub{font-size:13px}.lab{font-size:13px}.val{font-size:13px;font-weight:600}
+.big{font-size:40px;font-weight:600}.inb{font-size:13px;font-weight:600}
+@media (prefers-color-scheme: dark){
+.bg{fill:#191919}.ring{stroke:rgba(255,255,255,0.10)}
+.t1{fill:#efefef}.t2{fill:#9c9c9c}
+.grid{stroke:#303030}.axis{stroke:#474747}.arrow{stroke:#9c9c9c}.ahead{fill:#9c9c9c}
+.box{fill:#0b0b0b;stroke:rgba(255,255,255,0.10)}
+.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.mute{fill:#474747}
+}
+</style><rect class="bg" x="0.5" y="0.5" width="959" height="165" rx="12"/><rect class="ring" x="0.5" y="0.5" width="959" height="165" rx="12"/><rect class="box" x="24" y="24" width="216" height="118" rx="8"/><text x="40" y="52" class="t2 lab" text-anchor="start">Unfinished methods</text><text x="40" y="100" class="t1 big" text-anchor="start">89 → 0</text><text x="40" y="126" class="t2 sub" text-anchor="start">stubs left in src/</text><rect class="box" x="256" y="24" width="216" height="118" rx="8"/><text x="272" y="52" class="t2 lab" text-anchor="start">Rebuilt by hand</text><text x="272" y="100" class="t1 big" text-anchor="start">52</text><text x="272" y="126" class="t2 sub" text-anchor="start">from raw bytecode</text><rect class="box" x="488" y="24" width="216" height="118" rx="8"/><text x="504" y="52" class="t2 lab" text-anchor="start">Bytecode turned into Java</text><text x="504" y="100" class="t1 big" text-anchor="start">9,853</text><text x="504" y="126" class="t2 sub" text-anchor="start">Dalvik instructions</text><rect class="box" x="720" y="24" width="216" height="118" rx="8"/><text x="736" y="52" class="t2 lab" text-anchor="start">Wrong class names found</text><text x="736" y="100" class="t1 big" text-anchor="start">3</text><text x="736" y="126" class="t2 sub" text-anchor="start">from an old rename map</text></svg>

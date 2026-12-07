@@ -29,139 +29,52 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.sequences.SequencesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONException;
+import java.util.Arrays;
+import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class yn {
 
-    public static final java.lang.String a(java.lang.Throwable r7) {
-        /*
-            Z.xn r0 = c(r7)
-            int r1 = r0.ordinal()
-            r2 = 1
-            java.lang.String r3 = "aes"
-            switch(r1) {
-                case 0: goto Lfa;
-                case 1: goto Led;
-                case 2: goto Le0;
-                case 3: goto Ld3;
-                case 4: goto Lc6;
-                case 5: goto Lc6;
-                case 6: goto Lb9;
-                case 7: goto L87;
-                case 8: goto L87;
-                case 9: goto L7a;
-                case 10: goto L14;
-                default: goto Le;
+    public static final String a(Throwable th) {
+        xn kind = c(th);
+        switch (kind.ordinal()) {
+            case 0:
+                return k7.a("err_offline");
+            case 1:
+                return k7.a("err_dns");
+            case 2:
+                return k7.a("err_timeout");
+            case 3:
+                return k7.a("err_tls");
+            case 4:
+            case 5:
+                return k7.a("err_unreachable");
+            case 6:
+                return k7.a("err_rate_limit");
+            case 7:
+            case 8: {
+                String format = k7.a("err_http");
+                Integer code = b(th);
+                return String.format(format, Arrays.copyOf(new Object[]{Integer.valueOf(code != null ? code.intValue() : 0)}, 1));
             }
-        Le:
-            ni.shikatu.kotlin.NoWhenBranchMatchedException r7 = new ni.shikatu.kotlin.NoWhenBranchMatchedException
-            r7.<init>()
-            throw r7
-        L14:
-            ni.shikatu.kotlin.jvm.internal.StringCompanionObject r1 = ni.shikatu.kotlin.jvm.internal.StringCompanionObject.INSTANCE
-            java.lang.String r1 = "Hf3wtETkPR/rEYTmAvkdj9EFKeCFvnhs8RRX0BVIFr8="
-            java.lang.String r4 = "SnGvhm9I1sxCoU7s"
-            java.lang.String r1 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r1, r4, r3)
-            java.lang.String r1 = Z.k7.a(r1)
-            if (r7 == 0) goto L62
-            java.lang.Class r4 = r7.getClass()
-            java.lang.String r4 = r4.getSimpleName()
-            java.lang.String r7 = r7.getMessage()
-            if (r7 == 0) goto L4d
-            r5 = 120(0x78, float:1.68E-43)
-            java.lang.String r7 = ni.shikatu.kotlin.text.StringsKt.take(r7, r5)
-            java.lang.StringBuilder r5 = new java.lang.StringBuilder
-            r5.<init>()
-            java.lang.String r6 = ": "
-            java.lang.StringBuilder r5 = r5.append(r6)
-            java.lang.StringBuilder r7 = r5.append(r7)
-            java.lang.String r7 = r7.toString()
-            if (r7 != 0) goto L4f
-        L4d:
-            java.lang.String r7 = ""
-        L4f:
-            java.lang.StringBuilder r5 = new java.lang.StringBuilder
-            r5.<init>()
-            java.lang.StringBuilder r4 = r5.append(r4)
-            java.lang.StringBuilder r7 = r4.append(r7)
-            java.lang.String r7 = r7.toString()
-            if (r7 != 0) goto L66
-        L62:
-            java.lang.String r7 = r0.name()
-        L66:
-            java.lang.Object[] r7 = new java.lang.Object[]{r7}
-            java.lang.Object[] r7 = java.util.Arrays.copyOf(r7, r2)
-            java.lang.String r7 = java.lang.String.format(r1, r7)
-            java.lang.String r0 = "rGkbCMhH6jjLNdI7oojg3V8vLPPrlf9GedcgvlOKrJg="
-            java.lang.String r1 = "JF03Gf15PSijVHkq"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r1, r3)
-            return r7
-        L7a:
-            java.lang.String r7 = "1GY3naLJEGPMKF7LqfbkxlotOHJffezxmh2TgT7WxLc="
-            java.lang.String r0 = "SyMQ0mgGNgMZ7YYq"
-            java.lang.String r7 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r7, r0, r3)
-            java.lang.String r7 = Z.k7.a(r7)
-            return r7
-        L87:
-            ni.shikatu.kotlin.jvm.internal.StringCompanionObject r0 = ni.shikatu.kotlin.jvm.internal.StringCompanionObject.INSTANCE
-            java.lang.String r0 = "54zDQDRFfIgtHWD3CHQcVTQzgPhxk5Mmn7fGGjKiSyk="
-            java.lang.String r1 = "Ay18fvNQBOH3qI7p"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r1, r3)
-            java.lang.String r0 = Z.k7.a(r0)
-            java.lang.Integer r7 = b(r7)
-            if (r7 == 0) goto La0
-            int r7 = r7.intValue()
-            goto La1
-        La0:
-            r7 = 0
-        La1:
-            java.lang.Integer r7 = java.lang.Integer.valueOf(r7)
-            java.lang.Object[] r7 = new java.lang.Object[]{r7}
-            java.lang.Object[] r7 = java.util.Arrays.copyOf(r7, r2)
-            java.lang.String r7 = java.lang.String.format(r0, r7)
-            java.lang.String r0 = "l/KqHXraUp7AhDVI/uZXMELwOQB0CjRFnXDq3r59xb4="
-            java.lang.String r1 = "s47h46tlylOilZno"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r1, r3)
-            return r7
-        Lb9:
-            java.lang.String r7 = "kHDiXcG8UHHGTgCb13yBpV1kIGdxvmXv74YKAegVvpI="
-            java.lang.String r0 = "74t5YPyCE2gsPvXv"
-            java.lang.String r7 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r7, r0, r3)
-            java.lang.String r7 = Z.k7.a(r7)
-            return r7
-        Lc6:
-            java.lang.String r7 = "XF41HuljQgzI+qMTZ8tyu63VpNUlV3FtVpF5Wq/1MZ4="
-            java.lang.String r0 = "y1MoEPWNNA32Zp1V"
-            java.lang.String r7 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r7, r0, r3)
-            java.lang.String r7 = Z.k7.a(r7)
-            return r7
-        Ld3:
-            java.lang.String r7 = "kEC7viBa5FySnepAcAh5guQUfnpNbGwWcbGV3kfZqUM="
-            java.lang.String r0 = "s1E9MjTrDHQeTmed"
-            java.lang.String r7 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r7, r0, r3)
-            java.lang.String r7 = Z.k7.a(r7)
-            return r7
-        Le0:
-            java.lang.String r7 = "l0U2NAcBEo8YR1/4xQUhiy+Xor2ynA9qkrrAcEL+hUY="
-            java.lang.String r0 = "zI291WTtwG2biHfv"
-            java.lang.String r7 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r7, r0, r3)
-            java.lang.String r7 = Z.k7.a(r7)
-            return r7
-        Led:
-            java.lang.String r7 = "eVkyWcczdL3T4hONOtf/niv2SLgeKpynS8fdjmEUxm4="
-            java.lang.String r0 = "LqkgUNuA8xwUFeRE"
-            java.lang.String r7 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r7, r0, r3)
-            java.lang.String r7 = Z.k7.a(r7)
-            return r7
-        Lfa:
-            java.lang.String r7 = "CSRyHhY9QEac6ZIRhjlSx9KZ/qv9k6bmgz9bG8HHETM="
-            java.lang.String r0 = "SSmpYCUFIdMbRjq9"
-            java.lang.String r7 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r7, r0, r3)
-            java.lang.String r7 = Z.k7.a(r7)
-            return r7
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.yn.a(java.lang.Throwable):java.lang.String");
+            case 9:
+                return k7.a("err_bad_data");
+            case 10: {
+                String format = k7.a("err_other");
+                String detail;
+                if (th != null) {
+                    String simpleName = th.getClass().getSimpleName();
+                    String message = th.getMessage();
+                    detail = simpleName + (message != null ? ": " + StringsKt.take(message, 120) : "");
+                } else {
+                    detail = kind.name();
+                }
+                return String.format(format, Arrays.copyOf(new Object[]{detail}, 1));
+            }
+            default:
+                throw new NoWhenBranchMatchedException();
+        }
     }
 
     public static Integer b(Throwable th) {

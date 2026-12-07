@@ -30,6 +30,12 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import ni.shikatu.kotlin.io.CloseableKt;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -292,66 +298,43 @@ public abstract class h0 {
         imageView.setBackground(null);
     }
 
-    public static android.graphics.Bitmap a(java.lang.String r8) {
-        /*
-            java.net.URL r0 = new java.net.URL
-            r0.<init>(r8)
-            java.net.URLConnection r8 = r0.openConnection()
-            java.lang.String r0 = "Zgiz5yoH8AyiKF3V"
-            java.lang.String r1 = "aes"
-            java.lang.String r2 = "ixozYfgRvncUrYzAjiNh3aNslTylhXTXN/OoF3WufkwpDiTFRsDtsqJDh+PQF/OH3E2ZXTzC0mbNpGshBwKB9cPwayGBr1wrMIIlpHeIzDo="
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r0, r1)
-            java.net.HttpURLConnection r8 = (java.net.HttpURLConnection) r8
-            r0 = 8000(0x1f40, float:1.121E-41)
-            r8.setConnectTimeout(r0)     // Catch: java.lang.Throwable -> L63
-            r8.setReadTimeout(r0)     // Catch: java.lang.Throwable -> L63
-            r0 = 1
-            r8.setInstanceFollowRedirects(r0)     // Catch: java.lang.Throwable -> L63
-            java.io.InputStream r0 = r8.getInputStream()     // Catch: java.lang.Throwable -> L63
-            java.io.ByteArrayOutputStream r1 = new java.io.ByteArrayOutputStream     // Catch: java.lang.Throwable -> L5c
-            r2 = 16384(0x4000, float:2.2959E-41)
-            r3 = 524288(0x80000, float:7.34684E-40)
-            int r2 = java.lang.Math.min(r3, r2)     // Catch: java.lang.Throwable -> L5c
-            r1.<init>(r2)     // Catch: java.lang.Throwable -> L5c
-            r2 = 8192(0x2000, float:1.148E-41)
-            byte[] r2 = new byte[r2]     // Catch: java.lang.Throwable -> L5c
-            r4 = 0
-            r5 = r4
-        L37:
-            int r6 = r0.read(r2)     // Catch: java.lang.Throwable -> L5c
-            r7 = 0
-            if (r6 < 0) goto L47
-            int r5 = r5 + r6
-            if (r5 <= r3) goto L43
-            r1 = r7
-            goto L4b
-        L43:
-            r1.write(r2, r4, r6)     // Catch: java.lang.Throwable -> L5c
-            goto L37
-        L47:
-            byte[] r1 = r1.toByteArray()     // Catch: java.lang.Throwable -> L5c
-        L4b:
-            ni.shikatu.kotlin.io.CloseableKt.closeFinally(r0, r7)     // Catch: java.lang.Throwable -> L63
-            if (r1 != 0) goto L54
-            r8.disconnect()
-            return r7
-        L54:
-            android.graphics.Bitmap r0 = a(r1)     // Catch: java.lang.Throwable -> L63
-            r8.disconnect()
-            return r0
-        L5c:
-            r1 = move-exception
-            throw r1     // Catch: java.lang.Throwable -> L5e
-        L5e:
-            r2 = move-exception
-            ni.shikatu.kotlin.io.CloseableKt.closeFinally(r0, r1)     // Catch: java.lang.Throwable -> L63
-            throw r2     // Catch: java.lang.Throwable -> L63
-        L63:
-            r0 = move-exception
-            r8.disconnect()
-            throw r0
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.h0.a(java.lang.String):android.graphics.Bitmap");
+    public static Bitmap a(String str) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(str).openConnection();
+        try {
+            connection.setConnectTimeout(8000);
+            connection.setReadTimeout(8000);
+            connection.setInstanceFollowRedirects(true);
+            InputStream input = connection.getInputStream();
+            byte[] bytes;
+            try {
+                ByteArrayOutputStream output = new ByteArrayOutputStream(Math.min(524288, 16384));
+                byte[] buffer = new byte[8192];
+                int total = 0;
+                while (true) {
+                    int read = input.read(buffer);
+                    if (read < 0) {
+                        bytes = output.toByteArray();
+                        break;
+                    }
+                    total += read;
+                    if (total > 524288) {
+                        bytes = null;
+                        break;
+                    }
+                    output.write(buffer, 0, read);
+                }
+            } catch (Throwable th) {
+                CloseableKt.closeFinally(input, th);
+                throw th;
+            }
+            CloseableKt.closeFinally(input, null);
+            if (bytes == null) {
+                return null;
+            }
+            return a(bytes);
+        } finally {
+            connection.disconnect();
+        }
     }
 
     public static Bitmap a(byte[] bArr) {

@@ -168,63 +168,41 @@ public abstract class h2 {
         }
     }
 
-    public static android.net.Uri a(java.lang.String r4, boolean r5) {
-        /*
-            android.net.Uri r0 = b(r4)
-            r1 = 0
-            if (r0 != 0) goto L12
-            android.net.Uri r4 = android.net.Uri.parse(r4)     // Catch: java.lang.Throwable -> L10
-            android.net.Uri r4 = c(r4)     // Catch: java.lang.Throwable -> L10
-            return r4
-        L10:
-            r4 = move-exception
-            return r1
-        L12:
-            if (r5 == 0) goto L47
-            java.lang.String r4 = r0.getHost()
-            boolean r5 = android.text.TextUtils.isEmpty(r4)
-            if (r5 != 0) goto L47
-            java.util.Locale r5 = java.util.Locale.US
-            java.lang.String r4 = r4.toLowerCase(r5)
-            java.lang.String r5 = "3lQ2rdmZ8Os/TUzCVkf5wThitp76v6shDiNYxXnGVD8RczlIc7EcDc6XVmt6Z7IK"
-            java.lang.String r2 = "EIx58DbcS5XTAuQG"
-            java.lang.String r3 = "aes"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r2, r3)
-            boolean r4 = a(r4, r5)
-            if (r4 != 0) goto L35
-            goto L47
-        L35:
-            java.lang.String r4 = "qnQZeAoC1OW3W53zDVfqTOnxuZ6OnQ9ohEC7jdBg8Ng="
-            java.lang.String r5 = "dJoA35LGOXxyHqAk"
-            java.lang.String r4 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r3)     // Catch: java.lang.Throwable -> L46
-            java.lang.String r4 = r0.getQueryParameter(r4)     // Catch: java.lang.Throwable -> L46
-            android.net.Uri r4 = b(r4)     // Catch: java.lang.Throwable -> L46
-            goto L48
-        L46:
-            r4 = move-exception
-        L47:
-            r4 = r1
-        L48:
-            if (r4 == 0) goto L51
-            boolean r5 = b(r4)
-            if (r5 == 0) goto L51
-            return r4
-        L51:
-            boolean r4 = b(r0)
-            if (r4 == 0) goto L58
-            return r0
-        L58:
-            android.net.Uri r4 = a(r0)
-            if (r4 == 0) goto L66
-            boolean r5 = b(r4)
-            if (r5 == 0) goto L66
-            r1 = r4
-            goto L67
-        L66:
-        L67:
-            return r1
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.h2.a(java.lang.String, boolean):android.net.Uri");
+    public static Uri a(String str, boolean z) {
+        Uri uriB;
+        Uri uriB2 = b(str);
+        if (uriB2 == null) {
+            try {
+                return c(Uri.parse(str));
+            } catch (Throwable th) {
+                return null;
+            }
+        }
+        if (z) {
+            String host = uriB2.getHost();
+            if (TextUtils.isEmpty(host) || !a(host.toLowerCase(Locale.US), "tiktoklinksafety.com")) {
+                uriB = null;
+            } else {
+                try {
+                    uriB = b(uriB2.getQueryParameter("target"));
+                } catch (Throwable th2) {
+                    uriB = null;
+                }
+            }
+        } else {
+            uriB = null;
+        }
+        if (uriB != null && b(uriB)) {
+            return uriB;
+        }
+        if (b(uriB2)) {
+            return uriB2;
+        }
+        Uri uriA = a(uriB2);
+        if (uriA == null || !b(uriA)) {
+            return null;
+        }
+        return uriA;
     }
 
     public static boolean a(String str) {

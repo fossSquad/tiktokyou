@@ -22,6 +22,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.function.Supplier;
+import java.util.List;
+import com.ss.android.ugc.aweme.feed.model.CaptionItemModel;
+import com.ss.android.ugc.aweme.feed.model.CaptionModel;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -55,109 +63,53 @@ public abstract class pk {
         return thread;
     }
 
-    public static java.util.List b(java.lang.String r10) {
-        /*
-            if (r10 == 0) goto Lb4
-            boolean r0 = r10.isEmpty()
-            if (r0 == 0) goto La
-            goto Lb4
-        La:
-            java.util.Map r0 = Z.pk.c
-            java.lang.Object r0 = r0.get(r10)
-            Z.ok r0 = (Z.ok) r0
-            if (r0 != 0) goto L1a
-            d(r10)
-            java.util.List r10 = java.util.Collections.EMPTY_LIST
-            return r10
-        L1a:
-            r1 = 0
-            r3 = 0
-            java.lang.reflect.Method r4 = Z.pk.m     // Catch: java.lang.Throwable -> L4c
-            r5 = 0
-            java.lang.Object r4 = r4.invoke(r5, r5)     // Catch: java.lang.Throwable -> L4c
-            if (r4 == 0) goto L4d
-            Z.v9 r6 = com.windukk.mod.t.e     // Catch: java.lang.Throwable -> L4c
-            java.lang.Class r7 = r4.getClass()     // Catch: java.lang.Throwable -> L4c
-            java.lang.Class[] r8 = new java.lang.Class[r3]     // Catch: java.lang.Throwable -> L4c
-            java.lang.reflect.Method r6 = r6.a(r7, r8)     // Catch: java.lang.Throwable -> L4c
-            java.lang.Object r4 = r6.invoke(r4, r5)     // Catch: java.lang.Throwable -> L4c
-            boolean r5 = r4 instanceof java.lang.Number     // Catch: java.lang.Throwable -> L4c
-            if (r5 == 0) goto L4d
-            r5 = r4
-            java.lang.Number r5 = (java.lang.Number) r5     // Catch: java.lang.Throwable -> L4c
-            long r5 = r5.longValue()     // Catch: java.lang.Throwable -> L4c
-            int r5 = (r5 > r1 ? 1 : (r5 == r1 ? 0 : -1))
-            if (r5 < 0) goto L4d
-            java.lang.Number r4 = (java.lang.Number) r4     // Catch: java.lang.Throwable -> L4c
-            long r4 = r4.longValue()     // Catch: java.lang.Throwable -> L4c
-            goto L5f
-        L4c:
-            r4 = move-exception
-        L4d:
-            java.lang.Class<Z.pk> r4 = Z.pk.class
-            monitor-enter(r4)
-            java.lang.String r5 = Z.pk.i     // Catch: java.lang.Throwable -> Lb1
-            boolean r10 = r10.equals(r5)     // Catch: java.lang.Throwable -> Lb1
-            if (r10 == 0) goto L5b
-            long r5 = Z.pk.j     // Catch: java.lang.Throwable -> Lb1
-            goto L5d
-        L5b:
-            r5 = -1
-        L5d:
-            monitor-exit(r4)     // Catch: java.lang.Throwable -> Lb1
-            r4 = r5
-        L5f:
-            int r10 = (r4 > r1 ? 1 : (r4 == r1 ? 0 : -1))
-            if (r10 >= 0) goto L66
-            java.util.List r10 = java.util.Collections.EMPTY_LIST
-            return r10
-        L66:
-            Z.wk r10 = r0.a
-            java.util.ArrayList r0 = new java.util.ArrayList
-            r0.<init>()
-            r1 = 5000(0x1388, double:2.4703E-320)
-            long r6 = r4 - r1
-            long r4 = r4 + r1
-            java.util.ArrayList r10 = r10.c
-            int r1 = r10.size()
-        L78:
-            if (r3 >= r1) goto Lb0
-            java.lang.Object r2 = r10.get(r3)
-            int r3 = r3 + 1
-            Z.vk r2 = (Z.vk) r2
-            long r8 = r2.b
-            int r8 = (r8 > r6 ? 1 : (r8 == r6 ? 0 : -1))
-            if (r8 < 0) goto L78
-            long r8 = r2.a
-            int r8 = (r8 > r4 ? 1 : (r8 == r4 ? 0 : -1))
-            if (r8 <= 0) goto L8f
-            goto L78
-        L8f:
-            boolean r8 = r0.isEmpty()
-            if (r8 != 0) goto Laa
-            int r8 = r0.size()
-            int r8 = r8 + (-1)
-            java.lang.Object r8 = r0.get(r8)
-            java.lang.String r8 = (java.lang.String) r8
-            java.lang.String r9 = r2.c
-            boolean r8 = r8.equals(r9)
-            if (r8 == 0) goto Laa
-            goto L78
-        Laa:
-            java.lang.String r2 = r2.c
-            r0.add(r2)
-            goto L78
-        Lb0:
-            return r0
-        Lb1:
-            r10 = move-exception
-            monitor-exit(r4)     // Catch: java.lang.Throwable -> Lb1
-            throw r10
-        Lb4:
-            java.util.List r10 = java.util.Collections.EMPTY_LIST
-            return r10
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.pk.b(java.lang.String):java.util.List");
+    public static List b(String str) {
+        if (str == null || str.isEmpty()) {
+            return Collections.EMPTY_LIST;
+        }
+        ok entry = (ok) c.get(str);
+        if (entry == null) {
+            d(str);
+            return Collections.EMPTY_LIST;
+        }
+        long position = -1;
+        boolean fromPlayer = false;
+        try {
+            Object player = m.invoke(null, (Object[]) null);
+            if (player != null) {
+                Object value = com.windukk.mod.t.e.a(player.getClass(), new Class[0]).invoke(player, (Object[]) null);
+                if (value instanceof Number && ((Number) value).longValue() >= 0) {
+                    position = ((Number) value).longValue();
+                    fromPlayer = true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        if (!fromPlayer) {
+            synchronized (pk.class) {
+                position = str.equals(i) ? j : -1;
+            }
+        }
+        if (position < 0) {
+            return Collections.EMPTY_LIST;
+        }
+        wk track = entry.a;
+        ArrayList lines = new ArrayList();
+        long from = position - 5000;
+        long to = position + 5000;
+        ArrayList cues = track.c;
+        int size = cues.size();
+        for (int idx = 0; idx < size; idx++) {
+            vk cue = (vk) cues.get(idx);
+            if (cue.b < from || cue.a > to) {
+                continue;
+            }
+            if (!lines.isEmpty() && ((String) lines.get(lines.size() - 1)).equals(cue.c)) {
+                continue;
+            }
+            lines.add(cue.c);
+        }
+        return lines;
     }
 
     public static void c() {
@@ -214,9 +166,101 @@ public abstract class pk {
         }
     }
 
-    public static void c(java.lang.String r11) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.pk.c(java.lang.String):void");
+    public static void c(String aid) throws Exception {
+        Video video = (Video) d.get(aid);
+        if (video == null) {
+            Object feed = l.invoke(null, (Object[]) null);
+            Aweme aweme = null;
+            if (feed != null) {
+                Object value = com.windukk.mod.e.c.a(feed.getClass(), new Class[]{String.class}).invoke(feed, aid);
+                if (value instanceof Aweme) {
+                    aweme = (Aweme) value;
+                }
+            }
+            video = aweme != null ? aweme.getVideo() : null;
+        }
+        if (video == null) {
+            return;
+        }
+        CaptionModel captions = video.getCaptionModel();
+        if (captions == null || captions.captionList == null || captions.captionList.isEmpty()) {
+            return;
+        }
+        // Prefer the original-language caption; otherwise the first one with a URL.
+        CaptionItemModel chosen = null;
+        for (Object entry : captions.captionList) {
+            CaptionItemModel item = (CaptionItemModel) entry;
+            if (item == null) {
+                continue;
+            }
+            String itemUrl = item.url;
+            if (itemUrl == null || itemUrl.isEmpty()) {
+                itemUrl = null;
+                if (item.urlList != null) {
+                    for (Object candidate : item.urlList) {
+                        String candidateUrl = (String) candidate;
+                        if (candidateUrl != null && !candidateUrl.isEmpty()) {
+                            itemUrl = candidateUrl;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (itemUrl == null) {
+                continue;
+            }
+            if (Boolean.TRUE.equals(item.isOriginalCaption)) {
+                chosen = item;
+                break;
+            }
+            if (chosen == null) {
+                chosen = item;
+            }
+        }
+        String url = null;
+        if (chosen != null) {
+            if (chosen.url != null && !chosen.url.isEmpty()) {
+                url = chosen.url;
+            } else if (chosen.urlList != null) {
+                for (Object candidate : chosen.urlList) {
+                    String candidateUrl = (String) candidate;
+                    if (candidateUrl != null && !candidateUrl.isEmpty()) {
+                        url = candidateUrl;
+                        break;
+                    }
+                }
+            }
+        }
+        if (url == null) {
+            c.put(aid, a(wk.b("")));
+            return;
+        }
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        connection.setInstanceFollowRedirects(true);
+        connection.setConnectTimeout(10000);
+        connection.setReadTimeout(15000);
+        connection.setRequestProperty("User-Agent", "TikTok");
+        String body;
+        try {
+            int code = connection.getResponseCode();
+            if (code < 200 || code >= 300) {
+                throw new Exception("http " + code);
+            }
+            try (InputStream input = connection.getInputStream()) {
+                ByteArrayOutputStream output = new ByteArrayOutputStream(Math.max(8192, connection.getContentLength()));
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, read);
+                }
+                body = new String(output.toByteArray(), StandardCharsets.UTF_8);
+            }
+        } catch (Throwable th) {
+            connection.disconnect();
+            throw th;
+        }
+        connection.disconnect();
+        c.put(aid, a(wk.b(body)));
     }
 
     public static void a(final Object obj, String str) {

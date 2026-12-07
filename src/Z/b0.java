@@ -24,6 +24,10 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+import java.util.ArrayList;
+import java.util.List;
+import ni.shikatu.kotlin.NoWhenBranchMatchedException;
+import ni.shikatu.kotlin.Unit;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class b0 {
@@ -174,9 +178,131 @@ public final class b0 {
         }
     }
 
-    public static void b(android.content.Context r21, java.lang.String r22, java.time.LocalDate r23) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.b0.b(android.content.Context, java.lang.String, java.time.LocalDate):void");
+    // Restored by hand from the Dalvik bytecode: jadx mis-structured the loop and try/catch/finally here.
+    public static void b(Context context, String str, LocalDate localDate) {
+        long jElapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+        long jThreadCpuTimeNanos = Debug.threadCpuTimeNanos();
+        Debug.getPss();
+        boolean fetched = false;
+        try {
+            l0 l0VarC = z.c();
+            if (l0VarC instanceof k0) {
+                return;
+            }
+            if (!(l0VarC instanceof j0)) {
+                throw new NoWhenBranchMatchedException();
+            }
+            fetched = true;
+            u0.a.getClass();
+            synchronized (u0.c) {
+                u0.d = false;
+                u0.e = null;
+                Unit unit = Unit.INSTANCE;
+            }
+            HashSet hashSet = CollectionsKt.toHashSet(a(context, localDate));
+            ArrayList arrayList = ((j0) l0VarC).a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                d0 d0Var = (d0) obj;
+                g0.a.getClass();
+                g0.a(d0Var.c, d0Var.a, false);
+            }
+            g0 g0Var = g0.a;
+            ArrayList arrayList2 = ((j0) l0VarC).a;
+            g0Var.getClass();
+            g0.a((List) arrayList2);
+            ArrayList arrayList3 = ((j0) l0VarC).a;
+            int size2 = arrayList3.size();
+            int eligible = 0;
+            int sent = 0;
+            int i2 = 0;
+            while (i2 < size2) {
+                d0 d0Var2 = (d0) arrayList3.get(i2);
+                i2++;
+                ZonedDateTime now = ZonedDateTime.now();
+                ac acVar = ac.a;
+                acVar.getClass();
+                int hour = ac.e().u;
+                int minute = ac.e().v;
+                ZonedDateTime target = now.withHour(hour).withMinute(minute).withSecond(0).withNano(0);
+                LocalDate window;
+                if (!now.isBefore(target) && now.isBefore(target.plusHours(12L))) {
+                    window = target.toLocalDate();
+                } else {
+                    ZonedDateTime previous = target.minusDays(1L);
+                    window = (!now.isBefore(previous) && now.isBefore(previous.plusHours(12L))) ? previous.toLocalDate() : null;
+                }
+                if (window == null) {
+                    break;
+                }
+                String str2 = d0Var2.a;
+                acVar.getClass();
+                boolean z = ac.c() || !(str2 == null || ac.b().contains(str2));
+                if (z && hashSet.add(d0Var2.b)) {
+                    eligible++;
+                    u0 u0Var = u0.a;
+                    String str3 = d0Var2.a;
+                    String str4 = d0Var2.b;
+                    u0Var.getClass();
+                    if (u0.a(str3, str4)) {
+                        a(context, localDate, hashSet);
+                        sent++;
+                        try {
+                            Thread.sleep(3000L);
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                        }
+                    } else {
+                        hashSet.remove(d0Var2.b);
+                    }
+                }
+            }
+            ArrayList arrayList4 = ((j0) l0VarC).a;
+            ArrayList arrayList5 = new ArrayList();
+            int size3 = arrayList4.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj2 = arrayList4.get(i3);
+                i3++;
+                ac acVar2 = ac.a;
+                String str5 = ((d0) obj2).a;
+                acVar2.getClass();
+                if (ac.c() || !(str5 == null || ac.b().contains(str5))) {
+                    arrayList5.add(obj2);
+                }
+            }
+            Set setA = a(context, localDate);
+            boolean allSent = true;
+            if (!arrayList5.isEmpty()) {
+                int size4 = arrayList5.size();
+                int i4 = 0;
+                while (i4 < size4) {
+                    Object obj3 = arrayList5.get(i4);
+                    i4++;
+                    if (!setA.contains(((d0) obj3).b)) {
+                        allSent = false;
+                        break;
+                    }
+                }
+            }
+            if (allSent) {
+                ac acVar3 = ac.a;
+                String string = localDate.toString();
+                acVar3.getClass();
+                ac.e().a(string);
+            }
+            g7.a(4, g7.a("Finished (%s): eligible=%d sent=%d", new Object[]{str, Integer.valueOf(eligible), Integer.valueOf(sent)}), null);
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Failed (%s)", new Object[]{str}), th);
+        } finally {
+            if (!fetched) {
+                g7.a(4, g7.a("Will retry later: failed to fetch streak data", new Object[0]), null);
+            }
+            a(jElapsedRealtimeNanos, jThreadCpuTimeNanos);
+        }
     }
 
     public static void a(Context context, LocalDate localDate, HashSet hashSet) {

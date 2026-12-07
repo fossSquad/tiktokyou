@@ -422,48 +422,24 @@ public final class m4 {
         return Unit.INSTANCE;
     }
 
-    public static void a(final android.app.Activity r7, final android.app.Dialog r8, final java.util.concurrent.atomic.AtomicBoolean r9, Z.g4 r10, final ni.shikatu.kotlin.jvm.functions.Function1 r11, Z.l4 r12) {
-        /*
-            ni.shikatu.kotlin.Result$Companion r0 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L18
-            Z.m4$$ExternalSyntheticLambda13 r1 = new Z.m4$$ExternalSyntheticLambda13     // Catch: java.lang.Throwable -> L18
-            r2 = r7
-            r4 = r8
-            r3 = r9
-            r6 = r11
-            r5 = r12
-            r1.<init>()     // Catch: java.lang.Throwable -> L16
-            r10.a(r1)     // Catch: java.lang.Throwable -> L16
-            ni.shikatu.kotlin.Unit r7 = ni.shikatu.kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> L16
-            java.lang.Object r7 = ni.shikatu.kotlin.Result.constructor-impl(r7)     // Catch: java.lang.Throwable -> L16
-            goto L25
-        L16:
-            r0 = move-exception
-            goto L1a
-        L18:
-            r0 = move-exception
-            r5 = r12
-        L1a:
-            r7 = r0
-            ni.shikatu.kotlin.Result$Companion r8 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r7 = ni.shikatu.kotlin.ResultKt.createFailure(r7)
-            java.lang.Object r7 = ni.shikatu.kotlin.Result.constructor-impl(r7)
-        L25:
-            java.lang.Throwable r7 = ni.shikatu.kotlin.Result.exceptionOrNull-impl(r7)
-            if (r7 == 0) goto L43
-            java.lang.String r8 = "FUsnOXkCPQo6U8h7"
-            java.lang.String r9 = "aes"
-            java.lang.String r10 = "W7c0FdvB2n+bquoYv1IAjL2HNf3giwT0TZCo+s9mWt31HKedI8dhEvferd8rY4AG"
-            java.lang.String r8 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r10, r8, r9)
-            r9 = 0
-            java.lang.Object[] r9 = new java.lang.Object[r9]
-            java.lang.String r8 = Z.g7.a(r8, r9)
-            r9 = 6
-            Z.g7.a(r9, r8, r7)
-            r5.invoke()
-        L43:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.m4.a(android.app.Activity, android.app.Dialog, java.util.concurrent.atomic.AtomicBoolean, Z.g4, ni.shikatu.kotlin.jvm.functions.Function1, Z.l4):void");
+    public static void a(final Activity activity, final Dialog dialog, final AtomicBoolean atomicBoolean, g4 g4Var, final Function1 function1, final l4 l4Var) {
+        Object obj;
+        try {
+            g4Var.a(new f4() {
+                @Override
+                public final void a(List list) {
+                    m4.a(activity, atomicBoolean, dialog, l4Var, function1, list);
+                }
+            });
+            obj = ResultCompat.constructor(Unit.INSTANCE);
+        } catch (Throwable th) {
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable failure = ResultCompat.exceptionOrNull(obj);
+        if (failure != null) {
+            g7.a(6, g7.a("Download quality loading failed", new Object[0]), failure);
+            l4Var.invoke();
+        }
     }
 
     public static final void a(Activity activity, final AtomicBoolean atomicBoolean, final Dialog dialog, final Function0 function0, final Function1 function1, final List list) {
@@ -671,121 +647,23 @@ public final class m4 {
         return j + " B";
     }
 
-    public static java.lang.String a(java.lang.String r5) {
-        /*
-            java.util.Locale r0 = java.util.Locale.US
-            java.lang.String r1 = r5.toLowerCase(r0)
-            java.lang.String r2 = "IqCzGk3nGjGASMBapijF117qvhoCx3poun5EcfUFhLUhPkY6UH6pFn4pl1YvaU2G"
-            java.lang.String r3 = "8qTA0u6cHTpTZeEN"
-            java.lang.String r4 = "aes"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            int r2 = r1.hashCode()
-            switch(r2) {
-                case 96323: goto Lb0;
-                case 96974: goto L99;
-                case 3006243: goto L8a;
-                case 3148040: goto L7b;
-                case 3148041: goto L63;
-                case 3199032: goto L54;
-                case 3199082: goto L45;
-                case 3214780: goto L36;
-                case 3356560: goto L27;
-                case 355428636: goto L18;
-                default: goto L16;
-            }
-        L16:
-            goto Lc8
-        L18:
-            java.lang.String r2 = "dIwu0owCSE+OaE7dgYaf31o74saTl0KabuH6NG6T5VQ="
-            java.lang.String r3 = "hENt1mPprdv31c86"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L27:
-            java.lang.String r2 = "ehx1airRT46njJC4UmAwkgg9JKe0dKePbXTE3GcZbaU="
-            java.lang.String r3 = "Twp7xEBxiSbUlV5P"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto Lbf
-            goto L16
-        L36:
-            java.lang.String r2 = "aH4YCtfxg6+ZoNFcMA2KGNOB2wvMtVJwRZf/e+VYrZs="
-            java.lang.String r3 = "FefA4Gmxr8Y483df"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L45:
-            java.lang.String r2 = "DzhaBKMZzi5zsoFfnc6vwpCRnhlCqS6GK2Y+/x6oBek="
-            java.lang.String r3 = "46XDMjCpUZYxPO7x"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L54:
-            java.lang.String r2 = "IrcpNR4wFpskCND1x1Mk45+H26X0+4WSK4Q4do5FGcc="
-            java.lang.String r3 = "eNK43DCJLm4zLKZT"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L63:
-            java.lang.String r2 = "RMTEzYDoujXEvE42HlT9ABtdWbkZB4vZLSHsNydnd4U="
-            java.lang.String r3 = "zpXqF0UqSU5aUTTx"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L72:
-            java.lang.String r5 = "eflJ5WP/k2hFy46V+B16MiyBLzx4D/iF2SZ3IttpQ/o="
-            java.lang.String r0 = "r6WWxz84TxDuThDs"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r4)
-            return r5
-        L7b:
-            java.lang.String r2 = "iTCewusi2amw2BFYhnlC4BjcKj7E/aefPXB/N4mKdds="
-            java.lang.String r3 = "ykhisxX6aE2u29L0"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto La7
-            goto Lc8
-        L8a:
-            java.lang.String r2 = "zna6cVcntZdjLFCtYQ/zN1EZBGUAzIRTEnPo6PgLmCQ="
-            java.lang.String r3 = "SUyvgJH765OGnbNl"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto La7
-            goto Lc8
-        L99:
-            java.lang.String r2 = "nqnqmdn3RhrA5RzPsR4E/IY7JN4xDv5hy1Spv3jSGtQ="
-            java.lang.String r3 = "Fy8Xo3BDnthFYVKR"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 == 0) goto Lc8
-        La7:
-            java.lang.String r5 = "WgBbGmNqgQSQzhGaSPWUkhrOm94TRGMjb22AeVsQTiA="
-            java.lang.String r0 = "sLffAHtDHOnGxhYV"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r4)
-            return r5
-        Lb0:
-            java.lang.String r2 = "3JQ7SoecyHUO2JXZiSFsFuAwuBabl2uwQ7fA69m23Vw="
-            java.lang.String r3 = "suOloUxiARweydgZ"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto Lbf
-            goto Lc8
-        Lbf:
-            java.lang.String r5 = "gSRd08yG/hSawUxxP6iLFtFkjBxVZcV9KM53Y9luK6c="
-            java.lang.String r0 = "XDNgetlipIwHJYSE"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r4)
-            return r5
-        Lc8:
-            java.lang.String r5 = r5.toUpperCase(r0)
-            java.lang.String r0 = "8BGvJXBwAu3bIUr0opl+eEnaqZd3aYGR2Y9HFfe5gv5xDMMwMhOymRuUm1aJ6P9N"
-            java.lang.String r1 = "HXVzMDe2nUNkH17f"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r1, r4)
-            return r5
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.m4.a(java.lang.String):java.lang.String");
+    public static String a(String str) {
+        switch (str.toLowerCase(Locale.US)) {
+            case "bytevc1":
+            case "hvc1":
+            case "hevc":
+            case "hev1":
+            case "h265":
+                return "HEVC";
+            case "h264":
+            case "avc1":
+            case "avc":
+                return "H264";
+            case "aac":
+            case "mp4a":
+                return "AAC";
+            default:
+                return str.toUpperCase(Locale.US);
+        }
     }
 }

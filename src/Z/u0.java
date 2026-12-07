@@ -22,6 +22,16 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.util.concurrent.TimeUnit;
+import android.content.SharedPreferences;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Map;
+import ni.shikatu.kotlin.Pair;
+import ni.shikatu.kotlin.TuplesKt;
+import ni.shikatu.kotlin.collections.MapsKt;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class u0 {
@@ -330,9 +340,108 @@ public final class u0 {
         });
     }
 
-    public static boolean a(java.lang.String r20, java.lang.String r21) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.u0.a(java.lang.String, java.lang.String):boolean");
+    public static boolean a(String targetUid, String conversationId) {
+        if (StringsKt.isBlank(conversationId)) {
+            return false;
+        }
+        ac acVar = ac.a;
+        acVar.getClass();
+        SharedPreferences prefs = ac.b;
+        String mode = "";
+        if (prefs != null) {
+            String stored = prefs.getString("auto_streak_sticker", "");
+            if (stored != null) {
+                mode = stored;
+            }
+        }
+        if (StringsKt.isBlank(mode) || Intrinsics.areEqual(mode, "spark_v1")) {
+            try {
+                Class<?> managerClass = Class.forName("com.ss.android.ugc.aweme.im.lightinteract.impl.serviceimpl.LightInteractionManager");
+                Object manager = null;
+                search:
+                for (Class<?> cls = managerClass; cls != null; cls = cls.getSuperclass()) {
+                    for (Field field : cls.getDeclaredFields()) {
+                        if (Modifier.isStatic(field.getModifiers()) && managerClass.isAssignableFrom(field.getType())) {
+                            field.setAccessible(true);
+                            Object value = field.get(null);
+                            if (managerClass.isInstance(value)) {
+                                manager = value;
+                                break search;
+                            }
+                        }
+                    }
+                }
+                if (manager == null) {
+                    Constructor<?> constructor = managerClass.getDeclaredConstructor();
+                    constructor.setAccessible(true);
+                    manager = constructor.newInstance();
+                }
+                if (manager == null) {
+                    return false;
+                }
+                HashMap extras = MapsKt.hashMapOf(new Pair[]{TuplesKt.to("enter_from", "streak_inbox"), TuplesKt.to("enter_method", "auto_streak")});
+                Method send = se.b(managerClass, null, Void.TYPE, 11, new Class[]{String.class, String.class, String.class, Map.class, Map.class});
+                send.invoke(manager, "spark_v1", conversationId, targetUid, extras, null, null, null, null, null, null, null);
+                return true;
+            } catch (Throwable th) {
+                g7.a(6, g7.a("Fire send failed for uid=%s conv=%s", new Object[]{targetUid, conversationId}), th);
+                return false;
+            }
+        }
+        try {
+            Object sticker = d();
+            if (sticker == null) {
+                g7.a(6, g7.a("Favorite send skipped for conv=%s: sticker not in flow/api", new Object[]{conversationId}), (Throwable) null);
+                return false;
+            }
+            Object api = b();
+            if (api == null) {
+                g7.a(6, g7.a("Favorite send skipped for conv=%s: IMStickerApi is null", new Object[]{conversationId}), (Throwable) null);
+                return false;
+            }
+            Object service = se.a(api.getClass(), "getImStickerMessageService", new Class[0]).invoke(api, new Object[0]);
+            if (service == null) {
+                g7.a(6, g7.a("Favorite send skipped for conv=%s: message service is null", new Object[]{conversationId}), (Throwable) null);
+                return false;
+            }
+            Class<?> sourceClass = Class.forName("X.0YwO");
+            Object source = null;
+            Object[] constants = sourceClass.getEnumConstants();
+            if (constants != null) {
+                for (Object constant : constants) {
+                    if (Intrinsics.areEqual(((Enum) constant).name(), "FAVOURITE_TAB")) {
+                        source = constant;
+                        break;
+                    }
+                }
+            }
+            if (source == null) {
+                Object[] fallback = sourceClass.getEnumConstants();
+                if (fallback != null) {
+                    for (Object constant : fallback) {
+                        if (Intrinsics.areEqual(((Enum) constant).name(), "DM_STICKER_PANEL")) {
+                            source = constant;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (source == null) {
+                g7.a(6, g7.a("Favorite send skipped for conv=%s: send source enum missing", new Object[]{conversationId}), (Throwable) null);
+                return false;
+            }
+            t0 context = e();
+            if (context == null) {
+                g7.a(6, g7.a("Favorite send skipped for conv=%s: context is null", new Object[]{conversationId}), (Throwable) null);
+                return false;
+            }
+            Method send = se.b(service.getClass(), o9.a.c[0], null, 13, new Class[]{Context.class});
+            send.invoke(service, context, null, null, source, sticker, null, null, null, conversationId, null, null, null, Boolean.TRUE);
+            return true;
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Favorite sticker send failed for conv=%s", new Object[]{conversationId}), th);
+            return false;
+        }
     }
 
     public static t0 e() {
@@ -422,9 +531,85 @@ public final class u0 {
         return obj;
     }
 
-    public static java.lang.Object d() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.u0.d():java.lang.Object");
+    public static Object d() throws InterruptedException {
+        synchronized (c) {
+            if (d) {
+                return e;
+            }
+        }
+        ac.a.getClass();
+        SharedPreferences idPrefs = ac.b;
+        String wantedId = idPrefs != null ? idPrefs.getString("auto_streak_sticker_id", "") : null;
+        if (wantedId == null) {
+            wantedId = "";
+        }
+        if (StringsKt.isBlank(wantedId)) {
+            a.getClass();
+            SharedPreferences fallbackPrefs = ac.b;
+            wantedId = fallbackPrefs != null ? fallbackPrefs.getString("auto_streak_sticker", "") : null;
+            if (wantedId == null) {
+                wantedId = "";
+            }
+            if (StringsKt.isBlank(wantedId)) {
+                wantedId = "spark_v1";
+            }
+        }
+        SharedPreferences namePrefs = ac.b;
+        String wantedName = namePrefs != null ? namePrefs.getString("auto_streak_sticker", "") : null;
+        if (wantedName == null) {
+            wantedName = "";
+        }
+        if (StringsKt.isBlank(wantedName)) {
+            wantedName = "spark_v1";
+        }
+        Object repo = f();
+        Object found = null;
+        if (repo != null) {
+            found = a(wantedId, wantedName, e(repo), "flow");
+            if (found == null) {
+                d(repo);
+                found = a(wantedId, wantedName, e(repo), "flow-after-refresh");
+            }
+        }
+        if (found == null) {
+            List fromApi = a();
+            found = a(wantedId, wantedName, fromApi, "api");
+            if (found == null && repo != null) {
+                for (int attempt = 0; attempt < 16; attempt++) {
+                    Thread.sleep(250L);
+                    a.getClass();
+                    found = a(wantedId, wantedName, e(repo), "flow-wait");
+                    if (found != null) {
+                        break;
+                    }
+                }
+            }
+            if (found == null) {
+                List all = CollectionsKt.createListBuilder();
+                if (repo != null) {
+                    a.getClass();
+                    all.addAll(e(repo));
+                }
+                all.addAll(fromApi);
+                ArrayList names = new ArrayList();
+                for (Object sticker : CollectionsKt.build(all)) {
+                    a.getClass();
+                    String name = f(sticker);
+                    if (name != null) {
+                        names.add(name);
+                    }
+                }
+                List available = CollectionsKt.distinct(names);
+                g7.a(6, g7.a("Selected sticker not found: wantedId=%s wantedName=%s repo=%s available=%s", new Object[]{wantedId, wantedName, Boolean.valueOf(repo != null), CollectionsKt.take(available, 20)}), null);
+            }
+        }
+        synchronized (c) {
+            if (!d) {
+                e = found;
+                d = true;
+            }
+            return e;
+        }
     }
 
     public static Object a(Class cls) {
@@ -443,9 +628,86 @@ public final class u0 {
         throw new IllegalStateException(d3.a("eCsP8BWhuWs57Lj670n9jEulzYyZHUe4QjdbfolVvhOpKsI2YlIErDjoZb4Gn7fO", "yIIuv0Xpd5R3txmG", "aes", new StringBuilder().append(cls2.getName())));
     }
 
-    public static java.util.List a() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.u0.a():java.util.List");
+    public static List a() {
+        Object obj;
+        Throwable th;
+        List listEmptyList;
+        List listEmptyList2;
+        List listFilterNotNull;
+        try {
+            Result.Companion companion = Result.Companion;
+            v9 v9Var = hb.a;
+            Object objInvoke = hb.a.a(Class.forName("X.0Cae"), new Class[0]).invoke(null, null);
+            if (objInvoke == null) {
+                listEmptyList2 = CollectionsKt.emptyList();
+            } else {
+                Class<?> cls = Class.forName("X.02wj");
+                final CountDownLatch countDownLatch = new CountDownLatch(1);
+                final Object[] objArr = new Object[1];
+                final Object objA = a((Class) cls);
+                Object objNewProxyInstance = Proxy.newProxyInstance(cls.getClassLoader(), new Class[]{cls}, new InvocationHandler() {
+                    @Override
+                    public final Object invoke(Object obj2, Method method, Object[] objArr2) {
+                        return u0.a(objA, objArr, countDownLatch, obj2, method, objArr2);
+                    }
+                });
+                Class<?> cls2 = objInvoke.getClass();
+                String str = ib.a.c[0];
+                Class cls3 = Long.TYPE;
+                Object objInvoke2 = se.b(cls2, str, null, 5, cls3, cls3, Boolean.TYPE, String.class).invoke(objInvoke, 0L, 80L, Boolean.FALSE, "favourite_tab", objNewProxyInstance);
+                if (!b(objInvoke2)) {
+                    if (!countDownLatch.await(8L, TimeUnit.SECONDS)) {
+                        g7.a(6, g7.a("Favorites API timed out", new Object[0]), null);
+                        listEmptyList2 = CollectionsKt.emptyList();
+                    } else {
+                        objInvoke2 = objArr[0];
+                    }
+                }
+                if (objInvoke2 == null) {
+                    listEmptyList2 = CollectionsKt.emptyList();
+                } else {
+                    if (!(objInvoke2 instanceof Throwable)) {
+                        String name = objInvoke2.getClass().getName();
+                        if (!StringsKt.endsWith$default(name, "Failure", false, 2, (Object) null) && !StringsKt.contains$default(name, "Result$Failure", false, 2, (Object) null)) {
+                            List listA = (List) se.a(List.class, objInvoke2, "stickers");
+                            if (listA == null) {
+                                listA = se.a(objInvoke2, "getStickers");
+                            }
+                            listFilterNotNull = listA != null ? CollectionsKt.filterNotNull(listA) : null;
+                            if (listFilterNotNull == null) {
+                                listEmptyList2 = CollectionsKt.emptyList();
+                            }
+                            obj = ResultCompat.constructor(listFilterNotNull);
+                            th = ResultCompat.exceptionOrNull(obj);
+                            if (th != null) {
+                                g7.a(6, g7.a("Favorites API lookup failed", new Object[0]), th);
+                            }
+                            listEmptyList = CollectionsKt.emptyList();
+                            if (ResultCompat.isFailure(obj)) {
+                                obj = listEmptyList;
+                            }
+                            return (List) obj;
+                        }
+                    }
+                    g7.a(6, g7.a("Favorites API failed: %s", new Object[]{objInvoke2}), null);
+                    listEmptyList2 = CollectionsKt.emptyList();
+                }
+            }
+            listFilterNotNull = listEmptyList2;
+            obj = ResultCompat.constructor(listFilterNotNull);
+        } catch (Throwable th2) {
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+        }
+        th = ResultCompat.exceptionOrNull(obj);
+        if (th != null) {
+            g7.a(6, g7.a("Favorites API lookup failed", new Object[0]), th);
+        }
+        listEmptyList = CollectionsKt.emptyList();
+        if (ResultCompat.isFailure(obj)) {
+            obj = listEmptyList;
+        }
+        return (List) obj;
     }
 
     public static final Object a(Object obj, Object[] objArr, CountDownLatch countDownLatch, Object obj2, Method method, Object[] objArr2) {

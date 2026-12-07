@@ -16,6 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Proxy;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class bg {
@@ -218,61 +220,24 @@ public class bg {
     }
 
     private static void g() {
-        /*
-            java.lang.String r0 = "aes"
-            boolean r1 = Z.bg.e
-            if (r1 == 0) goto L7
-            return
-        L7:
-            java.lang.String r1 = "Zo6ryuUP9dsfRj156LIGV/6wfJVaMNcGBixoPDInLDLI08YtE4VN6UpeOHYegNWj"
-            java.lang.String r2 = "PF3TDTIh4NCeDp4H"
-            java.lang.String r1 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r1, r2, r0)     // Catch: java.lang.Throwable -> L5c
-            java.lang.Class r1 = java.lang.Class.forName(r1)     // Catch: java.lang.Throwable -> L5c
-            java.lang.String r2 = "Uz9dfTj/6jqiBbTttrBAUGmWxMaWWvOSOWVcdC6zWBY="
-            java.lang.String r3 = "oID3HSAiOMLeUPI1"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r0)     // Catch: java.lang.Throwable -> L5c
-            java.lang.reflect.Field r1 = Z.se.a(r1, r2)     // Catch: java.lang.Throwable -> L5c
-            r2 = 0
-            java.lang.Object r3 = r1.get(r2)     // Catch: java.lang.Throwable -> L5c
-            r4 = 0
-            r5 = 1
-            if (r3 == 0) goto L56
-            java.lang.Class r6 = r3.getClass()     // Catch: java.lang.Throwable -> L5c
-            boolean r6 = java.lang.reflect.Proxy.isProxyClass(r6)     // Catch: java.lang.Throwable -> L5c
-            if (r6 == 0) goto L33
-            goto L56
-        L33:
-            java.lang.String r6 = "WhEis54PhWVL6w2bNVBLsLTyGv/yuD+c4hBSbM/A+JzzXmGkz1+tuTb/ZPzuUtNF2Ig+Cc/Yxc/Rclg1QDRXlw=="
-            java.lang.String r7 = "EoW8gTFeMOUKHgfR"
-            java.lang.String r6 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r6, r7, r0)     // Catch: java.lang.Throwable -> L5c
-            java.lang.Class r6 = java.lang.Class.forName(r6)     // Catch: java.lang.Throwable -> L5c
-            java.lang.ClassLoader r7 = r6.getClassLoader()     // Catch: java.lang.Throwable -> L5c
-            java.lang.Class[] r8 = new java.lang.Class[r5]     // Catch: java.lang.Throwable -> L5c
-            r8[r4] = r6     // Catch: java.lang.Throwable -> L5c
-            Z.bg$i r4 = new Z.bg$i     // Catch: java.lang.Throwable -> L5c
-            r4.<init>(r3)     // Catch: java.lang.Throwable -> L5c
-            java.lang.Object r3 = java.lang.reflect.Proxy.newProxyInstance(r7, r8, r4)     // Catch: java.lang.Throwable -> L5c
-            r1.set(r2, r3)     // Catch: java.lang.Throwable -> L5c
-            Z.bg.e = r5     // Catch: java.lang.Throwable -> L5c
-            return
-        L56:
-            if (r3 == 0) goto L59
-            r4 = r5
-        L59:
-            Z.bg.e = r4     // Catch: java.lang.Throwable -> L5c
-            return
-        L5c:
-            r1 = move-exception
-            java.lang.String r2 = "HnUC/gUSSU8CDXTtZC2XwhzvqiB2xUQmDt6WvXhXcdSAT9dGhoEIY8mJNo/P9jTz+zCLFMTkd2LQCbhWXyNfAw=="
-            java.lang.String r3 = "tonYc8cqAuAAbVed"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r0)
-            java.lang.Object r2 = Z.g7.a
-            java.lang.String r0 = java.lang.String.valueOf(r0)
-            r2 = 6
-            Z.g7.a(r2, r0, r1)
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.bg.g():void");
+        if (e) {
+            return;
+        }
+        try {
+            Field fieldA = se.a((Class) Class.forName("android.app.ActivityThread"), "sPackageManager");
+            Object obj = fieldA.get(null);
+            if (obj != null && !Proxy.isProxyClass(obj.getClass())) {
+                Class<?> cls = Class.forName("android.content.pm.IPackageManager");
+                fieldA.set(null, Proxy.newProxyInstance(cls.getClassLoader(), new Class[]{cls}, new i(obj)));
+                e = true;
+                return;
+            }
+            e = obj != null;
+        } catch (Throwable th) {
+            String strDecrypt = "Error while installing IPackageManager proxy %s";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(strDecrypt), th);
+        }
     }
 
     private static void h() {

@@ -90,84 +90,39 @@ public final class o extends LinearLayout {
     }
 
     public final void a() {
-        /*
-            r5 = this;
-            Z.bc r0 = Z.y5.a()
-            boolean r0 = r0.g
-            r1 = 0
-            if (r0 == 0) goto Lf
-            boolean r2 = r5.f
-            if (r2 == 0) goto Lf
-            r2 = 1
-            goto L10
-        Lf:
-            r2 = r1
-        L10:
-            android.widget.LinearLayout r3 = r5.b
-            if (r2 == 0) goto L1e
-            Z.bc r4 = Z.ac.e()
-            boolean r4 = r4.i
-            if (r4 == 0) goto L1e
-            r1 = 4
-            goto L1f
-        L1e:
-        L1f:
-            r3.setVisibility(r1)
-            java.lang.String r1 = "aes"
-            if (r0 != 0) goto L2f
-            java.lang.String r0 = "5YzpLecrWRjt6CXv8KVhZ6ZMCd4a+64N2Pxu5RBFR4A="
-            java.lang.String r3 = "IZtcD1DPVIkgFmwV"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r3, r1)
-            goto L3e
-        L2f:
-            if (r2 == 0) goto L36
-            java.lang.String r0 = "+bqZ0jp5ZjG2P7izku6/bS5Qlc5bPFQZ2g8muwVKApP0judwRyuibM4Kysp5OHnj"
-            java.lang.String r3 = "uhpTYLvAUJaLdbzQ"
-            goto L3a
-        L36:
-            java.lang.String r0 = "mjTfSTBtAxe3F/O9XaYzw+A80JQFs5I6AEcOoivsK7uVGBTXVN4ZLwNlkT3pQ2jR"
-            java.lang.String r3 = "pyCXpSKb74QSgZyI"
-        L3a:
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r3, r1)
-        L3e:
-            android.widget.ImageView r1 = r5.c
-            Z.hi r3 = r5.a
-            android.content.Context r3 = r3.a
-            android.graphics.Bitmap r0 = Z.hi.a(r3, r0)
-            r1.setImageBitmap(r0)
-            r0 = 1065353216(0x3f800000, float:1.0)
-            if (r2 == 0) goto L64
-            Z.bc r1 = Z.ac.e()
-            int r1 = r1.s
-            r3 = 100
-            if (r1 < r3) goto L5b
-            r1 = 0
-            goto L65
-        L5b:
-            if (r1 > 0) goto L5e
-            goto L64
-        L5e:
-            int r3 = r3 - r1
-            float r1 = (float) r3
-            r3 = 1120403456(0x42c80000, float:100.0)
-            float r1 = r1 / r3
-            goto L65
-        L64:
-            r1 = r0
-        L65:
-            android.widget.LinearLayout r3 = r5.d
-            r3.setAlpha(r1)
-            android.widget.ImageView r3 = r5.e
-            r3.setAlpha(r1)
-            android.widget.ImageView r3 = r5.c
-            if (r2 == 0) goto L7a
-            r0 = 1053609165(0x3ecccccd, float:0.4)
-            float r0 = java.lang.Math.max(r1, r0)
-        L7a:
-            r3.setAlpha(r0)
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.o.a():void");
+        String str;
+        String str2;
+        String strDecrypt;
+        float f;
+        boolean z = y5.a().g;
+        int i = 0;
+        boolean z2 = z && this.f;
+        LinearLayout linearLayout = this.b;
+        if (z2 && ac.e().i) {
+            i = 4;
+        }
+        linearLayout.setVisibility(i);
+        if (z) {
+            strDecrypt = (z2 ? "ic_settings_burn-in-on" : "ic_settings_burn-in-off");
+        } else {
+            strDecrypt = "ic_live_badge";
+        }
+        this.c.setImageBitmap(hi.a(this.a.a, strDecrypt));
+        if (z2) {
+            int i2 = ac.e().s;
+            if (i2 >= 100) {
+                f = 0.0f;
+            } else if (i2 <= 0) {
+                f = 1.0f;
+            } else {
+                f = (100 - i2) / 100.0f;
+            }
+        } else {
+            f = 1.0f;
+        }
+        this.d.setAlpha(f);
+        this.e.setAlpha(f);
+        this.c.setAlpha(z2 ? Math.max(f, 0.4f) : 1.0f);
     }
 
     public final void a(LinearLayout linearLayout, String str, int i, int i2) {

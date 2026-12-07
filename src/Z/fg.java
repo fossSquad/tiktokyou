@@ -18,6 +18,8 @@ import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
+import android.app.Activity;
+import com.windukk.mod.Main;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class fg {
@@ -170,121 +172,71 @@ public final class fg {
         return (Field) obj;
     }
 
-    public static final void a(Z.fg r8) {
-        /*
-            r8.getClass()
-            r0 = 0
-            r1 = 0
-            ni.shikatu.kotlin.Result$Companion r2 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L5f
-            ni.shikatu.kotlin.Lazy r2 = Z.fg.g     // Catch: java.lang.Throwable -> L5f
-            java.lang.Object r2 = r2.getValue()     // Catch: java.lang.Throwable -> L5f
-            java.lang.reflect.Constructor r2 = (java.lang.reflect.Constructor) r2     // Catch: java.lang.Throwable -> L5f
-            Z.p4 r3 = r8.a     // Catch: java.lang.Throwable -> L5f
-            ni.shikatu.kotlin.Lazy r4 = Z.fg.m     // Catch: java.lang.Throwable -> L5f
-            java.lang.Object r4 = r4.getValue()     // Catch: java.lang.Throwable -> L5f
-            java.lang.reflect.Field r4 = (java.lang.reflect.Field) r4     // Catch: java.lang.Throwable -> L5f
-            if (r4 == 0) goto L45
-            java.lang.Object r3 = r3.b     // Catch: java.lang.Throwable -> L2a
-            int r3 = r4.getInt(r3)     // Catch: java.lang.Throwable -> L2a
-            java.lang.Integer r3 = java.lang.Integer.valueOf(r3)     // Catch: java.lang.Throwable -> L2a
-            java.lang.Object r3 = ni.shikatu.kotlin.Result.constructor-impl(r3)     // Catch: java.lang.Throwable -> L2a
-            goto L35
-        L2a:
-            r3 = move-exception
-            ni.shikatu.kotlin.Result$Companion r4 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L5f
-            java.lang.Object r3 = ni.shikatu.kotlin.ResultKt.createFailure(r3)     // Catch: java.lang.Throwable -> L5f
-            java.lang.Object r3 = ni.shikatu.kotlin.Result.constructor-impl(r3)     // Catch: java.lang.Throwable -> L5f
-        L35:
-            boolean r4 = ni.shikatu.kotlin.Result.isFailure-impl(r3)     // Catch: java.lang.Throwable -> L5f
-            if (r4 == 0) goto L3c
-            r3 = r0
-        L3c:
-            java.lang.Integer r3 = (java.lang.Integer) r3     // Catch: java.lang.Throwable -> L5f
-            if (r3 == 0) goto L45
-            int r3 = r3.intValue()     // Catch: java.lang.Throwable -> L5f
-            goto L46
-        L45:
-            r3 = r1
-        L46:
-            java.lang.Integer r3 = java.lang.Integer.valueOf(r3)     // Catch: java.lang.Throwable -> L5f
-            Z.p4 r4 = r8.a     // Catch: java.lang.Throwable -> L5f
-            com.ss.android.ugc.aweme.feed.model.Aweme r5 = r4.c     // Catch: java.lang.Throwable -> L5f
-            java.lang.String r4 = a(r4)     // Catch: java.lang.Throwable -> L5f
-            java.lang.Object[] r3 = new java.lang.Object[]{r3, r5, r4}     // Catch: java.lang.Throwable -> L5f
-            java.lang.Object r2 = r2.newInstance(r3)     // Catch: java.lang.Throwable -> L5f
-            java.lang.Object r2 = ni.shikatu.kotlin.Result.constructor-impl(r2)     // Catch: java.lang.Throwable -> L5f
-            goto L6a
-        L5f:
-            r2 = move-exception
-            ni.shikatu.kotlin.Result$Companion r3 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r2 = ni.shikatu.kotlin.ResultKt.createFailure(r2)
-            java.lang.Object r2 = ni.shikatu.kotlin.Result.constructor-impl(r2)
-        L6a:
-            java.lang.Throwable r3 = ni.shikatu.kotlin.Result.exceptionOrNull-impl(r2)
-            r4 = 6
-            java.lang.String r5 = "aes"
-            if (r3 == 0) goto L84
-            java.lang.String r6 = "sreMnlR1tYqRL1v3jDi9fwFxzKmKhRdxaliYn7P8qcRvJxCv3j9MR/cKLB16Lgvvfn7ak3JiGvDkjUH3WBXQzQ=="
-            java.lang.String r7 = "wFbD6oyTnnaYaTRF"
-            java.lang.String r6 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r6, r7, r5)
-            java.lang.Object[] r7 = new java.lang.Object[r1]
-            java.lang.String r6 = Z.g7.a(r6, r7)
-            Z.g7.a(r4, r6, r3)
-        L84:
-            boolean r3 = ni.shikatu.kotlin.Result.isFailure-impl(r2)
-            if (r3 == 0) goto L8b
-            r2 = r0
-        L8b:
-            r8.e = r2
-            if (r2 == 0) goto L103
-            ni.shikatu.kotlin.Result$Companion r3 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> Ldf
-            ni.shikatu.kotlin.Lazy r3 = Z.fg.h     // Catch: java.lang.Throwable -> Ldf
-            java.lang.Object r3 = r3.getValue()     // Catch: java.lang.Throwable -> Ldf
-            java.lang.reflect.Method r3 = (java.lang.reflect.Method) r3     // Catch: java.lang.Throwable -> Ldf
-            java.lang.ref.WeakReference r6 = Z.f3.f     // Catch: java.lang.Throwable -> Ldf
-            java.lang.Object r6 = r6.get()     // Catch: java.lang.Throwable -> Ldf
-            android.app.Activity r6 = (android.app.Activity) r6     // Catch: java.lang.Throwable -> Ldf
-            if (r6 == 0) goto Lb0
-            boolean r7 = r6.isFinishing()     // Catch: java.lang.Throwable -> Ldf
-            if (r7 != 0) goto Lb0
-            boolean r7 = r6.isDestroyed()     // Catch: java.lang.Throwable -> Ldf
-            if (r7 != 0) goto Lb0
-            goto Lb4
-        Lb0:
-            android.content.Context r6 = com.windukk.mod.Main.a()     // Catch: java.lang.Throwable -> Ldf
-        Lb4:
-            java.lang.Object[] r6 = new java.lang.Object[]{r6}     // Catch: java.lang.Throwable -> Ldf
-            r3.invoke(r2, r6)     // Catch: java.lang.Throwable -> Ldf
-            ni.shikatu.kotlin.Lazy r3 = Z.fg.i     // Catch: java.lang.Throwable -> Ldf
-            java.lang.Object r3 = r3.getValue()     // Catch: java.lang.Throwable -> Ldf
-            java.lang.reflect.Method r3 = (java.lang.reflect.Method) r3     // Catch: java.lang.Throwable -> Ldf
-            java.util.concurrent.atomic.AtomicInteger r6 = r8.c     // Catch: java.lang.Throwable -> Ldf
-            int r6 = r6.get()     // Catch: java.lang.Throwable -> Ldf
-            int r6 = ni.shikatu.kotlin.ranges.RangesKt.coerceAtLeast(r6, r1)     // Catch: java.lang.Throwable -> Ldf
-            java.lang.Integer r6 = java.lang.Integer.valueOf(r6)     // Catch: java.lang.Throwable -> Ldf
-            java.lang.Object[] r6 = new java.lang.Object[]{r6}     // Catch: java.lang.Throwable -> Ldf
-            java.lang.Object r2 = r3.invoke(r2, r6)     // Catch: java.lang.Throwable -> Ldf
-            java.lang.Object r2 = ni.shikatu.kotlin.Result.constructor-impl(r2)     // Catch: java.lang.Throwable -> Ldf
-            goto Lea
-        Ldf:
-            r2 = move-exception
-            ni.shikatu.kotlin.Result$Companion r3 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r2 = ni.shikatu.kotlin.ResultKt.createFailure(r2)
-            java.lang.Object r2 = ni.shikatu.kotlin.Result.constructor-impl(r2)
-        Lea:
-            java.lang.Throwable r2 = ni.shikatu.kotlin.Result.exceptionOrNull-impl(r2)
-            if (r2 == 0) goto L103
-            java.lang.String r3 = "lhJ/hKWwvOu096uqkkD5g9VcFUVNaYdOGNyi0p72mO9FoRGDn8MQTs9r5RD6RljXcvDVf+F62AxhBin2YeOVtQ=="
-            java.lang.String r6 = "sz3t9tamZpvNDOnb"
-            java.lang.String r3 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r6, r5)
-            java.lang.Object[] r1 = new java.lang.Object[r1]
-            java.lang.String r1 = Z.g7.a(r3, r1)
-            Z.g7.a(r4, r1, r2)
-            r8.e = r0
-        L103:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.fg.a(Z.fg):void");
+    public static final void a(fg fgVar) {
+        Object obj;
+        Object obj2;
+        Object obj3;
+        int iIntValue;
+        fgVar.getClass();
+        try {
+            Result.Companion companion = Result.Companion;
+            Constructor constructor = (Constructor) g.getValue();
+            p4 p4Var = fgVar.a;
+            Field field = (Field) m.getValue();
+            if (field != null) {
+                try {
+                    obj3 = ResultCompat.constructor(Integer.valueOf(field.getInt(p4Var.b)));
+                } catch (Throwable th) {
+                    Result.Companion companion2 = Result.Companion;
+                    obj3 = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                if (ResultCompat.isFailure(obj3)) {
+                    obj3 = null;
+                }
+                Integer num = (Integer) obj3;
+                if (num != null) {
+                    iIntValue = num.intValue();
+                } else {
+                    iIntValue = 0;
+                }
+                Integer numValueOf = Integer.valueOf(iIntValue);
+                p4 p4Var2 = fgVar.a;
+                obj = ResultCompat.constructor(constructor.newInstance(numValueOf, p4Var2.c, a(p4Var2)));
+            } else {
+                iIntValue = 0;
+                Integer numValueOf2 = Integer.valueOf(iIntValue);
+                p4 p4Var3 = fgVar.a;
+                obj = ResultCompat.constructor(constructor.newInstance(numValueOf2, p4Var3.c, a(p4Var3)));
+            }
+        } catch (Throwable th2) {
+            Result.Companion companion3 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+        }
+        Throwable th3 = ResultCompat.exceptionOrNull(obj);
+        if (th3 != null) {
+            g7.a(6, g7.a("Stock download progress provider unavailable", new Object[0]), th3);
+        }
+        if (ResultCompat.isFailure(obj)) {
+            obj = null;
+        }
+        fgVar.e = obj;
+        if (obj != null) {
+            try {
+                Result.Companion companion4 = Result.Companion;
+                Method method = (Method) h.getValue();
+                Activity activity = (Activity) f3.f.get();
+                method.invoke(obj, (activity == null || activity.isFinishing() || activity.isDestroyed()) ? Main.getApplicationContext() : activity);
+                obj2 = ResultCompat.constructor(((Method) i.getValue()).invoke(obj, Integer.valueOf(RangesKt.coerceAtLeast(fgVar.c.get(), 0))));
+            } catch (Throwable th4) {
+                Result.Companion companion5 = Result.Companion;
+                obj2 = ResultCompat.constructor(ResultKt.createFailure(th4));
+            }
+            Throwable th5 = ResultCompat.exceptionOrNull(obj2);
+            if (th5 != null) {
+                g7.a(6, g7.a("Stock download progress could not be shown", new Object[0]), th5);
+                fgVar.e = null;
+            }
+        }
     }
 
     public final void a(int i2) {

@@ -3,6 +3,15 @@ package Z;
 import android.view.View;
 import android.widget.BaseAdapter;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import android.view.ViewGroup;
+import android.widget.AbsListView;
+import android.widget.TextView;
+import com.ss.android.ugc.aweme.base.model.UrlModel;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import ni.shikatu.kotlin.jvm.functions.Function1;
+import ni.shikatu.kotlin.text.StringsKt;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -62,10 +71,87 @@ public final class bn extends BaseAdapter {
     }
 
     @Override
-
-    public final android.view.View getView(int r21, android.view.View r22, android.view.ViewGroup r23) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.bn.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
+    public final View getView(int position, View convertView, ViewGroup parent) {
+        int type = getItemViewType(position);
+        if (type == 1) {
+            if (convertView != null) {
+                return convertView;
+            }
+            sg header = new sg(this.a, this.a.a);
+            header.setImportantForAccessibility(2);
+            return header;
+        }
+        if (type == 2) {
+            TextView footer = convertView instanceof TextView ? (TextView) convertView : null;
+            if (footer == null) {
+                footer = this.a.e();
+            }
+            final fn owner = this.a;
+            footer.setLayoutParams(new AbsListView.LayoutParams((parent.getWidth() - parent.getPaddingLeft()) - parent.getPaddingRight(), -2));
+            footer.setText(owner.f());
+            boolean clickable = owner.F != null;
+            footer.setOnClickListener(clickable ? new View.OnClickListener() {
+                @Override
+                public final void onClick(View clicked) {
+                    bn.a(owner, clicked);
+                }
+            } : null);
+            footer.setClickable(clickable);
+            footer.setFocusable(clickable);
+            return footer;
+        }
+        an row = convertView instanceof an ? (an) convertView : null;
+        if (row == null) {
+            row = new an(this.a);
+        }
+        row.f = position;
+        tm item = (tm) row.i.y.get(position);
+        if (row.g != item) {
+            row.g = item;
+            String date = fn.a(item);
+            if (date == null) {
+                fn owner = row.i;
+                long seconds = item.d;
+                Long timestamp = seconds > 0 ? Long.valueOf(seconds) : null;
+                date = timestamp != null ? owner.h.format(new Date(timestamp.longValue() * 1000)) : null;
+            }
+            String caption = null;
+            if (item.b != null) {
+                String trimmed = StringsKt.trim((CharSequence) item.b).toString();
+                if (trimmed.length() > 0) {
+                    caption = trimmed;
+                }
+            }
+            if (caption == null) {
+                caption = fn.a("profile_cleanup_no_caption", new Object[0]);
+            }
+            row.d.setText(caption);
+            String privateLabel = fn.a("profile_cleanup_private_short", new Object[0]);
+            String[] metaParts = new String[2];
+            metaParts[0] = item.e ? privateLabel : null;
+            metaParts[1] = date;
+            row.e.setText(CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull(metaParts), " · ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null));
+            TextView meta = row.e;
+            meta.setVisibility(meta.getText().length() == 0 ? 8 : 0);
+            List texts = CollectionsKt.listOf(new CharSequence[]{row.d.getText(), row.e.getText()});
+            ArrayList described = new ArrayList();
+            for (Object text : texts) {
+                if (((CharSequence) text).length() > 0) {
+                    described.add(text);
+                }
+            }
+            row.setContentDescription(CollectionsKt.joinToString$default(described, ", ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null));
+            gn thumbnail = row.a;
+            UrlModel cover = item.g;
+            if (thumbnail.b != cover) {
+                thumbnail.b = cover;
+                thumbnail.e();
+            }
+        }
+        fn owner = row.i;
+        boolean inverted = owner.C;
+        row.a(owner.B.contains(item.a) ^ inverted);
+        return row;
     }
 
     @Override

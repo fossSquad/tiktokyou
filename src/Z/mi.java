@@ -22,6 +22,10 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import com.windukk.mod.Main;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class mi {
@@ -171,71 +175,45 @@ public final class mi {
         }
     }
 
-    public static void c(java.lang.Object[] r4) {
-        /*
-            java.lang.Object r4 = ni.shikatu.kotlin.collections.ArraysKt.firstOrNull(r4)
-            if (r4 == 0) goto L5b
-            boolean r0 = r4 instanceof android.content.Context
-            if (r0 == 0) goto Ld
-            android.content.Context r4 = (android.content.Context) r4
-            goto L59
-        Ld:
-            r0 = 0
-            ni.shikatu.kotlin.Result$Companion r1 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L43
-            Z.e9 r1 = Z.va.a     // Catch: java.lang.Throwable -> L43
-            java.lang.Class r1 = r4.getClass()     // Catch: java.lang.Throwable -> L43
-            java.lang.ClassLoader r1 = r1.getClassLoader()     // Catch: java.lang.Throwable -> L43
-            java.lang.String r2 = "X.0mik"
-            r3 = 0
-            java.lang.Class r1 = java.lang.Class.forName(r2, r3, r1)     // Catch: java.lang.Throwable -> L43
-            boolean r1 = r1.isInstance(r4)     // Catch: java.lang.Throwable -> L43
-            if (r1 != 0) goto L28
-            goto L3d
-        L28:
-            Z.e9 r1 = Z.va.a     // Catch: java.lang.Throwable -> L43
-            java.lang.Class r2 = r4.getClass()     // Catch: java.lang.Throwable -> L43
-            java.lang.reflect.Field r1 = r1.a(r2)     // Catch: java.lang.Throwable -> L43
-            java.lang.Object r4 = r1.get(r4)     // Catch: java.lang.Throwable -> L43
-            boolean r1 = r4 instanceof android.content.Context     // Catch: java.lang.Throwable -> L43
-            if (r1 == 0) goto L3d
-            android.content.Context r4 = (android.content.Context) r4     // Catch: java.lang.Throwable -> L43
-            goto L3e
-        L3d:
-            r4 = r0
-        L3e:
-            java.lang.Object r4 = ni.shikatu.kotlin.Result.constructor-impl(r4)     // Catch: java.lang.Throwable -> L43
-            goto L4e
-        L43:
-            r4 = move-exception
-            ni.shikatu.kotlin.Result$Companion r1 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r4 = ni.shikatu.kotlin.ResultKt.createFailure(r4)
-            java.lang.Object r4 = ni.shikatu.kotlin.Result.constructor-impl(r4)
-        L4e:
-            boolean r1 = ni.shikatu.kotlin.Result.isFailure-impl(r4)
-            if (r1 == 0) goto L55
-            goto L56
-        L55:
-            r0 = r4
-        L56:
-            r4 = r0
-            android.content.Context r4 = (android.content.Context) r4
-        L59:
-            if (r4 != 0) goto L5f
-        L5b:
-            android.content.Context r4 = com.windukk.mod.Main.a()
-        L5f:
-            android.content.Intent r0 = new android.content.Intent
-            java.lang.Class<Z.sf> r1 = Z.sf.class
-            r0.<init>(r4, r1)
-            boolean r1 = r4 instanceof android.app.Activity
-            if (r1 != 0) goto L6f
-            r1 = 268435456(0x10000000, float:2.524355E-29)
-            r0.addFlags(r1)
-        L6f:
-            r4.startActivity(r0)
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.mi.c(java.lang.Object[]):void");
+    public static void c(Object[] objArr) {
+        Context contextA;
+        Object obj;
+        Context context = null;
+        Object objFirstOrNull = ArraysKt.firstOrNull(objArr);
+        if (objFirstOrNull != null) {
+            if (objFirstOrNull instanceof Context) {
+                contextA = (Context) objFirstOrNull;
+            } else {
+                try {
+                    Result.Companion companion = Result.Companion;
+                    e9 e9Var = va.a;
+                    if (Class.forName("X.0mik", false, objFirstOrNull.getClass().getClassLoader()).isInstance(objFirstOrNull)) {
+                        Object obj2 = va.a.a(objFirstOrNull.getClass()).get(objFirstOrNull);
+                        if (obj2 instanceof Context) {
+                            context = (Context) obj2;
+                        }
+                        obj = ResultCompat.constructor(context);
+                        contextA = (Context) (ResultCompat.isFailure(obj) ? null : obj);
+                    }
+                    context = null;
+                    obj = ResultCompat.constructor(context);
+                } catch (Throwable th) {
+                    Result.Companion companion2 = Result.Companion;
+                    obj = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                contextA = (Context) (ResultCompat.isFailure(obj) ? null : obj);
+            }
+            if (contextA == null) {
+                contextA = Main.getApplicationContext();
+            }
+        } else {
+            contextA = Main.getApplicationContext();
+        }
+        Intent intent = new Intent(contextA, (Class<?>) sf.class);
+        if (!(contextA instanceof Activity)) {
+            intent.addFlags(268435456);
+        }
+        contextA.startActivity(intent);
     }
 
     public static final void a(mi miVar, HookMethod.HookMethodParam hookMethodParam, Class cls) {

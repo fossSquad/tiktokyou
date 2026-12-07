@@ -40,6 +40,9 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
+import android.content.ClipboardManager;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class wf {
@@ -556,114 +559,59 @@ public final class wf {
     }
 
     public final void d() {
-        /*
-            r7 = this;
-            java.lang.String r0 = "aes"
-            r1 = 0
-            r2 = 0
-            Z.e9 r3 = Z.l9.a     // Catch: java.lang.Throwable -> L88
-            java.lang.String r3 = "X.03sH"
-            java.lang.Class r3 = java.lang.Class.forName(r3)     // Catch: java.lang.Throwable -> L88
-            Z.v9 r4 = Z.l9.b     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r5 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r5 = r4.a(r3, r5)     // Catch: java.lang.Throwable -> L88
-            int r6 = r5.getModifiers()     // Catch: java.lang.Throwable -> L88
-            boolean r6 = java.lang.reflect.Modifier.isStatic(r6)     // Catch: java.lang.Throwable -> L88
-            if (r6 == 0) goto L23
-            java.lang.Object r3 = r5.invoke(r2, r2)     // Catch: java.lang.Throwable -> L88
-            goto L3e
-        L23:
-            Z.e9 r5 = Z.l9.a     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Field r3 = r5.a(r3)     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r3 = r3.get(r2)     // Catch: java.lang.Throwable -> L88
-            if (r3 != 0) goto L30
-            goto L9b
-        L30:
-            java.lang.Class r5 = r3.getClass()     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r4 = r4.a(r5, r6)     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r3 = r4.invoke(r3, r2)     // Catch: java.lang.Throwable -> L88
-        L3e:
-            if (r3 != 0) goto L42
-            goto L9b
-        L42:
-            java.lang.Class r4 = r3.getClass()     // Catch: java.lang.Throwable -> L88
-            java.lang.String r5 = "r5gldNY5BCrqir75Kgg2QQFPz1Ieudj+GYE+4gr4jCY="
-            java.lang.String r6 = "tUiZAYKzmIsNoN5k"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r6, r0)     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r4 = Z.se.a(r4, r5, r6)     // Catch: java.lang.Throwable -> L88
-            java.lang.Boolean r5 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r4 = r4.invoke(r3, r2)     // Catch: java.lang.Throwable -> L88
-            boolean r4 = r5.equals(r4)     // Catch: java.lang.Throwable -> L88
-            if (r4 != 0) goto L61
-            goto L9b
-        L61:
-            java.lang.Class r4 = r3.getClass()     // Catch: java.lang.Throwable -> L88
-            java.lang.String r5 = "7MsIPg67rGI3eeFqK5N80NrI2aszJ+ETqr1gLwOwu4M="
-            java.lang.String r6 = "Wcfx2pJkbVfiKhUu"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r6, r0)     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r4 = Z.se.a(r4, r5, r6)     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r3 = r4.invoke(r3, r2)     // Catch: java.lang.Throwable -> L88
-            boolean r4 = r3 instanceof java.lang.String     // Catch: java.lang.Throwable -> L88
-            if (r4 == 0) goto L9b
-            java.lang.String r3 = (java.lang.String) r3     // Catch: java.lang.Throwable -> L88
-            boolean r4 = Z.af$$ExternalSyntheticBackport0.m(r3)     // Catch: java.lang.Throwable -> L88
-            if (r4 != 0) goto L9b
-            java.lang.String r2 = r3.trim()     // Catch: java.lang.Throwable -> L88
-            goto L9c
-        L88:
-            r3 = move-exception
-            java.lang.String r4 = "8eEOXgbazSB2ZWvQpSNKn/GYBTkT7BpxiQ2SkVm651g+eum2jaSGuSRXNNl2oeOvXLjCrVPgiM6L0uyLbzHZpQ=="
-            java.lang.String r5 = "WNksIfpAGYnQDkki"
-            java.lang.String r4 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)
-            java.lang.Object r5 = Z.g7.a
-            java.lang.String r4 = java.lang.String.valueOf(r4)
-            r5 = 6
-            Z.g7.a(r5, r4, r3)
-        L9b:
-        L9c:
-            boolean r3 = android.text.TextUtils.isEmpty(r2)
-            if (r3 == 0) goto Lb8
-            Z.sf r2 = r7.a
-            java.lang.String r3 = "O4j2ePyk+t1hp4pgbPWeiOewyZnZfhWsBGJZ5MlWJ2VMtVMd7aEWVtt9OL0HRu7O"
-            java.lang.String r4 = "GLgA5H2XahWvjMwE"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r0)
-            java.lang.String r0 = Z.k7.a(r0)
-            android.widget.Toast r0 = android.widget.Toast.makeText(r2, r0, r1)
-            r0.show()
-            return
-        Lb8:
-            Z.sf r3 = r7.a
-            java.lang.Class<android.content.ClipboardManager> r4 = android.content.ClipboardManager.class
-            java.lang.Object r3 = r3.getSystemService(r4)
-            android.content.ClipboardManager r3 = (android.content.ClipboardManager) r3
-            if (r3 != 0) goto Lda
-            Z.sf r2 = r7.a
-            java.lang.String r3 = "Ies5uupTaQNQ8hkNT39yLk58SGueyfQKWLMvQG/OQuw="
-            java.lang.String r4 = "q8j0r36kcSsYQguz"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r0)
-            java.lang.String r0 = Z.k7.a(r0)
-            android.widget.Toast r0 = android.widget.Toast.makeText(r2, r0, r1)
-            r0.show()
-            return
-        Lda:
-            java.lang.String r4 = "fG6r3BTjQnfNhQAh3uhVur4aD2hEv79GGx1JJJCWc2M="
-            java.lang.String r5 = "j6nSknUX4VxY0hR4"
-            java.lang.String r4 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)
-            android.content.ClipData r2 = android.content.ClipData.newPlainText(r4, r2)
-            r3.setPrimaryClip(r2)
-            Z.sf r2 = r7.a
-            java.lang.String r3 = "SJ6gxf9v3JvtHyXcHrBEf6kpMY9PYfbGU2xO93DDYdo="
-            java.lang.String r4 = "cu7jc7IKmiseo4AT"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r0)
-            java.lang.String r0 = Z.k7.a(r0)
-            android.widget.Toast r0 = android.widget.Toast.makeText(r2, r0, r1)
-            r0.show()
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.wf.d():void");
+        ClipboardManager clipboardManager;
+        Object objInvoke;
+        String strTrim = null;
+        try {
+            e9 e9Var = l9.a;
+            Class<?> cls = Class.forName("X.03sH");
+            v9 v9Var = l9.b;
+            Method methodA = v9Var.a(cls, new Class[0]);
+            if (!Modifier.isStatic(methodA.getModifiers())) {
+                Object obj = l9.a.a(cls).get(null);
+                if (obj != null) {
+                    objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
+                }
+                if (TextUtils.isEmpty(strTrim)) {
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
+                    return;
+                }
+                clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
+                if (clipboardManager == null) {
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
+                } else {
+                    clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+                }
+            }
+            objInvoke = methodA.invoke(null, null);
+            if (objInvoke != null) {
+                if (Boolean.TRUE.equals(se.a(objInvoke.getClass(), "isLogin", new Class[0]).invoke(objInvoke, null))) {
+                    Object objInvoke2 = se.a(objInvoke.getClass(), "getCurUserId", new Class[0]).invoke(objInvoke, null);
+                    if (objInvoke2 instanceof String) {
+                        String str = (String) objInvoke2;
+                        if (!af$$ExternalSyntheticBackport0.m(str)) {
+                            strTrim = str.trim();
+                        }
+                    }
+                }
+            }
+        } catch (Throwable th) {
+            String strDecrypt = "Failed to resolve current uid: %s";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(strDecrypt), th);
+        }
+        if (TextUtils.isEmpty(strTrim)) {
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
+            return;
+        }
+        clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
+        if (clipboardManager == null) {
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
+        } else {
+            clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+        }
     }
 
     public final void f() {

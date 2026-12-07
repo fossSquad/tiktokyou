@@ -46,6 +46,8 @@ import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.sequences.SequencesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
+import android.view.WindowInsets;
+import ni.shikatu.kotlin.math.MathKt;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class fn {
@@ -398,8 +400,100 @@ public final class fn {
     }
 
     public final void g() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fn.g():void");
+        int iA;
+        int iA2;
+        int paddingBottom;
+        if (this.y.isEmpty()) {
+            return;
+        }
+        LinearLayout linearLayout = this.g.c;
+        int width = linearLayout.getWidth();
+        Integer numValueOf = Integer.valueOf(width);
+        if (width <= 0) {
+            numValueOf = null;
+        }
+        if (numValueOf != null) {
+            iA = numValueOf.intValue();
+        } else {
+            fc fcVar = this.g;
+            float f = this.k.screenWidthDp;
+            fcVar.getClass();
+            iA = Main.dp(f);
+        }
+        int paddingLeft = (iA - linearLayout.getPaddingLeft()) - linearLayout.getPaddingRight();
+        int i = this.l;
+        int i2 = (i - 1) * this.m;
+        int i3 = (paddingLeft - i2) / i;
+        int i4 = paddingLeft - ((i * i3) + i2);
+        ViewGroup.LayoutParams layoutParams = this.K.getLayoutParams();
+        LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) layoutParams;
+        if (layoutParams2.getMarginEnd() != i4) {
+            layoutParams2.setMarginEnd(i4);
+            this.K.setLayoutParams(layoutParams2);
+        }
+        Object parent = linearLayout.getParent();
+        View view = parent instanceof View ? (View) parent : null;
+        if (view != null) {
+            int height = view.getHeight();
+            Integer numValueOf2 = height > 0 ? Integer.valueOf(height) : null;
+            if (numValueOf2 != null) {
+                iA2 = numValueOf2.intValue();
+            } else {
+                fc fcVar2 = this.g;
+                float f2 = this.k.screenHeightDp;
+                fcVar2.getClass();
+                iA2 = Main.dp(f2);
+            }
+        } else {
+            fc fcVar3 = this.g;
+            float f3 = this.k.screenHeightDp;
+            fcVar3.getClass();
+            iA2 = Main.dp(f3);
+        }
+        WindowInsets rootWindowInsets = linearLayout.getRootWindowInsets();
+        int systemWindowInsetTop = rootWindowInsets != null ? rootWindowInsets.getSystemWindowInsetTop() : 0;
+        if (this.x.getHeight() <= 0 || this.K.getHeight() <= 0) {
+            this.g.getClass();
+            paddingBottom = linearLayout.getPaddingBottom() + Main.dp(172.0f);
+        } else {
+            paddingBottom = linearLayout.getHeight() - this.K.getHeight();
+        }
+        this.g.getClass();
+        int iMax = (iA2 - Math.max(Main.dp(64.0f), systemWindowInsetTop)) - paddingBottom;
+        this.g.getClass();
+        int iCoerceAtLeast = RangesKt.coerceAtLeast(iMax, Main.dp(48.0f));
+        int size = this.y.size();
+        int i5 = this.l;
+        int i6 = ((size + i5) - 1) / i5;
+        int iCoerceAtLeast2 = RangesKt.coerceAtLeast(MathKt.roundToInt((i3 * 4.0f) / 3.0f), 1);
+        int i7 = this.m;
+        int measuredHeight = ((iCoerceAtLeast2 + i7) * i6) - i7;
+        if (!this.y.isEmpty() && (this.E || this.F != null)) {
+            int i8 = measuredHeight + this.m;
+            TextView textView = (TextView) this.R.getValue();
+            String strF = f();
+            if (!TextUtils.equals(textView.getText(), strF)) {
+                textView.setText(strF);
+            }
+            textView.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), 0);
+            measuredHeight = i8 + textView.getMeasuredHeight();
+        }
+        int iMin = Math.min(measuredHeight, iCoerceAtLeast);
+        this.g.getClass();
+        int iMin2 = Math.min(iMin, Main.dp(204.0f));
+        if (iMin == this.M && iMin2 == this.L) {
+            return;
+        }
+        this.L = iMin2;
+        this.M = iMin;
+        int i9 = this.N ? iMin : iMin2;
+        if (this.O) {
+            a(RangesKt.coerceIn(this.K.getLayoutParams().height, iMin2, iMin), false);
+        } else if (this.P != null) {
+            a(i9);
+        } else {
+            a(i9, false);
+        }
     }
 
     public final void b() {
