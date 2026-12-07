@@ -9,26 +9,9 @@ public final class de extends LayerDrawable {
     public final Drawable a;
     public final ce b;
 
-    public de(android.graphics.drawable.Drawable r4, Z.ce r5) {
-        /*
-            r3 = this;
-            r0 = 0
-            r1 = 1
-            if (r4 == 0) goto Lc
-            r2 = 2
-            android.graphics.drawable.Drawable[] r2 = new android.graphics.drawable.Drawable[r2]
-            r2[r0] = r4
-            r2[r1] = r5
-            goto L11
-        Lc:
-            android.graphics.drawable.Drawable[] r2 = new android.graphics.drawable.Drawable[r1]
-            r2[r0] = r5
-        L11:
-            r3.<init>(r2)
-            r3.a = r4
-            r3.b = r5
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.de.<init>(android.graphics.drawable.Drawable, Z.ce):void");
+    public de(Drawable drawable, ce ceVar) {
+        super(drawable != null ? new Drawable[]{drawable, ceVar} : new Drawable[]{ceVar});
+        this.a = drawable;
+        this.b = ceVar;
     }
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d"><title id="t">Unfinished methods left after each round</title><desc id="d">Stubs left: upstream decompile 89, after round 1 (jadx 1.5.7 plus bytecode check) 50, after round 2 (by hand) 8, after round 3 (by hand) 0.</desc><style>
+.bg{fill:#ffffff}.ring{fill:none;stroke:rgba(11,11,11,0.10)}
+.t1{fill:#191919}.t2{fill:#666666}.ti{fill:#ffffff}
+.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.arrow{stroke:#666666;fill:none}.ahead{fill:#666666}
+.box{fill:#f9f9f9;stroke:rgba(11,11,11,0.10)}
+.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.mute{fill:#c2c2c2}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.h{font-size:18px;font-weight:600}.sub{font-size:13px}.lab{font-size:13px}.val{font-size:13px;font-weight:600}
+.big{font-size:40px;font-weight:600}.inb{font-size:13px;font-weight:600}
+@media (prefers-color-scheme: dark){
+.bg{fill:#191919}.ring{stroke:rgba(255,255,255,0.10)}
+.t1{fill:#efefef}.t2{fill:#9c9c9c}
+.grid{stroke:#303030}.axis{stroke:#474747}.arrow{stroke:#9c9c9c}.ahead{fill:#9c9c9c}
+.box{fill:#0b0b0b;stroke:rgba(255,255,255,0.10)}
+.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.mute{fill:#474747}
+}
+</style><rect class="bg" x="0.5" y="0.5" width="639" height="329" rx="12"/><rect class="ring" x="0.5" y="0.5" width="639" height="329" rx="12"/><text x="24" y="36" class="t1 h" text-anchor="start">Unfinished methods left after each round</text><text x="24" y="58" class="t2 sub" text-anchor="start">"Method not decompiled" stubs in src</text><line class="axis" x1="40" y1="260.5" x2="600" y2="260.5" stroke-width="1"/><path class="s1" d="M98 260V104Q98 100 102 100H118Q122 100 122 104V260Z"/><text x="110" y="92" class="t1 val" text-anchor="middle">89</text><text x="110" y="282" class="t1 lab" text-anchor="middle">Upstream</text><text x="110" y="300" class="t2 sub" text-anchor="middle">decompile</text><path class="s1" d="M238 260V174.112Q238 170.112 242 170.112H258Q262 170.112 262 174.112V260Z"/><text x="250" y="162.112" class="t1 val" text-anchor="middle">50</text><text x="250" y="282" class="t1 lab" text-anchor="middle">Round 1</text><text x="250" y="300" class="t2 sub" text-anchor="middle">jadx 1.5.7 + check</text><path class="s1" d="M378 260V249.618Q378 245.618 382 245.618H398Q402 245.618 402 249.618V260Z"/><text x="390" y="237.618" class="t1 val" text-anchor="middle">8</text><text x="390" y="282" class="t1 lab" text-anchor="middle">Round 2</text><text x="390" y="300" class="t2 sub" text-anchor="middle">rebuilt by hand</text><text x="530" y="252" class="t1 val" text-anchor="middle">0 ✓</text><text x="530" y="282" class="t1 lab" text-anchor="middle">Round 3</text><text x="530" y="300" class="t2 sub" text-anchor="middle">rebuilt by hand</text></svg>

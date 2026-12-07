@@ -8,6 +8,9 @@ import java.util.Locale;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
+import android.provider.MediaStore;
+import ni.shikatu.kotlin.Result;
+import ni.shikatu.kotlin.ResultKt;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class w3 {
@@ -120,51 +123,35 @@ public final class w3 {
         return Intrinsics.areEqual(lowerCase, lowerCase2) || StringsKt.startsWith$default(lowerCase, new StringBuilder().append(lowerCase2).append("/").toString(), false, 2, (Object) null);
     }
 
-    public static final android.net.Uri a(android.net.Uri r3) {
-        /*
-            int r0 = android.os.Build.VERSION.SDK_INT
-            r1 = 29
-            r2 = 0
-            if (r0 < r1) goto L29
-            if (r3 == 0) goto L29
-            ni.shikatu.kotlin.Result$Companion r0 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L14
-            java.lang.String r3 = android.provider.MediaStore.getVolumeName(r3)     // Catch: java.lang.Throwable -> L14
-            java.lang.Object r3 = ni.shikatu.kotlin.Result.constructor-impl(r3)     // Catch: java.lang.Throwable -> L14
-            goto L1f
-        L14:
-            r3 = move-exception
-            ni.shikatu.kotlin.Result$Companion r0 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r3 = ni.shikatu.kotlin.ResultKt.createFailure(r3)
-            java.lang.Object r3 = ni.shikatu.kotlin.Result.constructor-impl(r3)
-        L1f:
-            boolean r0 = ni.shikatu.kotlin.Result.isFailure-impl(r3)
-            if (r0 == 0) goto L26
-            r3 = r2
-        L26:
-            java.lang.String r3 = (java.lang.String) r3
-            goto L2a
-        L29:
-            r3 = r2
-        L2a:
-            java.lang.String r0 = "aes"
-            if (r3 == 0) goto L37
-            boolean r1 = ni.shikatu.kotlin.text.StringsKt.isBlank(r3)
-            if (r1 != 0) goto L35
-            r2 = r3
-        L35:
-            if (r2 != 0) goto L3f
-        L37:
-            java.lang.String r3 = "b16NtE4kUwbtdI0C3Pi1t4hhKwvwowUuKIgnDpwnL3oLgwkTl3B3m0/n5/bOpoC+"
-            java.lang.String r1 = "Jk3RNiECcV0REVqt"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r1, r0)
-        L3f:
-            android.net.Uri r3 = android.provider.MediaStore.Downloads.getContentUri(r2)
-            java.lang.String r1 = "XjBAPJSo/h1qAHJtKURhM2py91q1wXXN0HRC0+SZbaHjjaVtGlXLbAdYQrUTfhGj"
-            java.lang.String r2 = "DVuOISBb9vis0O6Y"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r1, r2, r0)
-            return r3
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.w3.a(android.net.Uri):android.net.Uri");
+    public static final Uri a(Uri uri) {
+        String str;
+        String strDecrypt;
+        Object obj;
+        if (Build.VERSION.SDK_INT < 29 || uri == null) {
+            str = null;
+        } else {
+            try {
+                Result.Companion companion = Result.Companion;
+                obj = ResultCompat.constructor(MediaStore.getVolumeName(uri));
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                obj = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            if (ResultCompat.isFailure(obj)) {
+                obj = null;
+            }
+            str = (String) obj;
+        }
+        if (str == null) {
+            strDecrypt = "external_primary";
+        } else {
+            strDecrypt = StringsKt.isBlank(str) ? null : str;
+            if (strDecrypt == null) {
+                strDecrypt = "external_primary";
+            }
+        }
+        Uri contentUri = MediaStore.Downloads.getContentUri(strDecrypt);
+        return contentUri;
     }
 
     public static final boolean a(String str, String str2) {

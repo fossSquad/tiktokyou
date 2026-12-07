@@ -18,6 +18,9 @@ import java.util.Iterator;
 import java.util.List;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.ranges.RangesKt;
+import ni.shikatu.kotlin.Pair;
+import ni.shikatu.kotlin.TuplesKt;
+import ni.shikatu.kotlin.jvm.functions.Function0;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -28,9 +31,171 @@ public abstract class si {
     public static final Rect e = new Rect();
     public static final int[] f = new int[2];
 
-    public static void a(android.view.ViewGroup r35, android.view.View r36, int r37, int r38, ni.shikatu.kotlin.jvm.functions.Function0 r39, ni.shikatu.kotlin.jvm.functions.Function0 r40, ni.shikatu.kotlin.jvm.functions.Function0 r41) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.si.a(android.view.ViewGroup, android.view.View, int, int, ni.shikatu.kotlin.jvm.functions.Function0, ni.shikatu.kotlin.jvm.functions.Function0, ni.shikatu.kotlin.jvm.functions.Function0):void");
+// Shows (or reuses) the two floating navigator bubbles next to the highlighted view: the side panel with
+    // up/down arrows (enabled for position < total and position > 1) and the second bubble above or below the
+    // target. Tries side/vertical placements until the two bubbles do not overlap, then animates to them.
+    public static void a(ViewGroup parent, View target, int position, int total, Function0 upAction, Function0 downAction, Function0 closeAction) {
+        WeakReference ref = d;
+        oi popup = ref != null ? (oi) ref.get() : null;
+        if (popup != null && popup.a.getParent() != parent) {
+            popup = null;
+        }
+        if (popup == null) {
+            a();
+            FrameLayout host = parent instanceof FrameLayout ? (FrameLayout) parent : null;
+            if (host == null) {
+                return;
+            }
+            popup = a(host);
+            host.addView(popup.a);
+            host.addView(popup.k);
+            d = new WeakReference(popup);
+        }
+        popup.q = upAction;
+        popup.r = downAction;
+        popup.s = closeAction;
+        ImageView up = popup.d;
+        float[] upShape = b;
+        boolean upEnabled = position < total;
+        hi upTheme = popup.f;
+        up.setImageDrawable(new zd(upEnabled ? upTheme.e() : popup.g, (float) upTheme.a(2.0f), upTheme.a(18.0f), upShape));
+        up.setEnabled(upEnabled);
+        ImageView down = popup.e;
+        float[] downShape = c;
+        boolean downEnabled = position > 1;
+        hi downTheme = popup.f;
+        down.setImageDrawable(new zd(downEnabled ? downTheme.e() : popup.g, (float) downTheme.a(2.0f), downTheme.a(18.0f), downShape));
+        down.setEnabled(downEnabled);
+        hi metrics = popup.f;
+        int panelWidth = popup.h + popup.j;
+        int panelHeight = popup.i;
+        int gap = metrics.a(4.0f);
+        int margin = metrics.a(8.0f);
+        int[] location = f;
+        parent.getLocationInWindow(location);
+        int parentX = location[0];
+        int parentY = location[1];
+        target.getLocationInWindow(location);
+        int targetLeft = location[0] - parentX;
+        int targetTop = location[1] - parentY;
+        int targetRight = target.getWidth() + targetLeft;
+        int targetBottom = target.getHeight() + targetTop;
+        int targetCenterY = (target.getHeight() / 2) + targetTop;
+        int targetCenterX = (targetLeft + targetRight) / 2;
+        int minY = hi.c(parent.getContext()) + margin;
+        int bottomLimit = (parent.getHeight() - hi.b(parent.getContext())) - margin;
+        int maxPanelY = RangesKt.coerceAtLeast(bottomLimit - panelHeight, minY);
+        int halfArrow = popup.h / 2;
+        ArrayList sides = new ArrayList();
+        int leftX = (targetLeft - gap) - panelWidth;
+        if (leftX >= margin) {
+            sides.add(TuplesKt.to(Integer.valueOf(leftX), Boolean.TRUE));
+        }
+        int rightX = targetRight + gap;
+        if (rightX + panelWidth <= parent.getWidth() - margin) {
+            sides.add(TuplesKt.to(Integer.valueOf(rightX), Boolean.FALSE));
+        }
+        if (sides.isEmpty()) {
+            sides.add(TuplesKt.to(Integer.valueOf(margin), Boolean.TRUE));
+        }
+        int lowY = Math.max(minY, (targetCenterY - panelHeight) + halfArrow);
+        int highY = Math.min(maxPanelY, targetCenterY - halfArrow);
+        int centeredY = RangesKt.coerceIn(targetCenterY - (panelHeight / 2), minY, maxPanelY);
+        List panelYs;
+        if (lowY <= highY) {
+            panelYs = CollectionsKt.distinct(CollectionsKt.listOf(new Integer[]{Integer.valueOf(RangesKt.coerceIn(centeredY, lowY, highY)), Integer.valueOf(highY), Integer.valueOf(lowY)}));
+        } else {
+            panelYs = CollectionsKt.listOf(Integer.valueOf(centeredY));
+        }
+        int bubbleWidth = popup.n;
+        int bubbleHeight = popup.o + popup.p;
+        int bubbleMaxY = RangesKt.coerceAtLeast(bottomLimit - bubbleHeight, minY);
+        int bubbleMaxX = RangesKt.coerceAtLeast((parent.getWidth() - bubbleWidth) - margin, margin);
+        List verticalOptions = CollectionsKt.listOf(new Pair[]{TuplesKt.to(Integer.valueOf(targetBottom), Boolean.TRUE), TuplesKt.to(Integer.valueOf(targetTop - bubbleHeight), Boolean.FALSE)});
+        ArrayList bubbleYs = new ArrayList();
+        Iterator optionIterator = verticalOptions.iterator();
+        while (optionIterator.hasNext()) {
+            Object option = optionIterator.next();
+            int y = ((Number) ((Pair) option).component1()).intValue();
+            if (minY <= y && y <= bubbleMaxY) {
+                bubbleYs.add(option);
+            }
+        }
+        int panelX = ((Number) ((Pair) CollectionsKt.first((List) sides)).getFirst()).intValue();
+        boolean panelOnLeft = ((Boolean) ((Pair) CollectionsKt.first((List) sides)).getSecond()).booleanValue();
+        int panelY = ((Number) CollectionsKt.first(panelYs)).intValue();
+        int bubbleX = ((Number) CollectionsKt.first(a(targetCenterX, bubbleWidth, margin, bubbleMaxX, panelWidth, gap, targetRight, targetLeft, panelX))).intValue();
+        Pair firstBubbleY = (Pair) CollectionsKt.firstOrNull((List) bubbleYs);
+        int bubbleY = firstBubbleY != null ? ((Number) firstBubbleY.getFirst()).intValue() : RangesKt.coerceIn(targetBottom - bubbleHeight, minY, bubbleMaxY);
+        Pair firstBubbleSide = (Pair) CollectionsKt.firstOrNull((List) bubbleYs);
+        boolean bubbleBelow = firstBubbleSide != null ? ((Boolean) firstBubbleSide.getSecond()).booleanValue() : true;
+        int maxPanelX = (parent.getWidth() - margin) - panelWidth;
+        Iterator passIterator = CollectionsKt.listOf(new Boolean[]{Boolean.FALSE, Boolean.TRUE}).iterator();
+        search:
+        while (passIterator.hasNext()) {
+            boolean shiftPanel = ((Boolean) passIterator.next()).booleanValue();
+            int sideCount = sides.size();
+            for (int s = 0; s < sideCount; s++) {
+                Pair side = (Pair) sides.get(s);
+                int sideX = ((Number) side.component1()).intValue();
+                boolean onLeft = ((Boolean) side.component2()).booleanValue();
+                Iterator bubbleXIterator = a(targetCenterX, bubbleWidth, margin, bubbleMaxX, panelWidth, gap, targetRight, targetLeft, sideX).iterator();
+                while (bubbleXIterator.hasNext()) {
+                    int candidateBubbleX = ((Number) bubbleXIterator.next()).intValue();
+                    int yCount = bubbleYs.size();
+                    for (int v = 0; v < yCount; v++) {
+                        Pair vertical = (Pair) bubbleYs.get(v);
+                        int candidateBubbleY = ((Number) vertical.component1()).intValue();
+                        boolean below = ((Boolean) vertical.component2()).booleanValue();
+                        int candidatePanelX;
+                        if (!shiftPanel) {
+                            candidatePanelX = sideX;
+                        } else if (onLeft) {
+                            candidatePanelX = Math.min(sideX, (candidateBubbleX - gap) - panelWidth);
+                        } else {
+                            candidatePanelX = Math.max(sideX, candidateBubbleX + bubbleWidth + gap);
+                        }
+                        if (shiftPanel && (candidatePanelX == sideX || candidatePanelX < margin || candidatePanelX > maxPanelX)) {
+                            continue;
+                        }
+                        Iterator panelYIterator = panelYs.iterator();
+                        while (panelYIterator.hasNext()) {
+                            int candidatePanelY = ((Number) panelYIterator.next()).intValue();
+                            if (candidateBubbleX >= candidatePanelX + panelWidth || candidateBubbleX + bubbleWidth <= candidatePanelX
+                                    || candidateBubbleY >= candidatePanelY + panelHeight || candidateBubbleY + bubbleHeight <= candidatePanelY) {
+                                panelX = candidatePanelX;
+                                bubbleY = candidateBubbleY;
+                                bubbleX = candidateBubbleX;
+                                bubbleBelow = below;
+                                panelY = candidatePanelY;
+                                panelOnLeft = onLeft;
+                                break search;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        float panelArrow = RangesKt.coerceIn((float) (targetCenterY - panelY), (float) halfArrow, (float) (panelHeight - halfArrow));
+        popup.c.f = panelOnLeft;
+        FrameLayout.LayoutParams panelParams = (FrameLayout.LayoutParams) popup.b.getLayoutParams();
+        int leftMargin = panelOnLeft ? 0 : popup.j;
+        if (panelParams.leftMargin != leftMargin) {
+            panelParams.leftMargin = leftMargin;
+            popup.b.setLayoutParams(panelParams);
+            popup.a.invalidateOutline();
+        }
+        float halfBubbleArrow = popup.o / 2.0f;
+        float bubbleArrow = RangesKt.coerceIn((float) (targetCenterX - bubbleX), halfBubbleArrow, bubbleWidth - halfBubbleArrow);
+        popup.m.f = bubbleBelow;
+        FrameLayout.LayoutParams bubbleParams = (FrameLayout.LayoutParams) popup.l.getLayoutParams();
+        int topMargin = bubbleBelow ? popup.p : 0;
+        if (bubbleParams.topMargin != topMargin) {
+            bubbleParams.topMargin = topMargin;
+            popup.l.setLayoutParams(bubbleParams);
+            popup.k.invalidateOutline();
+        }
+        a(popup, (float) panelX, (float) panelY, panelArrow, (float) bubbleX, (float) bubbleY, bubbleArrow);
     }
 
     public static final void b(oi oiVar, View view) {

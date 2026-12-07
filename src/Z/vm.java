@@ -8,6 +8,9 @@ import java.util.Set;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -55,8 +58,92 @@ public final class vm {
         return CollectionsKt.toList(values);
     }
 
-    public final java.util.List a(ni.shikatu.kotlin.jvm.functions.Function0 r17, boolean r18) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.vm.a(ni.shikatu.kotlin.jvm.functions.Function0, boolean):java.util.List");
+    public final List a(Function0 onProgress, boolean z) throws InterruptedException {
+        while (true) {
+            Long cursor = this.g;
+            if (cursor == null) {
+                return CollectionsKt.emptyList();
+            }
+            long cursorValue = cursor.longValue();
+            if (this.c.contains(cursor)) {
+                throw new IllegalStateException("Profile pagination repeated a cursor");
+            }
+            xm repoInit = xm.a;
+            while (true) {
+                onProgress.invoke();
+                long wait = xm.k - SystemClock.elapsedRealtime();
+                if (wait <= 0) {
+                    break;
+                }
+                Thread.sleep(Math.min(wait, 100L));
+            }
+            um page;
+            try {
+                switch (this.a.ordinal()) {
+                    case 0:
+                    case 1:
+                        page = xm.a(xm.a, this.a, this.b, cursorValue, this.f, z);
+                        break;
+                    case 2:
+                        page = xm.a(xm.a, this.b, cursorValue, z);
+                        break;
+                    case 3:
+                        page = xm.a(xm.a, cursorValue, z);
+                        break;
+                    default:
+                        throw new NoWhenBranchMatchedException();
+                }
+            } catch (Throwable th) {
+                xm.k = SystemClock.elapsedRealtime() + 500;
+                throw th;
+            }
+            xm.k = SystemClock.elapsedRealtime() + 500;
+            onProgress.invoke();
+            ArrayList items = page.a;
+            HashSet seen = new HashSet();
+            ArrayList unique = new ArrayList();
+            int size = items.size();
+            for (int i = 0; i < size; i++) {
+                Object item = items.get(i);
+                if (seen.add(((tm) item).a)) {
+                    unique.add(item);
+                }
+            }
+            ArrayList fresh = new ArrayList();
+            int uniqueSize = unique.size();
+            for (int i = 0; i < uniqueSize; i++) {
+                Object item = unique.get(i);
+                if (!this.d.contains(((tm) item).a)) {
+                    fresh.add(item);
+                }
+            }
+            int emptyPages = fresh.isEmpty() ? this.e + 1 : 0;
+            Long next = page.b;
+            if (next != null && emptyPages >= 6) {
+                throw new IllegalStateException("Profile pagination stopped returning new items");
+            }
+            if (next != null && (next.longValue() == cursorValue || this.c.contains(page.b))) {
+                throw new IllegalStateException("Profile pagination repeated a cursor");
+            }
+            this.g = page.b;
+            if (page.b == null && this.a == ym.d && !this.f) {
+                // Public posts are exhausted: restart once from the beginning with the alternate source.
+                this.f = true;
+                this.g = Long.valueOf(0L);
+                this.c.clear();
+                this.d.clear();
+                this.e = 0;
+            } else {
+                this.c.add(cursor);
+                int freshSize = fresh.size();
+                for (int i = 0; i < freshSize; i++) {
+                    this.d.add(((tm) fresh.get(i)).a);
+                }
+                this.e = emptyPages;
+            }
+            if (!fresh.isEmpty()) {
+                return fresh;
+            }
+        }
     }
 }

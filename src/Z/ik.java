@@ -41,6 +41,14 @@ import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONException;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.WindowInsets;
+import com.ss.android.ugc.aweme.music.model.Music;
+import com.ss.android.ugc.aweme.feed.model.Video;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ik {
@@ -146,8 +154,72 @@ public final class ik {
     }
 
     public final void d() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.d():void");
+        LinearLayout section = a(4, 4);
+        String region = this.b.region;
+        if (region != null && !StringsKt.isBlank(region)) {
+            String code = region.toUpperCase(Locale.ROOT);
+            ImageView icon;
+            if (Intrinsics.areEqual(code, "BY")) {
+                icon = a("belarus");
+            } else {
+                boolean letters = code.length() == 2;
+                for (int i = 0; letters && i < code.length(); i++) {
+                    char ch = code.charAt(i);
+                    if (ch < 'A' || ch > 'Z') {
+                        letters = false;
+                    }
+                }
+                if (letters) {
+                    BitmapDrawable flag = this.f.a(dm.a("p5aGTFFC6Z7Le7sQB9dk1UIgHmoXeqgWeIrX4nZfSSKdyN+5blg70OrVwVjOot4k", "zGtMuknm5c4oR8ph", "aes", new StringBuilder(), code.toLowerCase(Locale.ROOT)));
+                    if (flag != null) {
+                        icon = new ImageView(this.a);
+                        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        icon.setImageDrawable(flag);
+                    } else {
+                        icon = a("globe");
+                    }
+                } else {
+                    icon = a("globe");
+                }
+            }
+            section.addView(a(this, icon, a("region", new Object[0]), c(code), null, false, null, 56));
+        }
+        if (this.b.createTime > 0) {
+            DateFormat format = Intrinsics.areEqual(this.d.getLanguage(), "ru")
+                    ? new SimpleDateFormat("dd.MM.yyyy, HH:mm", this.d)
+                    : DateFormat.getDateTimeInstance(2, 3, this.d);
+            ImageView icon = a("clock");
+            String label = a("published", new Object[0]);
+            String value = format.format(new Date(this.b.createTime * 1000L));
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        Double duration = this.c.f;
+        if (duration != null) {
+            double seconds = duration.doubleValue();
+            ImageView icon = a("tv_play");
+            String label = a("duration", new Object[0]);
+            NumberFormat number = NumberFormat.getNumberInstance(this.d);
+            number.setMaximumFractionDigits(1);
+            number.setMinimumFractionDigits(0);
+            String value = a("seconds", new Object[]{number.format(seconds)});
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        Video video = this.c.e;
+        if (video != null && video.getWidth() > 0 && video.height > 0) {
+            String size = video.getWidth() + "×" + video.height;
+            String text = size;
+            Long fps = this.c.g;
+            if (fps != null) {
+                String withFps = a("resolution_fps", new Object[]{size, this.e.format(fps.longValue())});
+                if (withFps != null) {
+                    text = withFps;
+                }
+            }
+            ImageView icon = a("image");
+            String label = a("resolution", new Object[0]);
+            section.addView(a(this, icon, label, text, null, false, null, 56));
+        }
+        a("publication", section);
     }
 
     public final void e() {
@@ -645,102 +717,41 @@ public final class ik {
         }
     }
 
-    public static final void a(Z.ik r0, android.view.View r1, int r2, int r3, int r4, int r5, int r6, int r7, int r8, int r9) {
-        /*
-            Z.fc r1 = r0.f
-            android.widget.LinearLayout r1 = r1.c
-            android.view.ViewParent r2 = r1.getParent()
-            boolean r3 = r2 instanceof android.view.View
-            r4 = 0
-            if (r3 == 0) goto L10
-            android.view.View r2 = (android.view.View) r2
-            goto L11
-        L10:
-            r2 = r4
-        L11:
-            if (r2 == 0) goto L25
-            int r2 = r2.getHeight()
-            java.lang.Integer r3 = java.lang.Integer.valueOf(r2)
-            if (r2 <= 0) goto L1e
-            r4 = r3
-        L1e:
-            if (r4 == 0) goto L25
-            int r2 = r4.intValue()
-            goto L31
-        L25:
-            android.app.Activity r2 = r0.a
-            android.content.res.Resources r2 = r2.getResources()
-            android.util.DisplayMetrics r2 = r2.getDisplayMetrics()
-            int r2 = r2.heightPixels
-        L31:
-            android.view.WindowInsets r3 = r1.getRootWindowInsets()
-            r4 = 0
-            if (r3 == 0) goto L3d
-            int r3 = r3.getSystemWindowInsetTop()
-            goto L3e
-        L3d:
-            r3 = r4
-        L3e:
-            int r5 = r1.getHeight()
-            Z.eo r6 = r0.s
-            int r6 = r6.getHeight()
-            int r5 = r5 - r6
-            android.widget.LinearLayout r6 = r0.h
-            int r6 = r6.getHeight()
-            Z.eo r7 = r0.s
-            int r7 = r7.getPaddingTop()
-            int r7 = r7 + r6
-            Z.eo r6 = r0.s
-            int r6 = r6.getPaddingBottom()
-            int r6 = r6 + r7
-            int r6 = r6 + r5
-            Z.fc r5 = r0.f
-            r7 = 64
-            float r7 = (float) r7
-            r5.getClass()
-            int r5 = com.windukk.mod.Main.a(r7)
-            int r3 = java.lang.Math.max(r5, r3)
-            int r3 = r2 - r3
-            int r3 = java.lang.Math.min(r6, r3)
-            r5 = 1
-            int r3 = ni.shikatu.kotlin.ranges.RangesKt.coerceAtLeast(r3, r5)
-            float r2 = (float) r2
-            r5 = 1059313418(0x3f23d70a, float:0.64)
-            float r2 = r2 * r5
-            int r2 = (int) r2
-            int r2 = java.lang.Math.min(r3, r2)
-            int r5 = r0.n
-            if (r3 != r5) goto L8c
-            int r5 = r0.m
-            if (r2 != r5) goto L8c
-            return
-        L8c:
-            r0.m = r2
-            r0.n = r3
-            boolean r5 = r0.o
-            if (r5 == 0) goto L96
-            r5 = r3
-            goto L97
-        L96:
-            r5 = r2
-        L97:
-            boolean r6 = r0.p
-            if (r6 == 0) goto La9
-            android.view.ViewGroup$LayoutParams r1 = r1.getLayoutParams()
-            int r1 = r1.height
-            int r1 = ni.shikatu.kotlin.ranges.RangesKt.coerceIn(r1, r2, r3)
-            r0.a(r1, r4)
-            return
-        La9:
-            android.animation.ValueAnimator r1 = r0.q
-            if (r1 == 0) goto Lb1
-            r0.a(r5)
-            return
-        Lb1:
-            r0.a(r5, r4)
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.a(Z.ik, android.view.View, int, int, int, int, int, int, int, int):void");
+    public static final void a(ik ikVar, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        int iIntValue;
+        LinearLayout linearLayout = ikVar.f.c;
+        Object parent = linearLayout.getParent();
+        View view2 = parent instanceof View ? (View) parent : null;
+        if (view2 != null) {
+            int height = view2.getHeight();
+            Integer numValueOf = height > 0 ? Integer.valueOf(height) : null;
+            if (numValueOf != null) {
+                iIntValue = numValueOf.intValue();
+            } else {
+                iIntValue = ikVar.a.getResources().getDisplayMetrics().heightPixels;
+            }
+        } else {
+            iIntValue = ikVar.a.getResources().getDisplayMetrics().heightPixels;
+        }
+        WindowInsets rootWindowInsets = linearLayout.getRootWindowInsets();
+        int systemWindowInsetTop = rootWindowInsets != null ? rootWindowInsets.getSystemWindowInsetTop() : 0;
+        int paddingBottom = ikVar.s.getPaddingBottom() + ikVar.s.getPaddingTop() + ikVar.h.getHeight() + (linearLayout.getHeight() - ikVar.s.getHeight());
+        ikVar.f.getClass();
+        int iCoerceAtLeast = RangesKt.coerceAtLeast(Math.min(paddingBottom, iIntValue - Math.max(Main.dp(64), systemWindowInsetTop)), 1);
+        int iMin = Math.min(iCoerceAtLeast, (int) (iIntValue * 0.64f));
+        if (iCoerceAtLeast == ikVar.n && iMin == ikVar.m) {
+            return;
+        }
+        ikVar.m = iMin;
+        ikVar.n = iCoerceAtLeast;
+        int i9 = ikVar.o ? iCoerceAtLeast : iMin;
+        if (ikVar.p) {
+            ikVar.a(RangesKt.coerceIn(linearLayout.getLayoutParams().height, iMin, iCoerceAtLeast), false);
+        } else if (ikVar.q != null) {
+            ikVar.a(i9);
+        } else {
+            ikVar.a(i9, false);
+        }
     }
 
     public static final Unit a(ik ikVar, String str) {
@@ -799,8 +810,74 @@ public final class ik {
     }
 
     public final void a() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.a():void");
+        LinearLayout section = a(4, 4);
+        Music music = this.c.s;
+        if (music != null) {
+            String musicId = music.idStr;
+            if (musicId != null && StringsKt.isBlank(musicId)) {
+                musicId = null;
+            }
+            if (musicId == null) {
+                musicId = music.id > 0 ? String.valueOf(music.id) : null;
+            }
+            int duration = music.duration;
+            Integer durationValue = duration > 0 ? Integer.valueOf(duration) : null;
+            Double clip = this.c.t;
+            String clipText = null;
+            if (clip != null) {
+                double seconds = clip.doubleValue();
+                NumberFormat number = NumberFormat.getNumberInstance(this.d);
+                number.setMaximumFractionDigits(1);
+                number.setMinimumFractionDigits(0);
+                if (durationValue != null) {
+                    clipText = a("sound_clip", new Object[]{number.format(seconds), this.e.format((Object) durationValue)});
+                } else {
+                    clipText = a("seconds", new Object[]{number.format(seconds)});
+                }
+            }
+            String title = music.musicName;
+            if (title == null || StringsKt.isBlank(title)) {
+                title = a("audio", new Object[0]);
+            }
+            ImageView icon = a("music");
+            final String openId = musicId;
+            Function0 onClick = openId != null ? new Function0() {
+                public final Object invoke() {
+                    return ik.a(ik.this, openId);
+                }
+            } : null;
+            section.addView(a(this, icon, title, null, clipText, openId != null, onClick, 4));
+        }
+        Double loudness = this.c.u;
+        if (loudness != null) {
+            double lufs = loudness.doubleValue();
+            ImageView icon = a("headphones");
+            String label = a("loudness", new Object[0]);
+            NumberFormat number = NumberFormat.getNumberInstance(this.d);
+            number.setMaximumFractionDigits(1);
+            number.setMinimumFractionDigits(0);
+            String value = a("lufs", new Object[]{number.format(lufs)});
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        if (!this.c.v.isEmpty()) {
+            String composition = CollectionsKt.joinToString$default(this.c.v, ", ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() {
+                public final Object invoke(Object obj) {
+                    return ik.a(ik.this, (Pair) obj);
+                }
+            }, 30, (Object) null);
+            ImageView icon = a("music_box");
+            String label = a("composition", new Object[0]);
+            section.addView(a(this, icon, label, composition, null, false, null, 56));
+        }
+        Music current = this.c.s;
+        if (current != null) {
+            boolean allowed = current.isCommercialMusic || current.isHasCommerceRight();
+            ImageView icon = a("coins");
+            String label = a("commercial", new Object[0]);
+            String value = a(allowed ? "allowed" : "not_allowed", new Object[0]);
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        a("audio", section);
     }
 
     public final LinearLayout a(int i, int i2) {
@@ -938,57 +1015,31 @@ public final class ik {
         return a;
     }
 
-    public final void a(java.lang.String r6, java.lang.String r7) {
-        /*
-            r5 = this;
-            r0 = 0
-            java.lang.String r1 = "aes"
-            if (r7 == 0) goto L3f
-            ni.shikatu.kotlin.Result$Companion r2 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L2c
-            android.app.Activity r2 = r5.a     // Catch: java.lang.Throwable -> L2c
-            java.lang.String r3 = "7AXEa0hJZnskv1IDiofBvCmyPH6shB9VUbX485BqDG4="
-            java.lang.String r4 = "GHcxNdgA1EJUIw1g"
-            java.lang.String r3 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r1)     // Catch: java.lang.Throwable -> L2c
-            java.lang.Object r2 = r2.getSystemService(r3)     // Catch: java.lang.Throwable -> L2c
-            java.lang.String r3 = "VdSXsxEZ6OCXCb0SXwmjvQ7/CJAlw9NogeXd42sVohrzDgG9y8l57SCu3Ykj4snnWUPeC23Kejo6hDeguZkEiMAE3oSa86P2K5iYzYvBcSw1hBsepq5cSQCBaJZ25AY/"
-            java.lang.String r4 = "wkwzLMzepKCzkfZe"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r1)     // Catch: java.lang.Throwable -> L2c
-            android.content.ClipboardManager r2 = (android.content.ClipboardManager) r2     // Catch: java.lang.Throwable -> L2c
-            android.content.ClipData r6 = android.content.ClipData.newPlainText(r6, r7)     // Catch: java.lang.Throwable -> L2c
-            r2.setPrimaryClip(r6)     // Catch: java.lang.Throwable -> L2c
-            ni.shikatu.kotlin.Unit r6 = ni.shikatu.kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> L2c
-            java.lang.Object r6 = ni.shikatu.kotlin.Result.constructor-impl(r6)     // Catch: java.lang.Throwable -> L2c
-            goto L37
-        L2c:
-            r6 = move-exception
-            ni.shikatu.kotlin.Result$Companion r7 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r6 = ni.shikatu.kotlin.ResultKt.createFailure(r6)
-            java.lang.Object r6 = ni.shikatu.kotlin.Result.constructor-impl(r6)
-        L37:
-            boolean r6 = ni.shikatu.kotlin.Result.isSuccess-impl(r6)
-            if (r6 == 0) goto L3f
-            r6 = 1
-            goto L40
-        L3f:
-            r6 = r0
-        L40:
-            android.app.Activity r7 = r5.a
-            if (r6 == 0) goto L49
-            java.lang.String r6 = "EInlTHLoDKkcAsy2FX1Fwvg4sjGlY8VOmOmE+3SBJ/E="
-            java.lang.String r2 = "BqSE3tmgNiFtaUQc"
-            goto L4d
-        L49:
-            java.lang.String r6 = "brUaguW8znkBVzkkpTme+HMOtQ+Y+BgDIOprHqednX0="
-            java.lang.String r2 = "i6GzkivcruuSu7mB"
-        L4d:
-            java.lang.String r6 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r6, r2, r1)
-            java.lang.Object[] r1 = new java.lang.Object[r0]
-            java.lang.String r6 = r5.a(r6, r1)
-            android.widget.Toast r6 = android.widget.Toast.makeText(r7, r6, r0)
-            r6.show()
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.a(java.lang.String, java.lang.String):void");
+    public final void a(String str, String str2) {
+        Object obj;
+        boolean z;
+        String str3;
+        String str4;
+        if (str2 != null) {
+            try {
+                Result.Companion companion = Result.Companion;
+                Object systemService = this.a.getSystemService("clipboard");
+                ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText(str, str2));
+                obj = ResultCompat.constructor(Unit.INSTANCE);
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                obj = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            if (ResultCompat.isSuccess(obj)) {
+                z = true;
+            } else {
+                z = false;
+            }
+        } else {
+            z = false;
+        }
+        Activity activity = this.a;
+        Toast.makeText(activity, a((z ? "copied" : "copy_error"), new Object[0]), 0).show();
     }
 
     public final String a(double d, int i, int i2) {

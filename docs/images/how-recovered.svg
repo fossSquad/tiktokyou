@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="t d"><title id="t">How the 89 unfinished methods were recovered</title><desc id="d">By count: round 1 39, round 2 42, round 3 8. By bytecode size: round 1 20%, round 2 45%, round 3 35%.</desc><style>
+.bg{fill:#ffffff}.ring{fill:none;stroke:rgba(11,11,11,0.10)}
+.t1{fill:#191919}.t2{fill:#666666}.ti{fill:#ffffff}
+.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.arrow{stroke:#666666;fill:none}.ahead{fill:#666666}
+.box{fill:#f9f9f9;stroke:rgba(11,11,11,0.10)}
+.s1{fill:#257de0}.s2{fill:#f47230}.s3{fill:#00b894}.mute{fill:#c2c2c2}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.h{font-size:18px;font-weight:600}.sub{font-size:13px}.lab{font-size:13px}.val{font-size:13px;font-weight:600}
+.big{font-size:40px;font-weight:600}.inb{font-size:13px;font-weight:600}
+@media (prefers-color-scheme: dark){
+.bg{fill:#191919}.ring{stroke:rgba(255,255,255,0.10)}
+.t1{fill:#efefef}.t2{fill:#9c9c9c}
+.grid{stroke:#303030}.axis{stroke:#474747}.arrow{stroke:#9c9c9c}.ahead{fill:#9c9c9c}
+.box{fill:#0b0b0b;stroke:rgba(255,255,255,0.10)}
+.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}.mute{fill:#474747}
+}
+</style><rect class="bg" x="0.5" y="0.5" width="959" height="299" rx="12"/><rect class="ring" x="0.5" y="0.5" width="959" height="299" rx="12"/><text x="24" y="36" class="t1 h" text-anchor="start">How the 89 unfinished methods were recovered</text><text x="24" y="58" class="t2 sub" text-anchor="start">The last 8 methods were few but big: about a third of all the bytecode</text><text x="24" y="92" class="t1 lab" text-anchor="start">By number of methods (89)</text><rect class="s1" x="24" y="102" width="397.888" height="28" rx="4"/><text x="32" y="121" class="ti inb" text-anchor="start">39</text><rect class="s2" x="423.888" y="102" width="428.494" height="28" rx="4"/><text x="431.888" y="121" class="ti inb" text-anchor="start">42</text><rect class="s3" x="854.382" y="102" width="81.618" height="28" rx="4"/><text x="862.382" y="121" class="ti inb" text-anchor="start">8</text><text x="24" y="160" class="t1 lab" text-anchor="start">By bytecode size (9,853 Dalvik instructions in the 81 methods with a known size)</text><rect class="s1" x="24" y="170" width="181.913" height="28" rx="4"/><text x="32" y="189" class="ti inb" text-anchor="start">20%</text><rect class="s2" x="207.913" y="170" width="411.747" height="28" rx="4"/><text x="215.913" y="189" class="ti inb" text-anchor="start">45%</text><rect class="s3" x="621.66" y="170" width="314.34" height="28" rx="4"/><text x="629.66" y="189" class="ti inb" text-anchor="start">35%</text><rect class="s1" x="24" y="220" width="12" height="12" rx="3"/><text x="44" y="230" class="t1 sub" text-anchor="start">Round 1: jadx 1.5.7, kept only after a bytecode check (2 fixed by hand)</text><rect class="s2" x="24" y="242" width="12" height="12" rx="3"/><text x="44" y="252" class="t1 sub" text-anchor="start">Round 2: rebuilt by hand from the bytecode listing</text><rect class="s3" x="24" y="264" width="12" height="12" rx="3"/><text x="44" y="274" class="t1 sub" text-anchor="start">Round 3: rebuilt by hand, the last 8 (all among the 10 biggest)</text></svg>

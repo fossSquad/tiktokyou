@@ -12,6 +12,14 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.ImageView;
+import com.windukk.mod.Main;
+import ni.shikatu.kotlin.ranges.RangesKt;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class sn {
@@ -36,9 +44,78 @@ public final class sn {
         d = synchronizedSet2;
     }
 
-    public static final void a(Z.sn r10, android.view.View r11, boolean r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.sn.a(Z.sn, android.view.View, boolean):void");
+    public static final void a(sn snVar, View view, boolean z) {
+        View viewFindViewById;
+        Object obj;
+        snVar.getClass();
+        if (j == 0) {
+            j = view.getResources().getIdentifier("fb4", "id", view.getContext().getPackageName());
+        }
+        int i2 = j;
+        if (i2 == 0 || (viewFindViewById = view.findViewById(i2)) == null) {
+            return;
+        }
+        if (z) {
+            viewFindViewById.setAlpha(RangesKt.coerceAtLeast(1.0f - (y5.a().J / 100.0f), 0.1f));
+            d.add(viewFindViewById);
+        } else if (d.remove(viewFindViewById)) {
+            viewFindViewById.setAlpha(1.0f);
+        }
+        ViewParent parent = viewFindViewById.getParent();
+        Object obj2 = null;
+        ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
+        if (viewGroup == null) {
+            return;
+        }
+        ImageView imageView = (ImageView) b.get(viewGroup);
+        ImageView r1 = imageView;
+        if (imageView == null) {
+            if (!z || c.contains(viewGroup)) {
+                return;
+            }
+            try {
+                Result.Companion companion = Result.Companion;
+                Bitmap bitmapA = hi.a(viewGroup.getContext(), "ic_trash");
+                if (bitmapA != null) {
+                    Class<?> cls = viewFindViewById.getLayoutParams().getClass();
+                    ImageView imageView2 = new ImageView(viewGroup.getContext());
+                    imageView2.setId(View.generateViewId());
+                    imageView2.setImageBitmap(bitmapA);
+                    imageView2.setColorFilter(-5461328, PorterDuff.Mode.SRC_IN);
+                    imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    imageView2.setContentDescription(k7.a("unsent_message_label"));
+                    imageView2.setVisibility(8);
+                    int iA = Main.dp(20.0f);
+                    Class<?> cls2 = Integer.TYPE;
+                    Object objNewInstance = cls.getConstructor(cls2, cls2).newInstance(Integer.valueOf(iA), Integer.valueOf(iA));
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) objNewInstance;
+                    cls.getField("leftToRight").setInt(marginLayoutParams, viewFindViewById.getId());
+                    cls.getField("topToTop").setInt(marginLayoutParams, viewFindViewById.getId());
+                    cls.getField("bottomToBottom").setInt(marginLayoutParams, viewFindViewById.getId());
+                    marginLayoutParams.leftMargin = Main.dp(8.0f);
+                    marginLayoutParams.resolveLayoutDirection(viewGroup.getLayoutDirection());
+                    cls.getMethod("validate", null).invoke(marginLayoutParams, null);
+                    viewGroup.addView(imageView2, marginLayoutParams);
+                    obj = ResultCompat.constructor(imageView2);
+                    Throwable th = ResultCompat.exceptionOrNull(obj);
+                    if (th != null) {
+                        g7.a(6, g7.a("Unsent message icon attach failed", new Object[0]), th);
+                    }
+                    obj2 = (ImageView) (ResultCompat.isFailure(obj) ? null : obj);
+                }
+            } catch (Throwable th2) {
+                Result.Companion companion2 = Result.Companion;
+                obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+            }
+            if (obj2 == null) {
+                c.add(viewGroup);
+                return;
+            } else {
+                b.put(viewGroup, obj2);
+                r1 = (ImageView) obj2;
+            }
+        }
+        r1.setVisibility(z ? 0 : 8);
     }
 
     public static final void c() {

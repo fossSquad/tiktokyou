@@ -39,6 +39,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import com.ss.android.ugc.aweme.comment.model.CommentStickerStruct;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -148,9 +153,90 @@ public abstract class z2 {
         });
     }
 
-    public static void a(android.view.View r13, java.lang.Object r14, Z.y2 r15) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.z2.a(android.view.View, java.lang.Object, Z.y2):void");
+    public static void a(View view, Object comment, y2 sticker) throws ReflectiveOperationException {
+        if (view == null || !b.add(view)) {
+            return;
+        }
+        View anchor;
+        try {
+            Object found = a(view, d8.b.c[0]);
+            anchor = found instanceof View ? (View) found : null;
+        } catch (Throwable th) {
+            anchor = null;
+        }
+        if (anchor == null) {
+            return;
+        }
+        ViewGroup parent = (ViewGroup) anchor.getParent();
+        if (parent == null) {
+            return;
+        }
+        View sibling;
+        try {
+            Object found = a(view, d8.c.c[0]);
+            sibling = found instanceof View ? (View) found : null;
+        } catch (Throwable th) {
+            sibling = null;
+        }
+        View reference = sibling != null ? sibling : anchor;
+        int insertAt = parent.indexOfChild(reference) + 1;
+        if (insertAt <= 0) {
+            insertAt = parent.getChildCount();
+        }
+        Context context = anchor.getContext();
+        v9 buttonVariant = qb.a;
+        TextView button = (TextView) Class.forName("X.0AoG").getConstructor(Context.class).newInstance(context);
+        button.setText(k7.a("sticker_download"));
+        String styleField = sibling != null ? b8.c.c[0] : b8.b.c[0];
+        try {
+            Object style = a(comment, styleField);
+            if (style != null) {
+                Object variant = a(style, a8.a.c[0]);
+                if (variant instanceof Integer) {
+                    qb.a.a(Class.forName("X.0AoG"), Integer.TYPE).invoke(button, (Integer) variant);
+                }
+            }
+        } catch (Throwable th) {
+        }
+        ViewGroup.LayoutParams source = anchor.getLayoutParams();
+        ViewGroup.LayoutParams params;
+        if (source instanceof LinearLayout.LayoutParams) {
+            LinearLayout.LayoutParams linear = (LinearLayout.LayoutParams) source;
+            LinearLayout.LayoutParams copy = new LinearLayout.LayoutParams(linear.width, linear.height, linear.weight);
+            copy.gravity = linear.gravity;
+            copy.setMargins(linear.leftMargin, linear.topMargin, linear.rightMargin, linear.bottomMargin);
+            params = copy;
+        } else if (source instanceof ViewGroup.MarginLayoutParams) {
+            params = new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) source);
+        } else if (source != null) {
+            params = new ViewGroup.LayoutParams(source);
+        } else {
+            params = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        }
+        if (params instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.LayoutParams referenceParams = reference.getLayoutParams();
+            ((ViewGroup.MarginLayoutParams) params).setMarginStart(referenceParams instanceof ViewGroup.MarginLayoutParams ? ((ViewGroup.MarginLayoutParams) referenceParams).getMarginStart() : 0);
+        }
+        button.setLayoutParams(params);
+        String url = sticker.b;
+        if (url == null) {
+            try {
+                url = a(a(comment, b8.a.c[0]));
+            } catch (Throwable th) {
+                url = null;
+            }
+        }
+        CommentStickerStruct struct = sticker.a;
+        final String stickerUrl = url;
+        final String stickerName = struct != null ? struct.getName() : null;
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View clicked) {
+                z2.b(stickerUrl, clicked.getContext(), stickerName);
+            }
+        });
+        parent.addView(button, insertAt);
+        g7.a(4, g7.a("Download button added (url=%s)", new Object[]{Boolean.valueOf(stickerUrl != null)}), (Throwable) null);
     }
 
     public static void a(String str, Context context, String str2) {

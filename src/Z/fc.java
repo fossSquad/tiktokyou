@@ -60,9 +60,59 @@ public final class fc {
     public boolean v = true;
     public final ArrayList B = new ArrayList();
 
-    public fc(android.app.Activity r11) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fc.<init>(android.app.Activity):void");
+    public fc(Activity activity) {
+        int iA = 0;
+        this.a = activity;
+        this.d = (activity.getResources().getConfiguration().uiMode & 48) == 32;
+        try {
+            iA = ac.a().g() ? zh.a() : -119980;
+        } catch (Throwable th) {
+        }
+        this.e = iA;
+        boolean z = this.d;
+        this.f = z ? -14803426 : -657931;
+        this.g = z ? -13882324 : -1;
+        this.h = z ? -1 : -16777216;
+        this.i = -6316129;
+        this.j = z ? -7697782 : -8158333;
+        this.k = -5723992;
+        this.l = z ? -10066330 : -4473925;
+        this.m = z ? 587202559 : 402653184;
+        this.n = z ? -11184811 : -4473925;
+        jc jcVar = new jc(activity);
+        try {
+            jcVar.requestWindowFeature(1);
+        } catch (Throwable th2) {
+        }
+        this.b = jcVar;
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        int i = this.f;
+        float fA = Main.dp(24.0f);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadii(new float[]{fA, fA, fA, fA, 0.0f, 0.0f, 0.0f, 0.0f});
+        linearLayout.setBackground(gradientDrawable);
+        linearLayout.setPadding(Main.dp(16.0f), Main.dp(12.0f), Main.dp(16.0f), Main.dp(24.0f));
+        linearLayout.setClickable(true);
+        linearLayout.setClipToOutline(true);
+        View view = new View(activity);
+        int i2 = this.l;
+        float fA2 = Main.dp(2.0f);
+        GradientDrawable gradientDrawable2 = new GradientDrawable();
+        gradientDrawable2.setColor(i2);
+        gradientDrawable2.setCornerRadius(fA2);
+        view.setBackground(gradientDrawable2);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Main.dp(48.0f), Main.dp(4.0f));
+        layoutParams.gravity = 1;
+        linearLayout.addView(view, layoutParams);
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        this.o = linearLayout2;
+        linearLayout2.setOrientation(1);
+        linearLayout2.setGravity(1);
+        linearLayout2.setVisibility(8);
+        linearLayout.addView(linearLayout2, new LinearLayout.LayoutParams(-1, -2));
     }
 
     public static Typeface f() {

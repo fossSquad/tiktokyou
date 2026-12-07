@@ -174,9 +174,118 @@ public abstract class wi {
         return Unit.INSTANCE;
     }
 
-    public static void a(android.app.Activity r11, android.widget.ImageView r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.wi.a(android.app.Activity, android.widget.ImageView):void");
+    public static void a(Activity activity, ImageView button) {
+        hi palette = new hi(activity, hi.a((Context) activity), (Runnable) null);
+        int accent = hi.a();
+        int size = palette.a(56.0f);
+        int iconSize = palette.a(20.0f);
+        if (d != ti.c) {
+            pj pjVar = pj.a;
+            if (pj.g) {
+                d = ti.c;
+            }
+        }
+        ui state;
+        switch (d.ordinal()) {
+            case 0:
+                state = ui.a;
+                break;
+            case 1:
+                state = ui.b;
+                break;
+            case 2: {
+                pj pjVar2 = pj.a;
+                state = pj.d() ? ui.d : ui.c;
+                break;
+            }
+            default:
+                throw new NoWhenBranchMatchedException();
+        }
+        switch (d.ordinal()) {
+            case 0: {
+                button.setImageDrawable(palette.a(-1, "ic_pencil"));
+                GradientDrawable background = new GradientDrawable();
+                background.setColor(accent);
+                background.setCornerRadius(size / 2.0f);
+                button.setBackground(background);
+                button.setContentDescription(k7.a("ui_hide_section"));
+                break;
+            }
+            case 1: {
+                button.setImageDrawable(new g3((float) palette.a(2.4f), iconSize));
+                GradientDrawable background = new GradientDrawable();
+                background.setColor(accent);
+                background.setCornerRadius(size / 2.0f);
+                button.setBackground(background);
+                button.setContentDescription(k7.a("ui_hide_close"));
+                break;
+            }
+            case 2: {
+                pj pjVar3 = pj.a;
+                if (pj.d()) {
+                    button.setImageDrawable(palette.a(accent, "ic_restart"));
+                    button.setContentDescription(k7.a("ui_hide_reset_selection"));
+                } else {
+                    button.setImageDrawable(new zd(accent, (float) palette.a(2.4f), iconSize, new float[]{0.2f, 0.52f, 0.42f, 0.72f, 0.8f, 0.3f}));
+                    button.setContentDescription(k7.a("ui_hide_confirm"));
+                }
+                GradientDrawable background = new GradientDrawable();
+                background.setColor(-1);
+                background.setCornerRadius(size / 2.0f);
+                button.setBackground(background);
+                break;
+            }
+            default:
+                throw new NoWhenBranchMatchedException();
+        }
+        ui previous = g;
+        g = state;
+        if (previous == null) {
+            a(button);
+            return;
+        }
+        if (previous == state) {
+            return;
+        }
+        ObjectAnimator running = a;
+        if (running != null) {
+            running.cancel();
+        }
+        a = null;
+        button.setCameraDistance(button.getResources().getDisplayMetrics().density * 8000.0f);
+        boolean wasOpen = previous == ui.a || previous == ui.b;
+        boolean isOpen = state == ui.a || state == ui.b;
+        boolean flip = wasOpen != isOpen;
+        if (flip) {
+            button.setRotation(0.0f);
+            button.setRotationY(state == ui.a ? -90.0f : 90.0f);
+            button.setScaleX(0.9f);
+            button.setScaleY(0.9f);
+        } else {
+            float rotation;
+            switch (state.ordinal()) {
+                case 0:
+                    rotation = -120.0f;
+                    break;
+                case 1:
+                    rotation = 90.0f;
+                    break;
+                case 2:
+                    rotation = 0.0f;
+                    break;
+                case 3:
+                    rotation = -180.0f;
+                    break;
+                default:
+                    throw new NoWhenBranchMatchedException();
+            }
+            button.setRotation(rotation);
+            button.setRotationY(0.0f);
+            float scale = state == ui.c ? 0.6f : 0.82f;
+            button.setScaleX(scale);
+            button.setScaleY(scale);
+        }
+        button.animate().rotation(0.0f).rotationY(0.0f).scaleX(1.0f).scaleY(1.0f).setStartDelay(0L).setDuration(flip ? 340L : 300L).setInterpolator(new OvershootInterpolator(flip ? 1.2f : 1.8f)).start();
     }
 
     public static final void f(Activity activity) {

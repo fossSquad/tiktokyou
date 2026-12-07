@@ -39,6 +39,9 @@ import ni.shikatu.kotlinx.serialization.json.JsonElementKt;
 import ni.shikatu.kotlinx.serialization.json.JsonNull;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
 import ni.shikatu.kotlinx.serialization.json.JsonPrimitive;
+import java.util.Map;
+import ni.shikatu.kotlin.Pair;
+import ni.shikatu.kotlin.TuplesKt;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -339,9 +342,265 @@ public final class v4 {
         return arrayList;
     }
 
-    public final java.util.ArrayList a(com.ss.android.ugc.aweme.feed.model.Video r37) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.v4.a(com.ss.android.ugc.aweme.feed.model.Video):java.util.ArrayList");
+// DASH choices: parses every video-model JSON (video.videoModelStr/Map/Object and the play addresses'
+    // dashVideoModelStr/Map) for dynamic_video_list/dynamic_audio_list, pairing each video track with the audio
+    // track of the same file id (or the highest-bitrate one); then adds the isDash raw bitrates of the play
+    // addresses with their audio bitrate tracks. Each video choice carries its audio in an l3.
+    public final ArrayList a(Video video) {
+        ArrayList result = new ArrayList();
+        LinkedHashSet modelJsons = new LinkedHashSet();
+        a(modelJsons, se.b(video, "getVideoModelStr"), "video.videoModelStr");
+        a(modelJsons, se.b(video, "getVideoModelMap"), "video.videoModelMap");
+        a(modelJsons, se.b(video, "getVideoModelObject"), "video.videoModelObject");
+        List playAddrs = CollectionsKt.listOf(new Pair[]{
+                TuplesKt.to("playAddr", d(video, "getPlayAddr")),
+                TuplesKt.to("playAddrH264", d(video, "getPlayAddrH264")),
+                TuplesKt.to("playAddrBytevc1", d(video, "getPlayAddrBytevc1")),
+                TuplesKt.to("properPlayAddr", d(video, "getProperPlayAddr")),
+                TuplesKt.to("playAddr3DFallback", d(video, "getPlayAddr3DFallback"))});
+        Iterator addrIterator = playAddrs.iterator();
+        while (addrIterator.hasNext()) {
+            Pair pair = (Pair) addrIterator.next();
+            String name = (String) pair.component1();
+            UrlModel addr = (UrlModel) pair.component2();
+            a(modelJsons, se.b(addr, "getDashVideoModelStr"), d3.a("bAXda58Dc8DTZoYdR9WXhEXrV5qa3Ox8o8N4BIbg2Dwi5BHvXI4S8Yx1cKCS4GXF", "i1dp36wt3LGkkkVh", "aes", new StringBuilder().append(name)));
+            a(modelJsons, se.b(addr, "getDashVideoModelMap"), d3.a("JTMCvDiCPzWdP6FfM1aaaZ3rD5mVkK9/4mRbOPUC1h8CYugDeq7Gs4ZmutIccY0S", "wbUuvchON01dHHmj", "aes", new StringBuilder().append(name)));
+        }
+        // log: "dash model inventory count=%d hasDash=%s hasVideoModel=%s objectClass=%s"
+        Integer inventoryCount = Integer.valueOf(modelJsons.size());
+        Object hasDash = se.b(video, "hasDashBitrate");
+        Object hasVideoModel = se.b(video, "hasVideoModel");
+        Object modelObject = se.b(video, "getVideoModelObject");
+        r4.a(new Object[]{inventoryCount, hasDash, hasVideoModel, modelObject != null ? modelObject.getClass().getName() : null});
+        Iterator jsonIterator = modelJsons.iterator();
+        while (jsonIterator.hasNext()) {
+            String json = (String) jsonIterator.next();
+            Object parsed;
+            try {
+                JsonElement element = e7.b(json);
+                JsonObject root = element instanceof JsonObject ? (JsonObject) element : null;
+                List choices;
+                if (root == null) {
+                    choices = CollectionsKt.emptyList();
+                } else {
+                    Object dynamicVideo = root.get("dynamic_video");
+                    JsonObject container = dynamicVideo instanceof JsonObject ? (JsonObject) dynamicVideo : null;
+                    if (container == null) {
+                        container = root;
+                    }
+                    Object videoListValue = container.get("dynamic_video_list");
+                    JsonArray videoList = videoListValue instanceof JsonArray ? (JsonArray) videoListValue : null;
+                    if (videoList == null) {
+                        // log: "dash model skipped reason=no_dynamic_video_list keys=%s"
+                        r4.a(new Object[]{CollectionsKt.take(root.keySet(), 12)});
+                        choices = CollectionsKt.emptyList();
+                    } else {
+                        Object audioListValue = container.get("dynamic_audio_list");
+                        JsonArray audioList = audioListValue instanceof JsonArray ? (JsonArray) audioListValue : null;
+                        if (audioList == null) {
+                            audioList = new JsonArray(CollectionsKt.emptyList());
+                        }
+                        // log: "dash model parsed videos=%d audios=%d"
+                        r4.a(new Object[]{Integer.valueOf(videoList.size()), Integer.valueOf(audioList.size())});
+                        ArrayList audioTracks = new ArrayList();
+                        Iterator audioIterator = audioList.iterator();
+                        while (audioIterator.hasNext()) {
+                            JsonElement audioElement = (JsonElement) audioIterator.next();
+                            DownloadMediaStoreHooks track = a(audioElement instanceof JsonObject ? (JsonObject) audioElement : null, true);
+                            if (track != null) {
+                                audioTracks.add(track);
+                            }
+                        }
+                        ArrayList modelChoices = new ArrayList();
+                        int audioCount = audioTracks.size();
+                        for (int i = 0; i < audioCount; i++) {
+                            DownloadMediaStoreHooks track = (DownloadMediaStoreHooks) audioTracks.get(i);
+                            o3 audioChoice = a(this, video, track.a, "video.videoModel.audio", s4.j, dk.a, zc.d, ci.b, track.e, 0, 0, 0, "video_audio", track.c, track.d, 140, null, null, null, null, 753664);
+                            if (audioChoice != null) {
+                                modelChoices.add(audioChoice);
+                            }
+                        }
+                        Iterator videoIterator = videoList.iterator();
+                        while (videoIterator.hasNext()) {
+                            JsonElement videoElement = (JsonElement) videoIterator.next();
+                            JsonObject videoJson = videoElement instanceof JsonObject ? (JsonObject) videoElement : null;
+                            if (videoJson == null) {
+                                continue;
+                            }
+                            DownloadMediaStoreHooks videoTrack = a(videoJson, false);
+                            if (videoTrack == null) {
+                                continue;
+                            }
+                            String audioFileId = c(videoJson, "audio_file_id");
+                            if (audioFileId == null || StringsKt.isBlank(audioFileId)) {
+                                audioFileId = null;
+                            }
+                            DownloadMediaStoreHooks matchedAudio = null;
+                            int trackCount = audioTracks.size();
+                            for (int i = 0; i < trackCount; i++) {
+                                DownloadMediaStoreHooks candidate = (DownloadMediaStoreHooks) audioTracks.get(i);
+                                if (audioFileId != null && Intrinsics.areEqual(candidate.b, audioFileId)) {
+                                    matchedAudio = candidate;
+                                    break;
+                                }
+                            }
+                            if (matchedAudio == null) {
+                                Iterator bestIterator = audioTracks.iterator();
+                                if (bestIterator.hasNext()) {
+                                    Object best = bestIterator.next();
+                                    if (bestIterator.hasNext()) {
+                                        int bestBitrate = ((DownloadMediaStoreHooks) best).e;
+                                        do {
+                                            Object next = bestIterator.next();
+                                            int bitrate = ((DownloadMediaStoreHooks) next).e;
+                                            if (bestBitrate < bitrate) {
+                                                best = next;
+                                                bestBitrate = bitrate;
+                                            }
+                                        } while (bestIterator.hasNext());
+                                    }
+                                    matchedAudio = (DownloadMediaStoreHooks) best;
+                                }
+                                if (matchedAudio == null) {
+                                    continue;
+                                }
+                            }
+                            o3 choice = a(video, videoTrack, matchedAudio, videoJson);
+                            if (choice != null) {
+                                modelChoices.add(choice);
+                            }
+                        }
+                        choices = modelChoices;
+                    }
+                }
+                parsed = ResultCompat.constructor(choices);
+            } catch (Throwable th) {
+                parsed = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            Throwable failure = ResultCompat.exceptionOrNull(parsed);
+            if (failure != null) {
+                // log: "video_model parse failed=%s"
+                r4.a(new Object[]{failure.getClass().getSimpleName()});
+            }
+            List empty = CollectionsKt.emptyList();
+            if (ResultCompat.isFailure(parsed)) {
+                parsed = empty;
+            }
+            CollectionsKt.addAll(result, (List) parsed);
+        }
+        List playUrls = CollectionsKt.listOf(new UrlModel[]{d(video, "getPlayAddr"), d(video, "getPlayAddrH264"), d(video, "getPlayAddrBytevc1")});
+        ArrayList bitrateChoices = new ArrayList();
+        Iterator urlIterator = playUrls.iterator();
+        while (urlIterator.hasNext()) {
+            UrlModel playUrl = (UrlModel) urlIterator.next();
+            List audioBitrates = se.a(playUrl, "getAudioBitrate");
+            if (audioBitrates == null) {
+                audioBitrates = CollectionsKt.emptyList();
+            }
+            ArrayList audioTracks = new ArrayList();
+            Iterator audioIterator = audioBitrates.iterator();
+            while (audioIterator.hasNext()) {
+                Object meta = se.b(audioIterator.next(), "getAudioMeta");
+                DownloadMediaStoreHooks track = null;
+                if (meta != null) {
+                    UrlModel audioUrl = a(meta);
+                    if (audioUrl != null) {
+                        track = new DownloadMediaStoreHooks(audioUrl, c(meta, "getFileId"), c(meta, "getCodecType"), c(meta, "getFormat"), (int) RangesKt.coerceAtMost(b(meta, "getBitrate"), 2147483647L), MapsKt.emptyMap());
+                    }
+                }
+                if (track != null) {
+                    audioTracks.add(track);
+                }
+            }
+            if (audioTracks.isEmpty()) {
+                continue;
+            }
+            int audioCount = audioTracks.size();
+            for (int i = 0; i < audioCount; i++) {
+                DownloadMediaStoreHooks track = (DownloadMediaStoreHooks) audioTracks.get(i);
+                o3 audioChoice = a(a, video, track.a, "video.audioBitrate.dash", s4.j, dk.a, zc.d, ci.b, track.e, 0, 0, 0, "video_audio", track.c, track.d, 130, null, null, null, null, 753664);
+                if (audioChoice != null) {
+                    bitrateChoices.add(audioChoice);
+                }
+            }
+            List rawBitRates = se.a(playUrl, "getRawBitRate");
+            if (rawBitRates == null) {
+                continue;
+            }
+            Iterator rawIterator = rawBitRates.iterator();
+            while (rawIterator.hasNext()) {
+                Object bitRate = rawIterator.next();
+                Object isDashValue = se.b(bitRate, "isDash");
+                Boolean isDash = isDashValue instanceof Boolean ? (Boolean) isDashValue : null;
+                if (!(isDash != null ? isDash.booleanValue() : false)) {
+                    continue;
+                }
+                UrlModel url = d(bitRate, "getPlayAddr");
+                if (url == null) {
+                    continue;
+                }
+                String urlKey = c(bitRate, "getUrlKey");
+                if (urlKey == null) {
+                    urlKey = url.urlKey;
+                }
+                String codec = c(bitRate, "getCodecType");
+                if (codec == null) {
+                    codec = c(bitRate, "getEncodedType");
+                    if (codec == null) {
+                        codec = c(url);
+                    }
+                }
+                DownloadMediaStoreHooks videoTrack = new DownloadMediaStoreHooks(url, urlKey, codec, c(bitRate, "getFormat"), a(bitRate, "getBitRate"), MapsKt.emptyMap());
+                String audioFileId = c(bitRate, "getAudioFileId");
+                DownloadMediaStoreHooks matchedAudio = null;
+                int trackCount = audioTracks.size();
+                for (int i = 0; i < trackCount; i++) {
+                    DownloadMediaStoreHooks candidate = (DownloadMediaStoreHooks) audioTracks.get(i);
+                    if (audioFileId != null && Intrinsics.areEqual(candidate.b, audioFileId)) {
+                        matchedAudio = candidate;
+                        break;
+                    }
+                }
+                if (matchedAudio == null) {
+                    Iterator bestIterator = audioTracks.iterator();
+                    if (bestIterator.hasNext()) {
+                        Object best = bestIterator.next();
+                        if (bestIterator.hasNext()) {
+                            int bestBitrate = ((DownloadMediaStoreHooks) best).e;
+                            do {
+                                Object next = bestIterator.next();
+                                int bitrate = ((DownloadMediaStoreHooks) next).e;
+                                if (bestBitrate < bitrate) {
+                                    best = next;
+                                    bestBitrate = bitrate;
+                                }
+                            } while (bestIterator.hasNext());
+                        }
+                        matchedAudio = (DownloadMediaStoreHooks) best;
+                    }
+                    if (matchedAudio == null) {
+                        continue;
+                    }
+                }
+                int width = a(new int[]{a(bitRate, "getVideoWidth"), f(url)});
+                int height = a(new int[]{a(bitRate, "getVideoHeight"), e(url)});
+                String gearName = c(bitRate, "getGearName");
+                String label = io.a("H9YLQTG5h6gMQswUs7RH+s8Ndf05w2YEPQiyyERDmQIO4aH17vD3fvMB8qYfnJ+r", "8Rde9plFFxGPN3lb", "aes", new StringBuilder(), gearName).append("]").toString();
+                dk kind = a(new String[]{gearName, url.urlKey, url.uri});
+                zc tier = a(gearName, (String) null, (String) null) ? zc.a : zc.d;
+                o3 choice = a(this, video, url, label, s4.i, kind, tier, ci.c, videoTrack.e, a(bitRate, "getQualityType"), width, height, gearName, videoTrack.c, videoTrack.d, 800, null, null, new l3(videoTrack, matchedAudio), null, 884736);
+                if (choice != null) {
+                    if (choice.d()) {
+                        choice = null;
+                    }
+                    if (choice != null) {
+                        bitrateChoices.add(choice);
+                    }
+                }
+            }
+        }
+        CollectionsKt.addAll(result, bitrateChoices);
+        return result;
     }
 
     public static final boolean b(o3 o3Var) {
@@ -534,9 +793,112 @@ public final class v4 {
         return a(this, video, urlModel, str, s4Var, dkVar, zcVar, ci.a, 0, 0, f(urlModel), e(urlModel), null, c(urlModel), null, i, str2, null, null, null, 983040);
     }
 
-    public static Z.o3 a(Z.v4 r33, com.ss.android.ugc.aweme.feed.model.Video r34, com.ss.android.ugc.aweme.base.model.UrlModel r35, java.lang.String r36, Z.s4 r37, Z.dk r38, Z.zc r39, Z.ci r40, int r41, int r42, int r43, int r44, java.lang.String r45, java.lang.String r46, java.lang.String r47, int r48, java.lang.String r49, java.lang.String r50, Z.l3 r51, java.util.Map r52, int r53) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.v4.a(Z.v4, com.ss.android.ugc.aweme.feed.model.Video, com.ss.android.ugc.aweme.base.model.UrlModel, java.lang.String, Z.s4, Z.dk, Z.zc, Z.ci, int, int, int, int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, Z.l3, java.util.Map, int):Z.o3");
+// R8 merged the Kotlin `$default` bridge with the body: `defaults` is the default-argument mask.
+    // Bit 18 stands for a boolean parameter that R8 removed (callers always passed true; the default is false).
+    public static o3 a(v4 v4Var, Video video, UrlModel url, String identity, s4 s4Var, dk dkVar, zc zcVar, ci ciVar, int bitrate, int qualityHint, int width, int height, String label, String codecHint, String audioCodec, int order, String extra1, String extra2, l3 l3Var, Map extras, int defaults) {
+        String extraFirst = (defaults & 32768) != 0 ? null : extra1;
+        String extraSecond = (defaults & 65536) != 0 ? null : extra2;
+        l3 meta = (defaults & 131072) != 0 ? null : l3Var;
+        boolean strict = (defaults & 262144) == 0;
+        Map extraMap = (defaults & 524288) != 0 ? MapsKt.emptyMap() : extras;
+        if (url == null) {
+            return null;
+        }
+        Object urlsResult;
+        try {
+            urlsResult = ResultCompat.constructor(url.urlList);
+        } catch (Throwable th) {
+            urlsResult = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        if (ResultCompat.isFailure(urlsResult)) {
+            urlsResult = null;
+        }
+        List urls = (List) urlsResult;
+        if (urls == null) {
+            urls = CollectionsKt.emptyList();
+        }
+        boolean usable = false;
+        for (Object candidateUrl : urls) {
+            if (a((String) candidateUrl)) {
+                usable = true;
+                break;
+            }
+        }
+        if (!usable || (!strict && d(url))) {
+            a(identity, url, "unusable_url");
+            return null;
+        }
+        // The bytecode repeats this check; it cannot be reached unless d() changes its answer.
+        if (!strict && d(url)) {
+            return null;
+        }
+        String codec = codecHint != null ? codecHint : c(url);
+        if (!strict && StringsKt.equals(codec, "bytevc2", true)) {
+            a(identity, url, "unsupported_bytevc2");
+            return null;
+        }
+        boolean watermarkAsset = false;
+        if (ciVar != ci.b) {
+            String codecs = CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull(new String[]{codec, audioCodec}), " ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null).toLowerCase(Locale.US);
+            if (StringsKt.contains$default(codecs, "aac", false, 2, (Object) null) || StringsKt.contains$default(codecs, "mp4a", false, 2, (Object) null)) {
+                String urlKey = url.urlKey;
+                if (urlKey != null && StringsKt.isBlank(urlKey)) {
+                    urlKey = null;
+                }
+                String uri = url.uri;
+                if (uri != null && StringsKt.isBlank(uri)) {
+                    uri = null;
+                }
+                String key = b(new String[]{urlKey, uri});
+                if (key != null) {
+                    String assetId = key.toLowerCase(Locale.US);
+                    if (assetId != null) {
+                        watermarkAsset = (urlKey == null && uri != null && StringsKt.startsWith(uri, "v", true) && uri.length() >= 12)
+                                || (StringsKt.startsWith$default(assetId, "v", false, 2, (Object) null) && assetId.length() >= 12
+                                    && (StringsKt.contains$default(assetId, "0000gc", false, 2, (Object) null) || StringsKt.contains$default(assetId, "gc000", false, 2, (Object) null)));
+                        if (watermarkAsset) {
+                            AtomicLong logSequence = r4.a;
+                            // Format (stripped): "candidate identity=%s rejected reason=raw_aac_watermark_asset".
+                            r4.a(new Object[]{StringsKt.take(assetId, 32)});
+                        }
+                    }
+                }
+            }
+        }
+        dk source = watermarkAsset ? dk.b : dkVar;
+        int resolvedWidth = a(new int[]{width, f(url), a((Object) video, "getWidth")});
+        int resolvedHeight = a(new int[]{height, e(url), a((Object) video, "getHeight")});
+        int shortSide = (resolvedWidth <= 0 || resolvedHeight <= 0) ? Math.max(resolvedWidth, resolvedHeight) : Math.min(resolvedWidth, resolvedHeight);
+        int quality = 0;
+        if (shortSide > 0) {
+            int[] ladder = {144, 240, 360, 480, 540, 576, 720, 1080, 1440, 2160, 4320};
+            ArrayList fitting = new ArrayList();
+            for (int i = 0; i < 11; i++) {
+                int step = ladder[i];
+                if (step <= shortSide) {
+                    fitting.add(Integer.valueOf(step));
+                }
+            }
+            Integer best = (Integer) CollectionsKt.maxOrNull(fitting);
+            if (best != null) {
+                quality = best.intValue();
+            }
+        }
+        int score = (bitrate / 10000) + (RangesKt.coerceIn(qualityHint, 0, 999) + (quality * 1000));
+        Object sizeResult;
+        try {
+            sizeResult = ResultCompat.constructor(Long.valueOf(url.size));
+        } catch (Throwable th) {
+            sizeResult = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Long zero = Long.valueOf(0L);
+        if (ResultCompat.isFailure(sizeResult)) {
+            sizeResult = zero;
+        }
+        long size = ((Number) sizeResult).longValue();
+        o3 candidate = new o3(url, identity, s4Var, source, zcVar, ciVar, size, bitrate, qualityHint, resolvedWidth, resolvedHeight, quality, score, order, label, codec, audioCodec, extraFirst, extraSecond, meta, extraMap);
+        a(identity, url, "accepted:" + candidate.d + ":" + candidate.e + ":" + candidate.f);
+        return candidate;
     }
 
     public final List a(ArrayList arrayList) {

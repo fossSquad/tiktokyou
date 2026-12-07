@@ -26,6 +26,12 @@ import com.windukk.mod.hooks.MandatoryLoginHooks;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
+import android.database.Cursor;
+import android.net.Uri;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -403,114 +409,52 @@ public final class x {
         To view partially-correct add '--show-bad-code' argument
     */
     public final void o() {
-        /*
-            r13 = this;
-            Z.ac r0 = Z.ac.a()
-            boolean r0 = r0.g()
-            Z.bc r1 = Z.y5.a()
-            int r1 = r1.r
-            java.util.ArrayList r2 = r13.l
-            int r3 = r2.size()
-            r4 = 0
-            r5 = r4
-        L16:
-            if (r5 >= r3) goto Lba
-            java.lang.Object r6 = r2.get(r5)
-            int r5 = r5 + 1
-            com.windukk.mod.ui.a r6 = (com.windukk.mod.ui.a) r6
-            int r7 = r6.c
-            r8 = 3
-            r9 = 1
-            if (r7 == r9) goto L53
-            r10 = 2
-            if (r7 == r10) goto L4b
-            if (r7 == r8) goto L32
-            if (r0 == 0) goto L51
-            int r7 = r6.b
-            if (r1 != r7) goto L51
-            goto L4f
-        L32:
-            if (r0 == 0) goto L51
-            if (r1 == 0) goto L51
-            r7 = -119980(0xfffffffffffe2b54, float:NaN)
-            if (r1 != r7) goto L3c
-            goto L51
-        L3c:
-            int[] r7 = Z.x.k
-            r10 = r4
-        L3f:
-            r11 = 8
-            if (r10 >= r11) goto L4f
-            r11 = r7[r10]
-            if (r11 != r1) goto L48
-            goto L51
-        L48:
-            int r10 = r10 + 1
-            goto L3f
-        L4b:
-            if (r0 == 0) goto L51
-            if (r1 != 0) goto L51
-        L4f:
-            r7 = r9
-            goto L55
-        L51:
-            r7 = r4
-            goto L55
-        L53:
-            r7 = r0 ^ 1
-        L55:
-            int r10 = r6.c
-            r11 = 4
-            r12 = 1073741824(0x40000000, float:2.0)
-            if (r10 != r8) goto L89
-            android.widget.FrameLayout r6 = r6.a
-            android.view.View r6 = r6.getChildAt(r4)
-            android.graphics.drawable.GradientDrawable r8 = new android.graphics.drawable.GradientDrawable
-            r8.<init>()
-            r8.setColor(r4)
-            Z.hi r9 = r13.b
-            r10 = 1095761920(0x41500000, float:13.0)
-            int r9 = r9.a(r10)
-            float r9 = (float) r9
-            r8.setCornerRadius(r9)
-            Z.hi r9 = r13.b
-            int r9 = r9.a(r12)
-            r8.setStroke(r9, r1)
-            r6.setBackground(r8)
-            if (r7 == 0) goto L85
-            r11 = r4
-        L85:
-            r6.setVisibility(r11)
-            goto L16
-        L89:
-            android.widget.FrameLayout r6 = r6.a
-            android.view.View r8 = r6.getChildAt(r4)
-            android.view.View r6 = r6.getChildAt(r9)
-            android.graphics.drawable.Drawable r6 = r6.getBackground()
-            android.graphics.drawable.GradientDrawable r6 = (android.graphics.drawable.GradientDrawable) r6
-            if (r7 == 0) goto La5
-            Z.hi r9 = r13.b
-            r10 = 1092616192(0x41200000, float:10.0)
-            int r9 = r9.a(r10)
-            float r9 = (float) r9
-            goto Laf
-        La5:
-            Z.hi r9 = r13.b
-            r10 = 1108344832(0x42100000, float:36.0)
-            int r9 = r9.a(r10)
-            float r9 = (float) r9
-            float r9 = r9 / r12
-        Laf:
-            r6.setCornerRadius(r9)
-            if (r7 == 0) goto Lb5
-            r11 = r4
-        Lb5:
-            r8.setVisibility(r11)
-            goto L16
-        Lba:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.x.o():void");
+        boolean enabled = ac.a().g();
+        int color = y5.a().r;
+        ArrayList items = this.l;
+        int size = items.size();
+        for (int idx = 0; idx < size; idx++) {
+            com.windukk.mod.ui.a item = (com.windukk.mod.ui.a) items.get(idx);
+            boolean selected;
+            switch (item.c) {
+                case 1:
+                    selected = !enabled;
+                    break;
+                case 2:
+                    selected = enabled && color == 0;
+                    break;
+                case 3:
+                    selected = false;
+                    if (enabled && color != 0 && color != -119980) {
+                        selected = true;
+                        int[] presets = k;
+                        for (int p = 0; p < 8; p++) {
+                            if (presets[p] == color) {
+                                selected = false;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                default:
+                    selected = enabled && color == item.b;
+                    break;
+            }
+            if (item.c == 3) {
+                View swatch = item.a.getChildAt(0);
+                GradientDrawable ring = new GradientDrawable();
+                ring.setColor(0);
+                ring.setCornerRadius(this.b.a(13.0f));
+                ring.setStroke(this.b.a(2.0f), color);
+                swatch.setBackground(ring);
+                swatch.setVisibility(selected ? 0 : 4);
+            } else {
+                FrameLayout frame = item.a;
+                View check = frame.getChildAt(0);
+                ((GradientDrawable) frame.getChildAt(1).getBackground()).setCornerRadius(selected ? this.b.a(10.0f) : this.b.a(36.0f) / 2.0f);
+                check.setVisibility(selected ? 0 : 4);
+            }
+        }
     }
 
     public final void a(int i, View view) {
@@ -685,12 +629,80 @@ public final class x {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public final void a(int r9, int r10, android.content.Intent r11) {
-        /*
-            Method dump skipped, instructions count: 315
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.x.a(int, int, android.content.Intent):void");
+    public final void a(int requestCode, int resultCode, Intent intent) {
+        if (requestCode != 1001 || resultCode != -1 || intent == null) {
+            return;
+        }
+        Uri uri = intent.getData();
+        if (uri == null) {
+            return;
+        }
+        String name;
+        try {
+            Cursor cursor = this.a.getContentResolver().query(uri, null, null, null, null);
+            name = null;
+            if (cursor != null) {
+                try {
+                    if (cursor.moveToFirst()) {
+                        int column = cursor.getColumnIndex("_display_name");
+                        if (column >= 0) {
+                            name = cursor.getString(column);
+                        }
+                    }
+                } catch (Throwable th) {
+                    try {
+                        cursor.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                    throw th;
+                }
+                try {
+                    cursor.close();
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception e) {
+            name = null;
+        }
+        if (name == null) {
+            name = "custom_font.ttf";
+        }
+        String lower = name.toLowerCase();
+        if (!lower.endsWith(".ttf") && !lower.endsWith(".otf")) {
+            return;
+        }
+        File dir = new File(this.a.getFilesDir(), "fonts");
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        File target = new File(dir, name);
+        try (InputStream input = this.a.getContentResolver().openInputStream(uri);
+             FileOutputStream output = new FileOutputStream(target)) {
+            if (input == null) {
+                return;
+            }
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) > 0) {
+                output.write(buffer, 0, read);
+            }
+        } catch (IOException e) {
+            g7.a(6, "Failed to copy font: %s", e);
+            return;
+        }
+        ac settings = ac.a();
+        String value = dm.a("F7HGdq/ApP0FZNF9OPcZXENraJrOyvJAE6scpts9wbs=", "R0eHmQaQTTKfB2RN", "aes", new StringBuilder(), name);
+        settings.getClass();
+        ac.e().c(value);
+        MandatoryLoginHooks.a = null;
+        MandatoryLoginHooks.b = null;
+        MandatoryLoginHooks.c.clear();
+        k();
+        Runnable onChanged = this.b.c;
+        if (onChanged != null) {
+            onChanged.run();
+        }
     }
 
     public final /* synthetic */ void a(final GridLayout gridLayout, final LinearLayout.LayoutParams layoutParams, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {

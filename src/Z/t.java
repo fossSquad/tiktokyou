@@ -34,6 +34,7 @@ import ni.shikatu.okhttp3.OkHttpClient;
 import ni.shikatu.okhttp3.Request;
 import ni.shikatu.okhttp3.Response;
 import ni.shikatu.okhttp3.ResponseBody;
+import java.io.FileOutputStream;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -182,9 +183,92 @@ public abstract class t {
         });
     }
 
-    public static final ni.shikatu.kotlin.Unit a(java.io.File r15, java.lang.String r16, long r17, java.util.Map r19, ni.shikatu.okhttp3.OkHttpClient r20, java.lang.String r21) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.t.a(java.io.File, java.lang.String, long, java.util.Map, ni.shikatu.okhttp3.OkHttpClient, java.lang.String):ni.shikatu.kotlin.Unit");
+    public static final Unit a(File target, String userAgent, long maxBytes, Map headers, OkHttpClient unusedClient, String url) throws IOException {
+        if (maxBytes <= 0) {
+            throw new IOException("Invalid download size limit");
+        }
+        File parent = target.getParentFile();
+        if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
+            throw new IOException("Cannot create download directory");
+        }
+        Request.Builder builder = new Request.Builder().url(url).get();
+        if (userAgent != null && userAgent.length() != 0) {
+            builder.header("User-Agent", userAgent);
+        }
+        for (Object entryObject : headers.entrySet()) {
+            Map.Entry entry = (Map.Entry) entryObject;
+            builder.header((String) entry.getKey(), (String) entry.getValue());
+        }
+        Request request = builder.build();
+        Response response = ((OkHttpClient) e.getValue()).newCall(request).execute();
+        Unit result;
+        try {
+            if (!response.isSuccessful()) {
+                throw new r(response.code(), url);
+            }
+            if (!Intrinsics.areEqual(response.request().url().scheme(), "https")) {
+                throw new IOException("Refusing non-HTTPS download");
+            }
+            ResponseBody body = response.body();
+            long contentLength = body.contentLength();
+            if (contentLength > maxBytes) {
+                throw new IOException("Response too large: " + contentLength);
+            }
+            File part = new File(target.getParentFile(), target.getName() + ".part");
+            try {
+                FileOutputStream output = new FileOutputStream(part);
+                try {
+                    InputStream input = body.byteStream();
+                    try {
+                        byte[] buffer = new byte[65536];
+                        long total = 0;
+                        while (true) {
+                            int read = input.read(buffer);
+                            if (read < 0) {
+                                break;
+                            }
+                            total += read;
+                            if (total > maxBytes) {
+                                throw new IOException("Response exceeds " + maxBytes + " bytes");
+                            }
+                            output.write(buffer, 0, read);
+                        }
+                        if (total <= 0) {
+                            throw new IOException("Empty download");
+                        }
+                        output.flush();
+                        output.getFD().sync();
+                        result = Unit.INSTANCE;
+                    } catch (Throwable th) {
+                        CloseableKt.closeFinally(input, th);
+                        throw th;
+                    }
+                    CloseableKt.closeFinally(input, (Throwable) null);
+                } catch (Throwable th) {
+                    CloseableKt.closeFinally(output, th);
+                    throw th;
+                }
+                CloseableKt.closeFinally(output, (Throwable) null);
+                if (target.exists() && !target.delete()) {
+                    throw new IOException("Cannot replace " + target.getName());
+                }
+                if (!part.renameTo(target)) {
+                    FilesKt.copyTo$default(part, target, true, 0, 4, (Object) null);
+                    if (!part.delete()) {
+                        g7.a(6, g7.a("Cannot delete OTA staging file %s", new Object[]{part.getAbsolutePath()}), (Throwable) null);
+                    }
+                }
+            } catch (Throwable th) {
+                part.delete();
+                target.delete();
+                throw th;
+            }
+        } catch (Throwable th) {
+            CloseableKt.closeFinally(response, th);
+            throw th;
+        }
+        CloseableKt.closeFinally(response, (Throwable) null);
+        return result;
     }
 
     public static Object a(String str, Function2 function2) {

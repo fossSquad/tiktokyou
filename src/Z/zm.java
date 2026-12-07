@@ -42,42 +42,24 @@ public final class zm {
         return (SharedPreferences) obj;
     }
 
-    public static java.lang.String d() {
-        /*
-            java.lang.String r0 = Z.zm.d
-            if (r0 == 0) goto L5
-            return r0
-        L5:
-            android.content.SharedPreferences r0 = b()
-            r1 = 0
-            if (r0 == 0) goto L1b
-            java.lang.String r2 = "e6PShQxLpJkshuMd"
-            java.lang.String r3 = "aes"
-            java.lang.String r4 = "NzYI4IoYFRQNyIYiEA/KxcQMvX3rUV2MITV3uD82QhE="
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r2, r3)
-            java.lang.String r0 = r0.getString(r2, r1)
-            goto L1c
-        L1b:
-            r0 = r1
-        L1c:
-            if (r0 == 0) goto L29
-            java.util.List r2 = Z.zm.b
-            boolean r2 = r2.contains(r0)
-            if (r2 == 0) goto L27
-            r1 = r0
-        L27:
-            if (r1 != 0) goto L33
-        L29:
-            java.util.List r0 = Z.zm.b
-            r1 = 0
-            java.lang.Object r0 = r0.get(r1)
-            r1 = r0
-            java.lang.String r1 = (java.lang.String) r1
-        L33:
-            Z.zm.d = r1
-            return r1
-        */
-        throw new UnsupportedOperationException("Method not decompiled: Z.zm.d():java.lang.String");
+    public static String d() {
+        String str;
+        String str2 = d;
+        if (str2 != null) {
+            return str2;
+        }
+        SharedPreferences sharedPreferencesB = b();
+        String string = sharedPreferencesB != null ? sharedPreferencesB.getString("preferred", null) : null;
+        if (string == null) {
+            str = (String) b.get(0);
+        } else {
+            str = b.contains(string) ? string : null;
+            if (str == null) {
+                str = (String) b.get(0);
+            }
+        }
+        d = str;
+        return str;
     }
 
     public final synchronized void a(String str) {

@@ -91,9 +91,81 @@ public final class g0 {
         throw new NoWhenBranchMatchedException();
     }
 
-    public static void a(java.lang.Object r10, java.lang.String r11, boolean r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.g0.a(java.lang.Object, java.lang.String, boolean):void");
+    public static void a(Object obj, String str, boolean z) {
+        Object obj2;
+        String str2;
+        String str3;
+        String string;
+        String str4;
+        String string2;
+        if (StringsKt.isBlank(str)) {
+            return;
+        }
+        try {
+            Result.Companion companion = Result.Companion;
+            SharedPreferences sharedPreferencesB = b();
+            if (sharedPreferencesB == null) {
+                return;
+            }
+            String str5 = null;
+            String string3 = sharedPreferencesB.getString(str, null);
+            if (!z && string3 != null) {
+                return;
+            }
+            Object objA = z ? a(str) : null;
+            String strB = b(objA);
+            if (strB == null) {
+                strB = a(obj, str);
+            }
+            if (strB != null) {
+                CharSequence charSequenceB = v1.b((CharSequence) strB);
+                String string4 = charSequenceB != null ? charSequenceB.toString() : null;
+                if (string4 == null || (string2 = StringsKt.trim(string4).toString()) == null || StringsKt.isBlank(string2)) {
+                    string2 = null;
+                }
+                if (string2 != null) {
+                    str2 = string2;
+                } else if (string3 != null) {
+                    str2 = null;
+                } else {
+                    str2 = null;
+                }
+            } else if (string3 != null || StringsKt.isBlank(string3) || (str3 = (String) CollectionsKt.getOrNull(StringsKt.split$default(string3, new char[]{1}, false, 2, 2, (Object) null), 0)) == null) {
+                str2 = null;
+            } else {
+                CharSequence charSequenceB2 = v1.b((CharSequence) str3);
+                String string5 = charSequenceB2 != null ? charSequenceB2.toString() : null;
+                if (string5 == null || (string = StringsKt.trim(string5).toString()) == null || StringsKt.isBlank(string)) {
+                    str2 = null;
+                } else {
+                    str2 = string;
+                }
+            }
+            String strA = a(objA);
+            if (strA != null) {
+                str5 = strA;
+            } else if (string3 != null && !StringsKt.isBlank(string3) && (str4 = (String) CollectionsKt.getOrNull(StringsKt.split$default(string3, new char[]{1}, false, 2, 2, (Object) null), 1)) != null && !StringsKt.isBlank(str4)) {
+                str5 = str4;
+            }
+            if (str2 == null) {
+                str2 = "";
+            }
+            if (str5 == null) {
+                str5 = "";
+            }
+            String str6 = str2 + "\u0001" + str5;
+            if (!Intrinsics.areEqual(string3, str6)) {
+                sharedPreferencesB.edit().putString(str, str6).apply();
+            }
+            obj2 = ResultCompat.constructor(Unit.INSTANCE);
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable th2 = ResultCompat.exceptionOrNull(obj2);
+        if (th2 != null) {
+            g7.a(6, g7.a("Failed to remember recipient", new Object[0]), th2);
+        }
     }
 
     public static void b(final Function0 function0) {

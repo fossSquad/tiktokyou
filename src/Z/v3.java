@@ -34,6 +34,13 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.text.StringsKt;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import ni.shikatu.kotlin.Triple;
+import ni.shikatu.kotlin.collections.SetsKt;
+import ni.shikatu.kotlin.ranges.RangesKt;
+import ni.shikatu.kotlinx.serialization.json.JsonElement;
+import ni.shikatu.kotlinx.serialization.json.JsonObject;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -215,9 +222,271 @@ public abstract class v3 {
         l = (Field) (ResultCompat.isFailure(obj) ? null : obj);
     }
 
-    public static boolean a(java.lang.Object r39, final java.lang.reflect.Member r40, final java.lang.Object[] r41) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.v3.a(java.lang.Object, java.lang.reflect.Member, java.lang.Object[]):boolean");
+// Download quality picker hook body. Opens a session for the download request, collects every known
+    // video/audio URL as an o3 choice (official selection, no-watermark/download addresses, misc JSON,
+    // bitrate list, play addresses, audio tracks, music), then either picks a >=1080p choice directly or shows
+    // the quality dialog (optionally after the async o4 fetch). Returns true when the original call is consumed.
+    // The bare StringFog decrypts of debug names ('sessions', 'awemeField', log formats) are dead log leftovers.
+    public static boolean a(Object request, final Member member, final Object[] args) throws IllegalAccessException {
+        Map sessions = r4.b;
+        p4 existing = (p4) sessions.get(request);
+        if (existing != null) {
+            AtomicBoolean handled = existing.f;
+            if (handled != null && handled.get()) {
+                return false;
+            }
+        }
+        Object awemeValue = g.get(request);
+        Aweme aweme = awemeValue instanceof Aweme ? (Aweme) awemeValue : null;
+        if (aweme == null) {
+            return false;
+        }
+        Video video = aweme.getVideo();
+        if (video == null) {
+            return false;
+        }
+        Object urlContainer = f.get(request);
+        UrlModel selectedUrl = null;
+        if (urlContainer != null) {
+            Object selected = h.get(urlContainer);
+            if (selected instanceof UrlModel) {
+                selectedUrl = (UrlModel) selected;
+            }
+        }
+        String scene = null;
+        if (urlContainer != null) {
+            Field sceneField = l;
+            Object sceneValue = sceneField != null ? sceneField.get(urlContainer) : null;
+            if (sceneValue instanceof String) {
+                scene = (String) sceneValue;
+            }
+        }
+        final p4 session = new p4(r4.a.getAndIncrement(), request, aweme, selectedUrl, scene);
+        sessions.put(request, session);
+        // log: "session=%d created aweme=%s scene=%s official=%s"
+        Long sessionId = Long.valueOf(session.a);
+        Object createdAid;
+        try {
+            String id = aweme.aid;
+            if (id == null) {
+                id = "unknown";
+            }
+            createdAid = ResultCompat.constructor(id);
+        } catch (Throwable th) {
+            createdAid = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        if (ResultCompat.isFailure(createdAid)) {
+            createdAid = "unknown";
+        }
+        r4.a(new Object[]{sessionId, (String) createdAid, scene, v4.b(selectedUrl)});
+        if (!session.f.compareAndSet(false, true)) {
+            return false;
+        }
+        ArrayList candidates = new ArrayList();
+        v4 picker = v4.a;
+        UrlModel noWatermark = v4.d(video, "getDownloadNoWatermarkAddr");
+        boolean sameAsNoWatermark;
+        if (selectedUrl == null || noWatermark == null) {
+            sameAsNoWatermark = selectedUrl == noWatermark;
+        } else {
+            sameAsNoWatermark = Intrinsics.areEqual(v4.a(selectedUrl), v4.a(noWatermark));
+        }
+        o3 official = picker.a(video, selectedUrl, "official.selected", s4.a, sameAsNoWatermark ? dk.a : dk.c, zc.b, 930, (String) null);
+        if (official != null) {
+            candidates.add(official);
+        }
+        o3 noWatermarkChoice = picker.a(video, noWatermark, "video.downloadNoWatermarkAddr", s4.b, dk.a, zc.b, 920, (String) null);
+        if (noWatermarkChoice != null) {
+            candidates.add(noWatermarkChoice);
+        }
+        o3 downloadChoice = picker.a(video, v4.d(video, "getDownloadAddr"), "video.downloadAddr", s4.c, dk.b, zc.b, 900, (String) null);
+        if (downloadChoice != null) {
+            candidates.add(downloadChoice);
+        }
+        o3 newDownloadChoice = picker.a(video, v4.d(video, "getNewDownloadAddr"), "video.newDownloadAddr", s4.d, dk.c, zc.b, 890, (String) null);
+        if (newDownloadChoice != null) {
+            candidates.add(newDownloadChoice);
+        }
+        String misc = v4.c(video, "getMiscDownloadAddrs");
+        String miscJson = misc != null ? StringsKt.trim(misc).toString() : null;
+        if (miscJson == null) {
+            miscJson = "";
+        }
+        List miscChoices;
+        if (miscJson.length() == 0) {
+            miscChoices = CollectionsKt.emptyList();
+        } else {
+            Object parsed;
+            try {
+                JsonElement element = e7.b(miscJson);
+                JsonObject object = element instanceof JsonObject ? (JsonObject) element : null;
+                List result;
+                if (object == null) {
+                    result = CollectionsKt.emptyList();
+                } else {
+                    LinkedHashSet allowedKeys = SetsKt.linkedSetOf(new String[]{"suffix_scene"});
+                    if (scene != null) {
+                        String trimmed = StringsKt.trim(scene).toString();
+                        if (trimmed != null) {
+                            String lower = trimmed.toLowerCase(Locale.US);
+                            if (lower != null) {
+                                if (lower.length() <= 0) {
+                                    lower = null;
+                                }
+                                if (lower != null) {
+                                    allowedKeys.add(lower);
+                                }
+                            }
+                        }
+                    }
+                    ArrayList entries = new ArrayList();
+                    if (v4.a(object) && scene == null) {
+                        o3 single = picker.a(video, (JsonElement) object, (String) null);
+                        if (single != null) {
+                            entries.add(single);
+                        }
+                    } else {
+                        for (Map.Entry entry : object.entrySet()) {
+                            String key = (String) entry.getKey();
+                            JsonElement value = (JsonElement) entry.getValue();
+                            if (!allowedKeys.contains(key.toLowerCase(Locale.US))) {
+                                // log: "misc key=%s rejected reason=other_scene"
+                                r4.a(new Object[]{key});
+                                continue;
+                            }
+                            o3 choice = picker.a(video, value, key);
+                            if (choice != null) {
+                                entries.add(choice);
+                            }
+                        }
+                    }
+                    result = entries;
+                }
+                parsed = ResultCompat.constructor(result);
+            } catch (Throwable th) {
+                parsed = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            Throwable failure = ResultCompat.exceptionOrNull(parsed);
+            if (failure != null) {
+                // log: "misc parse failed=%s"
+                r4.a(new Object[]{failure.getClass().getSimpleName()});
+            }
+            List empty = CollectionsKt.emptyList();
+            if (ResultCompat.isFailure(parsed)) {
+                parsed = empty;
+            }
+            miscChoices = (List) parsed;
+        }
+        CollectionsKt.addAll(candidates, miscChoices);
+        CollectionsKt.addAll(candidates, picker.b(video));
+        ArrayList playChoices = new ArrayList();
+        List playSources = CollectionsKt.listOf(new Triple[]{
+                new Triple("getPlayAddrH264", "video.playAddrH264", Integer.valueOf(360)),
+                new Triple("getPlayAddr", "video.playAddr", Integer.valueOf(340)),
+                new Triple("getH264PlayAddr", "video.h264PlayAddrLegacy", Integer.valueOf(320)),
+                new Triple("getPlayAddrBytevc1", "video.playAddrBytevc1", Integer.valueOf(300))});
+        Iterator sourceIterator = playSources.iterator();
+        while (sourceIterator.hasNext()) {
+            Triple source = (Triple) sourceIterator.next();
+            String getter = (String) source.component1();
+            String identity = (String) source.component2();
+            int order = ((Number) source.component3()).intValue();
+            o3 choice = picker.a(video, v4.d(video, getter), identity, s4.h, dk.c, zc.c, order, (String) null);
+            if (choice != null) {
+                playChoices.add(choice);
+            }
+        }
+        CollectionsKt.addAll(candidates, playChoices);
+        ArrayList audioChoices = new ArrayList();
+        List audioBitrates = (List) se.a(List.class, video, "bitRateAudio");
+        String audioIdentity = "video.bitRateAudio";
+        if (audioBitrates == null) {
+            audioBitrates = CollectionsKt.emptyList();
+        }
+        Iterator audioIterator = audioBitrates.iterator();
+        while (audioIterator.hasNext()) {
+            Object meta = se.b(audioIterator.next(), "getAudioMeta");
+            if (meta == null) {
+                continue;
+            }
+            UrlModel audioUrl = v4.a(meta);
+            if (audioUrl == null) {
+                continue;
+            }
+            int bitrate = (int) RangesKt.coerceAtMost(v4.b(meta, "getBitrate"), 2147483647L);
+            o3 choice = v4.a(picker, video, audioUrl, audioIdentity, s4.j, dk.a, zc.d, ci.b, bitrate, 0, 0, 0, v4.c(meta, "getQuality"), v4.c(meta, "getCodecType"), v4.c(meta, "getFormat"), 150, null, null, null, null, 753664);
+            if (choice != null) {
+                audioChoices.add(choice);
+            }
+        }
+        List playUrls = CollectionsKt.listOf(new UrlModel[]{v4.d(video, "getPlayAddr"), v4.d(video, "getPlayAddrH264"), v4.d(video, "getPlayAddrBytevc1")});
+        Iterator playUrlIterator = playUrls.iterator();
+        while (playUrlIterator.hasNext()) {
+            List bitrates = se.a((Object) playUrlIterator.next(), "getAudioBitrate");
+            if (bitrates == null) {
+                continue;
+            }
+            Iterator bitrateIterator = bitrates.iterator();
+            while (bitrateIterator.hasNext()) {
+                Object meta = se.b(bitrateIterator.next(), "getAudioMeta");
+                if (meta == null) {
+                    continue;
+                }
+                UrlModel audioUrl = v4.a(meta);
+                if (audioUrl == null) {
+                    continue;
+                }
+                int bitrate = (int) RangesKt.coerceAtMost(v4.b(meta, "getBitrate"), 2147483647L);
+                o3 choice = v4.a(picker, video, audioUrl, "video.audioBitrate", s4.j, dk.a, zc.d, ci.b, bitrate, 0, 0, 0, v4.c(meta, "getQuality"), v4.c(meta, "getCodecType"), v4.c(meta, "getFormat"), 100, null, null, null, null, 753664);
+                if (choice != null) {
+                    audioChoices.add(choice);
+                }
+            }
+        }
+        UrlModel musicUrl = v4.d(se.b(aweme, "getMusic"), "getPlayUrl");
+        o3 musicChoice = v4.a(picker, video, musicUrl, "aweme.music.playUrl", s4.j, dk.a, zc.d, ci.b, 0, 0, 0, 0, "music", v4.c(musicUrl), null, 20, null, null, null, null, 753664);
+        if (musicChoice != null) {
+            audioChoices.add(musicChoice);
+        }
+        CollectionsKt.addAll(candidates, audioChoices);
+        CollectionsKt.addAll(candidates, picker.a(video));
+        final List choices = picker.a(candidates);
+        Object withoutWatermark = se.b(aweme, "getDownloadWithoutWatermark");
+        if (withoutWatermark == null) {
+            withoutWatermark = se.b(aweme, "isDownloadWithoutWatermark");
+        }
+        // log: "aweme=%s scene=%s without_watermark=%s choices=%d"
+        Object finalAid;
+        try {
+            finalAid = ResultCompat.constructor(aweme.aid);
+        } catch (Throwable th) {
+            finalAid = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        if (ResultCompat.isFailure(finalAid)) {
+            finalAid = null;
+        }
+        r4.a(new Object[]{finalAid, scene, withoutWatermark, Integer.valueOf(choices.size())});
+        v4.a("final", choices);
+        if (!choices.isEmpty()) {
+            Iterator choiceIterator = choices.iterator();
+            while (choiceIterator.hasNext()) {
+                o3 choice = (o3) choiceIterator.next();
+                if (!choice.b() && choice.l >= 1080) {
+                    a(session, choices, member, args);
+                    return true;
+                }
+            }
+        }
+        if (!y5.a().z) {
+            a(session, aweme, video, choices, member, args);
+            return true;
+        }
+        o4.a(aweme, video, new Function1() {
+            public final Object invoke(Object obj) {
+                return v3.a(choices, session, member, args, (List) obj);
+            }
+        });
+        return true;
     }
 
     public static void b() {

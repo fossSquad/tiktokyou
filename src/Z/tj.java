@@ -14,6 +14,14 @@ import java.util.List;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
+import android.view.Window;
+import java.util.Collection;
+import java.util.Map;
+import java.util.WeakHashMap;
+import ni.shikatu.kotlin.Pair;
+import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.TuplesKt;
+import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -39,9 +47,131 @@ public abstract class tj {
         a.g();
     }
 
-    public static final void a(final android.widget.ScrollView r20, final android.widget.LinearLayout r21, final Z.fc r22, final android.app.Activity r23) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.tj.a(android.widget.ScrollView, android.widget.LinearLayout, Z.fc, android.app.Activity):void");
+    public static final void a(final ScrollView scrollView, final LinearLayout container, final fc fcVar, final Activity activity) {
+        final int scrollY = scrollView.getScrollY();
+        container.removeAllViews();
+        String screen = xj.b();
+        ArrayList current = new ArrayList();
+        for (Object rule : xj.a()) {
+            if (Intrinsics.areEqual(((wj) rule).d, screen)) {
+                current.add(rule);
+            }
+        }
+        if (current.isEmpty()) {
+            String text = k7.a("ui_hide_empty");
+            TextView empty = fcVar.a(13.0f, false, fcVar.i);
+            empty.setText(text);
+            empty.setGravity(17);
+            empty.setPadding(Main.dp(4.0f), Main.dp(8.0f), Main.dp(4.0f), Main.dp(8.0f));
+            container.addView(empty);
+        } else {
+            pj pjVar = pj.a;
+            Window window = activity.getWindow();
+            View decor = window != null ? window.getDecorView() : null;
+            List visible;
+            if (decor == null) {
+                visible = CollectionsKt.emptyList();
+            } else {
+                WeakHashMap tracked = pj.c;
+                synchronized (tracked) {
+                    ArrayList sameWindow = new ArrayList();
+                    for (Object entryObject : tracked.entrySet()) {
+                        View view = (View) ((Map.Entry) entryObject).getKey();
+                        Object sameRoot;
+                        try {
+                            sameRoot = ResultCompat.constructor(Boolean.valueOf(view.getRootView() == decor));
+                        } catch (Throwable th) {
+                            sameRoot = ResultCompat.constructor(ResultKt.createFailure(th));
+                        }
+                        Boolean fallback = Boolean.FALSE;
+                        if (ResultCompat.isFailure(sameRoot)) {
+                            sameRoot = fallback;
+                        }
+                        if (((Boolean) sameRoot).booleanValue()) {
+                            sameWindow.add(entryObject);
+                        }
+                    }
+                    ArrayList rules = new ArrayList(CollectionsKt.collectionSizeOrDefault(sameWindow, 10));
+                    int windowCount = sameWindow.size();
+                    for (int i = 0; i < windowCount; i++) {
+                        rules.add(((zi) ((Map.Entry) sameWindow.get(i)).getValue()).a);
+                    }
+                    ArrayList userRules = new ArrayList();
+                    int ruleCount = rules.size();
+                    for (int i = 0; i < ruleCount; i++) {
+                        Object rule = rules.get(i);
+                        boolean builtIn = false;
+                        for (Object known : (List) pj.k.getValue()) {
+                            if (((wj) known) == rule) {
+                                builtIn = true;
+                                break;
+                            }
+                        }
+                        if (!builtIn) {
+                            userRules.add(rule);
+                        }
+                    }
+                    visible = userRules;
+                }
+            }
+            ArrayList onScreen = new ArrayList();
+            ArrayList elsewhere = new ArrayList();
+            int currentCount = current.size();
+            for (int i = 0; i < currentCount; i++) {
+                Object item = current.get(i);
+                wj rule = (wj) item;
+                boolean shown = false;
+                for (Object active : visible) {
+                    if (((wj) active).a(rule)) {
+                        shown = true;
+                        break;
+                    }
+                }
+                if (shown) {
+                    onScreen.add(item);
+                } else {
+                    elsewhere.add(item);
+                }
+            }
+            List groups = CollectionsKt.listOf(new Pair[]{TuplesKt.to(k7.a("ui_hide_on_screen"), onScreen), TuplesKt.to(k7.a("ui_hide_other_screens"), elsewhere)});
+            ArrayList nonEmpty = new ArrayList();
+            for (Object group : groups) {
+                if (!((Collection) ((Pair) group).getSecond()).isEmpty()) {
+                    nonEmpty.add(group);
+                }
+            }
+            int groupCount = nonEmpty.size();
+            for (int i = 0; i < groupCount; i++) {
+                Pair group = (Pair) nonEmpty.get(i);
+                String title = (String) group.component1();
+                List groupRules = (List) group.component2();
+                if (nonEmpty.size() > 1) {
+                    TextView header = fcVar.a(13.0f, false, fcVar.i);
+                    header.setText(title);
+                    header.setGravity(17);
+                    header.setPadding(Main.dp(4.0f), Main.dp(8.0f), Main.dp(4.0f), Main.dp(8.0f));
+                    container.addView(header);
+                }
+                for (Object ruleObject : groupRules) {
+                    final wj rule = (wj) ruleObject;
+                    container.addView(a(fcVar, rule, new Function0() {
+                        public final Object invoke() {
+                            return tj.b(scrollView, container, fcVar, activity);
+                        }
+                    }, new Function0() {
+                        public final Object invoke() {
+                            return tj.b(fcVar, activity, rule);
+                        }
+                    }));
+                }
+            }
+        }
+        scrollView.post(new Runnable() {
+            @Override
+            public final void run() {
+                tj.a(scrollView, scrollY);
+            }
+        });
     }
 
     public static final Unit b(ScrollView scrollView, LinearLayout linearLayout, fc fcVar, Activity activity) {
