@@ -257,7 +257,7 @@ public abstract class z2 {
         }
     }
 
-    public static byte[] a(String str) {
+    public static byte[] a(String str) throws Exception {
         HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
         httpURLConnection.setInstanceFollowRedirects(true);
         httpURLConnection.setConnectTimeout(15000);
@@ -332,7 +332,7 @@ public abstract class z2 {
         }
     }
 
-    public static Uri a(Context context, byte[] bArr, x2 x2Var, String str) {
+    public static Uri a(Context context, byte[] bArr, x2 x2Var, String str) throws Exception {
         String decrypt;
         File file;
         Uri uri;
@@ -427,12 +427,16 @@ public abstract class z2 {
         }
     }
 
-    public static Object a(Object obj, String str) {
+    public static Object a(Object obj, String str) throws NoSuchFieldException {
         for (Class<?> cls = obj.getClass(); cls != null; cls = cls.getSuperclass()) {
             try {
                 Field declaredField = cls.getDeclaredField(str);
                 declaredField.setAccessible(true);
-                return declaredField.get(obj);
+                try {
+                    return declaredField.get(obj);
+                } catch (IllegalAccessException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             } catch (NoSuchFieldException e) {
             }
         }

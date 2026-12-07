@@ -40,7 +40,6 @@ public final class z6 extends View {
 
     public static int[] a(int[] iArr, int i) {
         float f;
-        float f2;
         if ((i | (-16777216)) == -119980) {
             return iArr;
         }
@@ -61,28 +60,35 @@ public final class z6 extends View {
             float abs = (1.0f - Math.abs((max * 2.0f) - 1.0f)) * f;
             float abs2 = (1.0f - Math.abs(((f3 / 60.0f) % 2.0f) - 1.0f)) * abs;
             float f5 = max - (abs / 2.0f);
+            float f6;
+            float f7;
+            float f8;
             if (f3 < 60.0f) {
-                abs2 = 0.0f;
-                r11 = abs;
-                abs = abs2;
+                f6 = abs;
+                f7 = abs2;
+                f8 = 0.0f;
+            } else if (f3 < 120.0f) {
+                f6 = abs2;
+                f7 = abs;
+                f8 = 0.0f;
+            } else if (f3 < 180.0f) {
+                f6 = 0.0f;
+                f7 = abs;
+                f8 = abs2;
+            } else if (f3 < 240.0f) {
+                f6 = 0.0f;
+                f7 = abs2;
+                f8 = abs;
+            } else if (f3 < 300.0f) {
+                f6 = abs2;
+                f7 = 0.0f;
+                f8 = abs;
             } else {
-                if (f3 < 120.0f) {
-                    f2 = abs2;
-                    abs2 = 0.0f;
-                } else if (f3 >= 180.0f) {
-                    if (f3 < 240.0f) {
-                        f2 = abs;
-                        abs = abs2;
-                    } else {
-                        f2 = abs;
-                        abs = 0.0f;
-                        r11 = f3 < 300.0f ? abs2 : 0.0f;
-                    }
-                    abs2 = f2;
-                }
-                r11 = f2;
+                f6 = abs;
+                f7 = 0.0f;
+                f8 = abs2;
             }
-            iArr2[i2] = Math.round((abs2 + f5) * 255.0f) | (Math.round((r11 + f5) * 255.0f) << 16) | (Math.round((abs + f5) * 255.0f) << 8) | i3;
+            iArr2[i2] = (Math.round((f6 + f5) * 255.0f) << 16) | (Math.round((f7 + f5) * 255.0f) << 8) | Math.round((f8 + f5) * 255.0f) | i3;
         }
         return iArr2;
     }
@@ -111,10 +117,11 @@ public final class z6 extends View {
             return;
         }
         float f = width;
-        float sin = ((float) Math.sin(((float) (SystemClock.uptimeMillis() - this.j)) * 3.926991E-4f)) * f * 0.07f;
+        float uptimeMillis = ((float) (SystemClock.uptimeMillis() - this.j)) * 3.926991E-4f;
+        float sin = ((float) Math.sin(uptimeMillis)) * f * 0.07f;
         float f2 = height;
-        float cos = ((float) Math.cos(0.65f * r4)) * f2 * 0.025f;
-        float sin2 = (((float) Math.sin(r4 * 1.4f)) * 0.06f) + 0.94f;
+        float cos = ((float) Math.cos(0.65f * uptimeMillis)) * f2 * 0.025f;
+        float sin2 = (((float) Math.sin(uptimeMillis * 1.4f)) * 0.06f) + 0.94f;
         this.e.setTranslate(0.0f, -cos);
         shader.setLocalMatrix(this.e);
         float f3 = 1.0f / sin2;

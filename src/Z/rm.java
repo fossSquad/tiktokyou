@@ -80,17 +80,22 @@ public final class rm {
 
     public static final Map b() {
         v9 v9Var = com.windukk.mod.k0.b;
-        Object invoke = v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(null, null);
+        Object invoke;
+        try {
+            invoke = v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(null, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         return (Map) invoke;
     }
 
-    public static ArrayList c(Object obj) {
+    public static ArrayList c(Object obj) throws ReflectiveOperationException {
         e9 e9Var = com.windukk.mod.k0.a;
         Object obj2 = e9Var.a(Class.forName(e9Var.a.b)).get(obj);
         e9 e9Var2 = com.windukk.mod.k0.d;
         Field a2 = e9Var2.a(Class.forName(e9Var2.a.b));
         ArrayList arrayList = new ArrayList();
-        for (Map.Entry entry : ((Map) obj2).entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) ((Map) obj2).entrySet()) {
             Object key = entry.getKey();
             Object value = entry.getValue();
             pm pmVar = null;
@@ -110,7 +115,7 @@ public final class rm {
     }
 
     public static final void b(vm vmVar, final om omVar, final AtomicBoolean atomicBoolean, final fn fnVar) {
-        final Object obj;
+        Object obj2;
         try {
             Result.Companion companion = Result.Companion;
             Function0 function0 = new Function0() {
@@ -124,11 +129,12 @@ public final class rm {
             if (vmVar.g == null) {
                 z = false;
             }
-            obj = ResultCompat.constructor(TuplesKt.to(a2, Boolean.valueOf(z)));
+            obj2 = ResultCompat.constructor(TuplesKt.to(a2, Boolean.valueOf(z)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+            obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
         }
+        final Object obj = obj2;
         c.post(new Runnable() {
             @Override
             public final void run() {
@@ -137,7 +143,7 @@ public final class rm {
         });
     }
 
-    public static void a(Object obj) {
+    public static void a(Object obj) throws ReflectiveOperationException {
         Object obj2;
         Object invoke;
         v9 v9Var = com.windukk.mod.i0.d;
@@ -233,30 +239,43 @@ public final class rm {
             Result.Companion companion2 = Result.Companion;
             obj3 = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        if (method.invoke(obj, Integer.valueOf(i)) == obj2) {
-            rmVar2.getClass();
-            ArrayList c2 = c(obj);
-            if (!c2.isEmpty()) {
-                int size = c2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj5 = c2.get(i2);
-                    i2++;
-                    pm pmVar = (pm) obj5;
-                    if (pmVar.a == i && Intrinsics.areEqual(pmVar.b, str)) {
-                        a(activity, obj4, ymVar);
-                        obj3 = ResultCompat.constructor(Boolean.TRUE);
-                        Throwable th2 = ResultCompat.exceptionOrNull(obj3);
-                        if (th2 != null) {
-                            g7.a(6, g7.a("Could not open profile cleanup", new Object[0]), th2);
-                            a.getClass();
-                            Toast.makeText(activity, a("profile_cleanup_load_error", new Object[0]), 1).show();
-                            obj3 = Boolean.TRUE;
+        try {
+            if (method.invoke(obj, Integer.valueOf(i)) == obj2) {
+                rmVar2.getClass();
+                ArrayList c2;
+                try {
+                    c2 = c(obj);
+                } catch (ReflectiveOperationException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
+                if (!c2.isEmpty()) {
+                    int size = c2.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj5 = c2.get(i2);
+                        i2++;
+                        pm pmVar = (pm) obj5;
+                        if (pmVar.a == i && Intrinsics.areEqual(pmVar.b, str)) {
+                            try {
+                                a(activity, obj4, ymVar);
+                            } catch (ReflectiveOperationException e) {
+                                throw SneakyThrow.sneakyThrow(e);
+                            }
+                            obj3 = ResultCompat.constructor(Boolean.TRUE);
+                            Throwable th2 = ResultCompat.exceptionOrNull(obj3);
+                            if (th2 != null) {
+                                g7.a(6, g7.a("Could not open profile cleanup", new Object[0]), th2);
+                                a.getClass();
+                                Toast.makeText(activity, a("profile_cleanup_load_error", new Object[0]), 1).show();
+                                obj3 = Boolean.TRUE;
+                            }
+                            return ((Boolean) obj3).booleanValue();
                         }
-                        return ((Boolean) obj3).booleanValue();
                     }
                 }
             }
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
         }
         return false;
     }
@@ -323,7 +342,7 @@ public final class rm {
         return Unit.INSTANCE;
     }
 
-    public static void a(Activity activity, Object obj, ym ymVar) {
+    public static void a(Activity activity, Object obj, ym ymVar) throws ReflectiveOperationException {
         sm smVar;
         Activity activity2;
         String b2;
@@ -392,32 +411,28 @@ public final class rm {
 
     public static final Unit a(om omVar, tm tmVar) {
         Object obj;
-        String str;
-        String str2;
-        Object invoke;
         a.getClass();
         Activity activity = omVar.a;
         if (a(activity)) {
             try {
                 Result.Companion companion = Result.Companion;
                 xm.a.getClass();
-                invoke = ((Method) xm.g.getValue()).invoke(null, null);
+                Object invoke = ((Method) xm.g.getValue()).invoke(null, (Object[]) null);
+                if (!Intrinsics.areEqual(invoke != null ? xm.b(invoke) : null, omVar.d.a)) {
+                    throw new mm();
+                }
+                xm.a(activity, tmVar);
+                obj = ResultCompat.constructor(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
                 obj = ResultCompat.constructor(ResultKt.createFailure(th));
             }
-            if (Intrinsics.areEqual(invoke != null ? xm.b(invoke) : null, omVar.d.a)) {
-                xm.a(activity, tmVar);
-                obj = ResultCompat.constructor(Unit.INSTANCE);
-                Throwable th2 = ResultCompat.exceptionOrNull(obj);
-                if (th2 != null) {
-                    g7.a(6, g7.a("Could not open profile item in player", new Object[0]), th2);
-                    String decrypt = (th2 instanceof mm ? "profile_cleanup_account_changed" : "profile_cleanup_preview_error");
-                    a.getClass();
-                    Toast.makeText(activity, a(decrypt, new Object[0]), 1).show();
-                }
-            } else {
-                throw new mm();
+            Throwable th2 = ResultCompat.exceptionOrNull(obj);
+            if (th2 != null) {
+                g7.a(6, g7.a("Could not open profile item in player", new Object[0]), th2);
+                String decrypt = (th2 instanceof mm ? "profile_cleanup_account_changed" : "profile_cleanup_preview_error");
+                a.getClass();
+                Toast.makeText(activity, a(decrypt, new Object[0]), 1).show();
             }
         }
         return Unit.INSTANCE;
@@ -572,7 +587,11 @@ public final class rm {
         }
         if (com.windukk.mod.j0.a.a().isInstance(obj)) {
             v9 v9Var = com.windukk.mod.j0.b;
-            v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj, null);
+            try {
+                v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj, null);
+            } catch (ReflectiveOperationException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             return;
         }
         Object a2 = xm.a(obj, "getChildFragmentManager");
@@ -580,7 +599,12 @@ public final class rm {
             return;
         }
         v9 v9Var2 = g9.b;
-        Object invoke = v9Var2.a(Class.forName(v9Var2.a.b), new Class[0]).invoke(a2, null);
+        Object invoke;
+        try {
+            invoke = v9Var2.a(Class.forName(v9Var2.a.b), new Class[0]).invoke(a2, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         List list = invoke instanceof List ? (List) invoke : null;
         if (list == null) {
             return;
@@ -668,16 +692,17 @@ public final class rm {
         e = false;
         nmVar.a(new Function0() {
             public final Object invoke() {
-                return rm.a(omVar, obj, intRef, atomicBoolean, list);
+                try {
+                    return rm.a(omVar, obj, intRef, atomicBoolean, list);
+                } catch (ReflectiveOperationException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             }
         });
     }
 
-    public static final Unit a(om omVar, Object obj, Ref.IntRef intRef, AtomicBoolean atomicBoolean, List list) {
+    public static final Unit a(om omVar, Object obj, Ref.IntRef intRef, AtomicBoolean atomicBoolean, List list) throws ReflectiveOperationException {
         String decrypt;
-        Object obj2;
-        Object invoke;
-        Object obj3;
         rm rmVar = a;
         Activity activity = omVar.a;
         rmVar.getClass();
@@ -686,18 +711,25 @@ public final class rm {
         }
         Throwable th = ResultCompat.exceptionOrNull(obj);
         if (th == null && intRef.element > 0 && !atomicBoolean.get()) {
-            try {
-                Result.Companion companion = Result.Companion;
-                xm.a.getClass();
-                invoke = ((Method) xm.g.getValue()).invoke(null, null);
-            } catch (Throwable th2) {
-                Result.Companion companion2 = Result.Companion;
-                obj2 = ResultCompat.constructor(ResultKt.createFailure(th2));
-            }
-            if (Intrinsics.areEqual(invoke != null ? xm.b(invoke) : null, omVar.d.a) && (obj3 = omVar.b.get()) != null) {
-                v9 v9Var = com.windukk.mod.i0.d;
-                Object invoke2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj3, null);
-                if (invoke2 != null) {
+            loop0:
+            {
+                Object obj2;
+                try {
+                    Result.Companion companion = Result.Companion;
+                    xm.a.getClass();
+                    Object invoke = ((Method) xm.g.getValue()).invoke(null, (Object[]) null);
+                    if (!Intrinsics.areEqual(invoke != null ? xm.b(invoke) : null, omVar.d.a)) {
+                        break loop0;
+                    }
+                    Object obj3 = omVar.b.get();
+                    if (obj3 == null) {
+                        break loop0;
+                    }
+                    v9 v9Var = com.windukk.mod.i0.d;
+                    Object invoke2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj3, (Object[]) null);
+                    if (invoke2 == null) {
+                        break loop0;
+                    }
                     v9 v9Var2 = com.windukk.mod.i0.e;
                     Method a2 = v9Var2.a(Class.forName(v9Var2.a.b), b);
                     ArrayList c2 = c(invoke2);
@@ -735,10 +767,13 @@ public final class rm {
                         }
                     }
                     obj2 = ResultCompat.constructor(Unit.INSTANCE);
-                    Throwable th3 = ResultCompat.exceptionOrNull(obj2);
-                    if (th3 != null) {
-                        g7.a(6, g7.a("Could not refresh profile after cleanup", new Object[0]), th3);
-                    }
+                } catch (Throwable th2) {
+                    Result.Companion companion2 = Result.Companion;
+                    obj2 = ResultCompat.constructor(ResultKt.createFailure(th2));
+                }
+                Throwable th3 = ResultCompat.exceptionOrNull(obj2);
+                if (th3 != null) {
+                    g7.a(6, g7.a("Could not refresh profile after cleanup", new Object[0]), th3);
                 }
             }
         }

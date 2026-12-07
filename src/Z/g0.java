@@ -198,9 +198,6 @@ public final class g0 {
     public static final List a() {
         Object obj;
         List sortedWith;
-        String str;
-        String str2;
-        Integer num;
         g0 g0Var = a;
         try {
             Result.Companion companion = Result.Companion;
@@ -215,7 +212,7 @@ public final class g0 {
                 for (Map.Entry<String, ?> entry : all.entrySet()) {
                     String key = entry.getKey();
                     Object value = entry.getValue();
-                    String str3 = null;
+                    e0 e0Var = null;
                     if (linkedHashMap == null || linkedHashMap.containsKey(key)) {
                         String str4 = value instanceof String ? (String) value : null;
                         List split$default = str4 != null ? StringsKt.split$default(str4, new char[]{1}, false, 2, 2, (Object) null) : null;
@@ -223,26 +220,24 @@ public final class g0 {
                             split$default = CollectionsKt.emptyList();
                         }
                         String str5 = (String) CollectionsKt.getOrNull(split$default, 0);
+                        String str = null;
                         if (str5 != null) {
                             CharSequence b3 = v1.b((CharSequence) str5);
                             String obj2 = b3 != null ? b3.toString() : null;
-                            if (obj2 != null && (str = StringsKt.trim(obj2).toString()) != null && !StringsKt.isBlank(str)) {
-                                str2 = (String) CollectionsKt.getOrNull(split$default, 1);
-                                if (str2 != null && !StringsKt.isBlank(str2)) {
-                                    str3 = str2;
+                            if (obj2 != null) {
+                                String obj3 = StringsKt.trim((CharSequence) obj2).toString();
+                                if (obj3 != null && !StringsKt.isBlank(obj3)) {
+                                    str = obj3;
                                 }
-                                str3 = new e0(key, str, str3, (linkedHashMap != null || (num = (Integer) linkedHashMap.get(key)) == null) ? 0 : num.intValue());
                             }
                         }
-                        str = null;
-                        str2 = (String) CollectionsKt.getOrNull(split$default, 1);
-                        if (str2 != null) {
-                            str3 = str2;
-                        }
-                        str3 = new e0(key, str, str3, (linkedHashMap != null || (num = (Integer) linkedHashMap.get(key)) == null) ? 0 : num.intValue());
+                        String str2 = (String) CollectionsKt.getOrNull(split$default, 1);
+                        String str3 = (str2 == null || StringsKt.isBlank(str2)) ? null : str2;
+                        Integer num;
+                        e0Var = new e0(key, str, str3, (linkedHashMap == null || (num = (Integer) linkedHashMap.get(key)) == null) ? 0 : num.intValue());
                     }
-                    if (str3 != null) {
-                        arrayList.add(str3);
+                    if (e0Var != null) {
+                        arrayList.add(e0Var);
                     }
                 }
                 sortedWith = CollectionsKt.sortedWith(arrayList, new f0());

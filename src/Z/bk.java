@@ -21,10 +21,20 @@ public final class bk {
 
     public static void a() {
         v9 v9Var = f9.a;
-        Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.sharepanel.api.experiment.ForwardLimitSetting");
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.ss.android.ugc.aweme.im.sharepanel.api.experiment.ForwardLimitSetting");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         v9 v9Var2 = f9.a;
         Class cls2 = Integer.TYPE;
-        Method a2 = v9Var2.a(cls, cls2);
+        Method a2;
+        try {
+            a2 = v9Var2.a(cls, cls2);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (Intrinsics.areEqual(a2.getReturnType(), cls2)) {
             HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(1000));
             a2.getName();
@@ -35,8 +45,18 @@ public final class bk {
 
     public static void b() {
         v9 v9Var = j9.a;
-        Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.chatlist.impl.IMChatListImpl");
-        Method a2 = j9.a.a(cls, Class.forName("X.0CYl"), Activity.class, Class.forName("X.02wj"));
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.ss.android.ugc.aweme.im.chatlist.impl.IMChatListImpl");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Method a2;
+        try {
+            a2 = j9.a.a(cls, Class.forName("X.0CYl"), Activity.class, Class.forName("X.02wj"));
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (Intrinsics.areEqual(a2.getReturnType(), Object.class)) {
             HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(Boolean.FALSE));
             g7.a(4, g7.a(io.a("rIzdgbutZeYxLrAFiC6DN/hgipQBumEqZ/mUZKeGzBGdBEH4xq0tjDmw80jBQtYj", "9KOl9vYRCYnQ6OhM", "aes", new StringBuilder(), cls.getName()).append("#").append(a2.getName()).toString(), new Object[0]), null);
@@ -46,7 +66,11 @@ public final class bk {
     }
 
     public static void c() {
-        HookBridge.hookMethod(BaseBundle.class.getMethod("getInt", String.class, Integer.TYPE), new bk$after$1());
+        try {
+            HookBridge.hookMethod(BaseBundle.class.getMethod("getInt", String.class, Integer.TYPE), new bk$after$1());
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final void d() {

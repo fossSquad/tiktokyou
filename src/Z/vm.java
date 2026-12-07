@@ -11,6 +11,7 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import android.os.SystemClock;
 import java.util.ArrayList;
 import ni.shikatu.kotlin.NoWhenBranchMatchedException;
+import java.io.IOException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -45,11 +46,15 @@ public final class vm {
             linkedHashMap.put(wmVar.a, wmVar);
         }
         while (vmVar.g != null) {
-            for (tm tmVar : vmVar.a(function0, false)) {
-                if (!set.contains(tmVar.a)) {
-                    String str = tmVar.a;
-                    linkedHashMap.putIfAbsent(str, new wm(str, tmVar.f));
+            try {
+                for (tm tmVar : (Iterable<tm>) vmVar.a(function0, false)) {
+                    if (!set.contains(tmVar.a)) {
+                        String str = tmVar.a;
+                        linkedHashMap.putIfAbsent(str, new wm(str, tmVar.f));
+                    }
                 }
+            } catch (IOException | InterruptedException | ReflectiveOperationException e) {
+                throw SneakyThrow.sneakyThrow(e);
             }
             function1.invoke(Integer.valueOf(linkedHashMap.size()));
         }
@@ -58,7 +63,7 @@ public final class vm {
         return CollectionsKt.toList(values);
     }
 
-    public final List a(Function0 onProgress, boolean z) throws InterruptedException {
+    public final List a(Function0 onProgress, boolean z) throws InterruptedException, ReflectiveOperationException, IOException {
         while (true) {
             Long cursor = this.g;
             if (cursor == null) {

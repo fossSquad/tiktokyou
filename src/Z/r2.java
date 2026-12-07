@@ -24,6 +24,10 @@ public final class r2 implements InvocationHandler {
         if (objArr == null) {
             objArr = new Object[0];
         }
-        return method.invoke(obj2, objArr);
+        try {
+            return method.invoke(obj2, objArr);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 }

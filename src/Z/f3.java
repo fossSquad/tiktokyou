@@ -42,6 +42,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.io.IOException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -136,7 +137,7 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
         return linearLayout;
     }
 
-    public final void b(String str) {
+    public final void b(String str) throws IOException {
         File file = new File(this.a.getFilesDir(), "tty_crash");
         if (file.exists() || file.mkdirs()) {
             byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
@@ -201,7 +202,7 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
         }
     }
 
-    public static String b(File file) {
+    public static String b(File file) throws IOException {
         long length = file.length();
         if (length > 0 && length <= 2147483647L) {
             int i = (int) length;

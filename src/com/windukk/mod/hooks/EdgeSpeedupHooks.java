@@ -84,7 +84,8 @@ public abstract class EdgeSpeedupHooks {
             view.setTranslationY(f);
             view.setScaleY(1.0f);
         } else {
-            float exp = (1.0f - ((float) Math.exp(f / (2.0f * r3)))) * view.getResources().getDisplayMetrics().density * 28.0f;
+            float f3 = view.getResources().getDisplayMetrics().density * 28.0f;
+            float exp = (1.0f - ((float) Math.exp(f / (2.0f * f3)))) * f3;
             view.setTranslationY(0.0f);
             float f2 = max;
             view.setPivotY(f2);

@@ -33,6 +33,7 @@ import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
@@ -112,7 +113,7 @@ public final class ao {
             g = c.schedule(new Runnable() {
                 @Override
                 public final void run() {
-                    ao.a(aoVar);
+                    ao.a(ao.this);
                 }
             }, ThreadLocalRandom.current().nextLong(105L, 151L), TimeUnit.SECONDS);
         }
@@ -253,12 +254,20 @@ public final class ao {
                     JSONObject put8 = put7.put("c", new JSONObject(map));
                     String decrypt5 = "net";
                     str = put8.put(decrypt5, new JSONObject(map2)).toString();
-                    if (str.length() > 3800) {
+                    if (str.length() <= 3800) {
+                        break;
                     }
-                    break;
                 } while (!list.isEmpty());
-                break;
+            } catch (JSONException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
+            try {
                 t.a(str, string);
+            } catch (Throwable th4) {
+                g7.a(4, g7.a("Statistics ping failed: %s", new Object[]{th4}), null);
+                return;
+            }
+            {
                 String decrypt6 = "ping";
                 wn.a.getClass();
                 SharedPreferences b2 = wn.b();
@@ -270,7 +279,7 @@ public final class ao {
                     LinkedHashMap linkedHashMap2 = d;
                     Map map3 = (Map) triple.getFirst();
                     aoVar2.getClass();
-                    for (Map.Entry entry2 : map3.entrySet()) {
+                    for (Map.Entry entry2 : (Iterable<Map.Entry>) map3.entrySet()) {
                         String str4 = (String) entry2.getKey();
                         int intValue = ((Number) entry2.getValue()).intValue();
                         Integer num = (Integer) linkedHashMap2.get(str4);
@@ -284,7 +293,7 @@ public final class ao {
                         }
                     }
                     LinkedHashMap linkedHashMap3 = e;
-                    for (Map.Entry entry3 : ((Map) triple.getSecond()).entrySet()) {
+                    for (Map.Entry entry3 : (Iterable<Map.Entry>) ((Map) triple.getSecond()).entrySet()) {
                         String str5 = (String) entry3.getKey();
                         int intValue3 = ((Number) entry3.getValue()).intValue();
                         Integer num2 = (Integer) linkedHashMap3.get(str5);
@@ -304,8 +313,6 @@ public final class ao {
                     return;
                 }
                 putString.apply();
-            } catch (Throwable th4) {
-                g7.a(4, g7.a("Statistics ping failed: %s", new Object[]{th4}), null);
             }
         }
     }

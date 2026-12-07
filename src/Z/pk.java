@@ -30,6 +30,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.lang.reflect.InvocationTargetException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -276,17 +277,26 @@ public abstract class pk {
                 return;
             }
         }
-        if (o.getBoolean(obj)) {
-            Object invoke = n.invoke(obj, null);
-            if ((invoke instanceof View) && h.put((View) invoke, Boolean.TRUE) == null) {
-                View view = (View) invoke;
-                view.setOnTouchListener(new sk(view, new Supplier() {
-                    @Override
-                    public final Object get() {
-                        return pk.a(obj);
-                    }
-                }));
+        try {
+            if (o.getBoolean(obj)) {
+                Object invoke;
+                try {
+                    invoke = n.invoke(obj, null);
+                } catch (InvocationTargetException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
+                if ((invoke instanceof View) && h.put((View) invoke, Boolean.TRUE) == null) {
+                    View view = (View) invoke;
+                    view.setOnTouchListener(new sk(view, new Supplier() {
+                        @Override
+                        public final Object get() {
+                            return pk.a(obj);
+                        }
+                    }));
+                }
             }
+        } catch (IllegalAccessException e) {
+            throw SneakyThrow.sneakyThrow(e);
         }
     }
 

@@ -26,17 +26,19 @@ public abstract class yc {
     }
 
     public static void a() {
-        Method a2;
         try {
-            a2 = z9.b.a(z9.a.a(), new Class[0]);
+            Method a2 = z9.b.a(z9.a.a(), new Class[0]);
+            if (!List.class.isAssignableFrom(a2.getReturnType())) {
+                throw new NoSuchMethodException("Unexpected offline count-options return type: " + a2);
+            }
+            HookBridge.hookMethod(a2, new sc());
+            a2.getName();
         } catch (Throwable th) {
             String decrypt = "Count-options error";
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th);
         }
-        if (List.class.isAssignableFrom(a2.getReturnType())) {
-            HookBridge.hookMethod(a2, new sc());
-            a2.getName();
+        {
             try {
                 Class a3 = y9.a.a();
                 Method a4 = y9.b.a(a3, new Class[0]);
@@ -74,6 +76,5 @@ public abstract class yc {
                 return;
             }
         }
-        throw new NoSuchMethodException("Unexpected offline count-options return type: " + a2);
     }
 }

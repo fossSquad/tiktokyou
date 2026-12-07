@@ -25,7 +25,7 @@ public final class jc extends Dialog {
     public final ArrayList i;
 
     public jc(Activity activity) {
-        super(activity, R.style.Theme.Translucent.NoTitleBar);
+        super(activity, R.style.Theme_Translucent_NoTitleBar);
         this.e = true;
         this.i = new ArrayList();
     }
@@ -43,7 +43,7 @@ public final class jc extends Dialog {
         View view = this.a;
         if (view != null && isShowing() && view.isAttachedToWindow() && view.getHeight() != 0 && ((ownerActivity = getOwnerActivity()) == null || (!ownerActivity.isFinishing() && !ownerActivity.isDestroyed()))) {
             this.f = true;
-            EdgeSpeedupHooks.a(this, view.getHeight(), Math.max(120L, (1.0f - Math.max(0.0f, Math.min(1.0f, this.d / view.getHeight()))) * 240.0f), new AccelerateInterpolator(1.4f), new Runnable() {
+            EdgeSpeedupHooks.a(this, view.getHeight(), Math.max(120L, (long) ((1.0f - Math.max(0.0f, Math.min(1.0f, this.d / view.getHeight()))) * 240.0f)), new AccelerateInterpolator(1.4f), new Runnable() {
                 @Override
                 public final void run() {
                     jc.this.a();

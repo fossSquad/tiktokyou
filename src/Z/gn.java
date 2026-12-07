@@ -103,75 +103,111 @@ public final class gn extends FrameLayout {
 
     public static final Method a() {
         v9 v9Var = com.windukk.mod.e0.i;
-        return v9Var.a(Class.forName(v9Var.a.b), com.windukk.mod.e0.h.a());
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), com.windukk.mod.e0.h.a());
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method b() {
         v9 v9Var = com.windukk.mod.e0.g;
-        return v9Var.a(Class.forName(v9Var.a.b), Object.class);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), Object.class);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Object c() {
         e9 e9Var = com.windukk.mod.e0.b;
-        return e9Var.a(Class.forName(e9Var.a.b)).get(null);
+        try {
+            return e9Var.a(Class.forName(e9Var.a.b)).get(null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method d() {
         v9 v9Var = com.windukk.mod.e0.f;
-        return v9Var.a(Class.forName(v9Var.a.b), UrlModel.class);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), UrlModel.class);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method f() {
         v9 v9Var = com.windukk.mod.e0.j;
-        return v9Var.a(Class.forName(v9Var.a.b), int[].class);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), int[].class);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method g() {
         v9 v9Var = com.windukk.mod.e0.c;
-        return v9Var.a(Class.forName(v9Var.a.b), com.windukk.mod.e0.a.a());
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), com.windukk.mod.e0.a.a());
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method h() {
         v9 v9Var = com.windukk.mod.e0.e;
-        return v9Var.a(Class.forName(v9Var.a.b), com.windukk.mod.e0.d.a());
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), com.windukk.mod.e0.d.a());
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method i() {
         v9 v9Var = com.windukk.mod.e0.k;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Constructor j() {
         w7 w7Var = com.windukk.mod.e0.a;
-        return Class.forName("com.bytedance.lighten.loader.SmartImageView").getConstructor(Context.class);
+        try {
+            return Class.forName("com.bytedance.lighten.loader.SmartImageView").getConstructor(Context.class);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public final void e() {
         Object obj;
-        UrlModel urlModel;
         View view = this.a;
         if (view == null) {
             return;
         }
         try {
             Result.Companion companion = Result.Companion;
-            ((Method) f.getValue()).invoke(view, null);
-            urlModel = this.b;
+            ((Method) f.getValue()).invoke(view, new Object[]{null});
+            UrlModel urlModel = this.b;
+            if (urlModel == null || getWidth() <= 0 || getHeight() <= 0) {
+                return;
+            }
+            Object invoke = ((Method) h.getValue()).invoke(null, ((Method) g.getValue()).invoke(null, urlModel));
+            ((Method) i.getValue()).invoke(invoke, new int[]{getWidth(), getHeight()});
+            ((Method) j.getValue()).invoke(invoke, view);
+            obj = ResultCompat.constructor(((Method) k.getValue()).invoke(invoke, (Object[]) null));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        if (urlModel != null && getWidth() > 0 && getHeight() > 0) {
-            Object invoke = ((Method) h.getValue()).invoke(null, ((Method) g.getValue()).invoke(null, urlModel));
-            ((Method) i.getValue()).invoke(invoke, new int[]{getWidth(), getHeight()});
-            ((Method) j.getValue()).invoke(invoke, view);
-            obj = ResultCompat.constructor(((Method) k.getValue()).invoke(invoke, null));
-            Throwable th2 = ResultCompat.exceptionOrNull(obj);
-            if (th2 != null) {
-                g7.a(6, g7.a("Could not load profile cover", new Object[0]), th2);
-                view.setVisibility(4);
-                this.a = null;
-            }
+        Throwable th2 = ResultCompat.exceptionOrNull(obj);
+        if (th2 != null) {
+            g7.a(6, g7.a("Could not load profile cover", new Object[0]), th2);
+            view.setVisibility(4);
+            this.a = null;
         }
     }
 

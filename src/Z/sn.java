@@ -150,7 +150,7 @@ public final class sn {
         }
     }
 
-    public final void b() {
+    public final void b() throws ReflectiveOperationException {
         Object obj;
         v9 v9Var = com.windukk.mod.c0.a;
         Class<?> cls = Class.forName("X.0NBI");
@@ -187,7 +187,7 @@ public final class sn {
         }
     }
 
-    public static final void a(sn snVar, Object obj) {
+    public static final void a(sn snVar, Object obj) throws ReflectiveOperationException {
         snVar.getClass();
         e9 e9Var = com.windukk.mod.x.a;
         Class<?> cls = Class.forName("X.0Bgf");
@@ -210,23 +210,49 @@ public final class sn {
 
     public static final boolean a(sn snVar, Object obj, String str) {
         snVar.getClass();
-        String a2 = z.a();
+        String a2;
+        try {
+            a2 = z.a();
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (a2 == null || Intrinsics.areEqual(str, a2)) {
             return false;
         }
-        Object invoke = se.a(obj.getClass(), "getSender", new Class[0]).invoke(obj, null);
-        if ((invoke instanceof Long ? (Long) invoke : null) != null) {
-            return !Intrinsics.areEqual(String.valueOf(r1.longValue()), a2);
+        Object invoke;
+        try {
+            invoke = se.a(obj.getClass(), "getSender", new Class[0]).invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Long l = invoke instanceof Long ? (Long) invoke : null;
+        if (l != null) {
+            return !Intrinsics.areEqual(String.valueOf(l.longValue()), a2);
         }
         return false;
     }
 
     public static void a() {
-        Class<?> cls = Class.forName("X.0Bzr");
-        Method a2 = se.a(cls, "getLocalExt", new Class[0]);
+        Class<?> cls;
+        try {
+            cls = Class.forName("X.0Bzr");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Method a2;
+        try {
+            a2 = se.a(cls, "getLocalExt", new Class[0]);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         e = a2;
         v9 v9Var = com.windukk.mod.z.a;
-        Method b2 = se.b(Class.forName("X.0Dcd"), com.windukk.mod.z.a.c[0], null, 3, cls, String.class);
+        Method b2;
+        try {
+            b2 = se.b(Class.forName("X.0Dcd"), com.windukk.mod.z.a.c[0], null, 3, cls, String.class);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         HookBridge.hookMethod(b2, new sn$before$1());
     }
 }

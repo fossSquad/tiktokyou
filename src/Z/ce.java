@@ -56,7 +56,8 @@ public final class ce extends Drawable {
             int i4 = bounds.left;
             canvas.clipRect(i4, i2, i4 + width, height);
             float f = i2;
-            int saveLayer = canvas.saveLayer(bounds.left, f, r3 + width, height, null);
+            int i8 = bounds.left;
+            int saveLayer = canvas.saveLayer(i8, f, i8 + width, height, null);
             int i5 = bounds.left;
             float f2 = width;
             float f3 = i3;
@@ -80,7 +81,9 @@ public final class ce extends Drawable {
         }
         this.d.setColor(this.j);
         this.d.setAlpha(this.k);
-        canvas.drawRect(bounds.left, bounds.top, r2 + width, r4 + this.l, this.d);
+        int i9 = bounds.left;
+        int i10 = bounds.top;
+        canvas.drawRect(i9, i10, i9 + width, i10 + this.l, this.d);
     }
 
     @Override

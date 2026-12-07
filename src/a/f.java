@@ -1,5 +1,7 @@
 package a;
 
+import java.io.IOException;
+
 public interface f {
-    long a();
+    long a() throws IOException;
 }

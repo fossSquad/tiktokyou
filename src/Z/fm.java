@@ -24,6 +24,8 @@ import android.graphics.Typeface;
 import android.widget.TextView;
 import com.windukk.mod.hooks.PhotoHooks;
 import java.util.HashMap;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -84,7 +86,7 @@ public abstract class fm {
             if (file.exists() && !file.delete()) {
                 g7.a(6, g7.a("Failed to delete temporary crash archive: %s", new Object[]{file.getAbsolutePath()}), null);
             }
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
@@ -221,7 +223,12 @@ public abstract class fm {
 
     public static  void a(final Activity activity, final List list, final fc fcVar) {
         Context applicationContext = activity.getApplicationContext();
-        final File file = new File(jn.a(applicationContext), a());
+        final File file;
+        try {
+            file = new File(jn.a(applicationContext), a());
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         a(applicationContext, list, file);
         activity.runOnUiThread(new Runnable() {
             @Override
@@ -269,7 +276,12 @@ public abstract class fm {
 
     public static void a(Context context, List list, File file) {
         byte[] bArr = new byte[65536];
-        ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(file));
+        ZipOutputStream zipOutputStream;
+        try {
+            zipOutputStream = new ZipOutputStream(new FileOutputStream(file));
+        } catch (FileNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         try {
             Iterator it = list.iterator();
             while (it.hasNext()) {
@@ -312,7 +324,7 @@ public abstract class fm {
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
@@ -320,11 +332,19 @@ public abstract class fm {
         StringBuilder sb = new StringBuilder();
         File file2 = new File(file, NativeCrashGuard.REPORT_FILE);
         if (file2.isFile()) {
-            sb.append(f3.b(file2).trim()).append('\n');
+            try {
+                sb.append(f3.b(file2).trim()).append('\n');
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
         }
         File file3 = new File(file, "meta.txt");
         if (file3.isFile()) {
-            sb.append('\n').append(f3.b(file3).trim()).append('\n');
+            try {
+                sb.append('\n').append(f3.b(file3).trim()).append('\n');
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
         }
         if (sb.length() > 65536) {
             sb.setLength(65536);

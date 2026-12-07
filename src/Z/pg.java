@@ -229,19 +229,19 @@ public final class pg {
                 a(objArr != null ? objArr[0] : null, aweme);
                 return null;
             }
-            if (objArr == null) {
-                try {
+            try {
+                if (objArr == null) {
                     objArr = new Object[0];
-                } catch (InvocationTargetException e2) {
-                    g7.a(6, g7.a(d3.a("BI7RrbdN/lOlpAvZm0adXN8m5W3UqHg/V1sHvrRKvjk=", "4q1UWAXdECEgcSdb", "aes", io.a("t041kIyfny/HsPk9G50gDYU4aETKzFiHLVfO/Uk61+wT/nbC9KIWa72NcLbkwB6L", "fCw77evHe1srkDYy", "aes", new StringBuilder(), name)), new Object[0]), e2.getTargetException());
-                    Class<?> returnType = method.getReturnType();
-                    return a((Class) returnType);
-                } catch (Throwable th2) {
-                    Class<?> returnType2 = method.getReturnType();
-                    return a((Class) returnType2);
                 }
+                return method.invoke(obj, Arrays.copyOf(objArr, objArr.length));
+            } catch (InvocationTargetException e2) {
+                g7.a(6, g7.a(d3.a("BI7RrbdN/lOlpAvZm0adXN8m5W3UqHg/V1sHvrRKvjk=", "4q1UWAXdECEgcSdb", "aes", io.a("t041kIyfny/HsPk9G50gDYU4aETKzFiHLVfO/Uk61+wT/nbC9KIWa72NcLbkwB6L", "fCw77evHe1srkDYy", "aes", new StringBuilder(), name)), new Object[0]), e2.getTargetException());
+                Class<?> returnType = method.getReturnType();
+                return a((Class) returnType);
+            } catch (Throwable th2) {
+                Class<?> returnType2 = method.getReturnType();
+                return a((Class) returnType2);
             }
-            return method.invoke(obj, Arrays.copyOf(objArr, objArr.length));
         }
     }
 
@@ -277,7 +277,7 @@ public final class pg {
             return;
         }
         h = uptimeMillis;
-        final Activity activity = null;
+        Activity activity2 = null;
         if (obj instanceof View) {
             obj2 = ((View) obj).getContext();
         } else {
@@ -288,14 +288,15 @@ public final class pg {
                 break;
             }
             if (obj2 instanceof Activity) {
-                activity = (Activity) obj2;
+                activity2 = (Activity) obj2;
                 break;
             }
             obj2 = ((ContextWrapper) obj2).getBaseContext();
         }
-        if (activity == null && (activity = (Activity) f3.f.get()) == null) {
+        if (activity2 == null && (activity2 = (Activity) f3.f.get()) == null) {
             return;
         }
+        final Activity activity = activity2;
         activity.runOnUiThread(new Runnable() {
             @Override
             public final void run() {

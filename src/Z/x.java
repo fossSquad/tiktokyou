@@ -743,7 +743,8 @@ public final class x {
     public final LinearLayout a(final i7 i7Var, boolean z) {
         int i;
         int a = this.b.a(48.0f);
-        int a2 = (this.b.a(4.0f) * 2) + a;
+        int a5 = this.b.a(4.0f);
+        int a2 = (a5 * 2) + a;
         int a3 = this.b.a(12.0f);
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
@@ -754,7 +755,7 @@ public final class x {
         frameLayout.setLayoutParams(new LinearLayout.LayoutParams(a2, a2));
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(0);
-        gradientDrawable.setCornerRadius(r3 + a3);
+        gradientDrawable.setCornerRadius(a5 + a3);
         int a4 = this.b.a(2.0f);
         this.b.getClass();
         gradientDrawable.setStroke(a4, hi.a());

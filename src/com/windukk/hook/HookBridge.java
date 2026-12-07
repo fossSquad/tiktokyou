@@ -3,8 +3,10 @@ package com.windukk.hook;
 import a.j;
 import android.os.Build;
 import android.util.Log;
+import com.windukk.stable.NativeCrashGuard;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -16,6 +18,7 @@ import org.lsposed.hiddenapibypass.HiddenApiBypass;
 import sun.misc.Unsafe;
 
 public final class HookBridge {
+    private static volatile boolean crashGuardInstalled;
     private static volatile Boolean hiddenApiRestrictionsDisabled;
     private static volatile boolean nativeLoaded;
     private static volatile boolean nativeRuntimeReady;
@@ -193,12 +196,12 @@ public final class HookBridge {
         private HiddenApiAccess() {
         }
 
-        public static void addExemptions(String... strArr) throws NoSuchMethodException, ClassNotFoundException {
+        public static void addExemptions(String... strArr) throws ReflectiveOperationException {
             Class<?> cls = Class.forName("dalvik.system.VMRuntime");
             invokeHiddenMethod(cls, invokeHiddenMethod(cls, null, "getRuntime", new Object[0]), "setHiddenApiExemptions", strArr);
         }
 
-        private static Object invokeHiddenMethod(Class<?> cls, Object obj, String str, Object... objArr) throws NoSuchMethodException {
+        private static Object invokeHiddenMethod(Class<?> cls, Object obj, String str, Object... objArr) throws ReflectiveOperationException {
             Method declaredMethod = InvokeStub.class.getDeclaredMethod("invoke", Object[].class);
             makeAccessible(declaredMethod);
             Unsafe unsafe = UNSAFE;
@@ -293,7 +296,7 @@ public final class HookBridge {
             }
         }
 
-        public Object callback(Object[] objArr) {
+        public Object callback(Object[] objArr) throws IllegalAccessException, InvocationTargetException {
             return CallbackDispatcher.dispatch(this, objArr);
         }
 
@@ -337,6 +340,9 @@ public final class HookBridge {
 
     public static boolean deoptimizeMethod(Member member) {
         requireHookableMethod(member);
+        if (NativeCrashGuard.a) {
+            return false;
+        }
         requireNativeLoaded();
         return deoptimize0(member);
     }
@@ -365,6 +371,9 @@ public final class HookBridge {
     private static native boolean disableHiddenApiRestrictions0();
 
     public static boolean disableProfileSaver() {
+        if (NativeCrashGuard.a) {
+            return false;
+        }
         if (!ensureNativeLibraryLoaded()) {
             return false;
         }
@@ -441,12 +450,16 @@ public final class HookBridge {
         if (hookMethod == null) {
             throw new NullPointerException("callback");
         }
+        if (NativeCrashGuard.a) {
+            return hookMethod.new Unhook(member);
+        }
         requireNativeLoaded();
         HashMap<Member, HookInfo> map = HOOKS;
         synchronized (map) {
             HookInfo hookInfo = map.get(member);
             if (hookInfo == null) {
                 hookInfo = new HookInfo(member);
+                setCrashContext("hook " + member);
                 Member memberHook0 = hook0(hookInfo, member, CALLBACK_METHOD);
                 if (memberHook0 == null) {
                     throw new IllegalStateException("Failed to hook method");
@@ -456,12 +469,27 @@ public final class HookBridge {
             }
             hookInfo.callbacks.add(hookMethod);
         }
-        return new HookMethod.Unhook(hookMethod, member);
+        return hookMethod.new Unhook(member);
     }
 
     private static native boolean initialize0(String str);
 
-    public static Object invokeMember(Member member, Object obj, Object[] objArr) {
+    public static boolean installCrashGuard(String str, boolean z) {
+        if (!ensureNativeLibraryLoaded()) {
+            return false;
+        }
+        try {
+            crashGuardInstalled = installCrashGuard0(str, z);
+            return crashGuardInstalled;
+        } catch (Throwable th) {
+            Log.w("HookBridge", "Failed to install native crash guard", th);
+            return false;
+        }
+    }
+
+    private static native boolean installCrashGuard0(String str, boolean z);
+
+    public static Object invokeMember(Member member, Object obj, Object[] objArr) throws IllegalAccessException, InvocationTargetException, InstantiationException {
         if (objArr == null) {
             objArr = EMPTY_ARRAY;
         }
@@ -475,7 +503,7 @@ public final class HookBridge {
         return constructor.newInstance(objArr);
     }
 
-    public static Object invokeOriginalMethod(Member member, Object obj, Object[] objArr) {
+    public static Object invokeOriginalMethod(Member member, Object obj, Object[] objArr) throws IllegalAccessException, InvocationTargetException {
         HookInfo hookInfo;
         HashMap<Member, HookInfo> map = HOOKS;
         synchronized (map) {
@@ -497,6 +525,9 @@ public final class HookBridge {
 
     public static boolean isHooked(Member member) {
         boolean z;
+        if (NativeCrashGuard.a) {
+            return false;
+        }
         requireNativeLoaded();
         HashMap<Member, HookInfo> map = HOOKS;
         synchronized (map) {
@@ -511,6 +542,9 @@ public final class HookBridge {
         if (nativeRuntimeReady) {
             return true;
         }
+        if (NativeCrashGuard.a) {
+            return false;
+        }
         synchronized (HookBridge.class) {
             if (nativeRuntimeReady) {
                 return true;
@@ -521,6 +555,7 @@ public final class HookBridge {
             if (!ensureNativeLibraryLoaded()) {
                 return false;
             }
+            setCrashContext("lsplant init");
             nativeRuntimeReady = initialize0(j.a());
             if (!nativeRuntimeReady) {
                 Log.e("HookBridge", "Failed to initialize LSPlant runtime");
@@ -540,6 +575,9 @@ public final class HookBridge {
     public static boolean makeClassInheritable(Class<?> cls) {
         if (cls == null) {
             throw new NullPointerException("clazz");
+        }
+        if (NativeCrashGuard.a) {
+            return false;
         }
         requireNativeLoaded();
         return makeClassInheritable0(cls);
@@ -588,6 +626,30 @@ public final class HookBridge {
     }
 
     private static native void resumeNativeLogging0();
+
+    public static void setCrashContext(String str) {
+        if (crashGuardInstalled) {
+            try {
+                setCrashContext0(str);
+            } catch (Throwable th) {
+                Log.w("HookBridge", "Failed to update native crash context", th);
+            }
+        }
+    }
+
+    private static native void setCrashContext0(String str);
+
+    public static void setCrashStartup(boolean z) {
+        if (crashGuardInstalled) {
+            try {
+                setCrashStartup0(z);
+            } catch (Throwable th) {
+                Log.w("HookBridge", "Failed to update native crash startup state", th);
+            }
+        }
+    }
+
+    private static native void setCrashStartup0(boolean z);
 
     public static void resumeNativeLoggingAfterSnapshot() {
         if (nativeLoaded) {
@@ -648,6 +710,9 @@ public final class HookBridge {
 
     @Deprecated
     public static void unhookMethod(Member member, HookMethod hookMethod) {
+        if (NativeCrashGuard.a) {
+            return;
+        }
         requireNativeLoaded();
         HashMap<Member, HookInfo> map = HOOKS;
         synchronized (map) {

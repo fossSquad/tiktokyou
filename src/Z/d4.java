@@ -46,7 +46,12 @@ public final class d4 {
 
     public static void b() {
         v9 v9Var = t9.a;
-        Class<?> cls = Class.forName("X.01Dc");
+        Class<?> cls;
+        try {
+            cls = Class.forName("X.01Dc");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = t9.a.c[0];
         HookBridge.hookAllMethods(cls, str, new d4$before$1());
         String str2 = t9.b.c[0];
@@ -118,8 +123,18 @@ public final class d4 {
 
     public static void a() {
         e9 e9Var = da.a;
-        Class<?> cls = Class.forName("X.14b0");
-        Field a2 = da.a.a(cls);
+        Class<?> cls;
+        try {
+            cls = Class.forName("X.14b0");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Field a2;
+        try {
+            a2 = da.a.a(cls);
+        } catch (NoSuchFieldException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         a2.setAccessible(true);
         HookBridge.hookAllConstructors(cls, new d4$hookPhotoGalleryTempDir$1(new File(Main.getApplicationContext().getCacheDir(), "tiktokyou_photo_save"), a2));
     }

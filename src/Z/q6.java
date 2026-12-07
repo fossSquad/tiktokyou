@@ -30,7 +30,7 @@ public final class q6 {
         a = new q6();
     }
 
-    public static final p6 a(Context context) {
+    public static final p6 a(Context context) throws IOException {
         String a2;
         Context applicationContext = context.getApplicationContext();
         File cacheDir = applicationContext.getCacheDir();
@@ -62,59 +62,46 @@ public final class q6 {
             if (resolve2.exists() && !resolve2.delete()) {
                 g7.a(6, g7.a("Failed to delete temporary heap dump: %s", new Object[]{resolve2.getAbsolutePath()}), null);
             }
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
-    public static String b(Context context, File file, String str) {
+    public static String b(Context context, File file, String str) throws IOException {
         ContentResolver contentResolver = context.getContentResolver();
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", str);
         contentValues.put("mime_type", "application/octet-stream");
         contentValues.put("relative_path", d3.a("NjdSbfPWq71mceEOpJg0tZBKOnlzmJ8Ue9IJZv/gRF8=", "fJBiHPKsH8tvVr6c", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)));
-        boolean z = true;
         contentValues.put("is_pending", (Integer) 1);
         Uri insert = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues);
-        if (insert != null) {
-            try {
-                OutputStream openOutputStream = contentResolver.openOutputStream(insert);
-                if (openOutputStream != null) {
-                    try {
-                        FileInputStream fileInputStream = new FileInputStream(file);
-                        try {
-                            ByteStreamsKt.copyTo(fileInputStream, openOutputStream, 1048576);
-                            CloseableKt.closeFinally(fileInputStream, (Throwable) null);
-                            CloseableKt.closeFinally(openOutputStream, (Throwable) null);
-                            ContentValues contentValues2 = new ContentValues();
-                            contentValues2.put("is_pending", (Integer) 0);
-                            Unit unit = Unit.INSTANCE;
-                            contentResolver.update(insert, contentValues2, null, null);
-                            try {
-                                return Environment.DIRECTORY_DOWNLOADS + "/TikTokYou/" + str;
-                            } catch (Throwable th) {
-                                th = th;
-                                if (!z) {
-                                    contentResolver.delete(insert, null, null);
-                                }
-                                throw th;
-                            }
-                        } finally {
-                        }
-                    } finally {
-                    }
-                } else {
-                    throw new IOException("MediaStore output stream is null");
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                z = false;
-            }
-        } else {
+        if (insert == null) {
             throw new IOException("MediaStore insert returned null");
+        }
+        boolean z = false;
+        try {
+            OutputStream openOutputStream = contentResolver.openOutputStream(insert);
+            if (openOutputStream == null) {
+                throw new IOException("MediaStore output stream is null");
+            }
+            try (OutputStream outputStream = openOutputStream;
+                 FileInputStream fileInputStream = new FileInputStream(file)) {
+                ByteStreamsKt.copyTo(fileInputStream, outputStream, 1048576);
+            }
+            ContentValues contentValues2 = new ContentValues();
+            contentValues2.put("is_pending", (Integer) 0);
+            Unit unit = Unit.INSTANCE;
+            contentResolver.update(insert, contentValues2, null, null);
+            z = true;
+            return Environment.DIRECTORY_DOWNLOADS + "/TikTokYou/" + str;
+        } catch (Throwable th) {
+            if (!z) {
+                contentResolver.delete(insert, null, null);
+            }
+            throw th;
         }
     }
 
-    public static String a(Context context, File file, String str) {
+    public static String a(Context context, File file, String str) throws IOException {
         File externalFilesDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         if (externalFilesDir == null) {
             externalFilesDir = context.getFilesDir();

@@ -12,8 +12,10 @@ public abstract class ol {
     public static void a() {
         ClassLoader classLoader = ol.class.getClassLoader();
         try {
+            Class<?> cls = Class.forName("com.ss.android.ugc.aweme.friendstab.repo.FriendsV3RepostModel", false, classLoader);
+            Class<?> cls2 = Class.forName("com.ss.android.ugc.aweme.friendstab.repo.RepostTextExtra", false, classLoader);
             try {
-                HookBridge.hookAllConstructors(Class.forName("com.ss.android.ugc.aweme.friendstab.repo.FriendsV3RepostModel", false, classLoader), new nl(Class.forName("com.ss.android.ugc.aweme.friendstab.repo.RepostTextExtra", false, classLoader)));
+                HookBridge.hookAllConstructors(cls, new nl(cls2));
             } catch (Throwable th) {
                 String decrypt = "Failed to hook FriendsV3RepostModel";
                 Object obj = g7.a;

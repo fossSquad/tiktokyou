@@ -41,7 +41,8 @@ public final class wn {
     }
 
     public static long c() {
-        return Math.floorDiv(System.currentTimeMillis() + b.getOffset(r0), 86400000L);
+        long currentTimeMillis = System.currentTimeMillis();
+        return Math.floorDiv(currentTimeMillis + b.getOffset(currentTimeMillis), 86400000L);
     }
 
     public static final long a() {

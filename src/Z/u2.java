@@ -22,73 +22,45 @@ import java.util.Map;
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class u2 {
     public static void a() {
-        int i;
-        int i2;
-        int i3 = 0;
+        int i = 0;
         w7[] w7VarArr = {h8.a, g8.a};
-        int i4 = 0;
-        try {
-            for (int i5 = 2; i4 < i5; i5 = 2) {
-                w7 w7Var = w7VarArr[i4];
-                try {
-                    Method[] declaredMethods = Class.forName(w7Var.b).getDeclaredMethods();
-                    int length = declaredMethods.length;
-                    int i6 = i3;
-                    i2 = i6;
-                    while (i6 < length) {
-                        Method method = declaredMethods[i6];
-                        String name = method.getName();
-                        String[] strArr = (String[]) h8.b.c.clone();
-                        int length2 = strArr.length;
-                        int i7 = i3;
-                        while (true) {
-                            if (i7 >= length2) {
-                                i = i3;
-                                break;
-                            }
-                            i = i3;
-                            try {
-                                if (strArr[i7].equals(name)) {
-                                    Class<?> returnType = method.getReturnType();
-                                    Class<?> cls = Boolean.TYPE;
-                                    if (returnType == cls) {
-                                        Class<?>[] parameterTypes = method.getParameterTypes();
-                                        if (parameterTypes.length == 0 || (parameterTypes.length == 1 && parameterTypes[i] == cls)) {
-                                            HookBridge.hookMethod(method, ReplaceMethod.returnConstant(Boolean.TRUE));
-                                            i2++;
-                                        }
-                                    }
-                                } else {
-                                    i7++;
-                                    i3 = i;
+        for (int i2 = 0; i2 < 2; i2++) {
+            w7 w7Var = w7VarArr[i2];
+            try {
+                Method[] declaredMethods = Class.forName(w7Var.b).getDeclaredMethods();
+                int i3 = 0;
+                for (Method method : declaredMethods) {
+                    String name = method.getName();
+                    String[] strArr = (String[]) h8.b.c.clone();
+                    for (String str : strArr) {
+                        if (str.equals(name)) {
+                            Class<?> returnType = method.getReturnType();
+                            Class<?> cls = Boolean.TYPE;
+                            if (returnType == cls) {
+                                Class<?>[] parameterTypes = method.getParameterTypes();
+                                if (parameterTypes.length == 0 || (parameterTypes.length == 1 && parameterTypes[0] == cls)) {
+                                    HookBridge.hookMethod(method, ReplaceMethod.returnConstant(Boolean.TRUE));
+                                    i3++;
                                 }
-                            } catch (Throwable th) {
-                                th = th;
-                                g7.a(6, g7.a("Direct gate hook error (%s)", new Object[]{w7Var.b}), th);
-                                i4++;
-                                i3 = i;
                             }
+                            break;
                         }
-                        i6++;
-                        i3 = i;
                     }
-                    i = i3;
-                } catch (Throwable th2) {
-                    th = th2;
-                    i = i3;
                 }
-                if (i2 <= 0) {
-                    i4++;
-                    i3 = i;
+                if (i3 > 0) {
+                    break;
                 }
+            } catch (Throwable th) {
+                g7.a(6, g7.a("Direct gate hook error (%s)", new Object[]{w7Var.b}), th);
             }
-            HookBridge.hookAllMethods(CommentTimeSortFeatExp.class, e8.a.c[i], new p2());
+        }
+        try {
+            HookBridge.hookAllMethods(CommentTimeSortFeatExp.class, e8.a.c[0], new p2());
         } catch (Throwable th3) {
             String decrypt = "Second style sort hook error";
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th3);
         }
-        i = i3;
         try {
             v9 v9Var = z7.a;
             HookBridge.hookAllMethods(Class.forName("X.0H9Z"), z7.a.c[i], new ConfigHooks());
@@ -101,7 +73,7 @@ public abstract class u2 {
         linkedHashMap.put(i8.a, i8.b);
         linkedHashMap.put(j8.a, j8.b);
         linkedHashMap.put(f8.a, f8.b);
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) linkedHashMap.entrySet()) {
             w7 w7Var2 = (w7) entry.getKey();
             String[] strArr2 = (String[]) ((v9) entry.getValue()).c.clone();
             try {

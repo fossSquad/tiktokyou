@@ -13,7 +13,7 @@ import ni.shikatu.kotlin.text.StringsKt;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class z {
-    public static String a() {
+    public static String a() throws ReflectiveOperationException {
         Object invoke;
         e9 e9Var = l9.a;
         Class<?> cls = Class.forName("X.03sH");
@@ -41,7 +41,7 @@ public abstract class z {
         return str;
     }
 
-    public static List b() {
+    public static List b() throws ReflectiveOperationException {
         Object obj;
         e9 e9Var = mb.a;
         Field a = mb.a.a(Class.forName("X.0Dh8"));
@@ -150,7 +150,12 @@ public abstract class z {
 
     public static String a(Object obj, String str) {
         Object obj2;
-        Object obj3 = se.a((Class) obj.getClass(), "userStreak").get(obj);
+        Object obj3;
+        try {
+            obj3 = se.a((Class) obj.getClass(), "userStreak").get(obj);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         List list = obj3 instanceof List ? (List) obj3 : null;
         if (list == null) {
             return null;

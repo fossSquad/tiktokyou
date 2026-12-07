@@ -20,8 +20,8 @@ public abstract class y0 {
         if (str == null || StringsKt.isBlank(str) || str2 == null || StringsKt.isBlank(str2)) {
             return null;
         }
-        JsonObject b = e7.b(StringsKt.trim(str2).toString());
-        JsonObject jsonObject = b instanceof JsonObject ? b : null;
+        JsonElement b = e7.b(StringsKt.trim(str2).toString());
+        JsonObject jsonObject = b instanceof JsonObject ? (JsonObject) b : null;
         if (jsonObject == null) {
             return null;
         }
@@ -30,8 +30,8 @@ public abstract class y0 {
         if (!Intrinsics.areEqual(jsonPrimitive != null ? JsonElementKt.getContentOrNull(jsonPrimitive) : null, str3)) {
             return null;
         }
-        JsonArray b2 = e7.b(StringsKt.trim(str).toString());
-        JsonArray<JsonElement> jsonArray = b2 instanceof JsonArray ? b2 : null;
+        JsonElement b2 = e7.b(StringsKt.trim(str).toString());
+        JsonArray jsonArray = b2 instanceof JsonArray ? (JsonArray) b2 : null;
         if (jsonArray == null) {
             return null;
         }
@@ -43,17 +43,17 @@ public abstract class y0 {
             }
         }
         Object obj2 = jsonObject.get("remove");
-        JsonArray<JsonPrimitive> jsonArray2 = obj2 instanceof JsonArray ? (JsonArray) obj2 : null;
+        JsonArray jsonArray2 = obj2 instanceof JsonArray ? (JsonArray) obj2 : null;
         if (jsonArray2 != null) {
-            for (JsonPrimitive jsonPrimitive2 : jsonArray2) {
-                JsonPrimitive jsonPrimitive3 = jsonPrimitive2 instanceof JsonPrimitive ? jsonPrimitive2 : null;
+            for (JsonElement jsonPrimitive2 : jsonArray2) {
+                JsonPrimitive jsonPrimitive3 = jsonPrimitive2 instanceof JsonPrimitive ? (JsonPrimitive) jsonPrimitive2 : null;
                 if (jsonPrimitive3 != null && (contentOrNull = JsonElementKt.getContentOrNull(jsonPrimitive3)) != null) {
                     linkedHashMap.remove(contentOrNull);
                 }
             }
         }
         Object obj3 = jsonObject.get("upsert");
-        JsonArray<JsonElement> jsonArray3 = obj3 instanceof JsonArray ? (JsonArray) obj3 : null;
+        JsonArray jsonArray3 = obj3 instanceof JsonArray ? (JsonArray) obj3 : null;
         if (jsonArray3 != null) {
             for (JsonElement jsonElement2 : jsonArray3) {
                 String a2 = a(jsonElement2);

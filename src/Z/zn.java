@@ -59,7 +59,8 @@ public final class zn implements Application.ActivityLifecycleCallbacks {
 
     @Override
     public final void onActivityStopped(Activity activity) {
-        this.a.element = RangesKt.coerceAtLeast(r4.element - 1, 0);
+        Ref.IntRef intRef = this.a;
+        intRef.element = RangesKt.coerceAtLeast(intRef.element - 1, 0);
         if (this.a.element == 0) {
             this.b.postDelayed(this.c, 700L);
         }

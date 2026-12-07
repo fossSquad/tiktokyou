@@ -73,8 +73,6 @@ public final class dg {
 
     public final void a(final Activity activity) {
         Object obj;
-        final fc a2;
-        final cg cgVar;
         ac.a.getClass();
         if (!ac.e().H && c.compareAndSet(false, true)) {
             try {
@@ -84,7 +82,7 @@ public final class dg {
                 final Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
                 final Ref.IntRef intRef = new Ref.IntRef();
                 intRef.element = 4;
-                a2 = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
+                final fc a2 = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
                 a2.v = false;
                 a2.b.setCancelable(false);
                 LinearLayout a3 = a2.a(12);
@@ -92,13 +90,13 @@ public final class dg {
                 a4.addView(a2.a("ic_startup_faq", k7.a("startup_faq", "Ознакомьтесь с нашим FAQ"), null, a2.i(), new Runnable() {
                     @Override
                     public final void run() {
-                        dg.a(dgVar, activity);
+                        dg.a(dg.this, activity);
                     }
                 }));
                 a4.addView(a2.a("ic_startup_legal", k7.a("privacy_information", "Правовая информация"), null, a2.i(), new Runnable() {
                     @Override
                     public final void run() {
-                        dg.b(dgVar, activity);
+                        dg.b(dg.this, activity);
                     }
                 }));
                 a3.addView(a4);
@@ -122,17 +120,17 @@ public final class dg {
                 TextView a8 = a2.a("", new Runnable() {
                     @Override
                     public final void run() {
-                        dg.a(intRef, this, booleanRef, booleanRef2, a2);
+                        dg.a(intRef, dg.this, booleanRef, booleanRef2, a2);
                     }
                 });
                 a2.c(k7.a("startup_close", "Закрыть приложение"), new Runnable() {
                     @Override
                     public final void run() {
-                        dg.c(dgVar, activity);
+                        dg.c(dg.this, activity);
                     }
                 });
                 a(intRef, a8);
-                cgVar = new cg(a2, intRef, a8);
+                final cg cgVar = new cg(a2, intRef, a8);
                 a2.b.setCanceledOnTouchOutside(false);
                 a2.b.setOnKeyListener(new DialogInterface.OnKeyListener() {
                     @Override
@@ -143,30 +141,29 @@ public final class dg {
                 a2.x = new Runnable() {
                     @Override
                     public final void run() {
-                        dg.a(cg.this);
+                        dg.a(cgVar);
                     }
                 };
+                if (!a2.g()) {
+                    throw new IllegalStateException("sheet not shown".toString());
+                }
+                b.postDelayed(cgVar, 1000L);
+                g7.a(4, g7.a("Shown", new Object[0]), null);
+                obj = ResultCompat.constructor(Boolean.TRUE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
                 obj = ResultCompat.constructor(ResultKt.createFailure(th));
             }
-            if (a2.g()) {
-                b.postDelayed(cgVar, 1000L);
-                g7.a(4, g7.a("Shown", new Object[0]), null);
-                obj = ResultCompat.constructor(Boolean.TRUE);
-                Throwable th2 = ResultCompat.exceptionOrNull(obj);
-                if (th2 != null) {
-                    c.set(false);
-                    g7.a(6, g7.a("Show failed", new Object[0]), th2);
-                }
-                Boolean bool = Boolean.FALSE;
-                if (ResultCompat.isFailure(obj)) {
-                    obj = bool;
-                }
-                ((Boolean) obj).getClass();
-                return;
+            Throwable th2 = ResultCompat.exceptionOrNull(obj);
+            if (th2 != null) {
+                c.set(false);
+                g7.a(6, g7.a("Show failed", new Object[0]), th2);
             }
-            throw new IllegalStateException("sheet not shown".toString());
+            Boolean bool = Boolean.FALSE;
+            if (ResultCompat.isFailure(obj)) {
+                obj = bool;
+            }
+            ((Boolean) obj).getClass();
         }
     }
 

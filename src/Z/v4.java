@@ -140,7 +140,7 @@ public final class v4 {
     public static UrlModel e(Object obj, String str) {
         JsonObject jsonObject;
         UrlModel b;
-        JsonArray a2 = e7.a(obj);
+        JsonElement a2 = e7.a(obj);
         if (a2 == null) {
             return null;
         }
@@ -234,7 +234,7 @@ public final class v4 {
         if (StringsKt.equals(str, "suffix_scene", true)) {
             a2 = dk.b;
         } else {
-            a2 = a(str, e.urlKey, e.uri);
+            a2 = a(new String[]{str, e.urlKey, e.uri});
         }
         return a(video, e, io.a("yhAq6fCFNvI6OlciBePasY5yRNAIO5G+pjAofmW3UOsgiEdzwb1JvR0wcDPHJ1jM", "49EG4hAaaks0xsTn", "aes", new StringBuilder(), str).append("]").toString(), s4.e, a2, zc.b, 860, str);
     }
@@ -249,11 +249,11 @@ public final class v4 {
     }
 
     public static String c(JsonObject jsonObject, String str) {
-        JsonPrimitive jsonPrimitive = (JsonElement) jsonObject.get(str);
+        JsonElement jsonPrimitive = (JsonElement) jsonObject.get(str);
         if (jsonPrimitive == null || Intrinsics.areEqual(jsonPrimitive, JsonNull.INSTANCE)) {
             return null;
         }
-        return jsonPrimitive instanceof JsonPrimitive ? JsonElementKt.getContentOrNull(jsonPrimitive) : jsonPrimitive.toString();
+        return jsonPrimitive instanceof JsonPrimitive ? JsonElementKt.getContentOrNull((JsonPrimitive) jsonPrimitive) : jsonPrimitive.toString();
     }
 
     public final ArrayList b(Video video) {
@@ -314,7 +314,7 @@ public final class v4 {
                                 if (a8 == null) {
                                     video2 = video;
                                     arrayList = arrayList2;
-                                    z = z2 ? 1 : 0;
+                                    z = z2;
                                     newSetFromMap = set;
                                     str3 = str7;
                                     str = str8;
@@ -325,7 +325,7 @@ public final class v4 {
                                     }
                                     video2 = video;
                                     arrayList = arrayList2;
-                                    z = z2 ? 1 : 0;
+                                    z = z2;
                                     newSetFromMap = set;
                                     str3 = str7;
                                     str = str8;
@@ -716,7 +716,7 @@ public final class v4 {
             c3 = null;
         }
         String c4 = c(jsonObject, "logo_type");
-        o3 a2 = a(this, video, m3Var.a, io.a("8suhA6E+tU/arg2VezK/L/5ZHPkQlkdLwalHFpP+7nBkrGgYHddcSHW6AI8qEVmv", "2VLflG9VGir4vsTA", "aes", new StringBuilder(), c).append("]").toString(), s4.i, a(c4, c, c2), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
+        o3 a2 = a(this, video, m3Var.a, io.a("8suhA6E+tU/arg2VezK/L/5ZHPkQlkdLwalHFpP+7nBkrGgYHddcSHW6AI8qEVmv", "2VLflG9VGir4vsTA", "aes", new StringBuilder(), c).append("]").toString(), s4.i, a(new String[]{c4, c, c2}), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
         if (a2 == null || a2.d()) {
             return null;
         }
@@ -970,14 +970,7 @@ public final class v4 {
                 return v4.b(u4Var, obj3, obj4);
             }
         });
-        CollectionsKt.removeAll(mutableList, new PropertyReference1Impl() {
-            {
-            }
-
-            public final Object get(Object obj3) {
-                return Boolean.valueOf(((o3) obj3).b());
-            }
-        });
+        CollectionsKt.removeAll(mutableList, t4.a);
         if (o3Var3 != null) {
             mutableList.add(o3Var3);
         }
@@ -1201,7 +1194,7 @@ public final class v4 {
         if (urlModel == null) {
             return "null";
         }
-        String b = b(urlModel.urlKey, urlModel.uri);
+        String b = b(new String[]{urlModel.urlKey, urlModel.uri});
         if (b != null) {
             return b;
         }

@@ -205,7 +205,7 @@ public class af extends BaseActivity {
             linearLayout3.addView(textView2);
             return;
         }
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) linkedHashMap.entrySet()) {
             LinearLayout linearLayout4 = this.e;
             String str3 = (String) entry.getKey();
             TextView textView3 = new TextView(this);

@@ -170,7 +170,7 @@ public abstract class x0 {
         return new File(file, r6.a(str.getBytes(StandardCharsets.UTF_8)) + new String(cArr));
     }
 
-    public static void a(File file, String str) {
+    public static void a(File file, String str) throws IOException {
         File parentFile = file.getParentFile();
         if (parentFile != null && !parentFile.exists() && !parentFile.mkdirs() && !parentFile.exists()) {
             throw new IOException("Failed to create " + parentFile.getAbsolutePath());

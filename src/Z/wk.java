@@ -75,7 +75,7 @@ public final class wk {
                             jArr[z2 ? 1 : 0] = ((j * matcher2.end()) / j2) + c;
                             arrayList.add(jArr);
                             i2 = i2;
-                            z = z2 ? 1 : 0;
+                            z = z2;
                             wkVar2 = wkVar2;
                             split = strArr2;
                         }

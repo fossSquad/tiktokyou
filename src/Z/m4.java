@@ -76,13 +76,7 @@ public final class m4 {
     }
 
     public final boolean b(final Activity activity, j4 j4Var, final p3 p3Var) {
-        Object obj;
-        final AtomicBoolean atomicBoolean;
-        final fc b;
-        jc jcVar;
-        final Ref.ObjectRef objectRef;
-        final Ref.ObjectRef objectRef2;
-        final Function0 function0;
+        Object objConstructor;
         try {
             Result.Companion companion = Result.Companion;
             i4 i4Var = j4Var instanceof i4 ? (i4) j4Var : null;
@@ -90,32 +84,18 @@ public final class m4 {
             if (list == null) {
                 list = CollectionsKt.emptyList();
             }
-            atomicBoolean = new AtomicBoolean(false);
-            b = new fc(activity).b((CharSequence) k7.a("download_quality_title", "Качество загрузки"));
-            jcVar = b.b;
+            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+            final fc b = new fc(activity).b((CharSequence) k7.a("download_quality_title", "Качество загрузки"));
+            jc jcVar = b.b;
             final LinearLayout a2 = b.a(4);
             b.a().addView(b.a((View) a2, 0.58f));
-            b.c(k7.a("download_quality_cancel", "Отмена"), new Runnable() {
-                @Override
-                public final void run() {
-                    m4.a(fc.this);
-                }
-            });
-            List list2 = list;
-            objectRef = new Ref.ObjectRef();
-            objectRef.element = a(list2);
-            objectRef2 = new Ref.ObjectRef();
-            objectRef2.element = CollectionsKt.firstOrNull(list2);
-            function0 = new Function0() {
-                public final Object invoke() {
-                    return m4.a(a2, objectRef, this, b, objectRef2, atomicBoolean, p3Var, activity);
-                }
-            };
-            Function0 function02 = new Function0() {
-                public final Object invoke() {
-                    return m4.a(a2, activity, this, b);
-                }
-            };
+            b.c(k7.a("download_quality_cancel", "Отмена"), () -> m4.a(b));
+            final Ref.ObjectRef objectRef = new Ref.ObjectRef();
+            objectRef.element = a(list);
+            final Ref.ObjectRef objectRef2 = new Ref.ObjectRef();
+            objectRef2.element = CollectionsKt.firstOrNull(list);
+            final Function0 function0 = () -> m4.a(a2, objectRef, this, b, objectRef2, atomicBoolean, p3Var, activity);
+            Function0 function02 = () -> m4.a(a2, activity, this, b);
             if (j4Var instanceof h4) {
                 function02.invoke();
             } else {
@@ -124,36 +104,27 @@ public final class m4 {
                 }
                 function0.invoke();
             }
-            b.x = new Runnable() {
-                @Override
-                public final void run() {
-                    m4.a(atomicBoolean, p3Var);
-                }
-            };
+            b.x = () -> m4.a(atomicBoolean, p3Var);
+            if (!b.g()) {
+                throw new IllegalStateException("sheet not shown".toString());
+            }
+            if (j4Var instanceof h4) {
+                a(activity, jcVar, atomicBoolean, ((h4) j4Var).a, (Function1) obj2 -> m4.a(objectRef, this, objectRef2, function0, (List) obj2), new l4(atomicBoolean, b, p3Var));
+            }
+            objConstructor = ResultCompat.constructor(Boolean.TRUE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+            objConstructor = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        if (b.g()) {
-            if (j4Var instanceof h4) {
-                a(activity, jcVar, atomicBoolean, ((h4) j4Var).a, new Function1() {
-                    public final Object invoke(Object obj2) {
-                        return m4.a(objectRef, this, objectRef2, function0, (List) obj2);
-                    }
-                }, new l4(atomicBoolean, b, p3Var));
-            }
-            obj = ResultCompat.constructor(Boolean.TRUE);
-            Throwable th2 = ResultCompat.exceptionOrNull(obj);
-            if (th2 != null) {
-                g7.a(6, g7.a("Download quality bottom sheet unavailable", new Object[0]), th2);
-            }
-            Boolean bool = Boolean.FALSE;
-            if (ResultCompat.isFailure(obj)) {
-                obj = bool;
-            }
-            return ((Boolean) obj).booleanValue();
+        Throwable thExceptionOrNull = ResultCompat.exceptionOrNull(objConstructor);
+        if (thExceptionOrNull != null) {
+            g7.a(6, g7.a("Download quality bottom sheet unavailable", new Object[0]), thExceptionOrNull);
         }
-        throw new IllegalStateException("sheet not shown".toString());
+        Boolean bool = Boolean.FALSE;
+        if (ResultCompat.isFailure(objConstructor)) {
+            objConstructor = bool;
+        }
+        return ((Boolean) objConstructor).booleanValue();
     }
 
     public static final void a(Activity activity, j4 j4Var, p3 p3Var) {
@@ -204,7 +175,7 @@ public final class m4 {
         String str2;
         LinearLayout linearLayout2;
         linearLayout.removeAllViews();
-        for (final e4 e4Var : (Iterable) objectRef.element) {
+        for (final e4 e4Var : (Iterable<e4>) objectRef.element) {
             final o3 o3Var = (o3) CollectionsKt.singleOrNull(e4Var.b);
             if (o3Var != null) {
                 m4Var.getClass();
@@ -276,7 +247,7 @@ public final class m4 {
                 fcVar.a(a2, new Runnable() {
                     @Override
                     public final void run() {
-                        m4.a(e4.this, m4Var, activity, atomicBoolean, fcVar, p3Var);
+                        m4.a(e4Var, m4Var, activity, atomicBoolean, fcVar, p3Var);
                     }
                 });
                 linearLayout2 = a2;
@@ -297,38 +268,29 @@ public final class m4 {
         }
     }
 
-    public static final void b(e4 e4Var, m4 m4Var, Activity activity, AtomicBoolean atomicBoolean, fc fcVar, p3 p3Var) {
+    public static final void b(e4 e4Var, m4 m4Var, Activity activity, final AtomicBoolean atomicBoolean, final fc fcVar, final p3 p3Var) {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
             final fc b = new fc(activity).b((CharSequence) k7.a("download_quality_variants_title", "Варианты загрузки"));
             b.u = 0.0f;
             LinearLayout a2 = b.a(4);
-            for (final o3 o3Var : e4Var.b) {
+            for (final o3 o3Var : (Iterable<o3>) e4Var.b) {
                 m4Var.getClass();
                 LinearLayout a3 = a(b, c(o3Var), a(o3Var), b(o3Var), false, Intrinsics.areEqual(o3Var, CollectionsKt.firstOrNull(e4Var.b)), o3Var.b());
-                final fc fcVar2 = b;
-                final AtomicBoolean atomicBoolean2 = atomicBoolean;
-                final fc fcVar3 = fcVar;
-                final p3 p3Var2 = p3Var;
-                b = fcVar2;
                 b.a(a3, new Runnable() {
                     @Override
                     public final void run() {
-                        m4.a(atomicBoolean2, fcVar2, fcVar3, p3Var2, o3Var);
+                        m4.a(atomicBoolean, b, fcVar, p3Var, o3Var);
                     }
                 });
                 a2.addView(a3);
-                atomicBoolean = atomicBoolean2;
-                fcVar = fcVar3;
-                p3Var = p3Var2;
             }
-            final fc fcVar4 = fcVar;
             b.a().addView(b.a((View) a2, 0.58f));
             b.c(k7.a("download_quality_cancel", "Отмена"), new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(fcVar, fcVar4);
+                    m4.a(b, fcVar);
                 }
             });
             obj = ResultCompat.constructor(Boolean.valueOf(b.g()));
@@ -489,7 +451,7 @@ public final class m4 {
             }
             ((Collection) obj3).add(o3Var);
         }
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) linkedHashMap.entrySet()) {
             int intValue = ((Number) entry.getKey()).intValue();
             List list2 = (List) entry.getValue();
             if (intValue > 0) {
@@ -592,24 +554,27 @@ public final class m4 {
     }
 
     public final k4 a(Context context, final j4 j4Var, final p3 p3Var) {
-        final Activity activity;
+        Activity activity2;
         List list;
         while (true) {
             if (context instanceof ContextWrapper) {
                 if (context instanceof Activity) {
-                    activity = (Activity) context;
+                    activity2 = (Activity) context;
                     break;
                 }
                 context = ((ContextWrapper) context).getBaseContext();
             } else if (context instanceof Activity) {
-                activity = (Activity) context;
+                activity2 = (Activity) context;
+                break;
             } else {
-                activity = (Activity) f3.f.get();
-                if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-                    activity = null;
+                activity2 = (Activity) f3.f.get();
+                if (activity2 == null || activity2.isFinishing() || activity2.isDestroyed()) {
+                    activity2 = null;
                 }
+                break;
             }
         }
+        final Activity activity = activity2;
         i4 i4Var = j4Var instanceof i4 ? (i4) j4Var : null;
         Integer valueOf = (i4Var == null || (list = i4Var.a) == null) ? null : Integer.valueOf(list.size());
         if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && (valueOf == null || valueOf.intValue() != 0)) {

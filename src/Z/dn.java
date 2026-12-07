@@ -12,7 +12,7 @@ public final  class dn extends FunctionReferenceImpl implements Function1 {
     }
 
     public final Object invoke(Object obj) {
-        ((fn) ((FunctionReferenceImpl) this).receiver).a((List) obj);
+        ((fn) this.receiver).a((List) obj);
         return Unit.INSTANCE;
     }
 }

@@ -8,7 +8,7 @@ import java.nio.file.Files;
 import java.util.LinkedHashSet;
 
 public abstract class b {
-    public static LinkedHashSet a(File file) throws IOException {
+    public static LinkedHashSet<String> a(File file) throws IOException {
         byte[] allBytes = Files.readAllBytes(file.toPath());
         if (allBytes.length < 112) {
             throw new IOException("Truncated dex header");
@@ -23,7 +23,7 @@ public abstract class b {
         a(iA2, iA, 4, allBytes.length);
         a(iA4, iA3, 4, allBytes.length);
         a(iA6, iA5, 32, allBytes.length);
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        LinkedHashSet<String> linkedHashSet = new LinkedHashSet<>();
         for (int i = 0; i < iA5; i++) {
             int i2 = byteBufferOrder.getInt((i * 32) + iA6);
             if (i2 < 0 || i2 >= iA3) {
@@ -38,7 +38,7 @@ public abstract class b {
         return linkedHashSet;
     }
 
-    public static LinkedHashSet b(File file) throws IOException {
+    public static LinkedHashSet<String> b(File file) throws IOException {
         byte[] allBytes = Files.readAllBytes(file.toPath());
         if (allBytes.length < 112) {
             throw new IOException("Truncated dex header");
@@ -50,7 +50,7 @@ public abstract class b {
         int iA4 = a(byteBufferOrder.getInt(68), allBytes.length, "type_ids_off");
         a(iA2, iA, 4, allBytes.length);
         a(iA4, iA3, 4, allBytes.length);
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        LinkedHashSet<String> linkedHashSet = new LinkedHashSet<>();
         for (int i = 0; i < iA3; i++) {
             int i2 = byteBufferOrder.getInt((i * 4) + iA4);
             if (i2 < 0 || i2 >= iA) {

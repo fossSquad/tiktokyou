@@ -14,7 +14,7 @@ public final class b {
     public final String a;
     public final long b;
 
-    public final int f1c;
+    public final int c;
     public final List d;
     public final Map e;
     public final List f;
@@ -22,9 +22,9 @@ public final class b {
     public b(String str, long j, int i, ArrayList arrayList, LinkedHashMap linkedHashMap, List list) {
         this.a = str;
         this.b = j;
-        this.f1c = i;
+        this.c = i;
         this.d = Collections.unmodifiableList(arrayList);
-        String str2 = ((a) arrayList.get(0)).f0c;
+        String str2 = ((a) arrayList.get(0)).c;
         this.e = Collections.unmodifiableMap(linkedHashMap);
         this.f = Collections.unmodifiableList(list);
     }
@@ -116,7 +116,7 @@ public final class b {
             throw new IOException("hashes must be an object");
         }
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (Map.Entry entry : ((Map) obj2).entrySet()) {
+        for (Map.Entry<?, ?> entry : ((Map<?, ?>) obj2).entrySet()) {
             if (!(entry.getKey() instanceof String) || !(entry.getValue() instanceof String)) {
                 throw new IOException("hashes must map names to SHA-256 strings");
             }

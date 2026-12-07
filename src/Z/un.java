@@ -22,7 +22,11 @@ public final class un extends IOException {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ExceptionsKt.addSuppressed(this, ((vn) obj).b);
+            try {
+                ExceptionsKt.addSuppressed(this, ((vn) obj).b);
+            } catch (ReflectiveOperationException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
         }
     }
 

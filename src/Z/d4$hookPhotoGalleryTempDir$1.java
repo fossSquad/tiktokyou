@@ -18,7 +18,11 @@ public final class d4$hookPhotoGalleryTempDir$1 extends HookMethod {
 
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
         if (this.a.mkdirs() || this.a.isDirectory()) {
-            this.b.set(hookMethodParam.thisObject, this.a.getAbsolutePath());
+            try {
+                this.b.set(hookMethodParam.thisObject, this.a.getAbsolutePath());
+            } catch (IllegalAccessException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
         }
     }
 }

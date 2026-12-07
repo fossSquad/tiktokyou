@@ -54,7 +54,8 @@ public abstract class uk {
             }
             final boolean[] zArr = new boolean[b.size()];
             xk xkVar = new xk(activity, (int) TypedValue.applyDimension(1, 8.0f, activity.getResources().getDisplayMetrics()));
-            for (final int i = 0; i < b.size(); i++) {
+            for (int i2 = 0; i2 < b.size(); i2++) {
+                final int i = i2;
                 final TextView a2 = a(a, (String) b.get(i));
                 a(a, a2, (String) b.get(i), false);
                 a2.setOnClickListener(new View.OnClickListener() {

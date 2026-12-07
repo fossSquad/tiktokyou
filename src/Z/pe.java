@@ -23,10 +23,14 @@ public final class pe implements Runnable {
             float f2 = f - min;
             int i = iArr[min];
             int i2 = iArr[min + 1];
-            int round = Math.round(((((i2 >>> 24) & 255) - r3) * f2) + ((i >>> 24) & 255));
-            int round2 = Math.round(((((i2 >>> 16) & 255) - r5) * f2) + ((i >>> 16) & 255));
-            int round3 = Math.round(((((i2 >>> 8) & 255) - r6) * f2) + ((i >>> 8) & 255));
-            imageView.setColorFilter(Math.round((((i2 & 255) - r4) * f2) + (i & 255)) | (round << 24) | (round2 << 16) | (round3 << 8), PorterDuff.Mode.SRC_IN);
+            int i3 = (i >>> 24) & 255;
+            int i4 = (i >>> 16) & 255;
+            int i5 = (i >>> 8) & 255;
+            int i6 = i & 255;
+            int round = Math.round(((((i2 >>> 24) & 255) - i3) * f2) + i3);
+            int round2 = Math.round(((((i2 >>> 16) & 255) - i4) * f2) + i4);
+            int round3 = Math.round(((((i2 >>> 8) & 255) - i5) * f2) + i5);
+            imageView.setColorFilter(Math.round((((i2 & 255) - i6) * f2) + i6) | (round << 24) | (round2 << 16) | (round3 << 8), PorterDuff.Mode.SRC_IN);
             this.a.invalidate();
             this.a.postDelayed(this, 40L);
             return;

@@ -33,8 +33,9 @@ public final class b {
         this.a = jcVar;
         this.b = view;
         this.c = aVar;
-        this.d = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.e = r2.getScaledMinimumFlingVelocity() * 4.0f;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+        this.d = viewConfiguration.getScaledTouchSlop();
+        this.e = viewConfiguration.getScaledMinimumFlingVelocity() * 4.0f;
         this.f = view.getResources().getDisplayMetrics().density * 40.0f;
     }
 
@@ -79,13 +80,11 @@ public final class b {
                         aVar.a(z2 ? -yVelocity : 0.0f);
                     }
                     boolean z3 = this.a.d > ((float) this.b.getHeight()) * 0.3f && yVelocity > (-this.e);
-                    if (yVelocity > this.e && (this.c == null || this.a.d > 0.0f)) {
-                        r1 = true;
-                    }
+                    boolean z4 = yVelocity > this.e && (this.c == null || this.a.d > 0.0f);
                     a();
                     if (z2) {
                         jc jcVar = this.a;
-                        if (jcVar.e && (z3 || r1)) {
+                        if (jcVar.e && (z3 || z4)) {
                             jcVar.dismiss();
                             return true;
                         }
@@ -167,8 +166,10 @@ public final class b {
             return false;
         }
         view.getLocationOnScreen(this.g);
-        if (f >= this.g[0] && f < view.getWidth() + r0) {
-            if (f2 >= this.g[1] && f2 < view.getHeight() + r5) {
+        int i = this.g[0];
+        if (f >= i && f < view.getWidth() + i) {
+            int i2 = this.g[1];
+            if (f2 >= i2 && f2 < view.getHeight() + i2) {
                 return true;
             }
         }

@@ -359,38 +359,33 @@ public abstract class fe {
     }
 
     public static void a(String str, Context context, WeakReference weakReference) {
-        final View view;
         Bitmap bitmap = null;
         try {
-            if (str.startsWith("asset:")) {
-                InputStream open = ResourceOverlay.open(context, str.substring("asset:".length()));
-                try {
-                    Bitmap a2 = w4.a(a(open), 1280);
-                    open.close();
+            try {
+                if (str.startsWith("asset:")) {
+                    InputStream open = ResourceOverlay.open(context, str.substring("asset:".length()));
+                    Bitmap a2;
+                    try (InputStream inputStream = open) {
+                        a2 = w4.a(a(inputStream), 1280);
+                    }
                     bitmap = a2;
-                } finally {
+                } else {
+                    bitmap = a(context, str);
                 }
-            } else {
-                bitmap = a(context, str);
-            }
-            if (bitmap != null) {
-                c.put(str, bitmap);
+                if (bitmap != null) {
+                    c.put(str, bitmap);
+                }
+            } catch (Throwable th) {
+                g7.a(6, g7.a("Load failed for %s", new Object[]{str}), th);
             }
         } finally {
-            try {
-                if (bitmap == null) {
-                    return;
-                }
-                view.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        fe.a(view);
-                    }
-                });
-            } finally {
-            }
+            d.remove(str);
         }
-        if (bitmap == null && (view = (View) weakReference.get()) != null) {
+        if (bitmap == null) {
+            return;
+        }
+        final View view = (View) weakReference.get();
+        if (view != null) {
             view.post(new Runnable() {
                 @Override
                 public final void run() {
@@ -461,11 +456,16 @@ public abstract class fe {
         return file.isFile() && file.getName().endsWith(new String(a));
     }
 
-    public static byte[] a(InputStream inputStream) {
+    public static byte[] a(InputStream inputStream) throws IOException {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         byte[] bArr = new byte[16384];
         while (true) {
-            int read = inputStream.read(bArr);
+            int read;
+            try {
+                read = inputStream.read(bArr);
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             if (read != -1) {
                 if (byteArrayOutputStream.size() <= 25165824 - read) {
                     byteArrayOutputStream.write(bArr, 0, read);

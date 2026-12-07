@@ -149,16 +149,14 @@ public final class b0 {
         Debug.getPss();
     }
 
-    public static void b(final Context context, final String str, long j) {
+    public static void b(Context context, final String str, long j) {
         if (d.compareAndSet(false, true)) {
             Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
-            }
+            final Context context2 = applicationContext != null ? applicationContext : context;
             b.postDelayed(new Runnable() {
                 @Override
                 public final void run() {
-                    b0.b(context, str);
+                    b0.b(context2, str);
                 }
             }, j);
         }

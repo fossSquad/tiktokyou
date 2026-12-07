@@ -134,13 +134,13 @@ public final class an extends FrameLayout {
         imageView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                an.b(fnVar, this, view2);
+                an.b(fnVar, an.this, view2);
             }
         });
         setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                an.a(fnVar, this, view2);
+                an.a(fnVar, an.this, view2);
             }
         });
     }

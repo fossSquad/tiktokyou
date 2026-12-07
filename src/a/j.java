@@ -5,10 +5,10 @@ import java.io.File;
 
 public abstract class j {
 
-    public static volatile Context f4a;
+    public static volatile Context a;
 
     public static String a() {
-        Context context = f4a;
+        Context context = a;
         if (context == null) {
             return null;
         }

@@ -26,11 +26,12 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.ToIntFunction;
+import util.PkgBridge;
 
 public final class g {
     public static final Object e;
 
-    public final Context f2a;
+    public final Context a;
     public final File b;
     public final String c = "release";
     public final int d = 1795797831;
@@ -40,7 +41,7 @@ public final class g {
     }
 
     public g(Context context) {
-        this.f2a = context;
+        this.a = context;
         this.b = new File(context.getNoBackupFilesDir(), "tty_dynamic");
     }
 
@@ -90,10 +91,9 @@ public final class g {
         return new File(this.b, "startup_attempt");
     }
 
-    public final synchronized File c() {
-        File file;
+    public final synchronized File c() throws IOException {
         f();
-        file = new File(this.b, "pending.tmp");
+        File file = new File(this.b, "pending.tmp");
         c(file);
         if (!file.mkdirs()) {
             throw new IOException("Cannot create pending staging directory");
@@ -101,11 +101,11 @@ public final class g {
         return file;
     }
 
-    public final a.e d() throws IOException {
-        if (this.f2a == null) {
+    public final e d() throws IOException {
+        if (this.a == null) {
             throw new IOException("Bundled dex is unavailable without Android context");
         }
-        String[] list = this.f2a.getAssets().list("tty/bundled");
+        String[] list = this.a.getAssets().list("tty/bundled");
         ArrayList arrayList = new ArrayList();
         if (list != null) {
             String strDecrypt = "classes(?:[2-9][0-9]*)?\\.dex";
@@ -131,7 +131,7 @@ public final class g {
         for (int i = 0; i < arrayList.size(); i++) {
             String str2 = (String) arrayList.get(i);
             File file3 = new File(file2, str2);
-            InputStream inputStreamOpen = this.f2a.getAssets().open("tty/bundled/" + str2);
+            InputStream inputStreamOpen = this.a.getAssets().open("tty/bundled/" + str2);
             try {
                 FileOutputStream fileOutputStream = new FileOutputStream(file3);
                 try {
@@ -152,7 +152,7 @@ public final class g {
             }
         }
         List list2 = d(file2);
-        c.a(list2);
+        PkgBridge.c(list2);
         String strA = a(list2);
         String strA2 = null;
         if (file.isDirectory()) {
@@ -171,41 +171,37 @@ public final class g {
         return new e("bundled", d(file), null, false, strA);
     }
 
-    public final synchronized long g() {
+    public final synchronized long g() throws IOException {
         long jI;
-        try {
-            f();
-            File fileA = a();
-            jI = (e(fileA).isEmpty() || !b(fileA)) ? j(l()) ? i(l()) : e() : i(a());
-            if (new File(this.b, "highest_accepted_version").isFile()) {
-                try {
-                    jI = Math.max(jI, Long.parseLong(new String(Files.readAllBytes(new File(this.b, "highest_accepted_version").toPath()), StandardCharsets.US_ASCII).trim()));
-                } catch (NumberFormatException e2) {
-                    throw new IOException("Invalid highest accepted dynamic version", e2);
-                }
+        f();
+        File fileA = a();
+        jI = (e(fileA).isEmpty() || !b(fileA)) ? j(l()) ? i(l()) : e() : i(a());
+        if (new File(this.b, "highest_accepted_version").isFile()) {
+            try {
+                jI = Math.max(jI, Long.parseLong(new String(Files.readAllBytes(new File(this.b, "highest_accepted_version").toPath()), StandardCharsets.US_ASCII).trim()));
+            } catch (NumberFormatException e2) {
+                throw new IOException("Invalid highest accepted dynamic version", e2);
             }
-            File[] fileArr = {k(), a(), l()};
-            for (int i = 0; i < 3; i++) {
-                File file = fileArr[i];
-                if (b(file)) {
-                    jI = Math.max(jI, i(file));
-                }
+        }
+        File[] fileArr = {k(), a(), l()};
+        for (int i = 0; i < 3; i++) {
+            File file = fileArr[i];
+            if (b(file)) {
+                jI = Math.max(jI, i(file));
             }
-        } catch (Throwable th) {
-            throw th;
         }
         return jI;
     }
 
-    public final  long h() {
+    public final long h() throws IOException {
         return i(a());
     }
 
-    public final  long i() {
+    public final long i() throws IOException {
         return i(l());
     }
 
-    public final  long j() {
+    public final long j() throws IOException {
         return i(k());
     }
 
@@ -217,7 +213,7 @@ public final class g {
         return new File(this.b, "previous");
     }
 
-    public final synchronized e m() {
+    public final synchronized e m() throws IOException {
         int i;
         f();
         int i2 = 0;
@@ -278,14 +274,14 @@ public final class g {
             String strDecrypt2 = "pending";
             File fileA4 = a();
             List listD = d(fileA4);
-            c.a(listD);
+            PkgBridge.c(listD);
             return new e(strDecrypt2, listD, fileA4, true, a(listD));
         }
         if (j(a())) {
             String strDecrypt3 = "active";
             File fileA5 = a();
             List listD2 = d(fileA5);
-            c.a(listD2);
+            PkgBridge.c(listD2);
             return new e(strDecrypt3, listD2, fileA5, false, a(listD2));
         }
         File fileN2 = n();
@@ -301,7 +297,7 @@ public final class g {
             String strDecrypt4 = "active";
             File fileA6 = a();
             List listD3 = d(fileA6);
-            c.a(listD3);
+            PkgBridge.c(listD3);
             return new e(strDecrypt4, listD3, fileA6, true, a(listD3));
         }
         if (a().exists()) {
@@ -316,7 +312,7 @@ public final class g {
         String strDecrypt5 = "previous";
         File fileL3 = l();
         List listD4 = d(fileL3);
-        c.a(listD4);
+        PkgBridge.c(listD4);
         return new e(strDecrypt5, listD4, fileL3, false, a(listD4));
     }
 
@@ -324,7 +320,7 @@ public final class g {
         return new File(this.b, "startup_crashes");
     }
 
-    public final synchronized DynamicStatus o() {
+    public final synchronized DynamicStatus o() throws IOException {
         String str;
         String strA;
         String strA2;
@@ -347,7 +343,7 @@ public final class g {
         try {
             jA2 = new f() {
                 @Override
-                public final long a() {
+                public final long a() throws IOException {
                     return g.this.e();
                 }
             }.a();
@@ -357,7 +353,7 @@ public final class g {
         try {
             jA3 = new f() {
                 @Override
-                public final long a() {
+                public final long a() throws IOException {
                     return g.this.h();
                 }
             }.a();
@@ -367,7 +363,7 @@ public final class g {
         try {
             jA4 = new f() {
                 @Override
-                public final long a() {
+                public final long a() throws IOException {
                     return g.this.i();
                 }
             }.a();
@@ -377,7 +373,7 @@ public final class g {
         try {
             jA = new f() {
                 @Override
-                public final long a() {
+                public final long a() throws IOException {
                     return g.this.j();
                 }
             }.a();
@@ -398,10 +394,10 @@ public final class g {
         }
     }
 
-    public static long i(File file) {
+    public static long i(File file) throws IOException {
         File file2 = new File(file, "manifest.json");
         if (file2.isFile()) {
-            return c.b.a(Files.readAllBytes(file2.toPath())).b;
+            return PkgBridge.a(Files.readAllBytes(file2.toPath())).b;
         }
         return 0L;
     }
@@ -427,7 +423,7 @@ public final class g {
         }
     }
 
-    public final void b(long j) {
+    public final void b(long j) throws IOException {
         synchronized (e) {
             f();
             RandomAccessFile randomAccessFile = new RandomAccessFile(new File(this.b, "verified_install.lock"), "rw");
@@ -473,7 +469,7 @@ public final class g {
         }
     }
 
-    public final boolean j(File file) {
+    public final boolean j(File file) throws IOException {
         return !e(file).isEmpty() && new File(file, "healthy").isFile() && b(file);
     }
 
@@ -514,7 +510,7 @@ public final class g {
         }
     }
 
-    public final synchronized void a(e eVar) {
+    public final synchronized void a(e eVar) throws IOException {
         if (eVar.c != null) {
             b(new File(eVar.c, "healthy"), eVar.e);
         }
@@ -523,7 +519,7 @@ public final class g {
     }
 
     public final long e() throws IOException {
-        Context context = this.f2a;
+        Context context = this.a;
         if (context == null) {
             return 0L;
         }
@@ -537,7 +533,7 @@ public final class g {
                 if (i2 == -1) {
                     byte[] byteArray = byteArrayOutputStream.toByteArray();
                     inputStreamOpen.close();
-                    c.b bVarA = c.b.a(byteArray);
+                    var bVarA = PkgBridge.a(byteArray);
                     if (this.c.equals(bVarA.a) && this.d == bVarA.c) {
                         return bVarA.b;
                     }
@@ -605,7 +601,7 @@ public final class g {
             return false;
         }
         try {
-            c.b bVarA = c.b.a(Files.readAllBytes(file2.toPath()));
+            var bVarA = PkgBridge.a(Files.readAllBytes(file2.toPath()));
             return this.c.equals(bVarA.a) && this.d == bVarA.c;
         } catch (IOException e2) {
             return false;
@@ -646,7 +642,7 @@ public final class g {
         }
     }
 
-    public final void a(File file, long j, d dVar) {
+    public final void a(File file, long j, d dVar) throws IOException {
         synchronized (e) {
             f();
             RandomAccessFile randomAccessFile = new RandomAccessFile(new File(this.b, "verified_install.lock"), "rw");
@@ -655,7 +651,7 @@ public final class g {
                 try {
                     FileLock fileLockLock = channel.lock();
                     try {
-                        c.a(d(file));
+                        PkgBridge.c(d(file));
                         boolean zC = c(j);
                         if (dVar != null) {
                             dVar.run();
@@ -705,8 +701,8 @@ public final class g {
         }
     }
 
-    public final synchronized void a(File file) {
-        c.a(d(file));
+    public final synchronized void a(File file) throws IOException {
+        PkgBridge.c(d(file));
         c(k());
         b(file, k());
         h(k());
@@ -747,7 +743,7 @@ public final class g {
                     while (true) {
                         int i = fileInputStream.read(bArr);
                         if (i == -1) {
-                            String strA = b.a.a(messageDigest.digest());
+                            String strA = PkgBridge.b(messageDigest.digest());
                             fileInputStream.close();
                             return strA;
                         }
@@ -782,7 +778,7 @@ public final class g {
                             }
                             messageDigest2.update(bArr2, 0, i2);
                         }
-                        String strA2 = b.a.a(messageDigest2.digest());
+                        String strA2 = PkgBridge.b(messageDigest2.digest());
                         fileInputStream2.close();
                         sbAppend.append(strA2).append('\n');
                     } catch (Throwable th3) {
@@ -798,7 +794,7 @@ public final class g {
                 }
             }
             try {
-                return b.a.a(MessageDigest.getInstance("SHA-256").digest(sb.toString().getBytes(StandardCharsets.UTF_8)));
+                return PkgBridge.b(MessageDigest.getInstance("SHA-256").digest(sb.toString().getBytes(StandardCharsets.UTF_8)));
             } catch (NoSuchAlgorithmException e4) {
                 throw new AssertionError(e4);
             }

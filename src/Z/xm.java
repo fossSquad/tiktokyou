@@ -31,6 +31,7 @@ import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
+import java.util.concurrent.ExecutionException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -118,7 +119,7 @@ public final class xm {
         });
     }
 
-    public static final um a(xm xmVar, long j2, boolean z) {
+    public static final um a(xm xmVar, long j2, boolean z) throws ReflectiveOperationException, IOException {
         xmVar.getClass();
         e9 e9Var = com.windukk.mod.h0.a;
         Object obj = e9Var.a(Class.forName(e9Var.a.b)).get(null);
@@ -137,23 +138,33 @@ public final class xm {
                 a.getClass();
                 arrayList.add(a(obj3, z, false, (String) null));
             }
+            Long l = null;
             if (Intrinsics.areEqual(c2.getClass().getField("hasMore").get(c2), 1)) {
                 Object obj4 = c2.getClass().getField("maxCursor").get(c2);
-                r0 = obj4 instanceof Long ? (Long) obj4 : null;
-                if (r0 == null) {
+                l = obj4 instanceof Long ? (Long) obj4 : null;
+                if (l == null) {
                     throw new IllegalStateException("Favorites response is missing the next cursor".toString());
                 }
             }
-            return new um(arrayList, r0);
+            return new um(arrayList, l);
         }
         throw new IllegalStateException("Required value was null.".toString());
     }
 
     public static String b(Object obj) {
-        if (!Intrinsics.areEqual(((Method) h.getValue()).invoke(obj, null), Boolean.TRUE)) {
-            return null;
+        try {
+            if (!Intrinsics.areEqual(((Method) h.getValue()).invoke(obj, null), Boolean.TRUE)) {
+                return null;
+            }
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
         }
-        Object invoke = ((Method) i.getValue()).invoke(obj, null);
+        Object invoke;
+        try {
+            invoke = ((Method) i.getValue()).invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = invoke instanceof String ? (String) invoke : null;
         if (str == null || StringsKt.isBlank(str)) {
             return null;
@@ -163,59 +174,109 @@ public final class xm {
 
     public static final Method c() {
         v9 v9Var = com.windukk.mod.a.c;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method d() {
         v9 v9Var = com.windukk.mod.a.d;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Object e() {
         e9 e9Var = com.windukk.mod.r.a;
-        Object newInstance = Class.forName("X.0Hcs").getConstructor(null).newInstance(null);
+        Object newInstance;
+        try {
+            newInstance = Class.forName("X.0Hcs").getConstructor(null).newInstance(null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         e9 e9Var2 = com.windukk.mod.r.a;
-        return e9Var2.a(Class.forName(e9Var2.a.b)).get(newInstance);
+        try {
+            return e9Var2.a(Class.forName(e9Var2.a.b)).get(newInstance);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method f() {
         v9 v9Var = com.windukk.mod.a.b;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method g() {
         v9 v9Var = com.windukk.mod.u.a;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method h() {
         v9 v9Var = com.windukk.mod.u.b;
-        return v9Var.a(Class.forName(v9Var.a.b), c, TimeUnit.class);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), c, TimeUnit.class);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Field i() {
         e9 e9Var = fa.a;
-        return e9Var.a(Class.forName(e9Var.a.b));
+        try {
+            return e9Var.a(Class.forName(e9Var.a.b));
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Field j() {
         e9 e9Var = fa.f;
-        return e9Var.a(Class.forName(e9Var.a.b));
+        try {
+            return e9Var.a(Class.forName(e9Var.a.b));
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method k() {
         v9 v9Var = com.windukk.mod.u.d;
-        return v9Var.a(Class.forName(v9Var.a.b), c, TimeUnit.class);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), c, TimeUnit.class);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method b() {
         v9 v9Var = com.windukk.mod.u.c;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
-    public static Object c(Object obj) {
+    public static Object c(Object obj) throws IOException {
         if (obj != null) {
-            Object obj2 = obj.getClass().getField("status_code").get(obj);
+            Object obj2;
+            try {
+                obj2 = obj.getClass().getField("status_code").get(obj);
+            } catch (ReflectiveOperationException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             if (Intrinsics.areEqual(obj2, 0)) {
                 return obj;
             }
@@ -224,7 +285,7 @@ public final class xm {
         throw new IllegalStateException("Empty profile API response".toString());
     }
 
-    public static final um a(xm xmVar, ym ymVar, sm smVar, long j2, boolean z, boolean z2) {
+    public static final um a(xm xmVar, ym ymVar, sm smVar, long j2, boolean z, boolean z2) throws ReflectiveOperationException, IOException {
         String str;
         Object a2;
         xmVar.getClass();
@@ -306,7 +367,7 @@ public final class xm {
         return new um(arrayList, l2);
     }
 
-    public static final um a(xm xmVar, sm smVar, long j2, boolean z) {
+    public static final um a(xm xmVar, sm smVar, long j2, boolean z) throws ReflectiveOperationException, IOException {
         xmVar.getClass();
         v9 v9Var = com.windukk.mod.o0.g;
         Method a2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
@@ -372,15 +433,24 @@ public final class xm {
 
     public static final Method a() {
         v9 v9Var = com.windukk.mod.b.a;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        try {
+            return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static void a(Activity activity, tm tmVar) {
-        Intent putExtra = new Intent(activity, Class.forName("com.ss.android.ugc.aweme.detail.ui.DetailActivity", false, w7.class.getClassLoader())).putExtra("id", tmVar.a).putExtra("ids", tmVar.a).putExtra("enter_from", "personal_homepage").putExtra("refer", "personal_homepage");
+        Intent putExtra;
+        try {
+            putExtra = new Intent(activity, Class.forName("com.ss.android.ugc.aweme.detail.ui.DetailActivity", false, w7.class.getClassLoader())).putExtra("id", tmVar.a).putExtra("ids", tmVar.a).putExtra("enter_from", "personal_homepage").putExtra("refer", "personal_homepage");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         activity.startActivity(putExtra);
     }
 
-    public static void a(ym ymVar, wm wmVar) {
+    public static void a(ym ymVar, wm wmVar) throws ReflectiveOperationException, InterruptedException, TimeoutException, ExecutionException, IOException {
         Object obj;
         switch (ymVar.ordinal()) {
             case 0:
@@ -489,13 +559,23 @@ public final class xm {
             PhotoModeImageUrlModel photoModeImageUrlModel = photoModeImageInfo.imagePostCover;
             List list2 = photoModeImageInfo.imageList;
             for (PhotoModeImageUrlModel photoModeImageUrlModel2 : CollectionsKt.listOfNotNull(new PhotoModeImageUrlModel[]{photoModeImageUrlModel, list2 != null ? (PhotoModeImageUrlModel) CollectionsKt.firstOrNull(list2) : null})) {
-                Object obj = ((Field) m.getValue()).get(photoModeImageUrlModel2);
+                Object obj;
+                try {
+                    obj = ((Field) m.getValue()).get(photoModeImageUrlModel2);
+                } catch (IllegalAccessException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
                 UrlModel urlModel = obj instanceof UrlModel ? (UrlModel) obj : null;
                 List list3 = urlModel != null ? urlModel.urlList : null;
                 if (list3 != null && !list3.isEmpty()) {
                     return urlModel;
                 }
-                Object obj2 = ((Field) n.getValue()).get(photoModeImageUrlModel2);
+                Object obj2;
+                try {
+                    obj2 = ((Field) n.getValue()).get(photoModeImageUrlModel2);
+                } catch (IllegalAccessException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
                 UrlModel urlModel2 = obj2 instanceof UrlModel ? (UrlModel) obj2 : null;
                 List list4 = urlModel2 != null ? urlModel2.urlList : null;
                 if (list4 != null && !list4.isEmpty()) {
@@ -525,11 +605,19 @@ public final class xm {
     }
 
     public static Object a(Object obj) {
-        return ((Method) o.getValue()).invoke(((Method) p.getValue()).invoke(obj, 30L, TimeUnit.SECONDS), null);
+        try {
+            return ((Method) o.getValue()).invoke(((Method) p.getValue()).invoke(obj, 30L, TimeUnit.SECONDS), null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static Object a(Object obj, String str) {
-        return obj.getClass().getMethod(str, null).invoke(obj, null);
+        try {
+            return obj.getClass().getMethod(str, null).invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static void a(ym ymVar, wm wmVar, Function0 function0) {
@@ -537,11 +625,19 @@ public final class xm {
             function0.invoke();
             long elapsedRealtime = k - SystemClock.elapsedRealtime();
             if (elapsedRealtime > 0) {
-                Thread.sleep(Math.min(elapsedRealtime, 100L));
+                try {
+                    Thread.sleep(Math.min(elapsedRealtime, 100L));
+                } catch (InterruptedException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             } else {
                 try {
                     a.getClass();
-                    a(ymVar, wmVar);
+                    try {
+                        a(ymVar, wmVar);
+                    } catch (IOException | InterruptedException | ReflectiveOperationException | ExecutionException | TimeoutException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
                     Unit unit = Unit.INSTANCE;
                     return;
                 } finally {

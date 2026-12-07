@@ -12,12 +12,12 @@ import java.util.List;
 
 public abstract class i {
 
-    public static boolean f3a;
+    public static boolean a;
 
-    public static synchronized void a(Context context, ClassLoader classLoader, List list) {
+    public static synchronized void a(Context context, ClassLoader classLoader, List list) throws ReflectiveOperationException {
         Method declaredMethod;
         Object[] objArr;
-        if (f3a) {
+        if (a) {
             throw new IllegalStateException("Dynamic dex was already prepended");
         }
         if (list == null || list.isEmpty()) {
@@ -70,7 +70,7 @@ public abstract class i {
                         Object[] objArrCopyOf = Arrays.copyOf(objArr2, objArr2.length + objArr3.length);
                         System.arraycopy(objArr3, 0, objArrCopyOf, objArr2.length, objArr3.length);
                         declaredField2.set(obj, objArrCopyOf);
-                        f3a = true;
+                        a = true;
                     } catch (NoSuchFieldException e2) {
                     }
                 }

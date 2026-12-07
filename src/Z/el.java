@@ -39,7 +39,7 @@ public abstract class el {
         c = new Handler(Looper.getMainLooper());
     }
 
-    public static ArrayList a(final Fragment fragment, Object obj, final Comment comment, final WeakReference weakReference) {
+    public static ArrayList a(final Fragment fragment, Object obj, final Comment comment, final WeakReference weakReference) throws ReflectiveOperationException {
         int i2;
         Constructor<?> constructor;
         Object obj2;
@@ -119,7 +119,7 @@ public abstract class el {
         }), null, 48), list.get(i4), 16);
     }
 
-    public static ArrayList a(Fragment fragment, Object obj, Comment comment, Object obj2) {
+    public static ArrayList a(Fragment fragment, Object obj, Comment comment, Object obj2) throws ReflectiveOperationException {
         Object a2;
         if (obj instanceof List) {
             Boolean bool = Boolean.TRUE;
@@ -212,7 +212,7 @@ public abstract class el {
         }
     }
 
-    public static ArrayList a(List list, int i2, Object obj, Object obj2, int i3) {
+    public static ArrayList a(List list, int i2, Object obj, Object obj2, int i3) throws IllegalAccessException {
         Object obj3 = e.get(obj);
         Object obj4 = obj2 == null ? null : e.get(obj2);
         if (obj3 != null) {
@@ -377,7 +377,12 @@ public abstract class el {
             for (Field field : cls.getDeclaredFields()) {
                 if (DialogFragment.class.isAssignableFrom(field.getType())) {
                     field.setAccessible(true);
-                    Object obj2 = field.get(fragment);
+                    Object obj2;
+                    try {
+                        obj2 = field.get(fragment);
+                    } catch (IllegalAccessException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
                     if (obj2 instanceof DialogFragment) {
                         ((DialogFragment) obj2).dismissAllowingStateLoss();
                         return;

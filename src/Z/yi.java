@@ -67,7 +67,6 @@ public abstract class yi {
             String a7 = k7.a("ui_hide_guide_done_in");
             final Handler handler = new Handler(Looper.getMainLooper());
             final xi xiVar = new xi(intRef, a5, a6, a2, a7, handler);
-            a2 = a2;
             a2.x = new Runnable() {
                 @Override
                 public final void run() {

@@ -138,7 +138,7 @@ public abstract class h0 {
         g0 g0Var = g0.a;
         Function0 function0 = new Function0() {
             public final Object invoke() {
-                return h0.a(i0Var, runnable);
+                return h0.a((Activity) i0Var, runnable);
             }
         };
         g0Var.getClass();

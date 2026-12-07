@@ -37,7 +37,7 @@ public final class nm {
         c.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                nm.a(function0, this, view);
+                nm.a(function0, nm.this, view);
             }
         });
     }

@@ -351,7 +351,7 @@ public final class pj {
         w = null;
     }
 
-    public final void f() {
+    public final void f() throws NoSuchMethodException {
         HookBridge.hookMethod(View.class.getDeclaredMethod("onAttachedToWindow", null), new pj$after$1());
         Class cls = Integer.TYPE;
         HookBridge.hookMethod(View.class.getDeclaredMethod("setVisibility", cls), new pj$before$1());
@@ -622,10 +622,7 @@ public final class pj {
                     Result.Companion companion2 = Result.Companion;
                     obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
                 }
-                if (!ResultCompat.isFailure(obj2)) {
-                    r4 = obj2;
-                }
-                View view2 = (View) r4;
+                View view2 = (View) (ResultCompat.isFailure(obj2) ? null : obj2);
                 if (view2 != null) {
                     hashSet.add(view2);
                 }
@@ -979,7 +976,11 @@ public final class pj {
         if (view != null && (a2 = a(viewGroup, view)) != null) {
             rect = a2;
         }
-        gradientDrawable.setBounds(rect2.left + ((int) ((rect.left - r2) * floatValue)), rect2.top + ((int) ((rect.top - r6) * floatValue)), rect2.right + ((int) ((rect.right - r0) * floatValue)), rect2.bottom + ((int) ((rect.bottom - r5) * floatValue)));
+        int i = rect2.left;
+        int i2 = rect2.top;
+        int i3 = rect2.right;
+        int i4 = rect2.bottom;
+        gradientDrawable.setBounds(i + ((int) ((rect.left - i) * floatValue)), i2 + ((int) ((rect.top - i2) * floatValue)), i3 + ((int) ((rect.right - i3) * floatValue)), i4 + ((int) ((rect.bottom - i4) * floatValue)));
         gradientDrawable.invalidateSelf();
     }
 
@@ -1127,23 +1128,24 @@ public final class pj {
     }
 
     public static void a(final String str, View view) {
-        final Context a2;
+        Context a3;
         Context context = view.getContext();
         while (true) {
             if (context instanceof ContextWrapper) {
                 if (context instanceof Activity) {
-                    a2 = (Activity) context;
+                    a3 = (Activity) context;
                     break;
                 }
                 context = ((ContextWrapper) context).getBaseContext();
             } else {
-                a2 = a();
+                a3 = a();
                 break;
             }
         }
-        if (a2 == null) {
-            a2 = view.getContext();
+        if (a3 == null) {
+            a3 = view.getContext();
         }
+        final Context a2 = a3;
         d.post(new Runnable() {
             @Override
             public final void run() {

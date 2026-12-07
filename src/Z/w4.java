@@ -70,41 +70,32 @@ public abstract class w4 {
         return null;
     }
 
-    public static void a(File file, Bitmap bitmap) {
-        boolean exists;
-        if (file != null && !bitmap.isRecycled()) {
-            File parentFile = file.getParentFile();
-            if (parentFile != null && !parentFile.exists() && !parentFile.mkdirs() && !parentFile.exists()) {
-                throw new IOException("Failed to create " + parentFile.getAbsolutePath());
-            }
-            File createTempFile = File.createTempFile("img", ".tmp", parentFile);
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(createTempFile, false);
-                try {
-                    if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream)) {
-                        fileOutputStream.getFD().sync();
-                        fileOutputStream.close();
-                        try {
-                            Files.move(createTempFile.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-                        } catch (AtomicMoveNotSupportedException e) {
-                            Files.move(createTempFile.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                        }
-                        if (exists) {
-                            return;
-                        } else {
-                            return;
-                        }
-                    }
+    public static void a(File file, Bitmap bitmap) throws IOException {
+        if (file == null || bitmap.isRecycled()) {
+            throw new IOException("Invalid bitmap cache entry");
+        }
+        File parentFile = file.getParentFile();
+        if (parentFile != null && !parentFile.exists() && !parentFile.mkdirs() && !parentFile.exists()) {
+            throw new IOException("Failed to create " + parentFile.getAbsolutePath());
+        }
+        File createTempFile = File.createTempFile("img", ".tmp", parentFile);
+        try {
+            try (FileOutputStream fileOutputStream = new FileOutputStream(createTempFile, false)) {
+                if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream)) {
                     throw new IOException("Failed to encode bitmap cache entry");
-                } finally {
                 }
-            } finally {
-                if (createTempFile.exists()) {
-                    createTempFile.delete();
-                }
+                fileOutputStream.getFD().sync();
+            }
+            try {
+                Files.move(createTempFile.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(createTempFile.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            if (createTempFile.exists()) {
+                createTempFile.delete();
             }
         }
-        throw new IOException("Invalid bitmap cache entry");
     }
 
     public static BitmapFactory.Options a(BitmapFactory.Options options, int i) {

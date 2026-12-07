@@ -12,7 +12,11 @@ public final class w7 {
     }
 
     public final Class a() {
-        return Class.forName(this.b, false, w7.class.getClassLoader());
+        try {
+            return Class.forName(this.b, false, w7.class.getClassLoader());
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public final String toString() {

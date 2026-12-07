@@ -11,7 +11,7 @@ public final  class ge extends FunctionReferenceImpl implements Function1 {
     }
 
     public final Object invoke(Object obj) {
-        ((fg) ((FunctionReferenceImpl) this).receiver).a(((Number) obj).intValue());
+        ((fg) this.receiver).a(((Number) obj).intValue());
         return Unit.INSTANCE;
     }
 }

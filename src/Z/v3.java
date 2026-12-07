@@ -82,7 +82,12 @@ public abstract class v3 {
 
     public static void c() {
         v9 v9Var = s7.a;
-        Class<?> cls = Class.forName("com.ss.android.ugc.trill.download.configuration.AwemeVideoDownloadConfiguration", false, v3.class.getClassLoader());
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.ss.android.ugc.trill.download.configuration.AwemeVideoDownloadConfiguration", false, v3.class.getClassLoader());
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = s7.a.c[0];
         HookBridge.hookAllMethods(cls, str, new v3$before$1());
         g7.a(4, g7.a("Hooked session-scoped AwemeVideo WaterMarkAbility", new Object[0]), null);
@@ -166,7 +171,7 @@ public abstract class v3 {
         return new Handler(Looper.getMainLooper());
     }
 
-    public static void g() {
+    public static void g() throws ReflectiveOperationException {
         Object obj;
         e9 e9Var = r8.a;
         Class<?> cls = Class.forName("X.18pZ");
@@ -491,7 +496,12 @@ public abstract class v3 {
 
     public static void b() {
         v9 v9Var = p8.a;
-        Class<?> cls = Class.forName("X.1QZ7");
+        Class<?> cls;
+        try {
+            cls = Class.forName("X.1QZ7");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = p8.a.c[0];
         HookBridge.hookAllMethods(cls, str, new v3$before$2());
         g7.a(4, g7.a("Hooked download factory quality picker (session scoped)", new Object[0]), null);
@@ -501,7 +511,7 @@ public abstract class v3 {
         r4.a(p4Var);
     }
 
-    public static boolean a(p4 p4Var, o3 o3Var) {
+    public static boolean a(p4 p4Var, o3 o3Var) throws IllegalAccessException {
         String str;
         Object obj;
         String str2;
@@ -791,20 +801,35 @@ public abstract class v3 {
             return invokeOriginalMethod;
         } catch (Throwable th) {
             a.remove();
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
     public static void a() {
         e9 e9Var = o8.a;
-        Class<?> cls = Class.forName("X.1QZB");
-        Field a2 = o8.a.a(cls);
+        Class<?> cls;
+        try {
+            cls = Class.forName("X.1QZB");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Field a2;
+        try {
+            a2 = o8.a.a(cls);
+        } catch (NoSuchFieldException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         e9 e9Var2 = q7.a;
         Class cls2 = d;
         if (cls2 == null) {
             cls2 = null;
         }
-        Field a3 = e9Var2.a(cls2);
+        Field a3;
+        try {
+            a3 = e9Var2.a(cls2);
+        } catch (NoSuchFieldException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = o8.b.c[0];
         HookBridge.hookAllMethods(cls, str, new v3$before$3(a2, a3));
     }

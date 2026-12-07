@@ -144,7 +144,7 @@ public final class ei extends Activity {
     @Override
     public void onCreate(Bundle bundle) {
         com.windukk.mod.p0 p0Var;
-        setTheme(R.style.Theme.Translucent.NoTitleBar);
+        setTheme(R.style.Theme_Translucent_NoTitleBar);
         super.onCreate(bundle);
         try {
             ac.a(this);

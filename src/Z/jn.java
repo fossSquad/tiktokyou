@@ -16,7 +16,7 @@ public abstract class jn {
     static {
     }
 
-    public static File a(Context context) {
+    public static File a(Context context) throws IOException {
         File externalCacheDir = context.getExternalCacheDir();
         if (externalCacheDir != null) {
             File file = new File(externalCacheDir, "tty_share");

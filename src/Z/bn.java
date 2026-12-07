@@ -37,7 +37,8 @@ public final class bn extends BaseAdapter {
         if (!fnVar.y.isEmpty() && (fnVar.E || fnVar.F != null)) {
             fn fnVar2 = this.a;
             int size = fnVar2.y.size();
-            return ((((size + r0) - 1) / fnVar2.l) * this.a.l) + 1;
+            int i = fnVar2.l;
+            return ((((size + i) - 1) / i) * this.a.l) + 1;
         }
         return this.a.y.size();
     }
@@ -145,7 +146,11 @@ public final class bn extends BaseAdapter {
             UrlModel cover = item.g;
             if (thumbnail.b != cover) {
                 thumbnail.b = cover;
-                thumbnail.e();
+                try {
+                    thumbnail.e();
+                } catch (ReflectiveOperationException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             }
         }
         fn owner = row.i;

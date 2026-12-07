@@ -75,10 +75,19 @@ public final class xl {
         xlVar.getClass();
         Method method = c;
         if (method == null) {
-            method = se.a(obj.getClass(), "request", new Class[0]);
+            try {
+                method = se.a(obj.getClass(), "request", new Class[0]);
+            } catch (NoSuchMethodException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             c = method;
         }
-        Object invoke = method.invoke(obj, null);
+        Object invoke;
+        try {
+            invoke = method.invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (invoke == null) {
             return null;
         }
@@ -86,14 +95,19 @@ public final class xl {
         if (method2 == null) {
             method2 = null;
         }
-        Object invoke2 = method2.invoke(invoke, null);
+        Object invoke2;
+        try {
+            invoke2 = method2.invoke(invoke, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (invoke2 instanceof String) {
             return (String) invoke2;
         }
         return null;
     }
 
-    public static void d() {
+    public static void d() throws NoSuchMethodException {
         Class a2 = com.windukk.mod.d.a.a();
         Method a3 = com.windukk.mod.d.b.a(a2, String.class, JSONObject.class);
         HookBridge.hookMethod(a3, new xl$before$1());
@@ -107,12 +121,22 @@ public final class xl {
         Class a2 = com.windukk.mod.f.a.a();
         String str = com.windukk.mod.f.b.c[0];
         Class cls = Integer.TYPE;
-        Method b2 = se.b(a2, str, null, 7, String.class, cls, String.class, cls, Aweme.class, String.class);
+        Method b2;
+        try {
+            b2 = se.b(a2, str, null, 7, String.class, cls, String.class, cls, Aweme.class, String.class);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         HookBridge.hookMethod(b2, new xl$before$4());
     }
 
     public static void f() {
-        Method a2 = com.windukk.mod.n0.b.a(com.windukk.mod.n0.a.a(), String.class, String.class);
+        Method a2;
+        try {
+            a2 = com.windukk.mod.n0.b.a(com.windukk.mod.n0.a.a(), String.class, String.class);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         HookBridge.hookMethod(a2, new xl$before$5());
     }
 
@@ -209,11 +233,21 @@ public final class xl {
         }
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         String decrypt = "com.bytedance.im.core.proto.Request";
         ClassLoader classLoader = b;
-        Class<?> cls = Class.forName(decrypt, false, classLoader);
-        Class<?> cls2 = Class.forName("com.bytedance.im.core.proto.RequestBody", false, classLoader);
+        Class<?> cls;
+        try {
+            cls = Class.forName(decrypt, false, classLoader);
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Class<?> cls2;
+        try {
+            cls2 = Class.forName("com.bytedance.im.core.proto.RequestBody", false, classLoader);
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         Field a2 = se.a((Class) cls, "body");
         e = a2;
         Field a3 = se.a((Class) cls2, "send_input_status_body");
@@ -226,8 +260,18 @@ public final class xl {
     public static void c() {
         String decrypt = "com.bytedance.retrofit2.CallServerInterceptor";
         ClassLoader classLoader = b;
-        Class<?> cls = Class.forName(decrypt, false, classLoader);
-        Method a2 = se.a(Class.forName("com.bytedance.retrofit2.client.Request", false, classLoader), "getPath", new Class[0]);
+        Class<?> cls;
+        try {
+            cls = Class.forName(decrypt, false, classLoader);
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Method a2;
+        try {
+            a2 = se.a(Class.forName("com.bytedance.retrofit2.client.Request", false, classLoader), "getPath", new Class[0]);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         d = a2;
         Method[] declaredMethods = cls.getDeclaredMethods();
         Method method = null;
@@ -270,9 +314,19 @@ public final class xl {
 
     public static void a() {
         v9 v9Var = com.windukk.mod.c.a;
-        Class<?> cls = Class.forName("X.02wj", false, w7.class.getClassLoader());
+        Class<?> cls;
+        try {
+            cls = Class.forName("X.02wj", false, w7.class.getClassLoader());
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         Class cls2 = Boolean.TYPE;
-        Method a2 = v9Var.a(Class.forName(v9Var.a.b), List.class, cls, cls2, cls2);
+        Method a2;
+        try {
+            a2 = v9Var.a(Class.forName(v9Var.a.b), List.class, cls, cls2, cls2);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         HookBridge.hookMethod(a2, new xl$before$8());
     }
 }

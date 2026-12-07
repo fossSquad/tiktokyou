@@ -122,10 +122,19 @@ public abstract class g7 {
         synchronized (a) {
             format = e.format(new Date());
         }
-        File file = new File(jn.a(context), "ttmod_logs_" + format + ".zip");
+        File file;
+        try {
+            file = new File(jn.a(context), "ttmod_logs_" + format + ".zip");
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         boolean pauseNativeLoggingForSnapshot = HookBridge.pauseNativeLoggingForSnapshot();
         try {
-            a(file);
+            try {
+                a(file);
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             return file;
         } finally {
             if (pauseNativeLoggingForSnapshot) {
@@ -187,30 +196,18 @@ public abstract class g7 {
     }
 
     public static void a(String str) {
-        FileOutputStream fileOutputStream;
         synchronized (a) {
             if (c == null) {
                 return;
             }
-            try {
-                fileOutputStream = new FileOutputStream(c, true);
-            } catch (IOException e2) {
-            }
-            try {
+            try (FileOutputStream fileOutputStream = new FileOutputStream(c, true)) {
                 fileOutputStream.write(str.getBytes(StandardCharsets.UTF_8));
-                fileOutputStream.close();
-            } catch (Throwable th) {
-                try {
-                    fileOutputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
+            } catch (IOException e) {
             }
         }
     }
 
-    public static f7 a(Context context) {
+    public static f7 a(Context context) throws IOException {
         File filesDir;
         String format;
         Context applicationContext = context.getApplicationContext();
@@ -231,7 +228,11 @@ public abstract class g7 {
         try {
             boolean pauseNativeLoggingForSnapshot = HookBridge.pauseNativeLoggingForSnapshot();
             try {
-                return new f7(a(applicationContext, file2, str, "application/zip"), file2.length(), a(file2));
+                try {
+                    return new f7(a(applicationContext, file2, str, "application/zip"), file2.length(), a(file2));
+                } catch (IOException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             } finally {
                 if (pauseNativeLoggingForSnapshot) {
                     HookBridge.resumeNativeLoggingAfterSnapshot();
@@ -299,7 +300,7 @@ public abstract class g7 {
         return target.getAbsolutePath();
     }
 
-    public static int a(File file) {
+    public static int a(File file) throws IOException {
         int length;
         synchronized (a) {
             File[] d2 = d(b);

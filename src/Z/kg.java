@@ -167,10 +167,19 @@ public abstract class kg {
         }
         Field field = e;
         if (field == null || !field.getDeclaringClass().isInstance(obj)) {
-            field = sb.a.a(obj.getClass());
+            try {
+                field = sb.a.a(obj.getClass());
+            } catch (NoSuchFieldException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             e = field;
         }
-        Object obj2 = field.get(obj);
+        Object obj2;
+        try {
+            obj2 = field.get(obj);
+        } catch (IllegalAccessException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String obj3 = obj2 != null ? obj2.toString() : "0";
         c.put(immersiveStoryDiggAssem, obj3);
         b((TextView) a.get(immersiveStoryDiggAssem), obj3);

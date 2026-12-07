@@ -75,6 +75,7 @@ import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 import ni.shikatu.kotlin.collections.MapsKt;
 import androidx.fragment.app.Fragment;
+import java.lang.reflect.InvocationTargetException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -177,7 +178,7 @@ public abstract class v1 {
 
     public static void d(Context context) {
         LinkedHashSet linkedHashSet = new LinkedHashSet();
-        for (x1 x1Var : c.values()) {
+        for (x1 x1Var : (Iterable<x1>) c.values()) {
             if (x1Var != null && a2.a(x1Var.b)) {
                 linkedHashSet.add(b(context, x1Var.b));
             }
@@ -338,17 +339,26 @@ public abstract class v1 {
             g7.a(6, String.valueOf(decrypt), th);
         }
         if (invoke != null) {
-            if (Boolean.TRUE.equals(se.a(invoke.getClass(), "isLogin", new Class[0]).invoke(invoke, null))) {
-                Object invoke2 = se.a(invoke.getClass(), "getCurUserId", new Class[0]).invoke(invoke, null);
-                if (invoke2 instanceof String) {
-                    String str = (String) invoke2;
-                    if (!af$$ExternalSyntheticBackport0.m(str)) {
-                        B = str.trim();
-                        return B;
+            try {
+                if (Boolean.TRUE.equals(se.a(invoke.getClass(), "isLogin", new Class[0]).invoke(invoke, null))) {
+                    Object invoke2;
+                    try {
+                        invoke2 = se.a(invoke.getClass(), "getCurUserId", new Class[0]).invoke(invoke, null);
+                    } catch (InvocationTargetException e) {
+                        throw SneakyThrow.sneakyThrow(e);
                     }
+                    if (invoke2 instanceof String) {
+                        String str = (String) invoke2;
+                        if (!af$$ExternalSyntheticBackport0.m(str)) {
+                            B = str.trim();
+                            return B;
+                        }
+                    }
+                    B = null;
+                    return null;
                 }
-                B = null;
-                return null;
+            } catch (ReflectiveOperationException e) {
+                throw SneakyThrow.sneakyThrow(e);
             }
             B = null;
             return null;
@@ -994,7 +1004,7 @@ public abstract class v1 {
         if (a2.a(b2)) {
             if (context != null && r.compareAndSet(false, true)) {
                 try {
-                    for (Map.Entry entry : x0.c(context).entrySet()) {
+                    for (Map.Entry entry : (Iterable<Map.Entry>) x0.c(context).entrySet()) {
                         String b3 = a2.b((String) entry.getKey());
                         String b4 = a2.b((String) entry.getValue());
                         if (a2.a(b3) && a2.a(b4)) {
@@ -1209,7 +1219,7 @@ public abstract class v1 {
         g.clear();
         h.clear();
         LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        for (x1 x1Var : linkedHashMap.values()) {
+        for (x1 x1Var : (Iterable<x1>) linkedHashMap.values()) {
             if (x1Var != null && !TextUtils.isEmpty(x1Var.a) && !TextUtils.isEmpty(x1Var.f)) {
                 linkedHashMap2.put(x1Var.a, x1Var.f);
             }
@@ -1807,7 +1817,7 @@ public abstract class v1 {
                 return;
             }
             StringBuilder sb = new StringBuilder();
-            for (Map.Entry entry : concurrentHashMap.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) concurrentHashMap.entrySet()) {
                 if (!TextUtils.isEmpty((CharSequence) entry.getKey()) && !TextUtils.isEmpty((CharSequence) entry.getValue())) {
                     sb.append((String) entry.getKey()).append('\t').append((String) entry.getValue()).append('\n');
                 }

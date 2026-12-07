@@ -184,10 +184,8 @@ public abstract class b3 {
     }
 
     public static void a() {
-        int i;
-        char c2;
         try {
-            for (Map.Entry entry : h.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) h.entrySet()) {
                 HashMap hashMap = a;
                 if (!hashMap.containsKey(entry.getKey())) {
                     hashMap.put((String) entry.getKey(), entry.getValue());
@@ -203,7 +201,7 @@ public abstract class b3 {
         if (hashMap2.isEmpty() && b.isEmpty()) {
             return;
         }
-        for (Map.Entry entry2 : hashMap2.entrySet()) {
+        for (Map.Entry entry2 : (Iterable<Map.Entry>) hashMap2.entrySet()) {
             Objects.toString(entry2.getValue());
             if (entry2.getValue() != null) {
                 entry2.getValue().getClass();
@@ -212,51 +210,38 @@ public abstract class b3 {
         }
         int i2 = 0;
         for (String str2 : c) {
+            int i = 0;
             try {
                 Class<?> cls = Class.forName(str2);
-                i = 0;
                 for (Method method : cls.getDeclaredMethods()) {
-                    try {
-                        Class<?>[] parameterTypes = method.getParameterTypes();
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= parameterTypes.length) {
-                                i3 = -1;
-                                break;
-                            } else if (parameterTypes[i3] == String.class) {
-                                break;
-                            } else {
-                                i3++;
-                            }
+                    Class<?>[] parameterTypes = method.getParameterTypes();
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= parameterTypes.length) {
+                            i3 = -1;
+                            break;
+                        } else if (parameterTypes[i3] == String.class) {
+                            break;
+                        } else {
+                            i3++;
                         }
-                        if (i3 >= 0) {
-                            HookBridge.hookMethod(method, new a3(i3, method, str2.substring(str2.lastIndexOf(46) + 1)));
-                            i++;
-                        }
-                    } catch (ClassNotFoundException e3) {
-                        String a2 = d3.a("PIr5MuHGOufFemktZAOV3EttFiMVZBjriNzY+GaBHLY=", "XGOPeCjuTKofPMP6", "aes", io.a("SGF7Hcr2o11Dr5Qerbtq7QdZqIw2mpXaNCqjcVRcb6xrKU5uwZwvWAtY6ROwDnls", "qbNAH9tBqXNZRCrM", "aes", new StringBuilder(), str2));
-                        Object obj2 = g7.a;
-                        c2 = 6;
-                        g7.a(6, String.valueOf(a2), null);
-                        i2 += i;
-                    } catch (Exception e4) {
-                        e = e4;
-                        String a3 = dm.a("pwCru3+n3EPhl/Y9L3fz8gBgj5mu7y5d9ovyhhLrhl8=", "kvOXEGo9wtVZvh0H", "aes", new StringBuilder(), str2);
-                        Object obj3 = g7.a;
-                        c2 = 6;
-                        g7.a(6, String.valueOf(a3), e);
-                        i2 += i;
+                    }
+                    if (i3 >= 0) {
+                        HookBridge.hookMethod(method, new a3(i3, method, str2.substring(str2.lastIndexOf(46) + 1)));
+                        i++;
                     }
                 }
                 String str3 = "Hooked " + i + " methods in " + str2;
                 Object obj4 = g7.a;
                 g7.a(4, String.valueOf(str3), null);
-                c2 = 6;
-            } catch (ClassNotFoundException e5) {
-                i = 0;
-            } catch (Exception e6) {
-                e = e6;
-                i = 0;
+            } catch (ClassNotFoundException e3) {
+                String a2 = d3.a("PIr5MuHGOufFemktZAOV3EttFiMVZBjriNzY+GaBHLY=", "XGOPeCjuTKofPMP6", "aes", io.a("SGF7Hcr2o11Dr5Qerbtq7QdZqIw2mpXaNCqjcVRcb6xrKU5uwZwvWAtY6ROwDnls", "qbNAH9tBqXNZRCrM", "aes", new StringBuilder(), str2));
+                Object obj2 = g7.a;
+                g7.a(6, String.valueOf(a2), null);
+            } catch (Exception e4) {
+                String a3 = dm.a("pwCru3+n3EPhl/Y9L3fz8gBgj5mu7y5d9ovyhhLrhl8=", "kvOXEGo9wtVZvh0H", "aes", new StringBuilder(), str2);
+                Object obj3 = g7.a;
+                g7.a(6, String.valueOf(a3), e4);
             }
             i2 += i;
         }

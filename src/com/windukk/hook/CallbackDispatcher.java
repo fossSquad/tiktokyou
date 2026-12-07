@@ -8,7 +8,7 @@ final class CallbackDispatcher {
     private CallbackDispatcher() {
     }
 
-    public static Object dispatch(HookBridge.HookInfo hookInfo, Object[] objArr) {
+    public static Object dispatch(HookBridge.HookInfo hookInfo, Object[] objArr) throws IllegalAccessException, InvocationTargetException {
         HookMethod.HookMethodParam hookMethodParam = new HookMethod.HookMethodParam();
         hookMethodParam.method = hookInfo.getMethod();
         if (hookInfo.isStaticHook()) {
@@ -79,7 +79,7 @@ final class CallbackDispatcher {
         return returnType != null ? returnType.cast(resultOrThrowable) : resultOrThrowable;
     }
 
-    private static Object invokeOriginal(HookBridge.HookInfo hookInfo, Object obj, Object[] objArr) {
+    private static Object invokeOriginal(HookBridge.HookInfo hookInfo, Object obj, Object[] objArr) throws IllegalAccessException, InvocationTargetException {
         return hookInfo.getBackupMethod().invoke(obj, objArr);
     }
 }

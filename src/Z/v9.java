@@ -18,7 +18,7 @@ public final class v9 {
         wb.a("method", str, strArr2);
     }
 
-    public final Method a(Class cls, Class... clsArr) {
+    public final Method a(Class cls, Class... clsArr) throws NoSuchMethodException {
         for (String str : this.c) {
             try {
                 return se.a(cls, str, clsArr);

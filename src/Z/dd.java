@@ -75,7 +75,11 @@ public final class dd {
 
     public static final Unit d(Context context, ad adVar) {
         a.getClass();
-        a(context, adVar, true);
+        try {
+            a(context, adVar, true);
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         return Unit.INSTANCE;
     }
 
@@ -148,10 +152,10 @@ public final class dd {
     }
 
     public static void a(final boolean z, final bd bdVar) {
-        final cd cdVar;
+        cd cdVar2;
         f = null;
         try {
-            cdVar = (cd) t.a(new Callable() {
+            cdVar2 = (cd) t.a(new Callable() {
                 @Override
                 public final Object call() {
                     return dd.b(z);
@@ -160,8 +164,9 @@ public final class dd {
         } catch (Throwable th) {
             f = th;
             g7.a(6, g7.a("OTA check failed", new Object[0]), th);
-            cdVar = cd.d;
+            cdVar2 = cd.d;
         }
+        final cd cdVar = cdVar2;
         if (cdVar != cd.d) {
             try {
                 Result.Companion companion = Result.Companion;
@@ -193,11 +198,7 @@ public final class dd {
         ArrayList a2;
         boolean z2;
         boolean z3;
-        String str;
-        URI uri;
-        String host;
         final Context a3 = Main.getApplicationContext();
-        String str2 = "aes";
         SharedPreferences sharedPreferences = a3.getSharedPreferences("tty_ota_catalog", 0);
         String string = sharedPreferences.getString("body", null);
         String string2 = sharedPreferences.getString("etag", null);
@@ -218,7 +219,12 @@ public final class dd {
             }
         }
         long stableApiVersion = DynamicUpdates.stableApiVersion();
-        long workingDynamicVersion = DynamicUpdates.workingDynamicVersion(a3);
+        long workingDynamicVersion;
+        try {
+            workingDynamicVersion = DynamicUpdates.workingDynamicVersion(a3);
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         long highestAcceptedVersion = DynamicUpdates.highestAcceptedVersion(a3);
         long otaVersionFloor = DynamicUpdates.otaVersionFloor(a3);
         g7.a(4, g7.a("OTA catalog=%d stable=%d working=%d highest=%d floor=%d manual=%s", new Object[]{Integer.valueOf(a2.size()), Long.valueOf(stableApiVersion), Long.valueOf(workingDynamicVersion), Long.valueOf(highestAcceptedVersion), Long.valueOf(otaVersionFloor), Boolean.valueOf(z)}), null);
@@ -232,46 +238,29 @@ public final class dd {
             i++;
             ad adVar = (ad) obj2;
             g7.a(4, g7.a("OTA entry stable=%d dynamic=%d url=%s", new Object[]{Long.valueOf(adVar.a), Long.valueOf(adVar.b), adVar.c}), null);
-            str2 = str2;
         }
-        String str3 = str2;
         int size2 = a2.size();
-        final ad adVar2 = null;
+        ad adVar4 = null;
         int i2 = 0;
         while (i2 < size2) {
-            int i3 = i2 + 1;
             ad adVar3 = (ad) a2.get(i2);
-            if (adVar3.a != stableApiVersion) {
-                str = str3;
-            } else if (adVar3.b <= otaVersionFloor) {
-                str = str3;
-            } else {
-                String str4 = adVar3.c;
-                try {
-                    uri = new URI(str4);
-                } catch (Throwable th) {
-                    str = str3;
-                }
-                if (!StringsKt.equals("https", uri.getScheme(), true) || (host = uri.getHost()) == null) {
-                    str = str3;
-                } else if (StringsKt.isBlank(host)) {
-                    str = str3;
-                } else {
-                    if (adVar2 != null) {
-                        str = str3;
-                        if (adVar3.b > adVar2.b) {
-                        }
-                    } else {
-                        str = str3;
-                    }
-                    adVar2 = adVar3;
-                    i2 = i3;
-                    str3 = str;
-                }
+            i2++;
+            if (adVar3.a != stableApiVersion || adVar3.b <= otaVersionFloor) {
+                continue;
             }
-            i2 = i3;
-            str3 = str;
+            boolean z6;
+            try {
+                URI uri = new URI(adVar3.c);
+                String host;
+                z6 = StringsKt.equals("https", uri.getScheme(), true) && (host = uri.getHost()) != null && !StringsKt.isBlank(host);
+            } catch (Throwable th) {
+                z6 = false;
+            }
+            if (z6 && (adVar4 == null || adVar3.b > adVar4.b)) {
+                adVar4 = adVar3;
+            }
         }
+        final ad adVar2 = adVar4;
         int size3 = a2.size();
         int i4 = 0;
         while (true) {
@@ -330,7 +319,7 @@ public final class dd {
         });
     }
 
-    public static void a(Context context, ad adVar, boolean z) {
+    public static void a(Context context, ad adVar, boolean z) throws IOException {
         File file = new File(context.getCacheDir(), "tty_ota");
         if (!file.isDirectory() && !file.mkdirs()) {
             throw new IOException("Cannot create OTA cache directory");
@@ -355,7 +344,7 @@ public final class dd {
             if (file2.exists() && !file2.delete()) {
                 g7.a(6, g7.a("OTA: cannot delete %s", new Object[]{file2.getAbsolutePath()}), null);
             }
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 

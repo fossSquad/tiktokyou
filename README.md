@@ -45,8 +45,12 @@ How the work was checked:
   StringFog strings were decrypted.
 - Every method was compiled with `javac` against the original tree. For that check, TikTok's own classes
   (`UrlModel`, `Video`, `Aweme`, …) were stubbed from the APK's dex files. Compared with the original tree, the
-  rebuilt code adds no type errors. It adds only 6 "unreported checked exception" errors, a kind the original
-  tree already has.
+  rebuilt code adds no compile errors.
+- The upstream 5.2 sources lost the `throws` clauses that the 5.0 sources had, so about 400 calls failed `javac`
+  with "unreported exception". These are fixed now. Each such call either declares the exception in its method
+  or rethrows the same exception object through `Z.SneakyThrow`, as the original Kotlin code does, so the app
+  behaves the same. Other compile errors remain: about 300 with the partial classpath used here. The full build
+  will show which of them are real.
 - This check used a partial classpath. The full `./gradlew buildDex` (which needs `libGen`) and a run on a
   phone were not repeated after these changes.
 

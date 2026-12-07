@@ -28,7 +28,7 @@ public abstract class ReplaceMethod extends HookMethod {
         }
     }
 
-    public abstract Object replaceHookedMethod(HookMethod.HookMethodParam hookMethodParam);
+    public abstract Object replaceHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable;
 
     public ReplaceMethod(int i) {
         super(i);

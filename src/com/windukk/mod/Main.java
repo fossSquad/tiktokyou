@@ -87,8 +87,8 @@ public final class Main {
     }
 
     public static final String userAgent(String str) {
-        String str2 = b;
-        return io.a("pqh3F4jNdKcy2gJ2raFWlMmoVW+X8RlyoUO+4tLxRf8=", "3jvHDF3KmZG0tZpr", "aes", new StringBuilder(), str).append("/").append(str2).append(" (").append(c).append(")").toString();
+        String str2 = MOD_VERSION;
+        return io.a("pqh3F4jNdKcy2gJ2raFWlMmoVW+X8RlyoUO+4tLxRf8=", "3jvHDF3KmZG0tZpr", "aes", new StringBuilder(), str).append("/").append(str2).append(" (").append(versionCode).append(")").toString();
     }
 
     @JvmStatic
@@ -185,7 +185,7 @@ public final class Main {
                 u2.a();
                 String[] strArr = el.a;
                 el.a(m.a, m.b, (e9) null, (e9) null);
-                el.a(i.a, l.a, i.b, i.c);
+                el.a(com.windukk.mod.i.a, l.a, com.windukk.mod.i.b, com.windukk.mod.i.c);
                 il.a();
                 df.a();
                 rf.a();
@@ -247,7 +247,7 @@ public final class Main {
         application.registerActivityLifecycleCallbacks(new zn(intRef, handler, new Runnable() {
             @Override
             public final void run() {
-                Main.dp(booleanRef);
+                Main.a(booleanRef);
             }
         }, booleanRef, z));
     }

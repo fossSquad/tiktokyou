@@ -147,7 +147,7 @@ public final class ng {
         h0.a(this.a, new Runnable() {
             @Override
             public final void run() {
-                format.e();
+                ng.this.e();
             }
         });
     }
@@ -160,7 +160,7 @@ public final class ng {
         c.addView(this.c.a("ic_autotease_opt", k7.a("auto_streak_sticker"), (TextView) null, new Runnable() {
             @Override
             public final void run() {
-                format.a();
+                ng.this.a();
             }
         }));
         TextView textView = new TextView(this.a);
@@ -171,7 +171,7 @@ public final class ng {
         c.addView(this.c.a("ic_autotease_order", k7.a("auto_streak_recipients"), this.g, new Runnable() {
             @Override
             public final void run() {
-                format.b();
+                ng.this.b();
             }
         }));
         return c;
@@ -184,7 +184,7 @@ public final class ng {
         a.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                format.a(view);
+                ng.this.a(view);
             }
         });
         this.b.a(a);
@@ -270,13 +270,13 @@ public final class ng {
         this.j.setListener(new ai() {
             @Override
             public final void a(int i) {
-                str.a(i);
+                ng.this.a(i);
             }
         });
         this.k.setListener(new ai() {
             @Override
             public final void a(int i) {
-                str.b(i);
+                ng.this.b(i);
             }
         });
         linearLayout.addView(this.j, new LinearLayout.LayoutParams(0, -2, 1.0f));
@@ -343,13 +343,13 @@ public final class ng {
 
     public final LinearLayout.LayoutParams a(int i, int i2, int i3) {
         if (i > 0) {
-            i = this.b.a(i);
+            i = this.b.a((float) i);
         }
         if (i2 > 0) {
-            i2 = this.b.a(i2);
+            i2 = this.b.a((float) i2);
         }
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(i, i2);
-        layoutParams.leftMargin = this.b.a(i3);
+        layoutParams.leftMargin = this.b.a((float) i3);
         return layoutParams;
     }
 }

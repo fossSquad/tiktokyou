@@ -37,6 +37,7 @@ import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
+import java.io.IOException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -173,7 +174,7 @@ public abstract class ie {
                 }
             }
             if (th != null) {
-                throw th;
+                throw SneakyThrow.sneakyThrow(th);
             }
             throw new IllegalStateException("Progressive download failed");
         }
@@ -193,7 +194,7 @@ public abstract class ie {
         return Unit.INSTANCE;
     }
 
-    public static long a(String str, File file, long j, Map map, ge geVar) {
+    public static long a(String str, File file, long j, Map map, ge geVar) throws IOException {
         URLConnection openConnection = new URL(str).openConnection();
         HttpURLConnection httpURLConnection = (HttpURLConnection) openConnection;
         httpURLConnection.setInstanceFollowRedirects(true);
@@ -267,7 +268,11 @@ public abstract class ie {
         int i2;
         MediaExtractor mediaExtractor = new MediaExtractor();
         try {
-            mediaExtractor.setDataSource(file.getAbsolutePath());
+            try {
+                mediaExtractor.setDataSource(file.getAbsolutePath());
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             String decrypt = "video/";
             int trackCount = mediaExtractor.getTrackCount();
             int i3 = 0;
@@ -388,7 +393,7 @@ public abstract class ie {
                 }
             } catch (Throwable th) {
                 contentResolver.delete(insert, null, null);
-                throw th;
+                throw SneakyThrow.sneakyThrow(th);
             }
         } else {
             throw new IllegalStateException("MediaStore insert returned null".toString());

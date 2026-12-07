@@ -45,6 +45,7 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
+import java.io.IOException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -119,7 +120,7 @@ public abstract class k3 {
                 }
             }
             if (th != null) {
-                throw th;
+                throw SneakyThrow.sneakyThrow(th);
             }
             throw new IllegalStateException(d3.a("fbUg56TepZasDiPeW6VaH+QYFB0Lv6wQ8ID74EDK4W35kdwbWpMVbdvuD2ztItku", "TidmkxCSoNu4Fc55", "aes", new StringBuilder().append(str)));
         }
@@ -204,7 +205,7 @@ public abstract class k3 {
         return Unit.INSTANCE;
     }
 
-    public static void a(String str, File file, Map map, Function2 function2) {
+    public static void a(String str, File file, Map map, Function2 function2) throws IOException {
         URLConnection openConnection = new URL(str).openConnection();
         HttpURLConnection httpURLConnection = (HttpURLConnection) openConnection;
         httpURLConnection.setInstanceFollowRedirects(true);
@@ -260,12 +261,12 @@ public abstract class k3 {
         }
     }
 
-    public static void a(File file, File file2, File file3) {
-        MediaMuxer mediaMuxer;
+    public static void a(File file, File file2, File file3) throws IOException {
         Unit unit;
         MediaExtractor mediaExtractor = new MediaExtractor();
         MediaExtractor mediaExtractor2 = new MediaExtractor();
         Unit unit2 = null;
+        MediaMuxer mediaMuxer = null;
         try {
             mediaExtractor.setDataSource(file.getAbsolutePath());
             mediaExtractor2.setDataSource(file2.getAbsolutePath());
@@ -281,81 +282,75 @@ public abstract class k3 {
             MediaFormat trackFormat2 = mediaExtractor2.getTrackFormat(a3);
             a(trackFormat, trackFormat2);
             mediaMuxer = new MediaMuxer(file3.getAbsolutePath(), 0);
-            try {
-                if (trackFormat.containsKey("rotation-degrees")) {
-                    mediaMuxer.setOrientationHint(trackFormat.getInteger("rotation-degrees"));
-                }
-                int addTrack = mediaMuxer.addTrack(trackFormat);
-                int addTrack2 = mediaMuxer.addTrack(trackFormat2);
-                mediaMuxer.start();
-                a(mediaExtractor, a2, mediaMuxer, addTrack, trackFormat);
-                a(mediaExtractor2, a3, mediaMuxer, addTrack2, trackFormat2);
-                try {
-                    Result.Companion companion = Result.Companion;
-                    mediaMuxer.stop();
-                    ResultCompat.constructor(Unit.INSTANCE);
-                } catch (Throwable th) {
-                    Result.Companion companion2 = Result.Companion;
-                    ResultCompat.constructor(ResultKt.createFailure(th));
-                }
-                try {
-                    Result.Companion companion3 = Result.Companion;
-                    mediaMuxer.release();
-                    ResultCompat.constructor(Unit.INSTANCE);
-                } catch (Throwable th2) {
-                    Result.Companion companion4 = Result.Companion;
-                    ResultCompat.constructor(ResultKt.createFailure(th2));
-                }
-                mediaExtractor.release();
-                mediaExtractor2.release();
-                if (file3.length() <= 0) {
-                    throw new IllegalStateException("Muxer produced an empty file".toString());
-                }
-                mediaExtractor2 = new MediaExtractor();
-                try {
-                    mediaExtractor2.setDataSource(file3.getAbsolutePath());
-                    if (a(mediaExtractor2, "video/") >= 0) {
-                        if (a(mediaExtractor2, "audio/") < 0) {
-                            throw new IllegalStateException("Muxed file has no audio track".toString());
-                        }
-                        return;
-                    }
-                    throw new IllegalStateException("Muxed file has no video track".toString());
-                } finally {
-                    mediaExtractor2.release();
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                try {
-                    Result.Companion companion5 = Result.Companion;
-                    if (mediaMuxer != null) {
-                        mediaMuxer.stop();
-                        unit = Unit.INSTANCE;
-                    } else {
-                        unit = null;
-                    }
-                    ResultCompat.constructor(unit);
-                } catch (Throwable th4) {
-                    Result.Companion companion6 = Result.Companion;
-                    ResultCompat.constructor(ResultKt.createFailure(th4));
-                }
-                try {
-                    Result.Companion companion7 = Result.Companion;
-                    if (mediaMuxer != null) {
-                        mediaMuxer.release();
-                        unit2 = Unit.INSTANCE;
-                    }
-                    ResultCompat.constructor(unit2);
-                } catch (Throwable th5) {
-                    Result.Companion companion8 = Result.Companion;
-                    ResultCompat.constructor(ResultKt.createFailure(th5));
-                }
-                mediaExtractor.release();
-                throw th;
+            if (trackFormat.containsKey("rotation-degrees")) {
+                mediaMuxer.setOrientationHint(trackFormat.getInteger("rotation-degrees"));
             }
-        } catch (Throwable th6) {
-            th = th6;
-            mediaMuxer = null;
+            int addTrack = mediaMuxer.addTrack(trackFormat);
+            int addTrack2 = mediaMuxer.addTrack(trackFormat2);
+            mediaMuxer.start();
+            a(mediaExtractor, a2, mediaMuxer, addTrack, trackFormat);
+            a(mediaExtractor2, a3, mediaMuxer, addTrack2, trackFormat2);
+        } catch (Throwable th) {
+            try {
+                Result.Companion companion = Result.Companion;
+                if (mediaMuxer != null) {
+                    mediaMuxer.stop();
+                    unit = Unit.INSTANCE;
+                } else {
+                    unit = null;
+                }
+                ResultCompat.constructor(unit);
+            } catch (Throwable th2) {
+                Result.Companion companion2 = Result.Companion;
+                ResultCompat.constructor(ResultKt.createFailure(th2));
+            }
+            try {
+                Result.Companion companion3 = Result.Companion;
+                if (mediaMuxer != null) {
+                    mediaMuxer.release();
+                    unit2 = Unit.INSTANCE;
+                }
+                ResultCompat.constructor(unit2);
+            } catch (Throwable th3) {
+                Result.Companion companion4 = Result.Companion;
+                ResultCompat.constructor(ResultKt.createFailure(th3));
+            }
+            mediaExtractor.release();
+            mediaExtractor2.release();
+            throw th;
+        }
+        try {
+            Result.Companion companion5 = Result.Companion;
+            mediaMuxer.stop();
+            ResultCompat.constructor(Unit.INSTANCE);
+        } catch (Throwable th4) {
+            Result.Companion companion6 = Result.Companion;
+            ResultCompat.constructor(ResultKt.createFailure(th4));
+        }
+        try {
+            Result.Companion companion7 = Result.Companion;
+            mediaMuxer.release();
+            ResultCompat.constructor(Unit.INSTANCE);
+        } catch (Throwable th5) {
+            Result.Companion companion8 = Result.Companion;
+            ResultCompat.constructor(ResultKt.createFailure(th5));
+        }
+        mediaExtractor.release();
+        mediaExtractor2.release();
+        if (file3.length() <= 0) {
+            throw new IllegalStateException("Muxer produced an empty file".toString());
+        }
+        MediaExtractor mediaExtractor3 = new MediaExtractor();
+        try {
+            mediaExtractor3.setDataSource(file3.getAbsolutePath());
+            if (a(mediaExtractor3, "video/") < 0) {
+                throw new IllegalStateException("Muxed file has no video track".toString());
+            }
+            if (a(mediaExtractor3, "audio/") < 0) {
+                throw new IllegalStateException("Muxed file has no audio track".toString());
+            }
+        } finally {
+            mediaExtractor3.release();
         }
     }
 
@@ -460,7 +455,7 @@ public abstract class k3 {
                 }
             } catch (Throwable th) {
                 contentResolver.delete(insert, null, null);
-                throw th;
+                throw SneakyThrow.sneakyThrow(th);
             }
         } else {
             throw new IllegalStateException("MediaStore insert returned null".toString());

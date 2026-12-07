@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
+import java.io.IOException;
 
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
@@ -111,63 +112,68 @@ public abstract class fl {
     }
 
     public static View a(View view, Comment comment) {
-        Object obj;
-        String cid;
-        Field field;
-        Object obj2;
-        Method method;
         if (view != null && view.isAttachedToWindow()) {
             if (view instanceof RecyclerView) {
                 RecyclerView recyclerView = (RecyclerView) view;
                 for (int i = 0; i < recyclerView.getChildCount(); i++) {
                     RecyclerView.ViewHolder childViewHolder = recyclerView.getChildViewHolder(recyclerView.getChildAt(i));
                     if (childViewHolder != null) {
+                        Object obj = null;
                         try {
                             String decrypt = "item";
+                            Field field = null;
                             for (Class<?> cls = childViewHolder.getClass(); cls != null && cls != Object.class; cls = cls.getSuperclass()) {
                                 try {
-                                    field = cls.getDeclaredField(decrypt);
-                                    field.setAccessible(true);
+                                    Field declaredField = cls.getDeclaredField(decrypt);
+                                    declaredField.setAccessible(true);
+                                    field = declaredField;
                                     break;
                                 } catch (NoSuchFieldException e) {
                                 }
                             }
-                            field = null;
+                            Object obj2;
+                            if (field != null && (obj2 = field.get(childViewHolder)) != null) {
+                                v9 v9Var = y7.a;
+                                Class<?> cls2 = obj2.getClass();
+                                Class[] clsArr = new Class[0];
+                                v9Var.getClass();
+                                Method method;
+                                try {
+                                    method = v9Var.a(cls2, clsArr);
+                                } catch (NoSuchMethodException e2) {
+                                    method = null;
+                                }
+                                Object invoke = null;
+                                if (method != null && method.getParameterCount() == 0) {
+                                    invoke = method.invoke(obj2, (Object[]) null);
+                                }
+                                if (invoke instanceof Comment) {
+                                    obj = invoke;
+                                } else {
+                                    loop2:
+                                    for (Class<?> cls3 = obj2.getClass(); cls3 != null && cls3 != Object.class; cls3 = cls3.getSuperclass()) {
+                                        for (Field field2 : cls3.getDeclaredFields()) {
+                                            if (field2.getType() == Comment.class) {
+                                                field2.setAccessible(true);
+                                                obj = field2.get(obj2);
+                                                break loop2;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         } catch (Throwable th) {
+                            obj = null;
                         }
-                        if (field != null && (obj2 = field.get(childViewHolder)) != null) {
-                            v9 v9Var = y7.a;
-                            Class<?> cls2 = obj2.getClass();
-                            Class[] clsArr = new Class[0];
-                            v9Var.getClass();
-                            try {
-                                method = v9Var.a(cls2, clsArr);
-                            } catch (NoSuchMethodException e2) {
-                                method = null;
-                            }
-                            if (method != null && method.getParameterCount() == 0) {
-                                obj = method.invoke(obj2, null);
-                                if (obj instanceof Comment) {
-                                    if ((obj instanceof Comment) && (obj == comment || ((cid = comment.getCid()) != null && !cid.isEmpty() && cid.equals(((Comment) obj).getCid())))) {
-                                        return childViewHolder.itemView;
-                                    }
-                                }
-                            }
-                            for (Class<?> cls3 = obj2.getClass(); cls3 != null && cls3 != Object.class; cls3 = cls3.getSuperclass()) {
-                                for (Field field2 : cls3.getDeclaredFields()) {
-                                    if (field2.getType() == Comment.class) {
-                                        field2.setAccessible(true);
-                                        obj = field2.get(obj2);
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                        obj = null;
                         if (obj instanceof Comment) {
-                            return childViewHolder.itemView;
+                            if (obj == comment) {
+                                return childViewHolder.itemView;
+                            }
+                            String cid = comment.getCid();
+                            if (cid != null && !cid.isEmpty() && cid.equals(((Comment) obj).getCid())) {
+                                return childViewHolder.itemView;
+                            }
                         }
-                        continue;
                     }
                 }
             }
@@ -226,7 +232,7 @@ public abstract class fl {
         return d3.a("pqeRYxyv/n1KERSLcRgUoDWOCALCH7NJgxVzBQE2q48=", "0rZNOeMTA7hd9Osu", "aes", io.a("EfNtwEIykT8bEEh7bfPlI/edmWNK8qg/BtQF58gc95U=", "tTha8KOTqgkQNbnK", "aes", new StringBuilder(), cid));
     }
 
-    public static void a(Context context, Bitmap bitmap, String str) {
+    public static void a(Context context, Bitmap bitmap, String str) throws IOException {
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver contentResolver = context.getContentResolver();
             ContentValues contentValues = new ContentValues();

@@ -619,8 +619,18 @@ public final class u0 {
         }
         ClassLoader classLoader = cls.getClassLoader();
         e9 e9Var = w8.a;
-        Class<?> cls2 = Class.forName("X.04Vx", false, classLoader);
-        Object obj2 = w8.a.a(cls2).get(null);
+        Class<?> cls2;
+        try {
+            cls2 = Class.forName("X.04Vx", false, classLoader);
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Object obj2;
+        try {
+            obj2 = w8.a.a(cls2).get(null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (obj2 != null) {
             f = obj2;
             return obj2;

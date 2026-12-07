@@ -6,7 +6,7 @@ import java.util.List;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class se {
-    public static Field a(Class cls, String str) {
+    public static Field a(Class cls, String str) throws NoSuchFieldException {
         for (Class cls2 = cls; cls2 != null; cls2 = cls2.getSuperclass()) {
             try {
                 Field declaredField = cls2.getDeclaredField(str);
@@ -18,7 +18,7 @@ public abstract class se {
         throw new NoSuchFieldException(cls.getName() + "#" + str);
     }
 
-    public static Method b(Class cls, String str, Class cls2, int i, Class... clsArr) {
+    public static Method b(Class cls, String str, Class cls2, int i, Class... clsArr) throws NoSuchMethodException {
         for (Class cls3 = cls; cls3 != null; cls3 = cls3.getSuperclass()) {
             Method a = a(cls3, str, cls2, i, clsArr);
             if (a != null) {
@@ -65,7 +65,7 @@ public abstract class se {
         return null;
     }
 
-    public static Method a(Class cls, String str, Class... clsArr) {
+    public static Method a(Class cls, String str, Class... clsArr) throws NoSuchMethodException {
         for (Class cls2 = cls; cls2 != null; cls2 = cls2.getSuperclass()) {
             try {
                 Method declaredMethod = cls2.getDeclaredMethod(str, clsArr);

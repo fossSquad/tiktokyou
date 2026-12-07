@@ -19,26 +19,47 @@ public final class DynamicUpdates {
     public static final long MAX_PACKAGE_BYTES = 201326592;
 
     public static void a(final Context context, g gVar, File file) {
-        File fileC = gVar.c();
+        File fileC;
+        try {
+            fileC = gVar.c();
+        } catch (IOException e1) {
+            throw util.SneakyThrow.sneakyThrow(e1);
+        }
         try {
             final e eVarA = f.a(file, fileC, "release", a(context));
             gVar.a(fileC, eVarA.a.b, new d() {
                 public final void run() {
-                    h.a(context, eVarA.a.f);
+                    try {
+                        h.a(context, eVarA.a.f);
+                    } catch (IOException e1) {
+                        throw util.SneakyThrow.sneakyThrow(e1);
+                    }
                 }
             });
         } catch (Throwable th) {
-            g.c(fileC);
-            throw th;
+            try {
+                g.c(fileC);
+            } catch (IOException e1) {
+                throw util.SneakyThrow.sneakyThrow(e1);
+            }
+            throw util.SneakyThrow.sneakyThrow(th);
         }
     }
 
     public static DynamicStatus getStatus(Context context) {
-        return new g(context).o();
+        try {
+            return new g(context).o();
+        } catch (IOException e1) {
+            throw util.SneakyThrow.sneakyThrow(e1);
+        }
     }
 
     public static long highestAcceptedVersion(Context context) {
-        return new g(context).g();
+        try {
+            return new g(context).g();
+        } catch (IOException e1) {
+            throw util.SneakyThrow.sneakyThrow(e1);
+        }
     }
 
     public static void importFile(Context context, Uri uri) throws IOException {
@@ -101,9 +122,13 @@ public final class DynamicUpdates {
         long jG;
         g gVar = new g(context);
         synchronized (gVar) {
-            jG = gVar.g();
-            if (jG > 0 && gVar.a(jG)) {
-                jG--;
+            try {
+                jG = gVar.g();
+                if (jG > 0 && gVar.a(jG)) {
+                    jG--;
+                }
+            } catch (IOException e1) {
+                throw util.SneakyThrow.sneakyThrow(e1);
             }
         }
         return jG;
@@ -131,7 +156,7 @@ public final class DynamicUpdates {
         }
     }
 
-    public static void scheduleBundled(Context context) {
+    public static void scheduleBundled(Context context) throws IOException {
         g gVar = new g(context);
         synchronized (gVar) {
             gVar.f();
@@ -140,14 +165,18 @@ public final class DynamicUpdates {
         }
     }
 
-    public static void scheduleRollback(Context context) {
+    public static void scheduleRollback(Context context) throws IOException {
         g gVar = new g(context);
         synchronized (gVar) {
             if (!gVar.j(gVar.l())) {
                 throw new IOException("No previous compatible healthy dynamic dex");
             }
             File fileC = gVar.c();
-            g.a(gVar.l(), fileC);
+            try {
+                g.a(gVar.l(), fileC);
+            } catch (IOException e1) {
+                throw util.SneakyThrow.sneakyThrow(e1);
+            }
             new File(fileC, "healthy").delete();
             gVar.a(fileC);
         }
@@ -157,7 +186,7 @@ public final class DynamicUpdates {
         return 1795797831;
     }
 
-    public static long workingDynamicVersion(Context context) {
+    public static long workingDynamicVersion(Context context) throws IOException {
         long jI;
         g gVar = new g(context);
         synchronized (gVar) {

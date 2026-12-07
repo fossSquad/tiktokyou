@@ -25,11 +25,11 @@ public final class PkgBridge {
         a.c.a(list);
     }
 
-    public static LinkedHashSet a(File file) throws IOException {
+    public static LinkedHashSet<String> a(File file) throws IOException {
         return a.b.a(file);
     }
 
-    public static LinkedHashSet b(File file) throws IOException {
+    public static LinkedHashSet<String> b(File file) throws IOException {
         return a.b.b(file);
     }
 }

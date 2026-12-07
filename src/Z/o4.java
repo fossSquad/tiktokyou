@@ -68,14 +68,11 @@ public final class o4 {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        final String str = null;
         if (ResultCompat.isFailure(obj)) {
             obj = null;
         }
         String str2 = (String) obj;
-        if (str2 != null && !StringsKt.isBlank(str2)) {
-            str = str2;
-        }
+        final String str = (str2 == null || StringsKt.isBlank(str2)) ? null : str2;
         if (str == null) {
             function1.invoke(CollectionsKt.emptyList());
             return;

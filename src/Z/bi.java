@@ -101,10 +101,11 @@ public final class bi extends View {
         float f2 = this.g;
         canvas.drawRoundRect(rectF, f2, f2, this.b);
         float f3 = this.l / this.f;
+        int max = Math.max(0, ((int) Math.floor(f3)) - 3);
         int min = Math.min(this.i - 1, ((int) Math.ceil(f3)) + 4);
         float width = getWidth() / 2.0f;
         float ascent = (this.a.ascent() + this.a.descent()) / 2.0f;
-        for (int max = Math.max(0, ((int) Math.floor(r1)) - 3); max <= min; max++) {
+        for (; max <= min; max++) {
             float f4 = ((max + 2) - f3) * this.f;
             if (this.e + f4 >= 0.0f && f4 <= getHeight()) {
                 canvas.drawText(String.format(Locale.US, "%02d", Integer.valueOf(max)), width, ((this.e / 2.0f) + f4) - ascent, this.a);
