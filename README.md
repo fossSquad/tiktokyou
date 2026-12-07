@@ -1,7 +1,21 @@
-## tiktokyou (reversed)
+## tiktokyou (reversed) :3
 i decompiled and made the code (almost) readable and compilable :)
 
 made in 2 days with deepseek v4.1 flash & gemini 3.8 flash
+
+### credits & toolchain
+the models that did the reading and writing:
+- **opus 5.5** — bytecode reading, method rebuilding, review
+- **deepseek v4.1 flash** — source recovery, compile fixing, docs
+- **gemini 3.8 flash** — the first port
+
+the tools that did the heavy lifting:
+- [jadx](https://github.com/skylot/jadx) 1.5.7 — main decompiler, used with `-m fallback` and checked against the raw listing
+- `dexdump` (Android build-tools) — lambda and raw Dalvik listings from `assets/tty/bundled/classes.dex`
+- `apktool` (`tools/bin/apktool.jar`) — vanilla APK patching and resource overlay
+- `baksmali` / `smali` — disassembly when a method needed to be read instruction by instruction
+- `dex2jar` — host classpath generation for `libGen`
+- python 3 — the actual build, extract and patch scripts in `tools/`
 
 ### modifications i made after finishing src recovery
 - bypassed anti-tamper & signature verification
@@ -75,9 +89,17 @@ Things found along the way:
 5. and finally run `./gradlew patch com.zhiliaoapp.musically*.apk` to patch vanilla tiktok
 
 ### run status
-it boots! tested on ASUS Zenfone 3 (2017), Android 9
+it boots! tested on ASUS Zenfone 3 (2017), Android 9 :3
 
-<img height="400px" src="img/Screenshot_20260928-143302_TikTok.png">
+### screenshots
+
+the app running on the test phone:
+
+<p align="center">
+  <img height="480px" src="img/Screenshot_20260928-143302_TikTok.png">
+</p>
+
+more shots (settings, hooks, patched build) go here as they get taken — drop them in `img/` and add a line.
 
 ### before calling me a bad guy for "leaking" sources
 
