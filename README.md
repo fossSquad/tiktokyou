@@ -1,12 +1,15 @@
-## tiktokyou (reversed)
-i decompiled and made the code (almost) readable and compilable :)
+## tiktokyou (reversed) ♡
 
-made in 2 days with deepseek v4.1 flash & gemini 3.8 flash
+i decompiled and made the code (almost) readable and compilable :) nya~
+
+made in 2 days with **opus 5.5** & **deepseek v4.1 flash** (｡•̀ᴗ-)✧
+two cuties, one compiler, zero sleep.
 
 ### modifications i made after finishing src recovery
 - bypassed anti-tamper & signature verification
 - fixed app icon rendering bugs
 - fixed runtime crashes and hook constructor issues
+- stayed soft through all of it ♡
 
 ### decompilation progress
 
@@ -66,7 +69,8 @@ Things found along the way:
 - R8 overloads methods by return type, for example `v1.a(String)` returns `boolean` and `v1.a(CharSequence)`
   returns `String`. Some calls cast their argument so that Java picks the same method as the bytecode.
 
-### guide
+### guide (follow me~)
+
 0. if you want update tiktokyou sources, run `./gradlew extract TikTok_You*.apk`
 1. download vanilla tiktok apk from apkmirror/apkpure.. _(if the TikTok You apk you downloaded is based on 47.9.3, download 47.9.3 (arm7+arm8 ver!!!))_
 2. run `./gradlew libGen com.zhiliaoapp.musically*.apk`, it'll generate `tiktok.jar` in `libs/`
@@ -74,13 +78,16 @@ Things found along the way:
 4. run `./gradlew buildDex`, it'll build the mod, output will be in `build/mod`
 5. and finally run `./gradlew patch com.zhiliaoapp.musically*.apk` to patch vanilla tiktok
 
+do the steps in order, don't skip, and it'll work on the first try. probably. owo
+
 ### run status
-it boots! tested on ASUS Zenfone 3 (2017), Android 9
+it boots! tested on ASUS Zenfone 3 (2017), Android 9 ♡
 
 <img height="400px" src="img/Screenshot_20260928-143302_TikTok.png">
 
 ### before calling me a bad guy for "leaking" sources
 
 tty dev approved lol
+also i'm just a soft little reverse engineer, be nice to me (・ω<)
 
 <img height="200px" src="img/paravozik.png">
