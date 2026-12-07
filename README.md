@@ -5,17 +5,17 @@ made in 2 days with deepseek v4.1 flash & gemini 3.8 flash
 
 ### credits & toolchain
 the models that did the reading and writing:
-- **opus 5.5** — bytecode reading, method rebuilding, review
-- **deepseek v4.1 flash** — source recovery, compile fixing, docs
-- **gemini 3.8 flash** — the first port
+- **opus 5.5**: bytecode reading, method rebuilding, review
+- **deepseek v4.1 flash**: source recovery, compile fixing, docs
+- **gemini 3.8 flash**: the first port
 
 the tools that did the heavy lifting:
-- [jadx](https://github.com/skylot/jadx) 1.5.7 — main decompiler, used with `-m fallback` and checked against the raw listing
-- `dexdump` (Android build-tools) — lambda and raw Dalvik listings from `assets/tty/bundled/classes.dex`
-- `apktool` (`tools/bin/apktool.jar`) — vanilla APK patching and resource overlay
-- `baksmali` / `smali` — disassembly when a method needed to be read instruction by instruction
-- `dex2jar` — host classpath generation for `libGen`
-- python 3 — the actual build, extract and patch scripts in `tools/`
+- [jadx](https://github.com/skylot/jadx) 1.5.7, main decompiler, used with `-m fallback` and checked against the raw listing
+- `dexdump` (Android build-tools), lambda and raw Dalvik listings from `assets/tty/bundled/classes.dex`
+- `apktool` (`tools/bin/apktool.jar`), vanilla APK patching and resource overlay
+- `baksmali` / `smali`, disassembly when a method needed to be read instruction by instruction
+- `dex2jar`: host classpath generation for `libGen`
+- python 3: the actual build, extract and patch scripts in `tools/`
 
 ### modifications i made after finishing src recovery
 - bypassed anti-tamper & signature verification
@@ -84,7 +84,7 @@ Things found along the way:
 0. if you want update tiktokyou sources, run `./gradlew extract TikTok_You*.apk`
 1. download vanilla tiktok apk from apkmirror/apkpure.. _(if the TikTok You apk you downloaded is based on 47.9.3, download 47.9.3 (arm7+arm8 ver!!!))_
 2. run `./gradlew libGen com.zhiliaoapp.musically*.apk`, it'll generate `tiktok.jar` in `libs/`
-3. run `./gradlew supportJar` to compile the support layer (stable hooks, HookBridge, etc.) — dependencies fetched from Maven automatically
+3. run `./gradlew supportJar` to compile the support layer (stable hooks, HookBridge, etc.); dependencies are fetched from Maven automatically
 4. run `./gradlew buildDex`, it'll build the mod, output will be in `build/mod`
 5. and finally run `./gradlew patch com.zhiliaoapp.musically*.apk` to patch vanilla tiktok
 
@@ -99,7 +99,7 @@ the app running on the test phone:
   <img height="480px" src="img/Screenshot_20260928-143302_TikTok.png">
 </p>
 
-more shots (settings, hooks, patched build) go here as they get taken — drop them in `img/` and add a line.
+more shots (settings, hooks, patched build) go here as they get taken. drop them in `img/` and add a line.
 
 ### before calling me a bad guy for "leaking" sources
 
