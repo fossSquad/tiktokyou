@@ -1,4 +1,5 @@
 package Z;
+
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -85,7 +86,7 @@ public abstract class e7 {
                 Object value = entry.getValue();
                 String str2 = key instanceof String ? (String) key : null;
                 if (str2 != null) {
-                    JsonNull a2 = a(value);
+                    JsonElement a2 = a(value);
                     if (a2 == null) {
                         a2 = JsonNull.INSTANCE;
                     }
@@ -104,7 +105,7 @@ public abstract class e7 {
             ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(iterable, 10));
             Iterator it = iterable.iterator();
             while (it.hasNext()) {
-                JsonNull a3 = a(it.next());
+                JsonElement a3 = a(it.next());
                 if (a3 == null) {
                     a3 = JsonNull.INSTANCE;
                 }
@@ -117,7 +118,7 @@ public abstract class e7 {
             ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(until, 10));
             IntIterator it2 = until.iterator();
             while (it2.hasNext()) {
-                JsonNull a4 = a(Array.get(obj, it2.nextInt()));
+                JsonElement a4 = a(Array.get(obj, it2.nextInt()));
                 if (a4 == null) {
                     a4 = JsonNull.INSTANCE;
                 }

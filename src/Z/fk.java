@@ -1,24 +1,24 @@
 package Z;
 
-import com.ss.android.ugc.aweme.feed.model.Video;
-import com.ss.android.ugc.aweme.music.model.Music;
-import java.util.List;
-import ni.shikatu.kotlin.Result;
-import ni.shikatu.kotlin.ResultKt;
-import ni.shikatu.kotlin.text.StringsKt;
-import org.json.JSONObject;
 import com.ss.android.ugc.aweme.base.model.UrlModel;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.AwemeStatistics;
 import com.ss.android.ugc.aweme.feed.model.AwemeStatus;
 import com.ss.android.ugc.aweme.feed.model.BitRate;
 import com.ss.android.ugc.aweme.feed.model.RecReasonsStruct;
+import com.ss.android.ugc.aweme.feed.model.Video;
 import com.ss.android.ugc.aweme.feed.model.VideoControl;
+import com.ss.android.ugc.aweme.music.model.Music;
 import java.util.ArrayList;
+import java.util.List;
 import ni.shikatu.kotlin.Pair;
+import ni.shikatu.kotlin.Result;
+import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
+import ni.shikatu.kotlin.text.StringsKt;
+import org.json.JSONObject;
 
 public final class fk {
     public final Long a;

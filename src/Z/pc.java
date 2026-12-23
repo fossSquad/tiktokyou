@@ -46,7 +46,7 @@ public abstract class pc {
         } else {
             member.getName();
         }
-        if (v1.z.getAndSet(z ? 1 : 0) != z) {
+        if (v1.z.getAndSet(z ? 1 : 0) != (z ? 1 : 0)) {
             (z ? "enabled" : "disabled");
         }
     }

@@ -1,12 +1,12 @@
 package Z;
 
-import com.windukk.hook.HookMethod;
-
 import android.widget.TextView;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.AwemeStatistics;
 import com.ss.android.ugc.aweme.feed.model.VideoItemParams;
+import com.windukk.hook.HookMethod;
 import java.util.Map;
+
 public class jg extends HookMethod {
 
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {

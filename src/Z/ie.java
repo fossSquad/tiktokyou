@@ -12,6 +12,7 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -168,7 +169,7 @@ public abstract class ie {
                 }
             }
             if (th != null) {
-                throw th;
+                throw SneakyThrow.sneakyThrow(th);
             }
             throw new IllegalStateException("Progressive download failed");
         }
@@ -188,7 +189,7 @@ public abstract class ie {
         return Unit.INSTANCE;
     }
 
-    public static long a(String str, File file, long j, Map map, ge geVar) {
+    public static long a(String str, File file, long j, Map map, ge geVar) throws IOException {
         URLConnection openConnection = new URL(str).openConnection();
         HttpURLConnection httpURLConnection = (HttpURLConnection) openConnection;
         httpURLConnection.setInstanceFollowRedirects(true);
@@ -309,7 +310,7 @@ public abstract class ie {
                 }
             } catch (Throwable th) {
                 contentResolver.delete(insert, null, null);
-                throw th;
+                throw SneakyThrow.sneakyThrow(th);
             }
         } else {
             throw new IllegalStateException("MediaStore insert returned null".toString());

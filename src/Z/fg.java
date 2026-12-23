@@ -1,9 +1,11 @@
 package Z;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.windukk.mod.Main;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -18,12 +20,14 @@ import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import android.app.Activity;
-import com.windukk.mod.Main;
 public final class fg {
     public static final Lazy f = LazyKt.lazy(new Function0() {
         public final Object invoke() {
-            return fg.f();
+            try {
+                return fg.f();
+            } catch (ReflectiveOperationException sneaky) {
+                throw SneakyThrow.sneakyThrow(sneaky);
+            }
         }
     });
     public static final Lazy g = LazyKt.lazy(new Function0() {
@@ -123,34 +127,59 @@ public final class fg {
     }
 
     public static final Method b() {
-        return t8.e.a((Class) f.getValue(), new Class[0]);
+        try {
+            return t8.e.a((Class) f.getValue(), new Class[0]);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method c() {
-        return t8.d.a((Class) f.getValue(), Integer.TYPE);
+        try {
+            return t8.d.a((Class) f.getValue(), Integer.TYPE);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method d() {
-        return t8.b.a((Class) f.getValue(), Integer.TYPE);
+        try {
+            return t8.b.a((Class) f.getValue(), Integer.TYPE);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method e() {
-        return t8.c.a((Class) f.getValue(), new Class[0]);
+        try {
+            return t8.c.a((Class) f.getValue(), new Class[0]);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
-    public static final Class f() {
+    public static final Class f() throws ReflectiveOperationException {
         v9 v9Var = t8.a;
         return Class.forName("X.1Lfe", false, fg.class.getClassLoader());
     }
 
     public static final Constructor g() {
-        Constructor declaredConstructor = ((Class) f.getValue()).getDeclaredConstructor(Integer.TYPE, Aweme.class, String.class);
+        Constructor declaredConstructor;
+        try {
+            declaredConstructor = ((Class) f.getValue()).getDeclaredConstructor(Integer.TYPE, Aweme.class, String.class);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         declaredConstructor.setAccessible(true);
         return declaredConstructor;
     }
 
     public static final Method h() {
-        return t8.a.a((Class) f.getValue(), Context.class);
+        try {
+            return t8.a.a((Class) f.getValue(), Context.class);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Field i() {

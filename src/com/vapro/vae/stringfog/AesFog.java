@@ -1,6 +1,7 @@
 package com.vapro.vae.stringfog;
 
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
@@ -12,7 +13,7 @@ public final class AesFog implements IStringFog {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final String TRANSFORMATION = "AES/CBC/PKCS5Padding";
 
-    private static SecretKeySpec secretKey(byte[] bArr) {
+    private static SecretKeySpec secretKey(byte[] bArr) throws NoSuchAlgorithmException {
         MessageDigest messageDigest = MessageDigest.getInstance(KEY_DIGEST);
         if (bArr == null) {
             bArr = new byte[0];

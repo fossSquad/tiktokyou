@@ -1,10 +1,11 @@
 package Z;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
 
 public abstract class se {
-    public static Field a(Class cls, String str) {
+    public static Field a(Class cls, String str) throws NoSuchFieldException {
         for (Class cls2 = cls; cls2 != null; cls2 = cls2.getSuperclass()) {
             try {
                 Field declaredField = cls2.getDeclaredField(str);
@@ -16,7 +17,7 @@ public abstract class se {
         throw new NoSuchFieldException(cls.getName() + "#" + str);
     }
 
-    public static Method b(Class cls, String str, Class cls2, int i, Class... clsArr) {
+    public static Method b(Class cls, String str, Class cls2, int i, Class... clsArr) throws NoSuchMethodException {
         for (Class cls3 = cls; cls3 != null; cls3 = cls3.getSuperclass()) {
             Method a = a(cls3, str, cls2, i, clsArr);
             if (a != null) {
@@ -63,7 +64,7 @@ public abstract class se {
         return null;
     }
 
-    public static Method a(Class cls, String str, Class... clsArr) {
+    public static Method a(Class cls, String str, Class... clsArr) throws NoSuchMethodException {
         for (Class cls2 = cls; cls2 != null; cls2 = cls2.getSuperclass()) {
             try {
                 Method declaredMethod = cls2.getDeclaredMethod(str, clsArr);

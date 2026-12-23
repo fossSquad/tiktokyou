@@ -1,14 +1,14 @@
 package Z;
 
+import android.text.Editable;
 import android.text.Spanned;
 import android.text.style.ReplacementSpan;
 import com.windukk.hook.HookBridge;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.WeakHashMap;
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.Comparator;
 
 public abstract class bm {
     public static final Map a = Collections.synchronizedMap(new WeakHashMap());

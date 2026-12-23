@@ -1,15 +1,15 @@
 package Z;
 
 import android.view.View;
-import android.widget.BaseAdapter;
-import ni.shikatu.kotlin.collections.CollectionsKt;
 import android.view.ViewGroup;
 import android.widget.AbsListView;
+import android.widget.BaseAdapter;
 import android.widget.TextView;
 import com.ss.android.ugc.aweme.base.model.UrlModel;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.text.StringsKt;
 
@@ -35,7 +35,8 @@ public final class bn extends BaseAdapter {
         if (!fnVar.y.isEmpty() && (fnVar.E || fnVar.F != null)) {
             fn fnVar2 = this.a;
             int size = fnVar2.y.size();
-            return ((((size + r0) - 1) / fnVar2.l) * this.a.l) + 1;
+            int i = fnVar2.l;
+            return ((((size + i) - 1) / i) * this.a.l) + 1;
         }
         return this.a.y.size();
     }

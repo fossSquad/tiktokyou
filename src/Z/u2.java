@@ -126,7 +126,7 @@ public abstract class u2 {
         }
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         Method a;
         Class<?> cls;
         Method a2;

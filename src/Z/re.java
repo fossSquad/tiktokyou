@@ -1,6 +1,9 @@
 package Z;
 
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewParent;
 import android.widget.ImageView;
 import android.widget.TextView;
 import com.windukk.hook.HookBridge;
@@ -8,9 +11,6 @@ import com.windukk.mod.hooks.SignatureFakerHooks;
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewParent;
 
 public abstract class re {
     public static final int[] a = {-50340, -20480, -13707917, -15147777, -8560641, -50340};

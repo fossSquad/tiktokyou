@@ -104,7 +104,7 @@ public abstract class el {
         }
     }
 
-    public static Object a(final Fragment fragment, Context context, final Object obj) {
+    public static Object a(final Fragment fragment, Context context, final Object obj) throws ReflectiveOperationException {
         v9 v9Var = com.windukk.mod.r0.d;
         final Method a2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
         String decrypt = "ttu_share_comment";
@@ -337,7 +337,12 @@ public abstract class el {
             for (Field field : cls.getDeclaredFields()) {
                 if (DialogFragment.class.isAssignableFrom(field.getType())) {
                     field.setAccessible(true);
-                    Object obj2 = field.get(fragment);
+                    Object obj2;
+                    try {
+                        obj2 = field.get(fragment);
+                    } catch (IllegalAccessException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
                     if (obj2 instanceof DialogFragment) {
                         ((DialogFragment) obj2).dismissAllowingStateLoss();
                         return;

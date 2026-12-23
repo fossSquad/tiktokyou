@@ -16,6 +16,7 @@ import android.text.format.DateUtils;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -42,12 +43,11 @@ import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.functions.Function3;
 import ni.shikatu.kotlin.jvm.internal.Ref;
+import ni.shikatu.kotlin.math.MathKt;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.sequences.SequencesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import android.view.WindowInsets;
-import ni.shikatu.kotlin.math.MathKt;
 public final class fn {
     public final bn A;
     public final HashSet B;

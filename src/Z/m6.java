@@ -1,9 +1,9 @@
 package Z;
 
-import com.windukk.hook.HookMethod;
-
 import android.graphics.Typeface;
+import com.windukk.hook.HookMethod;
 import com.windukk.mod.hooks.MandatoryLoginHooks;
+
 public class m6 extends HookMethod {
 
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {

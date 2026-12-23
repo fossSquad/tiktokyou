@@ -32,6 +32,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.fragment.app.Fragment;
 import com.ss.android.ugc.aweme.base.vm.MentionContainerViewModel;
 import com.ss.android.ugc.aweme.feed.assem.videoauthorinfo.VideoAuthorInfoVM;
 import com.ss.android.ugc.aweme.im.common.model.BaseContact;
@@ -74,7 +75,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 import ni.shikatu.kotlin.collections.MapsKt;
-import androidx.fragment.app.Fragment;
 
 public abstract class v1 {
     public static final AtomicInteger A;
@@ -175,7 +175,7 @@ public abstract class v1 {
 
     public static void d(Context context) {
         LinkedHashSet linkedHashSet = new LinkedHashSet();
-        for (x1 x1Var : c.values()) {
+        for (x1 x1Var : (Iterable<x1>) c.values()) {
             if (x1Var != null && a2.a(x1Var.b)) {
                 linkedHashSet.add(b(context, x1Var.b));
             }
@@ -313,7 +313,7 @@ public abstract class v1 {
         return 0;
     }
 
-    public static String k() {
+    public static String k() throws ReflectiveOperationException {
         Object invoke;
         try {
             e9 e9Var = l9.a;
@@ -992,7 +992,7 @@ public abstract class v1 {
         if (a2.a(b2)) {
             if (context != null && r.compareAndSet(false, true)) {
                 try {
-                    for (Map.Entry entry : x0.c(context).entrySet()) {
+                    for (Map.Entry entry : (Iterable<Map.Entry>) x0.c(context).entrySet()) {
                         String b3 = a2.b((String) entry.getKey());
                         String b4 = a2.b((String) entry.getValue());
                         if (a2.a(b3) && a2.a(b4)) {
@@ -1207,7 +1207,7 @@ public abstract class v1 {
         g.clear();
         h.clear();
         LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        for (x1 x1Var : linkedHashMap.values()) {
+        for (x1 x1Var : (Iterable<x1>) linkedHashMap.values()) {
             if (x1Var != null && !TextUtils.isEmpty(x1Var.a) && !TextUtils.isEmpty(x1Var.f)) {
                 linkedHashMap2.put(x1Var.a, x1Var.f);
             }
@@ -1805,7 +1805,7 @@ public abstract class v1 {
                 return;
             }
             StringBuilder sb = new StringBuilder();
-            for (Map.Entry entry : concurrentHashMap.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) concurrentHashMap.entrySet()) {
                 if (!TextUtils.isEmpty((CharSequence) entry.getKey()) && !TextUtils.isEmpty((CharSequence) entry.getValue())) {
                     sb.append((String) entry.getKey()).append('\t').append((String) entry.getValue()).append('\n');
                 }
@@ -1859,7 +1859,7 @@ public abstract class v1 {
         }
     }
 
-    public static String a(IMConversation iMConversation) {
+    public static String a(IMConversation iMConversation) throws ReflectiveOperationException {
         List<String> memberIdList;
         if (iMConversation == null || (memberIdList = iMConversation.getMemberIdList()) == null || memberIdList.isEmpty()) {
             return null;

@@ -8,9 +8,13 @@ import com.ss.android.ugc.aweme.feed.model.PhotoModeImageInfo;
 import com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel;
 import com.windukk.hook.HookBridge;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -23,6 +27,7 @@ import java.util.function.Supplier;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
+import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.io.CloseableKt;
@@ -30,11 +35,6 @@ import ni.shikatu.kotlin.io.FilesKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import java.lang.reflect.InvocationTargetException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import ni.shikatu.kotlin.collections.ArraysKt;
 public final class qd {
     public static final qd a = new qd();
     public static final ThreadLocal b = ThreadLocal.withInitial(new Supplier() {
@@ -75,7 +75,7 @@ public final class qd {
         v = SetsKt.setOf(new String[]{"vvic", "heic", "heix", "hevc", "hevx", "mif1", "msf1"});
     }
 
-    public static UrlModel a(PhotoModeImageUrlModel photoModeImageUrlModel) {
+    public static UrlModel a(PhotoModeImageUrlModel photoModeImageUrlModel) throws IllegalAccessException {
         Field field = e;
         if (field == null) {
             field = null;
@@ -109,21 +109,21 @@ public final class qd {
         return null;
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         v9 v9Var = v8.a;
         Class<?> cls = Class.forName("X.1Xpa");
         String str = v8.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$after$1());
     }
 
-    public static void c() {
+    public static void c() throws ReflectiveOperationException {
         v9 v9Var = ba.a;
         Class<?> cls = Class.forName("X.1IWY");
         String str = ba.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$before$1());
     }
 
-    public static void d() {
+    public static void d() throws ReflectiveOperationException {
         v9 v9Var = ca.a;
         Class<?> cls = Class.forName("X.1MX4");
         String str = ca.a.c[0];
@@ -139,7 +139,7 @@ public final class qd {
         HookBridge.hookAllMethods(Aweme.class, str3, new qd$after$5());
     }
 
-    public static void f() {
+    public static void f() throws ReflectiveOperationException {
         e9 e9Var = eb.a;
         Class<?> cls = Class.forName("X.1Y3B");
         String str = eb.b.c[0];
@@ -148,7 +148,12 @@ public final class qd {
 
     public static void g() {
         v9 v9Var = vb.a;
-        Class<?> cls = Class.forName("com.ss.android.ugc.aweme.watermark.WaterMarkServiceImpl");
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.ss.android.ugc.aweme.watermark.WaterMarkServiceImpl");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = vb.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$before$3());
         String str2 = vb.b.c[0];
@@ -251,14 +256,29 @@ public final class qd {
 
     public static void k() {
         v9 v9Var = fb.a;
-        Class<?> cls = Class.forName("com.ss.android.socialbase.downloader.model.DownloadInfo");
-        Method a2 = fb.a.a(cls, new Class[0]);
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.ss.android.socialbase.downloader.model.DownloadInfo");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Method a2;
+        try {
+            a2 = fb.a.a(cls, new Class[0]);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         r = a2;
-        Method a3 = fb.b.a(cls, new Class[0]);
+        Method a3;
+        try {
+            a3 = fb.b.a(cls, new Class[0]);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         s = a3;
     }
 
-    public static void l() {
+    public static void l() throws ReflectiveOperationException {
         e9 e9Var = fa.a;
         Class<?> cls = Class.forName("com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel");
         Field a2 = fa.a.a(cls);
@@ -285,7 +305,7 @@ public final class qd {
         m = a10;
     }
 
-    public static void m() {
+    public static void m() throws ReflectiveOperationException {
         e9 e9Var = eb.a;
         Field a2 = eb.a.a(Class.forName("X.1Y3B"));
         n = a2;
@@ -396,15 +416,28 @@ public final class qd {
             return null;
         }
         ArrayList arrayList = new ArrayList(4);
-        if (z && (a3 = a(photoModeImageUrlModel, true)) != null) {
-            arrayList.add(a3);
+        try {
+            if (z && (a3 = a(photoModeImageUrlModel, true)) != null) {
+                arrayList.add(a3);
+            }
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
         }
-        UrlModel a4 = a(photoModeImageUrlModel);
+        UrlModel a4;
+        try {
+            a4 = a(photoModeImageUrlModel);
+        } catch (IllegalAccessException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (a4 != null) {
             arrayList.add(a4);
         }
-        if (z && (a2 = a(photoModeImageUrlModel, false)) != null) {
-            arrayList.add(a2);
+        try {
+            if (z && (a2 = a(photoModeImageUrlModel, false)) != null) {
+                arrayList.add(a2);
+            }
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
         }
         int size = arrayList.size();
         int i3 = 0;
@@ -447,7 +480,12 @@ public final class qd {
         if (model == null || d.contains(model)) {
             return;
         }
-        UrlModel source = a(model);
+        UrlModel source;
+        try {
+            source = a(model);
+        } catch (IllegalAccessException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         UrlModel cleaned = null;
         if (source != null) {
             ArrayList urls = a(source);
@@ -510,7 +548,12 @@ public final class qd {
         if (method == null) {
             method = null;
         }
-        Object invoke = method.invoke(obj, null);
+        Object invoke;
+        try {
+            invoke = method.invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = invoke instanceof String ? (String) invoke : null;
         if (str == null) {
             return null;
@@ -519,7 +562,12 @@ public final class qd {
         if (method2 == null) {
             method2 = null;
         }
-        Object invoke2 = method2.invoke(obj, null);
+        Object invoke2;
+        try {
+            invoke2 = method2.invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str2 = invoke2 instanceof String ? (String) invoke2 : null;
         if (str2 == null || str.length() == 0 || str2.length() == 0) {
             return null;
@@ -606,7 +654,7 @@ public final class qd {
         return converted;
     }
 
-    public final synchronized void a() {
+    public final synchronized void a() throws ReflectiveOperationException {
         if (u != null) {
             return;
         }
@@ -620,7 +668,7 @@ public final class qd {
         u = cls.getDeclaredConstructor(null).newInstance(null);
     }
 
-    public static final boolean a(Object obj, String str, String str2) {
+    public static final boolean a(Object obj, String str, String str2) throws IllegalAccessException {
         Field field = o;
         Field field2 = null;
         if (field == null) {
@@ -688,7 +736,11 @@ public final class qd {
             }
             clsArr[i2] = cls;
         }
-        v9Var.a(obj.getClass(), (Class[]) Arrays.copyOf(clsArr, length)).invoke(obj, Arrays.copyOf(objArr, objArr.length));
+        try {
+            v9Var.a(obj.getClass(), (Class[]) Arrays.copyOf(clsArr, length)).invoke(obj, Arrays.copyOf(objArr, objArr.length));
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static boolean a(String str, String str2) {
@@ -697,8 +749,12 @@ public final class qd {
         if (!file.isFile()) {
             return false;
         }
-        if (Intrinsics.areEqual(file.getCanonicalPath(), file2.getCanonicalPath())) {
-            return true;
+        try {
+            if (Intrinsics.areEqual(file.getCanonicalPath(), file2.getCanonicalPath())) {
+                return true;
+            }
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
         }
         File parentFile = file2.getParentFile();
         if (parentFile != null && !parentFile.isDirectory() && !parentFile.mkdirs() && !parentFile.isDirectory()) {

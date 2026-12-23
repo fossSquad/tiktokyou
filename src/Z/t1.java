@@ -1,9 +1,9 @@
 package Z;
 
-import com.windukk.hook.HookMethod;
-
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import com.windukk.hook.HookMethod;
+
 public class t1 extends HookMethod {
     final  int a;
 

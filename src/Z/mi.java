@@ -1,9 +1,13 @@
 package Z;
 
+import android.app.Activity;
 import android.app.Notification;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.drawable.Icon;
 import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
+import com.windukk.mod.Main;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -22,10 +26,6 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import com.windukk.mod.Main;
 public final class mi {
     public static final mi a;
     public static volatile Object b;
@@ -41,6 +41,7 @@ public final class mi {
     public static final boolean a(mi miVar, Object obj) {
         Object obj2;
         miVar.getClass();
+        String str = null;
         String decrypt = "ttmod_settings";
         e9 e9Var = ab.b;
         if (obj != null) {
@@ -52,15 +53,13 @@ public final class mi {
                 Result.Companion companion2 = Result.Companion;
                 obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
             }
-            r1 = (String) (ResultCompat.isFailure(obj2) ? null : obj2);
+            str = (String) (ResultCompat.isFailure(obj2) ? null : obj2);
         }
-        return Intrinsics.areEqual(decrypt, r1);
+        return Intrinsics.areEqual(decrypt, str);
     }
 
-    public static void b() {
+    public static void b() throws ClassNotFoundException {
         Object obj;
-        Class<?> cls;
-        ArrayList arrayList;
         v9 v9Var = xa.a;
         Class<?> cls2 = Class.forName("X.14nY");
         ClassLoader classLoader = cls2.getClassLoader();
@@ -92,21 +91,19 @@ public final class mi {
                             v9 v9Var7 = (v9) pair3.component2();
                             try {
                                 Result.Companion companion = Result.Companion;
-                                cls = Class.forName(w7Var3.b, false, classLoader);
+                                Class<?> cls = Class.forName(w7Var3.b, false, classLoader);
                                 String[] strArr = (String[]) v9Var7.c.clone();
                                 Set set = ArraysKt.toSet(strArr);
                                 Method[] declaredMethods = cls.getDeclaredMethods();
-                                arrayList = new ArrayList();
+                                ArrayList arrayList = new ArrayList();
                                 for (Method method : declaredMethods) {
                                     if (set.contains(method.getName())) {
                                         arrayList.add(method);
                                     }
                                 }
-                            } catch (Throwable th) {
-                                Result.Companion companion2 = Result.Companion;
-                                obj = ResultCompat.constructor(ResultKt.createFailure(th));
-                            }
-                            if (!arrayList.isEmpty()) {
+                                if (arrayList.isEmpty()) {
+                                    throw new IllegalStateException(("No methods matched " + v9Var7).toString());
+                                }
                                 int size = arrayList.size();
                                 int i = 0;
                                 while (i < size) {
@@ -119,12 +116,13 @@ public final class mi {
                                 }
                                 arrayList.size();
                                 obj = ResultCompat.constructor(Unit.INSTANCE);
-                                Throwable th2 = ResultCompat.exceptionOrNull(obj);
-                                if (th2 != null) {
-                                    g7.a(6, g7.a("Unable to deoptimize settings caller " + v9Var7, new Object[0]), th2);
-                                }
-                            } else {
-                                throw new IllegalStateException(("No methods matched " + v9Var7).toString());
+                            } catch (Throwable th) {
+                                Result.Companion companion2 = Result.Companion;
+                                obj = ResultCompat.constructor(ResultKt.createFailure(th));
+                            }
+                            Throwable th2 = ResultCompat.exceptionOrNull(obj);
+                            if (th2 != null) {
+                                g7.a(6, g7.a("Unable to deoptimize settings caller " + v9Var7, new Object[0]), th2);
                             }
                         }
                         v9 v9Var8 = xa.a;
@@ -240,7 +238,12 @@ public final class mi {
     }
 
     public static void a() {
-        Method method = Notification.Builder.class.getMethod("setSmallIcon", Icon.class);
+        Method method;
+        try {
+            method = Notification.Builder.class.getMethod("setSmallIcon", Icon.class);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         HookBridge.hookMethod(method, new mi$before$3());
     }
 
@@ -317,6 +320,7 @@ public final class mi {
     public static boolean a(Object obj) {
         Object obj2;
         if (obj != b) {
+            String str = null;
             String decrypt = "ttmod_settings";
             v9 v9Var = ya.a;
             if (obj != null) {
@@ -328,9 +332,9 @@ public final class mi {
                     Result.Companion companion2 = Result.Companion;
                     obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
                 }
-                r3 = (String) (ResultCompat.isFailure(obj2) ? null : obj2);
+                str = (String) (ResultCompat.isFailure(obj2) ? null : obj2);
             }
-            if (!Intrinsics.areEqual(decrypt, r3)) {
+            if (!Intrinsics.areEqual(decrypt, str)) {
                 return false;
             }
         }
@@ -428,7 +432,7 @@ public final class mi {
         g7.a(6, g7.a("Settings row error", new Object[0]), th);
     }
 
-    public static Object a(ClassLoader classLoader) {
+    public static Object a(ClassLoader classLoader) throws ReflectiveOperationException {
         Object obj;
         Class<?> cls = Class.forName("X.0Bxv", false, classLoader);
         Class<?> cls2 = Class.forName("X.14lv", false, classLoader);

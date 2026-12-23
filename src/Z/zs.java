@@ -1,4 +1,5 @@
 package Z;
+
 import java.util.List;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.coroutines.Continuation;
@@ -23,7 +24,7 @@ public final class zs extends RestrictedSuspendLambda implements Function2 {
         this.g = obj2;
     }
 
-    public static final Object a(Object obj, vr vrVar) {
+    public static final Object a(Object obj, vr vrVar) throws ReflectiveOperationException {
         sq sqVar = sq.a;
         return sq.a(obj, vrVar);
     }
@@ -43,7 +44,7 @@ public final class zs extends RestrictedSuspendLambda implements Function2 {
         throw new UnsupportedOperationException("Method not decompiled: Z.zs.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    public static final boolean a(Object obj) {
+    public static final boolean a(Object obj) throws ReflectiveOperationException {
         sq sqVar = sq.a;
         return Intrinsics.areEqual(sq.b(obj, "isGroupChat"), Boolean.TRUE);
     }

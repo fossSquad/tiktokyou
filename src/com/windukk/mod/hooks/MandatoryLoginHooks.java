@@ -1,15 +1,16 @@
 package com.windukk.mod.hooks;
 
+import Z.g7;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.widget.TextView;
 import com.windukk.hook.HookBridge;
+import com.windukk.mod.Main;
+import java.io.File;
 import java.util.HashMap;
 import java.util.function.Supplier;
 
-import com.windukk.mod.Main;
-import java.io.File;
 public abstract class MandatoryLoginHooks {
     public static volatile Typeface a;
     public static volatile String b;

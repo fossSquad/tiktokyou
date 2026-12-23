@@ -251,7 +251,7 @@ public final class lp {
         mpVar.requestFocus();
     }
 
-    public final void d() {
+    public final void d() throws ReflectiveOperationException {
         Activity activity;
         Context baseContext;
         String str;
@@ -404,7 +404,7 @@ public final class lp {
         }
     }
 
-    public final  void b(View view) {
+    public final  void b(View view) throws ReflectiveOperationException {
         d();
     }
 
@@ -481,12 +481,16 @@ public final class lp {
         return Proxy.newProxyInstance(CommentSelectionHooks.e.getClassLoader(), new Class[]{CommentSelectionHooks.e}, new InvocationHandler() {
             @Override
             public final Object invoke(Object obj, Method method, Object[] objArr) {
-                return lp.this.a(obj, method, objArr);
+                try {
+                    return lp.this.a(obj, method, objArr);
+                } catch (ReflectiveOperationException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }
 
-    public final Object a(Object obj, Method method, Object[] objArr) {
+    public final Object a(Object obj, Method method, Object[] objArr) throws ReflectiveOperationException {
         hp hpVar;
         if (method.getDeclaringClass() == Object.class) {
             String name = method.getName();
@@ -684,7 +688,11 @@ public final class lp {
         this.l.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                lp.this.b(view2);
+                try {
+                    lp.this.b(view2);
+                } catch (ReflectiveOperationException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, a5, 1.0f);

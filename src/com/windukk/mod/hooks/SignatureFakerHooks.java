@@ -1,12 +1,15 @@
 package com.windukk.mod.hooks;
 
-import com.windukk.hook.HookMethod;
-
+import Z.oe;
+import Z.qe;
+import Z.re;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.widget.TextView;
+import com.windukk.hook.HookMethod;
 import java.util.Map;
+
 public class SignatureFakerHooks extends HookMethod {
 
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {

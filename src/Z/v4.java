@@ -17,19 +17,21 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import ni.shikatu.kotlin.NoWhenBranchMatchedException;
+import ni.shikatu.kotlin.Pair;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Triple;
+import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
-import ni.shikatu.kotlin.jvm.internal.PropertyReference1Impl;
 import ni.shikatu.kotlin.jvm.internal.StringCompanionObject;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.sequences.SequencesKt;
@@ -40,9 +42,6 @@ import ni.shikatu.kotlinx.serialization.json.JsonElementKt;
 import ni.shikatu.kotlinx.serialization.json.JsonNull;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
 import ni.shikatu.kotlinx.serialization.json.JsonPrimitive;
-import java.util.Map;
-import ni.shikatu.kotlin.Pair;
-import ni.shikatu.kotlin.TuplesKt;
 
 public final class v4 {
     public static final v4 a = new v4();
@@ -118,7 +117,7 @@ public final class v4 {
     public static UrlModel e(Object obj, String str) {
         JsonObject jsonObject;
         UrlModel b;
-        JsonArray a2 = e7.a(obj);
+        JsonElement a2 = e7.a(obj);
         if (a2 == null) {
             return null;
         }
@@ -298,7 +297,7 @@ public final class v4 {
         if (StringsKt.equals(str, "suffix_scene", true)) {
             a2 = dk.b;
         } else {
-            a2 = a(str, e.urlKey, e.uri);
+            a2 = a(new String[]{str, e.urlKey, e.uri});
         }
         return a(video, e, new StringBuilder().append("video.miscDownloadAddrs[").append(str).append("]").toString(), s4.e, a2, zc.b, 860, str);
     }
@@ -464,11 +463,11 @@ public final class v4 {
     }
 
     public static String c(JsonObject jsonObject, String str) {
-        JsonPrimitive jsonPrimitive = (JsonElement) jsonObject.get(str);
+        JsonElement jsonPrimitive = (JsonElement) jsonObject.get(str);
         if (jsonPrimitive == null || Intrinsics.areEqual(jsonPrimitive, JsonNull.INSTANCE)) {
             return null;
         }
-        return jsonPrimitive instanceof JsonPrimitive ? JsonElementKt.getContentOrNull(jsonPrimitive) : jsonPrimitive.toString();
+        return jsonPrimitive instanceof JsonPrimitive ? JsonElementKt.getContentOrNull((JsonPrimitive) jsonPrimitive) : jsonPrimitive.toString();
     }
 
     // DASH choices: parses every video-model JSON (video.videoModelStr/Map/Object and the play addresses'
@@ -824,7 +823,7 @@ public final class v4 {
             c3 = null;
         }
         String c4 = c(jsonObject, "logo_type");
-        o3 a2 = a(this, video, m3Var.a, new StringBuilder().append("video.videoModel[").append(c).append("]").toString(), s4.i, a(c4, c, c2), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
+        o3 a2 = a(this, video, m3Var.a, new StringBuilder().append("video.videoModel[").append(c).append("]").toString(), s4.i, a(new String[]{c4, c, c2}), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
         if (a2 == null || a2.d()) {
             return null;
         }
@@ -1078,14 +1077,7 @@ public final class v4 {
                 return v4.b(u4Var, obj3, obj4);
             }
         });
-        CollectionsKt.removeAll(mutableList, new PropertyReference1Impl() {
-            {
-            }
-
-            public final Object get(Object obj3) {
-                return Boolean.valueOf(((o3) obj3).b());
-            }
-        });
+        CollectionsKt.removeAll(mutableList, t4.a);
         if (o3Var3 != null) {
             mutableList.add(o3Var3);
         }
@@ -1309,7 +1301,7 @@ public final class v4 {
         if (urlModel == null) {
             return "null";
         }
-        String b = b(urlModel.urlKey, urlModel.uri);
+        String b = b(new String[]{urlModel.urlKey, urlModel.uri});
         if (b != null) {
             return b;
         }

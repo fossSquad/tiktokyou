@@ -83,7 +83,7 @@ public abstract class so {
         }
     }
 
-    public static synchronized void a(String str, long j, to toVar) {
+    public static synchronized void a(String str, long j, to toVar) throws IOException {
         synchronized (so.class) {
             if (uo.a(toVar)) {
                 ArrayList arrayList = new ArrayList(a());
@@ -99,7 +99,7 @@ public abstract class so {
         }
     }
 
-    public static synchronized void a(String str, String str2) {
+    public static synchronized void a(String str, String str2) throws IOException {
         synchronized (so.class) {
             List<ro> a2 = a();
             ArrayList arrayList = new ArrayList(a2.size());
@@ -119,7 +119,7 @@ public abstract class so {
         }
     }
 
-    public static synchronized void a(final String str) {
+    public static synchronized void a(final String str) throws IOException {
         synchronized (so.class) {
             ArrayList arrayList = new ArrayList(a());
             arrayList.removeIf(new Predicate() {
@@ -138,7 +138,7 @@ public abstract class so {
         }
     }
 
-    public static void a(ArrayList arrayList, boolean z) {
+    public static void a(ArrayList arrayList, boolean z) throws IOException {
         AtomicFile atomicFile = new AtomicFile(new File(Main.getApplicationContext().getFilesDir(), "audio_banners_v1.bin"));
         FileOutputStream startWrite = atomicFile.startWrite();
         try {

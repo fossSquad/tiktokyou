@@ -18,6 +18,7 @@ import com.windukk.mod.hooks.FeedHooks;
 import com.windukk.mod.hooks.FlagSecureHooks;
 import com.windukk.mod.hooks.FontHooks;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Arrays;

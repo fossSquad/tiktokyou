@@ -3,10 +3,15 @@ package Z;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import com.ss.android.ugc.aweme.base.model.UrlModel;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.Video;
+import com.windukk.mod.hooks.download.DownloadMediaStoreHooks;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -17,15 +22,10 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
-import ni.shikatu.kotlin.jvm.functions.Function1;
-import ni.shikatu.kotlin.text.StringsKt;
-import com.ss.android.ugc.aweme.base.model.UrlModel;
-import com.windukk.mod.hooks.download.DownloadMediaStoreHooks;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Map;
 import ni.shikatu.kotlin.collections.MapsKt;
+import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
+import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.kotlinx.serialization.json.JsonArray;
 import ni.shikatu.kotlinx.serialization.json.JsonElement;
 import ni.shikatu.kotlinx.serialization.json.JsonElementKt;
@@ -66,14 +66,11 @@ public final class o4 {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        final String str = null;
         if (ResultCompat.isFailure(obj)) {
             obj = null;
         }
         String str2 = (String) obj;
-        if (str2 != null && !StringsKt.isBlank(str2)) {
-            str = str2;
-        }
+        final String str = (str2 == null || StringsKt.isBlank(str2)) ? null : str2;
         if (str == null) {
             function1.invoke(CollectionsKt.emptyList());
             return;

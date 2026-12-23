@@ -111,8 +111,8 @@ public final class o extends LinearLayout {
         ImageView imageView = new ImageView(getContext());
         imageView.setImageBitmap(hi.a(this.a.a, str));
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(hi.a(this.a.a, i), hi.a(this.a.a, 14.0f));
-        layoutParams.leftMargin = hi.a(this.a.a, i2);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(hi.a(this.a.a, (float) i), hi.a(this.a.a, 14.0f));
+        layoutParams.leftMargin = hi.a(this.a.a, (float) i2);
         linearLayout.addView(imageView, layoutParams);
     }
 

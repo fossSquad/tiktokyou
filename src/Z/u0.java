@@ -1,37 +1,37 @@
 package Z;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import com.windukk.mod.Main;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
+import ni.shikatu.kotlin.Pair;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Proxy;
-import java.util.concurrent.TimeUnit;
-import android.content.SharedPreferences;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
-import java.util.Map;
-import ni.shikatu.kotlin.Pair;
-import ni.shikatu.kotlin.TuplesKt;
-import ni.shikatu.kotlin.collections.MapsKt;
 public final class u0 {
     public static final u0 a;
     public static final ExecutorService b;
@@ -610,7 +610,7 @@ public final class u0 {
         }
     }
 
-    public static Object a(Class cls) {
+    public static Object a(Class cls) throws ReflectiveOperationException {
         Object obj = f;
         if (obj != null) {
             return obj;

@@ -1,5 +1,6 @@
 package com.windukk.hook;
 
+import a.j;
 import a.n;
 import android.os.Build;
 import android.util.Log;
@@ -7,6 +8,7 @@ import com.windukk.hook.HookMethod;
 import com.windukk.stable.NativeCrashGuard;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -197,12 +199,12 @@ public final class HookBridge {
         private HiddenApiAccess() {
         }
 
-        public static void addExemptions(String... strArr) {
+        public static void addExemptions(String... strArr) throws ReflectiveOperationException {
             Class<?> cls = Class.forName("dalvik.system.VMRuntime");
             invokeHiddenMethod(cls, invokeHiddenMethod(cls, null, "getRuntime", new Object[0]), "setHiddenApiExemptions", strArr);
         }
 
-        private static Object invokeHiddenMethod(Class<?> cls, Object obj, String str, Object... objArr) {
+        private static Object invokeHiddenMethod(Class<?> cls, Object obj, String str, Object... objArr) throws ReflectiveOperationException {
             Method declaredMethod = InvokeStub.class.getDeclaredMethod("invoke", Object[].class);
             makeAccessible(declaredMethod);
             Unsafe unsafe = UNSAFE;
@@ -297,7 +299,7 @@ public final class HookBridge {
             }
         }
 
-        public Object callback(Object[] objArr) {
+        public Object callback(Object[] objArr) throws IllegalAccessException, InvocationTargetException {
             return CallbackDispatcher.dispatch(this, objArr);
         }
 
@@ -372,6 +374,9 @@ public final class HookBridge {
     private static native boolean disableHiddenApiRestrictions0();
 
     public static boolean disableProfileSaver() {
+        if (NativeCrashGuard.f42a) {
+            return false;
+        }
         if (NativeCrashGuard.f42a || !ensureNativeLibraryLoaded()) {
             return false;
         }
@@ -488,7 +493,7 @@ public final class HookBridge {
 
     private static native boolean installCrashGuard0(String str, boolean z);
 
-    public static Object invokeMember(Member member, Object obj, Object[] objArr) {
+    public static Object invokeMember(Member member, Object obj, Object[] objArr) throws IllegalAccessException, InvocationTargetException, InstantiationException {
         if (objArr == null) {
             objArr = EMPTY_ARRAY;
         }
@@ -502,7 +507,7 @@ public final class HookBridge {
         return constructor.newInstance(objArr);
     }
 
-    public static Object invokeOriginalMethod(Member member, Object obj, Object[] objArr) {
+    public static Object invokeOriginalMethod(Member member, Object obj, Object[] objArr) throws IllegalAccessException, InvocationTargetException {
         HookInfo hookInfo;
         HashMap<Member, HookInfo> hashMap = HOOKS;
         synchronized (hashMap) {
@@ -578,6 +583,9 @@ public final class HookBridge {
             }
             requireNativeLoaded();
             return makeClassInheritable0(cls);
+        }
+        if (NativeCrashGuard.f42a) {
+            return false;
         }
         throw new NullPointerException("clazz");
     }

@@ -14,22 +14,22 @@ import com.windukk.stable.NativeCrashGuard;
 import com.windukk.stable.RemoteConfig;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicBoolean;
+import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-import java.util.ArrayList;
-import java.util.List;
-import ni.shikatu.kotlin.NoWhenBranchMatchedException;
-import ni.shikatu.kotlin.Unit;
 public final class b0 {
     public static final b0 a;
     public static final Handler b;
@@ -157,16 +157,14 @@ public final class b0 {
         Debug.getPss();
     }
 
-    public static void b(final Context context, final String str, long j) {
+    public static void b(Context context, final String str, long j) {
         if (d.compareAndSet(false, true)) {
             Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
-            }
+            final Context context2 = applicationContext != null ? applicationContext : context;
             b.postDelayed(new Runnable() {
                 @Override
                 public final void run() {
-                    b0.b(context, str);
+                    b0.b(context2, str);
                 }
             }, j);
         }

@@ -14,7 +14,11 @@ public final class gq implements Function0 {
     }
 
     public final Object invoke() {
-        this.a.invoke(this.b, null);
-        return Unit.INSTANCE;
+        try {
+            this.a.invoke(this.b, null);
+            return Unit.INSTANCE;
+        } catch (ReflectiveOperationException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
+        }
     }
 }

@@ -1,4 +1,5 @@
 package Z;
+
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.regex.Matcher;
@@ -73,7 +74,7 @@ public final class wk {
                             jArr[z2 ? 1 : 0] = ((j * matcher2.end()) / j2) + c;
                             arrayList.add(jArr);
                             i2 = i2;
-                            z = z2 ? 1 : 0;
+                            z = z2;
                             wkVar2 = wkVar2;
                             split = strArr2;
                         }

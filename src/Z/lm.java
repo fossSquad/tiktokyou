@@ -1,22 +1,22 @@
 package Z;
 
-import com.ss.android.ugc.aweme.profile.model.User;
-import com.windukk.hook.HookBridge;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import ni.shikatu.kotlin.Result;
-import ni.shikatu.kotlin.ResultKt;
-import ni.shikatu.kotlin.Unit;
-import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import android.net.Uri;
 import android.os.Looper;
 import android.os.SystemClock;
 import com.ss.android.ugc.aweme.base.model.UrlModel;
+import com.ss.android.ugc.aweme.profile.model.User;
+import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.ConcurrentHashMap;
+import ni.shikatu.kotlin.Result;
+import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.sequences.SequencesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
@@ -206,7 +206,6 @@ public final class lm {
 
     public static final void a() {
         Object obj;
-        ArrayList arrayList;
         lm lmVar = a;
         try {
             Result.Companion companion = Result.Companion;
@@ -220,28 +219,28 @@ public final class lm {
             Method method = cls.getMethod("getUser", null);
             d = method;
             Method[] declaredMethods = Class.forName("com.ss.android.ugc.aweme.services.ProfileDependentComponentImpl", false, classLoader).getDeclaredMethods();
-            arrayList = new ArrayList();
+            ArrayList arrayList = new ArrayList();
             for (Method method2 : declaredMethods) {
                 if (Intrinsics.areEqual(method2.getName(), "apiExecuteGetJSONObject")) {
                     arrayList.add(method2);
                 }
             }
+            if (arrayList.isEmpty()) {
+                throw new IllegalStateException("apiExecuteGetJSONObject not found".toString());
+            }
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj2 = arrayList.get(i);
+                i++;
+                HookBridge.hookMethod((Method) obj2, new lm$after$1(lmVar));
+            }
+            g7.a(4, g7.a("Profile block bypass hooks installed on %d method(s)", new Object[]{Integer.valueOf(arrayList.size())}), null);
+            obj = ResultCompat.constructor(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        if (arrayList.isEmpty()) {
-            throw new IllegalStateException("apiExecuteGetJSONObject not found".toString());
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            HookBridge.hookMethod((Method) obj2, new lm$after$1(lmVar));
-        }
-        g7.a(4, g7.a("Profile block bypass hooks installed on %d method(s)", new Object[]{Integer.valueOf(arrayList.size())}), null);
-        obj = ResultCompat.constructor(Unit.INSTANCE);
         Throwable th2 = ResultCompat.exceptionOrNull(obj);
         if (th2 != null) {
             g7.a(6, g7.a("Profile block bypass hook unavailable", new Object[0]), th2);

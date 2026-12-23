@@ -1,9 +1,9 @@
 package Z;
 
-import com.windukk.hook.HookMethod;
 import android.text.Spannable;
 import android.text.style.ClickableSpan;
 import android.widget.TextView;
+import com.windukk.hook.HookMethod;
 import java.lang.reflect.Method;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

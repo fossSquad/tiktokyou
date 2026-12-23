@@ -1,9 +1,9 @@
 package Z;
 
-import com.windukk.hook.HookMethod;
-
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.windukk.hook.HookMethod;
 import com.windukk.mod.hooks.SearchHooks;
+
 public class sd extends HookMethod {
 
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {

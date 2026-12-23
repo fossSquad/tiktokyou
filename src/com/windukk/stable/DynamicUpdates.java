@@ -1,5 +1,6 @@
 package com.windukk.stable;
 
+import Z.SneakyThrow;
 import a.f;
 import a.i;
 import a.k;
@@ -13,18 +14,23 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.GeneralSecurityException;
 
 public final class DynamicUpdates {
     public static final long MAX_PACKAGE_BYTES = 201326592;
 
-    public static void a(final Context context, i iVar, File file) {
+    public static void a(final Context context, i iVar, File file) throws GeneralSecurityException, IOException {
         File c2 = iVar.c();
         try {
             final h a2 = c.i.a(file, c2, "release", a(context));
             iVar.a(c2, a2.f41a.f34b, new f() {
                 @Override
                 public final void run() {
-                    k.a(context, a2.f41a.f);
+                    try {
+                        k.a(context, a2.f41a.f);
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             });
         } catch (Throwable th) {
@@ -33,15 +39,15 @@ public final class DynamicUpdates {
         }
     }
 
-    public static DynamicStatus getStatus(Context context) {
+    public static DynamicStatus getStatus(Context context) throws IOException {
         return new i(context).o();
     }
 
-    public static long highestAcceptedVersion(Context context) {
+    public static long highestAcceptedVersion(Context context) throws IOException {
         return new i(context).g();
     }
 
-    public static void importFile(Context context, Uri uri) {
+    public static void importFile(Context context, Uri uri) throws GeneralSecurityException, IOException {
         File createTempFile = File.createTempFile("tty-dynamic-import-", ".tmp", context.getCacheDir());
         try {
             InputStream openInputStream = context.getContentResolver().openInputStream(uri);
@@ -60,7 +66,7 @@ public final class DynamicUpdates {
         }
     }
 
-    public static void importPackage(Context context, File file) {
+    public static void importPackage(Context context, File file) throws GeneralSecurityException, IOException {
         if (file != null && file.isFile()) {
             i iVar = new i(context);
             boolean z = false;
@@ -91,7 +97,7 @@ public final class DynamicUpdates {
         throw new IOException("Package does not exist");
     }
 
-    public static long otaVersionFloor(Context context) {
+    public static long otaVersionFloor(Context context) throws IOException {
         long g;
         i iVar = new i(context);
         synchronized (iVar) {
@@ -105,7 +111,7 @@ public final class DynamicUpdates {
         return g;
     }
 
-    public static void preview(Context context, Uri uri) {
+    public static void preview(Context context, Uri uri) throws GeneralSecurityException, IOException {
         InputStream openInputStream = context.getContentResolver().openInputStream(uri);
         try {
             if (openInputStream != null) {
@@ -132,7 +138,7 @@ public final class DynamicUpdates {
         }
     }
 
-    public static void scheduleBundled(Context context) {
+    public static void scheduleBundled(Context context) throws IOException {
         i iVar = new i(context);
         synchronized (iVar) {
             iVar.f();
@@ -141,7 +147,7 @@ public final class DynamicUpdates {
         }
     }
 
-    public static void scheduleRollback(Context context) {
+    public static void scheduleRollback(Context context) throws IOException {
         i iVar = new i(context);
         synchronized (iVar) {
             if (iVar.j(iVar.l())) {
@@ -159,7 +165,7 @@ public final class DynamicUpdates {
         return 1797959742;
     }
 
-    public static long workingDynamicVersion(Context context) {
+    public static long workingDynamicVersion(Context context) throws IOException {
         long i;
         i iVar = new i(context);
         synchronized (iVar) {
@@ -174,7 +180,7 @@ public final class DynamicUpdates {
         return i;
     }
 
-    public static byte[] a(Context context) {
+    public static byte[] a(Context context) throws IOException {
         InputStream open = context.getAssets().open("tty/public_key.der");
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -200,7 +206,7 @@ public final class DynamicUpdates {
         }
     }
 
-    public static void a(InputStream inputStream, File file) {
+    public static void a(InputStream inputStream, File file) throws IOException {
         FileOutputStream fileOutputStream = new FileOutputStream(file);
         try {
             byte[] bArr = new byte[65536];

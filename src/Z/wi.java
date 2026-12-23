@@ -7,7 +7,6 @@ import android.content.Context;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-import android.util.Property;
 import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
@@ -97,7 +96,7 @@ public abstract class wi {
         }
         a = null;
         if (g == ui.a && imageView.isAttachedToWindow()) {
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.ROTATION, 0.0f, -16.0f, 13.0f, -9.0f, 5.0f, -2.0f, 0.0f);
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat((View) imageView, View.ROTATION, 0.0f, -16.0f, 13.0f, -9.0f, 5.0f, -2.0f, 0.0f);
             ofFloat.setDuration(650L);
             ofFloat.setInterpolator(new DecelerateInterpolator());
             ofFloat.start();
@@ -122,7 +121,7 @@ public abstract class wi {
         }
         a = null;
         ViewParent parent = imageView != null ? imageView.getParent() : null;
-        ViewGroup viewGroup = parent instanceof ViewGroup ? parent : null;
+        ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
         if (viewGroup != null) {
             viewGroup.removeView(imageView);
         }
@@ -501,7 +500,7 @@ public abstract class wi {
         View view = weakReference != null ? (View) weakReference.get() : null;
         c = null;
         ViewParent parent = view != null ? view.getParent() : null;
-        ViewGroup viewGroup = parent instanceof ViewGroup ? parent : null;
+        ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
         if (viewGroup != null) {
             viewGroup.removeView(view);
         }

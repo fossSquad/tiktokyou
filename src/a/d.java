@@ -1,4 +1,5 @@
 package a;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -9,7 +10,7 @@ import java.util.LinkedHashSet;
 import ni.shikatu.kotlin.jvm.internal.ByteCompanionObject;
 
 public abstract class d {
-    public static LinkedHashSet a(File file) {
+    public static LinkedHashSet a(File file) throws IOException {
         byte[] readAllBytes = Files.readAllBytes(file.toPath());
         if (readAllBytes.length >= 112) {
             ByteBuffer order = ByteBuffer.wrap(readAllBytes).order(ByteOrder.LITTLE_ENDIAN);
@@ -41,7 +42,7 @@ public abstract class d {
         throw new IOException("Truncated dex header");
     }
 
-    public static LinkedHashSet b(File file) {
+    public static LinkedHashSet b(File file) throws IOException {
         byte[] readAllBytes = Files.readAllBytes(file.toPath());
         if (readAllBytes.length >= 112) {
             ByteBuffer order = ByteBuffer.wrap(readAllBytes).order(ByteOrder.LITTLE_ENDIAN);
@@ -65,7 +66,7 @@ public abstract class d {
         throw new IOException("Truncated dex header");
     }
 
-    public static String a(byte[] bArr, int i) {
+    public static String a(byte[] bArr, int i) throws IOException {
         int[] iArr = {i};
         for (int i2 = 0; i2 < 35; i2 += 7) {
             int i3 = iArr[0];
@@ -89,21 +90,21 @@ public abstract class d {
         throw new IOException("Invalid uleb128");
     }
 
-    public static int a(int i, String str) {
+    public static int a(int i, String str) throws IOException {
         if (i >= 0) {
             return i;
         }
         throw new IOException(new StringBuilder().append("Invalid ").append(str).toString());
     }
 
-    public static int a(int i, int i2, String str) {
+    public static int a(int i, int i2, String str) throws IOException {
         if (i < 0 || i >= i2) {
             throw new IOException(new StringBuilder().append("Invalid ").append(str).toString());
         }
         return i;
     }
 
-    public static void a(int i, int i2, int i3, int i4) {
+    public static void a(int i, int i2, int i3, int i4) throws IOException {
         if ((i2 * i3) + i > i4) {
             throw new IOException("Dex table outside file");
         }

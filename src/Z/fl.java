@@ -34,6 +34,7 @@ import com.windukk.mod.hooks.commentimage.b;
 import com.windukk.mod.hooks.commentimage.c;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -173,7 +174,7 @@ public abstract class fl {
         }
     }
 
-    public static com.windukk.mod.hooks.commentimage.a a(View view, Comment comment) {
+    public static com.windukk.mod.hooks.commentimage.a a(View view, Comment comment) throws ReflectiveOperationException {
         String cid;
         if (view != null && view.isAttachedToWindow()) {
             if (view instanceof RecyclerView) {
@@ -201,7 +202,7 @@ public abstract class fl {
         return null;
     }
 
-    public static Comment a(RecyclerView.ViewHolder viewHolder) {
+    public static Comment a(RecyclerView.ViewHolder viewHolder) throws ReflectiveOperationException {
         Field field;
         Object obj;
         Method method;
@@ -569,7 +570,7 @@ public abstract class fl {
         return 0;
     }
 
-    public static void a(Context context, Bitmap bitmap, String str) {
+    public static void a(Context context, Bitmap bitmap, String str) throws IOException {
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver contentResolver = context.getContentResolver();
             ContentValues contentValues = new ContentValues();

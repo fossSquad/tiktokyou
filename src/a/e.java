@@ -1,4 +1,5 @@
 package a;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -18,7 +19,7 @@ public abstract class e {
     /* renamed from: c, reason: collision with root package name */
     public static final String[] f10c = {"Lkotlin/", "Lokhttp3/", "Lokio/"};
 
-    public static void a(List list) {
+    public static void a(List list) throws IOException {
         if (!list.isEmpty()) {
             LinkedHashSet linkedHashSet = new LinkedHashSet();
             Iterator it = list.iterator();

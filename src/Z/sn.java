@@ -1,6 +1,14 @@
 package Z;
+
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.ImageView;
 import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
+import com.windukk.mod.Main;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Collections;
@@ -11,15 +19,8 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
-
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.widget.ImageView;
-import com.windukk.mod.Main;
 import ni.shikatu.kotlin.ranges.RangesKt;
+
 public final class sn {
     public static final sn a;
     public static final Map b;
@@ -148,7 +149,7 @@ public final class sn {
         }
     }
 
-    public final void b() {
+    public final void b() throws ReflectiveOperationException {
         Object obj;
         v9 v9Var = com.windukk.mod.c0.a;
         Class<?> cls = Class.forName("X.0Ll6");
@@ -185,7 +186,7 @@ public final class sn {
         }
     }
 
-    public static final void a(sn snVar, Object obj) {
+    public static final void a(sn snVar, Object obj) throws ReflectiveOperationException {
         snVar.getClass();
         e9 e9Var = com.windukk.mod.x.a;
         Class<?> cls = Class.forName("X.0CPF");
@@ -208,18 +209,29 @@ public final class sn {
 
     public static final boolean a(sn snVar, Object obj, String str) {
         snVar.getClass();
-        String a2 = z.a();
+        String a2;
+        try {
+            a2 = z.a();
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (a2 == null || Intrinsics.areEqual(str, a2)) {
             return false;
         }
-        Object invoke = se.a(obj.getClass(), "getSender", new Class[0]).invoke(obj, null);
-        if ((invoke instanceof Long ? (Long) invoke : null) != null) {
-            return !Intrinsics.areEqual(String.valueOf(r1.longValue()), a2);
+        Object invoke;
+        try {
+            invoke = se.a(obj.getClass(), "getSender", new Class[0]).invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Long l = invoke instanceof Long ? (Long) invoke : null;
+        if (l != null) {
+            return !Intrinsics.areEqual(String.valueOf(l.longValue()), a2);
         }
         return false;
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         Class<?> cls = Class.forName("X.0Eoa");
         Method a2 = se.a(cls, "getLocalExt", new Class[0]);
         e = a2;

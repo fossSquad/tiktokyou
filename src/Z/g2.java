@@ -1,10 +1,10 @@
 package Z;
 
-import com.windukk.hook.HookMethod;
-
 import android.content.Context;
 import android.text.TextUtils;
+import com.windukk.hook.HookMethod;
 import java.util.concurrent.ConcurrentHashMap;
+
 class g2 extends HookMethod {
 
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {

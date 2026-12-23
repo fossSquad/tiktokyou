@@ -2,6 +2,8 @@ package Z;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -9,6 +11,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -18,11 +21,16 @@ import android.widget.Toast;
 import com.bytedance.router.SmartRouter;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.RecReasonEntry;
+import com.ss.android.ugc.aweme.feed.model.Video;
+import com.ss.android.ugc.aweme.music.model.Music;
 import com.windukk.mod.Main;
+import java.text.DateFormat;
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -33,6 +41,7 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
@@ -41,14 +50,6 @@ import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONException;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.WindowInsets;
-import com.ss.android.ugc.aweme.music.model.Music;
-import com.ss.android.ugc.aweme.feed.model.Video;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 public final class ik {
     public final Activity a;
     public final Aweme b;
@@ -72,7 +73,7 @@ public final class ik {
     public final ho t;
 
     public ik(Activity activity, Aweme aweme) {
-        gk gkVar;
+        Object gkVar;
         this.a = activity;
         this.b = aweme;
         this.c = new fk(aweme);
@@ -93,7 +94,7 @@ public final class ik {
                 Result.Companion companion2 = Result.Companion;
                 gkVar = ResultCompat.constructor(ResultKt.createFailure(th));
             }
-            gkVar2 = ResultCompat.isFailure(gkVar) ? gkVar3 : gkVar;
+            gkVar2 = (gk) (ResultCompat.isFailure(gkVar) ? gkVar3 : gkVar);
             jk.a = gkVar2;
         }
         this.g = gkVar2;
@@ -268,13 +269,13 @@ public final class ik {
                 String decrypt2 = "views_per_hour";
                 str = "i1Nx4Rj9G19oyHuQ";
                 String format2 = ikVar.e.format(d.doubleValue());
-                a9.addView(a(ikVar, ikVar.a(decrypt2, format2), 16.0f, ikVar.f.h));
+                a9.addView(a(ikVar, ikVar.a(decrypt2, new Object[]{format2}), 16.0f, ikVar.f.h));
                 long longValue2 = l2.longValue();
                 long j = longValue2 / 86400;
                 if (j == 0) {
                     String decrypt3 = "age_hours";
                     String format3 = ikVar.e.format(RangesKt.coerceAtLeast(longValue2 / 3600, 1L));
-                    a3 = ikVar.a(decrypt3, format3);
+                    a3 = ikVar.a(decrypt3, new Object[]{format3});
                 } else {
                     long j2 = j % 100;
                     if (11 > j2 || j2 >= 15) {
@@ -290,7 +291,7 @@ public final class ik {
                         decrypt = "age_days_many";
                     }
                     String format4 = ikVar.e.format(j);
-                    a3 = ikVar.a(decrypt, format4);
+                    a3 = ikVar.a(decrypt, new Object[]{format4});
                 }
                 f = 12.0f;
                 a9.addView(a(ikVar, a3, 12.0f, ikVar.i));
@@ -315,12 +316,11 @@ public final class ik {
                 ViewGroup viewGroup2 = a6;
                 i6 = -1;
                 View hkVar = new hk(this, doubleValue / 0.1d, ikVar.l, ikVar.a);
-                ikVar = this;
                 ikVar.f.getClass();
                 a10.addView(hkVar, new LinearLayout.LayoutParams(-1, Main.dp(6)));
                 LinearLayout linearLayout3 = new LinearLayout(ikVar.a);
                 i = 2;
-                TextView a11 = a(ikVar, ikVar.a("engagement", ikVar.a(doubleValue, 2, 2)), f4, ikVar.f.h);
+                TextView a11 = a(ikVar, ikVar.a("engagement", new Object[]{ikVar.a(doubleValue, 2, 2)}), f4, ikVar.f.h);
                 ikVar.f.getClass();
                 linearLayout3.addView(a11, fc.h());
                 TextView a12 = a(ikVar, ikVar.a("engagement_hint", new Object[0]), f4, ikVar.f.i);
@@ -392,11 +392,11 @@ public final class ik {
             String a15 = ikVar.a("position", new Object[0]);
             String decrypt4 = "batch";
             String format5 = ikVar.e.format(longValue3);
-            a13.addView(a(ikVar, a14, a15, ikVar.a(decrypt4, format5), null, false, null, 56));
+            a13.addView(a(ikVar, a14, a15, ikVar.a(decrypt4, new Object[]{format5}), null, false, null, 56));
         }
         ikVar.a("why", a13);
         LinearLayout a16 = ikVar.a(16, 14);
-        for (dj djVar : ikVar.c.k) {
+        for (dj djVar : (Iterable<dj>) ikVar.c.k) {
             LinearLayout linearLayout5 = new LinearLayout(ikVar.a);
             linearLayout5.setGravity(i13);
             String a17 = ikVar.a(djVar.a, new Object[0]);
@@ -410,7 +410,6 @@ public final class ik {
             linearLayout5.addView(a18, new LinearLayout.LayoutParams(0, i12, 1.65f));
             Double d3 = djVar.c;
             hk hkVar2 = new hk(this, d3 != null ? d3.doubleValue() : 0.0d, Intrinsics.areEqual(djVar.a, "skip") ? -5723992 : ikVar.l, ikVar.a);
-            ikVar = this;
             ikVar.f.getClass();
             LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, Main.dp(6), 1.0f);
             ikVar.f.getClass();
@@ -426,7 +425,7 @@ public final class ik {
                 numberInstance.setMaximumFractionDigits(1);
                 numberInstance.setMinimumFractionDigits(0);
                 String format6 = numberInstance.format(d4);
-                a2 = ikVar.a(decrypt5, format6);
+                a2 = ikVar.a(decrypt5, new Object[]{format6});
             } else {
                 double d5 = djVar.b;
                 a2 = ikVar.a(d5, d5 < 0.01d ? i11 : 0, 0);
@@ -1053,7 +1052,7 @@ public final class ik {
         numberInstance.setMaximumFractionDigits(i);
         numberInstance.setMinimumFractionDigits(i2);
         String format = numberInstance.format(d * 100);
-        return a(decrypt, format);
+        return a(decrypt, new Object[]{format});
     }
 
     public final String a(String str, Object... objArr) {

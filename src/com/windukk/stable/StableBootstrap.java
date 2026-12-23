@@ -40,7 +40,7 @@ public final class StableBootstrap {
         throw new UnsupportedOperationException("Method not decompiled: com.windukk.stable.StableBootstrap.start(android.app.Application, android.content.Context):void");
     }
 
-    public static void a(Application application, Context context, ClassLoader classLoader) {
+    public static void a(Application application, Context context, ClassLoader classLoader) throws ReflectiveOperationException {
         Class.forName("com.windukk.mod.Main", true, classLoader).getMethod("start", Application.class, Context.class).invoke(null, application, context);
     }
 }

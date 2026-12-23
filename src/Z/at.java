@@ -1,4 +1,5 @@
 package Z;
+
 import java.util.Iterator;
 import java.util.List;
 import ni.shikatu.kotlin.Lazy;
@@ -44,7 +45,7 @@ public final class at extends RestrictedSuspendLambda implements Function2 {
         this.A = str;
     }
 
-    public static final Object a() {
+    public static final Object a() throws ReflectiveOperationException {
         sq sqVar = sq.a;
         Object obj = com.windukk.mod.x.a.a(Class.forName("X.0CPF")).get(null);
         v9 v9Var = com.windukk.mod.y.a;
@@ -70,7 +71,7 @@ public final class at extends RestrictedSuspendLambda implements Function2 {
         throw new UnsupportedOperationException("Method not decompiled: Z.at.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    public static final Object a(Object obj) {
+    public static final Object a(Object obj) throws ReflectiveOperationException {
         sq sqVar = sq.a;
         if (com.windukk.mod.w0.h.a().isInstance(obj)) {
             v9 v9Var = com.windukk.mod.w0.i;

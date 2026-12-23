@@ -3,7 +3,7 @@ package com.windukk.mod.hooks;
 import com.windukk.hook.HookMethod;
 
 abstract class PublishTabHooks extends HookMethod {
-    private PublishTabHooks() {
+    protected PublishTabHooks() {
     }
 
     public abstract int a(xc xcVar);

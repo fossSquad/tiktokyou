@@ -4,12 +4,19 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.ss.android.ugc.aweme.feed.model.CaptionItemModel;
+import com.ss.android.ugc.aweme.feed.model.CaptionModel;
 import com.ss.android.ugc.aweme.feed.model.Video;
 import com.windukk.hook.HookBridge;
 import com.windukk.stable.RemoteConfig;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -24,14 +31,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.function.Supplier;
-import java.util.List;
-import com.ss.android.ugc.aweme.feed.model.CaptionItemModel;
-import com.ss.android.ugc.aweme.feed.model.CaptionModel;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 
 public abstract class pk {
     public static volatile String i;
@@ -192,7 +191,7 @@ public abstract class pk {
         }
     }
 
-    public static void a(final Object obj, String str) {
+    public static void a(final Object obj, String str) throws ReflectiveOperationException {
         if (RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
             if (str != null) {
                 try {

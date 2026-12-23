@@ -14,7 +14,7 @@ import java.util.function.BooleanSupplier;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 
 public abstract class wo {
-    public static short[] a(Video video, BooleanSupplier booleanSupplier) {
+    public static short[] a(Video video, BooleanSupplier booleanSupplier) throws Throwable {
         v4 v4Var = v4.a;
         ArrayList a = v4Var.a((Aweme) null, video);
         ArrayList a2 = v4Var.a(video);

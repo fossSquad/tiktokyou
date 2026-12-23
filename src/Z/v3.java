@@ -15,8 +15,10 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -29,16 +31,12 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.text.StringsKt;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import ni.shikatu.kotlin.Triple;
-import ni.shikatu.kotlin.collections.SetsKt;
-import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlinx.serialization.json.JsonElement;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
 
@@ -80,7 +78,12 @@ public abstract class v3 {
 
     public static void c() {
         v9 v9Var = s7.a;
-        Class<?> cls = Class.forName("com.ss.android.ugc.trill.download.configuration.AwemeVideoDownloadConfiguration", false, v3.class.getClassLoader());
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.ss.android.ugc.trill.download.configuration.AwemeVideoDownloadConfiguration", false, v3.class.getClassLoader());
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         String str = s7.a.c[0];
         HookBridge.hookAllMethods(cls, str, new v3$before$1());
         g7.a(4, g7.a("Hooked session-scoped AwemeVideo WaterMarkAbility", new Object[0]), null);
@@ -164,7 +167,7 @@ public abstract class v3 {
         return new Handler(Looper.getMainLooper());
     }
 
-    public static void g() {
+    public static void g() throws ReflectiveOperationException {
         Object obj;
         e9 e9Var = r8.a;
         Class<?> cls = Class.forName("X.1Mss");
@@ -419,7 +422,7 @@ public abstract class v3 {
         return true;
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         v9 v9Var = p8.a;
         Class<?> cls = Class.forName("X.1V4n");
         String str = p8.a.c[0];
@@ -431,7 +434,7 @@ public abstract class v3 {
         r4.a(p4Var);
     }
 
-    public static boolean a(p4 p4Var, o3 o3Var) {
+    public static boolean a(p4 p4Var, o3 o3Var) throws IllegalAccessException {
         String str;
         Object obj;
         String str2;
@@ -721,11 +724,11 @@ public abstract class v3 {
             return invokeOriginalMethod;
         } catch (Throwable th) {
             a.remove();
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         e9 e9Var = o8.a;
         Class<?> cls = Class.forName("X.1V4p");
         Field a2 = o8.a.a(cls);

@@ -42,7 +42,7 @@ public final class d4 {
         w3.a(contentValues, uri, q4Var.c);
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         v9 v9Var = t9.a;
         Class<?> cls = Class.forName("X.015Q");
         String str = t9.a.c[0];
@@ -114,7 +114,7 @@ public final class d4 {
         hookMethodParam.args[3] = a2;
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         e9 e9Var = da.a;
         Class<?> cls = Class.forName("X.1Rcv");
         Field a2 = da.a.a(cls);

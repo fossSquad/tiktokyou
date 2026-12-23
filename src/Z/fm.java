@@ -2,29 +2,31 @@ package Z;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Typeface;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.windukk.mod.Main;
+import com.windukk.mod.hooks.PhotoHooks;
 import com.windukk.stable.NativeCrashGuard;
 import com.windukk.stable.RemoteConfig;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-import android.graphics.Typeface;
-import android.widget.TextView;
-import com.windukk.mod.hooks.PhotoHooks;
-import java.util.HashMap;
 
 public abstract class fm {
     public static final AtomicBoolean a = new AtomicBoolean(false);
@@ -100,7 +102,7 @@ public abstract class fm {
             if (file.exists() && !file.delete()) {
                 g7.a(6, g7.a("Failed to delete temporary crash archive: %s", new Object[]{file.getAbsolutePath()}), null);
             }
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
@@ -256,7 +258,12 @@ public abstract class fm {
 
     public static  void a(final Activity activity, final List list, final fc fcVar) {
         Context applicationContext = activity.getApplicationContext();
-        final File file = new File(jn.a(applicationContext), a());
+        final File file;
+        try {
+            file = new File(jn.a(applicationContext), a());
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         a(applicationContext, list, file);
         activity.runOnUiThread(new Runnable() {
             @Override
@@ -304,7 +311,12 @@ public abstract class fm {
 
     public static void a(Context context, List list, File file) {
         byte[] bArr = new byte[65536];
-        ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(file));
+        ZipOutputStream zipOutputStream;
+        try {
+            zipOutputStream = new ZipOutputStream(new FileOutputStream(file));
+        } catch (FileNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         try {
             Iterator it = list.iterator();
             while (it.hasNext()) {
@@ -347,7 +359,7 @@ public abstract class fm {
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
@@ -355,11 +367,19 @@ public abstract class fm {
         StringBuilder sb = new StringBuilder();
         File file2 = new File(file, NativeCrashGuard.REPORT_FILE);
         if (file2.isFile()) {
-            sb.append(f3.b(file2).trim()).append('\n');
+            try {
+                sb.append(f3.b(file2).trim()).append('\n');
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
         }
         File file3 = new File(file, "meta.txt");
         if (file3.isFile()) {
-            sb.append('\n').append(f3.b(file3).trim()).append('\n');
+            try {
+                sb.append('\n').append(f3.b(file3).trim()).append('\n');
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
         }
         if (sb.length() > 65536) {
             sb.setLength(65536);

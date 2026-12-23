@@ -1,4 +1,5 @@
 package Z;
+
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.FunctionReferenceImpl;
@@ -9,7 +10,7 @@ public final  class h3 extends FunctionReferenceImpl implements Function1 {
     }
 
     public final Object invoke(Object obj) {
-        ((fg) ((FunctionReferenceImpl) this).receiver).a(((Number) obj).intValue());
+        ((fg) this.receiver).a(((Number) obj).intValue());
         return Unit.INSTANCE;
     }
 }

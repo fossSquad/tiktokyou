@@ -5,6 +5,7 @@ import android.os.SystemClock;
 import com.windukk.mod.Main;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -37,7 +38,6 @@ import ni.shikatu.okhttp3.Request;
 import ni.shikatu.okhttp3.RequestBody;
 import ni.shikatu.okhttp3.Response;
 import ni.shikatu.okhttp3.ResponseBody;
-import java.io.FileOutputStream;
 
 public abstract class t {
     public static final AtomicBoolean a = new AtomicBoolean();
@@ -99,28 +99,40 @@ public abstract class t {
             return call;
         } catch (Throwable th) {
             b.set(bool);
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
     public static final s a(String str, final String str2, final String str3, final int i, final Map map) {
-        return (s) a(str, new Function2() {
-            public final Object invoke(Object obj, Object obj2) {
-                return t.a(str2, str3, i, map, (OkHttpClient) obj, (String) obj2);
-            }
-        });
+        try {
+            return (s) a(str, new Function2() {
+                public final Object invoke(Object obj, Object obj2) {
+                    try {
+                        return t.a(str2, str3, i, map, (OkHttpClient) obj, (String) obj2);
+                    } catch (IOException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
+                }
+            });
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
-    public static final s a(String str, final String str2, final byte[] bArr, final String str3, final HashMap hashMap) {
+    public static final s a(String str, final String str2, final byte[] bArr, final String str3, final HashMap hashMap) throws IOException {
         final int i = 16384;
         return (s) a(str, new Function2() {
             public final Object invoke(Object obj, Object obj2) {
-                return t.a(str2, i, hashMap, bArr, str3, (OkHttpClient) obj, (String) obj2);
+                try {
+                    return t.a(str2, i, hashMap, bArr, str3, (OkHttpClient) obj, (String) obj2);
+                } catch (IOException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }
 
-    public static final s a(String str, int i, Map map, byte[] bArr, String str2, OkHttpClient okHttpClient, String str3) {
+    public static final s a(String str, int i, Map map, byte[] bArr, String str2, OkHttpClient okHttpClient, String str3) throws IOException {
         return a(okHttpClient, str3, str, (String) null, i, map, RequestBody.Companion.create$default(RequestBody.Companion, bArr, MediaType.Companion.get(str2), 0, 0, 6, (Object) null));
     }
 
@@ -128,11 +140,11 @@ public abstract class t {
         a(zm.b("api/v1/ping"), Main.userAgent("Stats"), (String) null, 1024, MapsKt.mapOf(new Pair[]{TuplesKt.to("X-TTY-Ping", str), TuplesKt.to("X-SSAID", str2)}));
     }
 
-    public static final s a(String str, String str2, int i, Map map, OkHttpClient okHttpClient, String str3) {
+    public static final s a(String str, String str2, int i, Map map, OkHttpClient okHttpClient, String str3) throws IOException {
         return a(okHttpClient, str3, str, str2, i, map, (RequestBody) null);
     }
 
-    public static s a(OkHttpClient okHttpClient, String str, String str2, String str3, int i, Map map, RequestBody requestBody) {
+    public static s a(OkHttpClient okHttpClient, String str, String str2, String str3, int i, Map map, RequestBody requestBody) throws IOException, r {
         String str4;
         String str5;
         Request.Builder url = new Request.Builder().url(str);
@@ -198,11 +210,19 @@ public abstract class t {
 
     public static final void a(String str, final File file, final String str2, final Map map) {
         final long j = 201326592;
-        a(str, new Function2() {
-            public final Object invoke(Object obj, Object obj2) {
-                return t.a(file, str2, j, map, (OkHttpClient) obj, (String) obj2);
-            }
-        });
+        try {
+            a(str, new Function2() {
+                public final Object invoke(Object obj, Object obj2) {
+                    try {
+                        return t.a(file, str2, j, map, (OkHttpClient) obj, (String) obj2);
+                    } catch (IOException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
+                }
+            });
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Unit a(File target, String userAgent, long maxBytes, Map headers, OkHttpClient unusedClient, String url) throws IOException {
@@ -293,7 +313,7 @@ public abstract class t {
         return result;
     }
 
-    public static Object a(String str, Function2 function2) {
+    public static Object a(String str, Function2 function2) throws IOException {
         Object obj;
         int i;
         OkHttpClient okHttpClient;
@@ -343,6 +363,7 @@ public abstract class t {
         String removePrefix = str2 != null ? StringsKt.removePrefix(str, str2) : null;
         if (removePrefix == null) {
             try {
+                SneakyThrow.mayThrow(IOException.class);
                 return function2.invoke((OkHttpClient) d.getValue(), str);
             } catch (IOException e3) {
                 String str3 = yn.c(e3).a;
@@ -353,7 +374,7 @@ public abstract class t {
         }
         ArrayList arrayList = new ArrayList();
         int i2 = 0;
-        for (String str4 : zm.a.c()) {
+        for (String str4 : (Iterable<String>) zm.a.c()) {
             int i3 = i2 + 1;
             long elapsedRealtime2 = SystemClock.elapsedRealtime();
             try {
@@ -362,6 +383,7 @@ public abstract class t {
                 } else {
                     okHttpClient = (OkHttpClient) f.getValue();
                 }
+                SneakyThrow.mayThrow(IOException.class);
                 Object invoke = function2.invoke(okHttpClient, str4 + removePrefix);
                 zm.a.a(str4);
                 if (i2 > 0) {

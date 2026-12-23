@@ -4,7 +4,7 @@ import android.os.Handler;
 import com.windukk.hook.HookMethod;
 import com.windukk.mod.hooks.SearchHooks;
 
-class wd extends HookMethod {
+public class wd extends HookMethod {
     final  String a;
 
     public wd(String str) {
