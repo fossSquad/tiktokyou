@@ -1,6 +1,24 @@
-# Restore map — R8 deobfuscation of TikTok You 5.3 (base TikTok 48.2.4)
+# Restore map — R8 deobfuscation of TikTok You 5.3 (base TikTok 48.2.4, dynamic 1797972630)
 
 ## 0. 5.3 extraction notes (current tree)
+
+APK and dynamic update:
+- `TikTok_You-5.3(48.2.4).apk` has `stableApiVersion = dynamicVersion =
+  1797959742` and bundled payload SHA-256
+  `57a50747669c7ab2c847ab9ce594419dd3a43f2ae10e491b8f8ab5308ebde5c0`.
+- `https://api.ttyou.app/api/v1/updates` lists three catalog entries for
+  stable APIs `1792428213` (5.0), `1795797831` (5.2), and `1797959742` (5.3).
+  Only the 5.3 entry matches this APK (`DynamicUpdates.preview` requires exact
+  `stableApiVersion` equality); the 5.0/5.2 entries are incompatible.
+- Selected 5.3 entry: `stable=1797959742`, `dynamic=1797972630`,
+  `tty-release-3eb8ac94fa5c-full_d767b3cbc57e70ada5bd.ttydyn`
+  (968999 bytes, sha256 `d767b3cbc57e70ada5bd302546b12a35a5c279efe34b754c003b37e74612dee8`).
+  Unpacked full payload: `manifest.json` + `classes.dex` (1764992 bytes,
+  sha256 `3eb8ac94fa5cd5cd7d37e6958a46d665758af2a4565e51484deb6252a9090d98`,
+  matching manifest `targetDexSha256`) + `signature.der`.
+- Payload sources and `src/assets/tty/bundled/manifest.json` were refreshed
+  from that 1797972630 update; `Main.versionCode` is now 1797972630
+  (`MOD_VERSION` remains `v5.3`).
 
 Payload and support sources were extracted from `TikTok_You-5.3(48.2.4).apk`
 with `extract_tty.py --dexes classes60.dex` (jadx 1.5.0, `--no-res`).  The
@@ -11,14 +29,18 @@ requires multiple `Lcom/windukk/stable/` references in a dex.
 recovered by decompiling just `com.windukk.mod.Main` with jadx 1.5.7 (single
 class) and then applying the same StringFog/cleanup passes.
 
-Post-processing (all scripts run on the merged 5.3 tree):
+Post-processing (all scripts run on the updated 5.3 tree):
 
-- `deobf_stringfog.py`: 405 files, 4850 three-arg replacements (including
-  `StringFogRuntime.ALGORITHM_AES`), 42 locals, 45 branch pairs.
+- `deobf_stringfog.py`: resolves direct 3-arg calls (including
+  `StringFogRuntime.ALGORITHM_AES`), locals/branches, and 5.3 builder wrappers
+  `dm.a`, `qp.a`, `ks.a`, `cm.a`, `x5.a`, plus support `a.c.a`/`c.a`
+  (ALGORITHM_AES).  250 payload wrapper calls + 19 support wrapper calls were
+  inlined; conditional `fm.java` / `rk.java` decrypt calls were resolved to
+  plaintext ternaries.
 - `fix_mangled_calls.py` + `fix_result_calls.py`: 520 JVM-mangled Kotlin
   `Result.*-impl` calls (50 files) rewritten through `Z.ResultCompat`.
 - `rename_anon.py`: 85 metadata anonymous hook classes renamed; 7 orphans kept.
-- `rename_main.py`: updated for `v5.3` / `versionCode 1797959742`; `Main`
+- `rename_main.py`: updated for `v5.3` / `versionCode 1797972630`; `Main`
   fields/methods (`MOD_VERSION`, `versionCode`, `userAgent`, `dp`,
   `getApplicationContext`, `verifySignature`) and call sites are normalized.
 - `rename_hooks.py`: 5.3 map updates: `p2 -> ConfigHooks`,
@@ -27,16 +49,16 @@ Post-processing (all scripts run on the merged 5.3 tree):
   deferred; `a5 -> FeedHooks` is moved manually.  52 files moved.
 - `clean_jadx.py`: also removes provenance comments (`compiled from` /
   `loaded from`) and raw smali dump blocks left inside failed-decompile
-  methods; 58 files cleaned, 0 errors.
-- `find_unused_imports.py`: 394 files rewritten after StringFog deobfuscation.
-- `check_balance.py`: 916 extracted unit files balanced before syncing the
-  final tree (957 Java files including preserved host/compile stubs).
+  methods; final check 0 artifacts, 0 errors.
+- `find_unused_imports.py`: rewritten imports after StringFog deobfuscation
+  (376 files in the update pass).
+- `check_balance.py`: final tree has 953 Java files, all balanced.
 - New 5.3 hooks/helpers: `hooks/audioskip/*`, `hooks/commentimage/*`,
   `hooks/DmFeedHooks*`, `hooks/CommentSelectionHooks`,
   `com/windukk/stable/RemoteConfig`; `Z.ni` is again renamed to
   `Z.niDrawable` so it does not shadow `ni.shikatu`.
 - Kotlin/OkHttp/Okio (`ni/shikatu/**`, 1333 files) and LSPosed
-  HiddenApiBypass (`org/lsposed/hiddenapibypass/**`, 5 files) were removed
+  HiddenApiBypass (`org.lsposed.hiddenapibypass/**`, 5 files) were removed
   from extracted output; Maven supplies both dependencies.
 - jadx synthetic/lambda `.java` files were eliminated: `af$$ExternalSyntheticBackport0`
   became `Z.StringUtils.isBlank`, `i7$$ExternalSyntheticRecord0/1` were inlined,

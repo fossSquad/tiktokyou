@@ -146,7 +146,7 @@ public class af extends BaseActivity {
             textView.setText(a);
             textView.setTextSize(2, 14.0f);
             textView.setTextColor(t);
-            x5.a("Hk6OjObtDvyZolde65hgWdAD1OftmxJjJtQogvUTlZpYG0QOv8ikOySowORyRflt", "jXdhTt2zDvYa7mLK", "aes", 0, textView);
+            textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
             textView.setPadding(a(20.0f), a(10.0f), 0, a(10.0f));
             linearLayout2.addView(textView);
             this.e.addView(a(Collections.singletonList(Integer.valueOf(i)), i));
@@ -205,7 +205,7 @@ public class af extends BaseActivity {
             textView3.setText(str3);
             textView3.setTextSize(2, 14.0f);
             textView3.setTextColor(t);
-            x5.a("Hk6OjObtDvyZolde65hgWdAD1OftmxJjJtQogvUTlZpYG0QOv8ikOySowORyRflt", "jXdhTt2zDvYa7mLK", "aes", 0, textView3);
+            textView3.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
             textView3.setPadding(a(20.0f), a(10.0f), 0, a(10.0f));
             linearLayout4.addView(textView3);
             this.e.addView(a((List) entry.getValue(), i));
@@ -256,7 +256,7 @@ public class af extends BaseActivity {
         TextView textView2 = new TextView(this);
         textView2.setText(k7.a("region_picker_title"));
         textView2.setTextSize(2, 16.0f);
-        x5.a("fWOp36PPyt4uyhdkSaxZ6c1kiWj/i4zf/tzOAOCgk1s=", "OnRZkePM8kwyRvCg", "aes", 1, textView2);
+        textView2.setTypeface(android.graphics.Typeface.create("sans-serif", 1));
         textView2.setTextColor(this.b ? -1 : -16777216);
         textView2.setVisibility(4);
         FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-2, -2);
@@ -425,7 +425,7 @@ public class af extends BaseActivity {
         teVar.getClass();
         textView.setText(teVar.a(Locale.getDefault()));
         textView.setTextSize(2, 16.0f);
-        x5.a("bhJ1BHiXuZKe4vdO4ajSndCE//LbdVLqsFP1INY6tCwNo290mGn2O5L9E31Fc/sn", "7TWBFqvjsWDjq3Ge", "aes", 0, textView);
+        textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         textView.setTextColor(this.b ? -1 : -16777216);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams.leftMargin = a(12.0f);

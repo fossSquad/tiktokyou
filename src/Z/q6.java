@@ -39,7 +39,7 @@ public final class q6 {
         if (!resolve.exists() && !resolve.mkdirs()) {
             throw new IOException("Cannot create heap dump directory");
         }
-        String a3 = ks.a("cSjNsv8Chz3Y4GI+4QND6s5cTWLdSU7PSqzGR/xXtCk=", "1jH7bhJ7PqSFRyeo", "aes", qp.a("Z/k4YaMMQEwoiDMXbTaZQ9Y50LzEvlrdwhOq0QgNcjA=", "zOnMrcgwRR86oXxV", "aes", new StringBuilder(), new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS", Locale.US).format(new Date())));
+        String a3 = new StringBuilder().append("ttmod_heap_").append(new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS", Locale.US).format(new Date())).append(".hprof").toString();
         File resolve2 = FilesKt.resolve(resolve, a3);
         try {
             Debug.dumpHprofData(resolve2.getAbsolutePath());
@@ -69,7 +69,7 @@ public final class q6 {
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", str);
         contentValues.put("mime_type", "application/octet-stream");
-        contentValues.put("relative_path", ks.a("bK8z7sr3zeTRVhh0dO5163uInJ+T2J6oByxFZgtfHxk=", "R0HxyfCU77sgNesp", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)));
+        contentValues.put("relative_path", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS).append("/TikTokYou").toString());
         boolean z = true;
         contentValues.put("is_pending", (Integer) 1);
         Uri insert = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues);
@@ -119,7 +119,7 @@ public final class q6 {
         }
         File resolve = FilesKt.resolve(externalFilesDir, "TikTokYou");
         if (!resolve.exists() && !resolve.mkdirs()) {
-            throw new IOException(dm.a("bD9Sgt2qtihEengqSz2lA6p2mLF//7JhxnfPJElLFAs=", "UOkwnGjxtkc3DOFJ", "aes", new StringBuilder(), resolve.getAbsolutePath()));
+            throw new IOException(new StringBuilder().append("Cannot create ").append(resolve.getAbsolutePath()).toString());
         }
         File resolve2 = FilesKt.resolve(resolve, str);
         FileOutputStream fileOutputStream = new FileOutputStream(resolve2);

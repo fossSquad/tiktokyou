@@ -1,7 +1,6 @@
 package a;
 
 import android.content.Context;
-import com.vapro.vae.stringfog.StringFogRuntime;
 import com.windukk.stable.DynamicStatus;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -601,7 +600,7 @@ public final class i {
             while (i < arrayList.size()) {
                 String decrypt = i == 0 ? "classes.dex" : "classes" + (i + 1) + ".dex";
                 if (!decrypt.equals(arrayList.get(i))) {
-                    throw new IOException(c.a("sPADOOR4+09Qww3hJnSPnzNJL6VuWzFZBn1HMJBXdsxFxt06G7wDNmwOFvI17egpnJC+18PkSzOQGDyc1sLlRg==", "6dajA8ITYcYEgQjI", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), decrypt));
+                    throw new IOException(new StringBuilder().append("Non-sequential dex set; expected ").append(decrypt).toString());
                 }
                 i++;
             }

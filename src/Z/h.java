@@ -11,13 +11,9 @@ public class h extends HookMethod {
             return;
         }
         n.a(view.getContext());
-        if (n.g == 0 || (a = n.a(view, true)) == null) {
+        if (n.g == 0 || (a = n.a(view, true)) == null || !n.d()) {
             return;
         }
-        a.i = true;
-        n.c(a, false);
-        n.b(a, true);
-        n.a(a, 300L, false);
-        n.a(a, 1000L, false);
+        a.c();
     }
 }

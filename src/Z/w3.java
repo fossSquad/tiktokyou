@@ -90,7 +90,7 @@ public final class w3 {
     }
 
     public static String b(String str) {
-        return ks.a("2PdTuiFHyweP/gN7rHED7bTKn3fMJ6c+eWVhytQUO14=", "LP114GBVaJm4bSXa", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)) + "/" + str + "/";
+        return new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS).append("/TikTokYou").toString() + "/" + str + "/";
     }
 
     public static final void a(ContentValues contentValues, Uri uri, boolean z) {

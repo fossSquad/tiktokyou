@@ -74,7 +74,7 @@ public final class x {
             ac.a().getClass();
             bc e = ac.e();
             e.k = z;
-            cm.a("EfL57qmEA67cgHTJVaSs2mCox1nLZ6gTQe0Dd95I+/M=", "tVOWXtAgswfrsaeg", "aes", e.a.edit(), z);
+            e.a.edit().putBoolean("simple_mode", z).apply();
             pj.i();
         }
         if (y5.a().l != z2) {
@@ -82,7 +82,7 @@ public final class x {
             ac.a().getClass();
             bc e2 = ac.e();
             e2.l = z2;
-            cm.a("9s4CJ5BDpGqm2sI+RI10wn/Ah1qw/onF8bTAB2cLsG4=", "64QBl8Mf0N3H4VAb", "aes", e2.a.edit(), z2);
+            e2.a.edit().putBoolean("ui_hide_enabled", z2).apply();
             pj.i();
         }
         if (!z2 && y5.a().m) {

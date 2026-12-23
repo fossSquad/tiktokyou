@@ -19,7 +19,7 @@ public abstract class yi {
         if (y5.a().a.getBoolean("ui_hide_guide_shown", false) || uVar.isFinishing() || uVar.isDestroyed()) {
             return;
         }
-        cm.a("3NO1hqvPDxbqb0dVIp/xgwDtSQcBa3dsCaYFi/NZ7BOKmkzI5gac13qvS/pyzcrc", "PMs6uMXqqe6lQIwx", "aes", y5.a().a.edit(), true);
+        y5.a().a.edit().putBoolean("ui_hide_guide_shown", true).apply();
         a((Activity) uVar, true);
     }
 

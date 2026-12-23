@@ -54,7 +54,7 @@ public final class or$after$6 extends HookMethod {
             Object obj2 = hookMethodParam.thisObject;
             or.a(handler, weakHashMap, method, method2, method3, method4, method5, function1, method6, obj2, aweme);
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("iyTfiV95S7tNR4ZA1e5qFaAr3Eqk1oAq9IqE00ZtvvDWhNSnuObjkLBIL/3ZPbSq", "r0Z8ILi0YgjkhyJl", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

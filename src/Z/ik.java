@@ -165,7 +165,7 @@ public final class ik {
         Long l = ikVar.c.b;
         if (l == null) {
             i = 2;
-            str = "xydGKXfe10ZoHlbG";
+            str = "i1Nx4Rj9G19oyHuQ";
             i2 = -2;
         } else {
             long longValue = l.longValue();
@@ -188,13 +188,13 @@ public final class ik {
             Long l2 = fkVar.a;
             Double d = fkVar.c;
             if (l2 == null || d == null) {
-                str = "xydGKXfe10ZoHlbG";
+                str = "i1Nx4Rj9G19oyHuQ";
                 f = 12.0f;
             } else {
                 LinearLayout a9 = ikVar.f.a(4);
                 a9.setGravity(8388613);
                 String decrypt2 = "views_per_hour";
-                str = "xydGKXfe10ZoHlbG";
+                str = "i1Nx4Rj9G19oyHuQ";
                 String format2 = ikVar.e.format(d.doubleValue());
                 a9.addView(a(ikVar, ikVar.a(decrypt2, format2), 16.0f, ikVar.f.h));
                 long longValue2 = l2.longValue();
@@ -829,7 +829,7 @@ public final class ik {
     }
 
     public final ImageView a(String str) {
-        BitmapDrawable a = this.f.a(dm.a("M0PFOIuYQ1rsPyyZsbaeH38/OMUgsppLIS+J+qReGQ0=", "xDdu3mQ1ttPg26Io", "aes", new StringBuilder(), str));
+        BitmapDrawable a = this.f.a(new StringBuilder().append("aweme_info/").append(str).toString());
         ImageView imageView = new ImageView(this.a);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setImageDrawable(a);

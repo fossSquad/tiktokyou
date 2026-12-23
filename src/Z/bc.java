@@ -269,7 +269,7 @@ public final class bc {
 
     public final void f(boolean z) {
         this.q = z;
-        cm.a("t6LXauf6lxXgsyW2CKibwigs8OaW1ez5BXb9zCMSVb24vhVrs8yujSRoh5VUYETD", "FTKPfzt9Q0RDsNSc", "aes", this.a.edit(), z);
+        this.a.edit().putBoolean("custom_colors_enabled", z).apply();
     }
 
     public final void m(boolean z) {
@@ -294,7 +294,7 @@ public final class bc {
 
     public final void n(boolean z) {
         this.m = z;
-        cm.a("5irWKooEim4x56/1AUu9wlz14+nBGxKPdX+71dnNDq1z/cn+QxpuRCUmA7dk+1O6", "xdxxeTWGqM4nCW8X", "aes", this.a.edit(), z);
+        this.a.edit().putBoolean("ui_hide_edit_mode", z).apply();
     }
 
     public final void b(String str) {
@@ -335,7 +335,7 @@ public final class bc {
 
     public final void c(boolean z) {
         this.f = z;
-        cm.a("QN0HbuiBTu9PFJh5caXlK+K0qHn3H05T7q8b9Tl9Bl8=", "9eDkZcgjIbFd92Vp", "aes", this.a.edit(), z);
+        this.a.edit().putBoolean("anti_burnout", z).apply();
     }
 
     public static long a(Map map, String str) {
@@ -355,7 +355,7 @@ public final class bc {
 
     public final void a(boolean z) {
         this.d = z;
-        cm.a("kMIQ8GPkiZGqXrulQoc9ktwWDuXHdXYzae0ZYh2q1Vw=", "xqTFHDkKj6QquxCg", "aes", this.a.edit(), z);
+        this.a.edit().putBoolean("caption_ad_skip", z).apply();
     }
 
     public final void c(String str) {

@@ -76,7 +76,7 @@ public final class yl {
         acVar.getClass();
         bc e = ac.e();
         e.K = z;
-        cm.a("0gCXupfnbS0DU5XGzZB2qV4dE+BTnj+GYfLItkJ4bdg=", "To2NcwOIQXfZi9Ww", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("ghost_mode", z).apply();
         ac.a().getClass();
         boolean z2 = ac.e().K;
         this.c.setAlpha(z2 ? 1.0f : 0.3f);

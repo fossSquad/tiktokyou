@@ -20,7 +20,7 @@ public final class wn {
     public static final boolean a(String str) {
         a.getClass();
         SharedPreferences b2 = b();
-        return !(b2 != null && b2.getLong(dm.a("5BIk2O7S11ejPLm46NNaZc80Rt0LF4lAJNRVbuhSJ74=", "8WHHRXMYiKcc9ZNq", "aes", new StringBuilder(), str), Long.MIN_VALUE) == c());
+        return !(b2 != null && b2.getLong(new StringBuilder().append("day_").append(str).toString(), Long.MIN_VALUE) == c());
     }
 
     public static SharedPreferences b() {

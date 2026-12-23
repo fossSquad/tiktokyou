@@ -29,7 +29,7 @@ public final class xl$before$7 extends HookMethod {
             if (z) {
             }
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("oG4oGjhdiTLJw0I2sIEzpBVl1sSkoGb7P5AE8MIi3PQWwK+IUnFzP+ZSTGMi7iXE", "KdJPjnEF7h3DFFfs", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

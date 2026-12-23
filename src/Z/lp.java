@@ -32,6 +32,7 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.ss.android.ugc.aweme.comment.model.Comment;
 import com.windukk.mod.hooks.CommentSelectionHooks;
+import com.windukk.mod.hooks.commentimage.c;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -271,7 +272,7 @@ public final class lp {
                 }
                 if (childViewHolder.itemView.getWidth() > 0 && childViewHolder.itemView.getHeight() > 0) {
                     try {
-                        com.windukk.mod.hooks.commentimage.c a2 = fl.a(this.f, childViewHolder.itemView);
+                        c a2 = fl.a(this.f, childViewHolder.itemView);
                         hpVar.d.a();
                         hpVar.d = a2;
                     } catch (Throwable th) {
@@ -373,7 +374,7 @@ public final class lp {
             return false;
         }
         try {
-            com.windukk.mod.hooks.commentimage.c a = fl.a(this.f, viewHolder.itemView);
+            c a = fl.a(this.f, viewHolder.itemView);
             int i = 0;
             for (hp hpVar : this.c.values()) {
                 if (!hpVar.d.a.isRecycled()) {

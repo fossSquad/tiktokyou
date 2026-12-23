@@ -28,6 +28,6 @@ public final class e4 {
 
     public final String toString() {
         String str = this.a;
-        return qp.a("DMjj37B5PAqxHmvxRjzTJYiwFbHtGeFgkn/FVQQglJCAF6gMBzMqFitnw+crpYAz", "E0ul43Yikbnlc31a", "aes", new StringBuilder(), str).append(", choices=").append(this.b).append(")").toString();
+        return new StringBuilder().append("ChoiceGroup(title=").append(str).append(", choices=").append(this.b).append(")").toString();
     }
 }

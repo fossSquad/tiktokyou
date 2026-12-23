@@ -47,7 +47,7 @@ public final class or$after$4 extends HookMethod {
                 hookMethodParam.setResult(MapsKt.linkedMapOf(new Pair[]{TuplesKt.to("bottom_button_dm_box_unread_video", obj)}));
             }
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("YJxeQqPgE1gmxCpdLwFRoHYRcipNhWGCWSsmyqPvGiOzMEF/9zyJKoM+HC2GWwIW", "67rhmeS9bAS5RmJt", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

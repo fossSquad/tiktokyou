@@ -13,7 +13,7 @@ public final class xl$before$8 extends HookMethod {
                 hookMethodParam.args[3] = Boolean.FALSE;
             }
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("uvx2TO4TPzfwUBtSwGy080xKCPst+VHlyOawGU9BlOTiOO5X0/SB4xV8uLuQt8NU", "4cCKi0lYD6QQoXyD", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

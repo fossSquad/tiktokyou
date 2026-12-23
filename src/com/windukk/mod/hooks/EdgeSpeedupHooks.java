@@ -15,6 +15,8 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import com.windukk.mod.utils.b;
+
 public abstract class EdgeSpeedupHooks {
     public static void a(jc jcVar, LinearLayout linearLayout, int i, float f, View view, com.windukk.mod.utils.a aVar) {
         if (jcVar == null || linearLayout == null) {
@@ -24,7 +26,7 @@ public abstract class EdgeSpeedupHooks {
         try {
             jcVar.a = linearLayout;
             jcVar.c = Math.max(0.0f, f);
-            jcVar.h = new com.windukk.mod.utils.b(jcVar, linearLayout, aVar);
+            jcVar.h = new b(jcVar, linearLayout, aVar);
             linearLayout.getViewTreeObserver().addOnPreDrawListener(new hc(linearLayout, jcVar));
             a(jcVar.getWindow(), i, i2, 0.0f);
             if (view == null) {

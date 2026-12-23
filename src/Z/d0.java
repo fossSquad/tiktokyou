@@ -36,6 +36,6 @@ public final class d0 {
         String str2 = this.b;
         Object obj = this.c;
         boolean z = this.d;
-        return qp.a("2Ecjmha2pxpSPw332VkU8LVTOyq6mqyX4Z6MfyruPk8=", "a9AI70C3NpeCSC0J", "aes", qp.a("AAYeYQDdo90OBV0YllbgdM9Hfj+3FnC+GYdEw0PLT8S1xKA6byKxHT28ak0RWAx/", "51Cd0ZknMdq0pfGm", "aes", qp.a("y43wRQj9GPBxsNy2TwbvvyjQyZNtFTaxVupuUwKNNHesKql8kw1xglWenD9KlTAT", "iYjys5k7vMdRfk5q", "aes", new StringBuilder(), str), str2).append(", streakData=").append(obj).append(", isGroup=").append(z), this.e).append(")").toString();
+        return new StringBuilder().append("AutoStreakPartner(uid=").append(str).append(", conversationId=").append(str2).append(", streakData=").append(obj).append(", isGroup=").append(z).append(", targetUid=").append(this.e).append(")").toString();
     }
 }

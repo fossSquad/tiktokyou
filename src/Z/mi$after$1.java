@@ -26,7 +26,7 @@ public final class mi$after$1 extends HookMethod {
                 mi.a(th);
             }
         } catch (Throwable th2) {
-            g7.a(6, g7.a(dm.a("KPJaB8om2J05BwQVaqJTo5hPO5KR3S0froW/zED7rFgdB8DOcOeyPVMhqHLIjIk0", "af56LNyWg8B9HnCu", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th2);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th2);
         }
     }
 }

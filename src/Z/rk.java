@@ -18,7 +18,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
-import com.vapro.vae.stringfog.StringFogRuntime;
 import com.windukk.mod.Main;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -626,14 +625,8 @@ public final class rk {
                     } else if (round2 == 1) {
                         format = k7.a("audio_banner_triggered_yesterday");
                     } else if (round2 <= 6) {
-                        if (round2 <= 4) {
-                            str3 = "sUEAlnUeuRTOLCTyg0oZFbdHal4GoG5OiW8tfrbxLLufANY6+ORgEPrufmWG1ldt";
-                            str4 = "h3gL2V8ei6G0ykk0";
-                        } else {
-                            str3 = "CweS7dJS8P50JY/eRslBKKStQB1E+g7YjXjK/eKE6YYZpXcE9iXl6W1EOHyj71dk80HPzPCBDB1ZvzVFN9ZuQQ==";
-                            str4 = "Yo06GdBMKhb1p8Zc";
-                        }
-                        format = String.format(Locale.getDefault(), k7.a(StringFogRuntime.decrypt(str3, str4, str2)), Integer.valueOf(round2));
+                        String decrypt = round2 <= 4 ? "audio_banner_triggered_days_few" : "audio_banner_triggered_days_many";
+                        format = String.format(Locale.getDefault(), k7.a(decrypt), Integer.valueOf(round2));
                     } else {
                         Locale locale = Locale.getDefault();
                         String language = locale != null ? locale.getLanguage() : "";
@@ -662,7 +655,7 @@ public final class rk {
                 rk.this.b(roVar);
             }
         }), b(8));
-        View a4 = a(StringFogRuntime.decrypt("C9ERQRtmOg7R0p6r1S94iB+2N3XZ2eaPwJQ9ruS9b2A=", "Vg2NQTjmIuZJga84", str2), (Runnable) null);
+        View a4 = a("ic_close", (Runnable) null);
         a4.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {

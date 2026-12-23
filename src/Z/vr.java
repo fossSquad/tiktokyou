@@ -72,6 +72,6 @@ public final class vr {
         String str4 = this.h;
         String str5 = this.i;
         String str6 = this.j;
-        return qp.a("zx5iGskjeRj6uy+TXwVTz3QqL0gg72jRKkxfq0+RsOc=", "Fx6dubJJO7LSFBj2", "aes", qp.a("z3G4jY+GDDOjypH7F5Ip5o+5dl3I0+9sZ2hDUqgimQA=", "nPFQbCtPGU7lowRz", "aes", qp.a("bfbgv/J/DYt3ndxuTJdJ8UgsEj/yagirOy9lrI3yQh4=", "BE8YfjTczWU2FKT9", "aes", qp.a("5/J8cayVum+NXKGOneUmKo1ee6zzcDKOykAPuq9b8n4=", "DF1tR0U28NggT1Y6", "aes", qp.a("5ovBNRcN5ezw/ecpa+8OX/pb5fzl1oRx/7BnvColZlE=", "wqmXsOg2lyM4exmK", "aes", qp.a("PicOY3Q4KFofsWX+Q5zLAAn7M3G5fT7kUb1Q6n4jDEs=", "sF7L5U1ns5dogN1g", "aes", new StringBuilder(), str).append(", message=").append(j), str2), str3).append(", created=").append(j2).append(", index=").append(j3).append(", contentIndex=").append(j4), str4), str5), str6).append(", memberCount=").append(this.k).append(")").toString();
+        return new StringBuilder().append("DmShare(chat=").append(str).append(", message=").append(j).append(", sender=").append(str2).append(", video=").append(str3).append(", created=").append(j2).append(", index=").append(j3).append(", contentIndex=").append(j4).append(", groupName=").append(str4).append(", groupIcon=").append(str5).append(", senderName=").append(str6).append(", memberCount=").append(this.k).append(")").toString();
     }
 }

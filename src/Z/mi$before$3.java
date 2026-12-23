@@ -38,7 +38,7 @@ public final class mi$before$3 extends HookMethod {
                 g7.a(6, g7.a("Error setting small icon", new Object[0]), th);
             }
         } catch (Throwable th2) {
-            g7.a(6, g7.a(dm.a("MARkIcu+dm+1raNcZIKB9uM1Hlw502aA47JbYFhdpREzSpP/3wJjiRf5kMVOTumO", "sXTpCCju0z7UtIvP", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th2);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th2);
         }
     }
 }

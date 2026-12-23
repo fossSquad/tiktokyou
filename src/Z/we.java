@@ -107,7 +107,7 @@ public abstract class we {
                         break;
                 }
                 if (str != null) {
-                    bitmap = a(baseActivity, qp.a("2VSGYUAVvkikKk+ba6woTy2Lh6mvO88k9RQFYk8yAak=", "8cylfUv36ClysTeN", "aes", new StringBuilder(), str).append(".png").toString());
+                    bitmap = a(baseActivity, new StringBuilder().append("mod_icons/").append(str).append(".png").toString());
                 }
             }
         }

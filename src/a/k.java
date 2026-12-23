@@ -1,7 +1,6 @@
 package a;
 
 import android.content.Context;
-import com.vapro.vae.stringfog.StringFogRuntime;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -45,7 +44,7 @@ public abstract class k {
                     }
                 } else {
                     exec.destroyForcibly();
-                    throw new IOException(c.a("BKFli9H4bg/auTuCswrn5rYV26cbHngY/tKhsMmnyNTNLHjf6LQbS2jtX+ozXL+K", "ms1t3URZyxyQ6axP", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), replace));
+                    throw new IOException(new StringBuilder().append("Command timed out: ").append(replace).toString());
                 }
             } catch (InterruptedException e3) {
                 exec.destroyForcibly();

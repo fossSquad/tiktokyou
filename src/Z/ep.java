@@ -17,6 +17,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.windukk.mod.Main;
+import com.windukk.mod.hooks.commentimage.c;
 import java.util.ArrayList;
 
 public final class ep {
@@ -41,7 +42,7 @@ public final class ep {
         this.f = ViewConfiguration.get(activity).getScaledMinimumFlingVelocity() * 4.0f;
         Typeface a = a(activity);
         if (!arrayList.isEmpty()) {
-            i = ((com.windukk.mod.hooks.commentimage.c) arrayList.get(0)).b;
+            i = ((c) arrayList.get(0)).b;
         } else {
             i = (activity.getResources().getConfiguration().uiMode & 48) == 32 ? -15592942 : -1;
         }
@@ -64,7 +65,7 @@ public final class ep {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            com.windukk.mod.hooks.commentimage.c cVar = (com.windukk.mod.hooks.commentimage.c) obj;
+            c cVar = (c) obj;
             if (cVar == null) {
                 f = f2;
             } else {

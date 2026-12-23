@@ -149,8 +149,8 @@ public abstract class yn {
         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         String format = simpleDateFormat.format(new Date());
         StringBuilder sb = new StringBuilder();
-        qp.a("/N1XUgFpaPFo+A0piWvIzkM2t9OKueinKjJJVD0n4Ek=", "42v46XJMupy9rx3C", "aes", sb, str).append('\n');
-        qp.a("tZuEe/MTkzWZMUwwWwZshGvUXj3x/6/LFl2VTmuziqk=", "eJQPpYwBsQmpLzQh", "aes", sb, format).append('\n');
+        sb.append("TikTok You: ").append(str).append('\n');
+        sb.append("time: ").append(format).append('\n');
         sb.append("mod: ").append(Main.MOD_VERSION).append(" (").append(Main.versionCode).append(")\n");
         StringBuilder append = sb.append("tiktok: ");
         int i = 0;

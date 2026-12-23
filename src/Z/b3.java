@@ -282,13 +282,13 @@ public abstract class b3 {
                             i++;
                         }
                     } catch (ClassNotFoundException e2) {
-                        String a2 = ks.a("zhPkbZinrj4pqTAJEqaQGOctHwwRGLx70xIwWtwSliI=", "3Wc0S8yCQ18YXNVy", "aes", qp.a("b4hOjINd/lVIX3GDwU4+OX0NlrtrkU1Xbt7IwjuYnCXomUeD6iuK//n/WU3rqloy", "Menw7RJcCbUksoJo", "aes", new StringBuilder(), str));
+                        String a2 = new StringBuilder().append("Class not found: ").append(str).append(" (skipping)").toString();
                         Object obj = g7.a;
                         g7.a(6, String.valueOf(a2), null);
                         i2 += i;
                     } catch (Exception e3) {
                         e = e3;
-                        String a3 = dm.a("D2AQnZu70eNXlUkcfvRkQDilzNaqq10NMiXXH1OgG9k=", "BJLy4ctncG73Xefz", "aes", new StringBuilder(), str);
+                        String a3 = new StringBuilder().append("Failed to hook ").append(str).toString();
                         Object obj2 = g7.a;
                         g7.a(6, String.valueOf(a3), e);
                         i2 += i;
@@ -305,7 +305,7 @@ public abstract class b3 {
             }
             i2 += i;
         }
-        String a4 = ks.a("iL8mK2NVikmaEPRXFJg8vO4Xh2/QroOUWrmQQ9Vf4DI=", "lFd44QR5SWCsJxob", "aes", new StringBuilder().append("Initialized: ").append(i2).append(" methods hooked, ").append(hashMap.size()));
+        String a4 = new StringBuilder().append("Initialized: ").append(i2).append(" methods hooked, ").append(hashMap.size()).append(" overrides").toString();
         Object obj4 = g7.a;
         g7.a(4, String.valueOf(a4), null);
     }

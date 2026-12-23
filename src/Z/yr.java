@@ -30,6 +30,6 @@ public final class yr {
     public final String toString() {
         String str = this.a;
         String str2 = this.b;
-        return qp.a("sNW0lwUnhRbho6hAGLMDPQzucRVKsAxRjlik6eFJbjk=", "DZY6E16uK7Ixqljo", "aes", qp.a("OBjDEDKPFMg7RDmF+ffpfnbdS3ZclsY6dJQ3GTHmSLE=", "S60kyym4u4qtVUd9", "aes", qp.a("ogAPLfk0+ARCpppg+RZ67uv4k0oDSYu02IrDatABBM8=", "lsUqu4mWM6xuTa4C", "aes", new StringBuilder(), str), str2), this.c).append(")").toString();
+        return new StringBuilder().append("Key(uid=").append(str).append(", message=").append(str2).append(", video=").append(this.c).append(")").toString();
     }
 }

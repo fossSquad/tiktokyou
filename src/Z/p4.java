@@ -54,6 +54,6 @@ public final class p4 {
         String str = this.e;
         AtomicBoolean atomicBoolean = this.f;
         o3 o3Var = this.g;
-        return qp.a("budT0cnf3aMmc3fvgB7ZqpC+6ZOt4KIVMUkNBuvH3eo=", "MeOuvbm2eJXve3JQ", "aes", qp.a("qkWUOUpXqKMA0zIWzdk/9eGm8fvTC6M1r65WQ9TpNto=", "COyMoYWRpcAgdody", "aes", new StringBuilder().append("DownloadSession(id=").append(j).append(", downloadData=").append(obj).append(", aweme=").append(aweme).append(", originalUrl=").append(urlModel), str).append(", handled=").append(atomicBoolean).append(", selected=").append(o3Var), this.h).append(")").toString();
+        return new StringBuilder().append("DownloadSession(id=").append(j).append(", downloadData=").append(obj).append(", aweme=").append(aweme).append(", originalUrl=").append(urlModel).append(", miscScene=").append(str).append(", handled=").append(atomicBoolean).append(", selected=").append(o3Var).append(", fileBase=").append(this.h).append(")").toString();
     }
 }

@@ -706,7 +706,7 @@ public final class fn {
         a.setCompoundDrawablePadding(Main.dp(4.0f));
         this.g.getClass();
         int a7 = Main.dp(16.0f);
-        BitmapDrawable a8 = this.g.a(dm.a("/oYtuqArWmuyUuIv+W6goTh7niW0AlWJXhm0btdGevadM5On+QYx8VC5o5q6I6RX", "bNauB3JQY7hinBai", "aes", new StringBuilder(), str));
+        BitmapDrawable a8 = this.g.a(new StringBuilder().append("profile_cleanup/").append(str).toString());
         if (a8 == null) {
             a8 = null;
         } else {

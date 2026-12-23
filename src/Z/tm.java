@@ -52,6 +52,6 @@ public final class tm {
         long j = this.d;
         boolean z = this.e;
         String str4 = this.f;
-        return qp.a("9LNhJoSVFHfkdQ4rW0mg3P75bQdnGJGc7Kz6rgXhNfQ=", "ufG00W4GILCvO9Gn", "aes", qp.a("LKNX8pZPN6xZK6G+Hdj23ghpEIlmSB9pknESRjUB/xI=", "VGOtlCD6LjgGTafW", "aes", qp.a("GBEF+FD48I4vX+15XR1Tsy/Em6dLJ4vFhQaYMmNDvaI=", "ZCC4AetNH3fB4AYT", "aes", qp.a("07TT87z/Tnni5VufTDTOX3197IbkTcoVzCrkizKbtaY=", "YjfNyrHNRdSYbkXP", "aes", new StringBuilder(), str), str2), str3).append(", publishedAt=").append(j).append(", isPrivate=").append(z), str4).append(", cover=").append(this.g).append(")").toString();
+        return new StringBuilder().append("Item(id=").append(str).append(", caption=").append(str2).append(", creator=").append(str3).append(", publishedAt=").append(j).append(", isPrivate=").append(z).append(", repostId=").append(str4).append(", cover=").append(this.g).append(")").toString();
     }
 }

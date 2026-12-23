@@ -1,6 +1,4 @@
 package a;
-
-import com.vapro.vae.stringfog.StringFogRuntime;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -95,12 +93,12 @@ public abstract class d {
         if (i >= 0) {
             return i;
         }
-        throw new IOException(c.a("tFuuu7sgM4iog5/PH3zPcpFf3GCSwERjXUtFYk3RI4Q=", "8uOybmCuGJ1uavFn", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str));
+        throw new IOException(new StringBuilder().append("Invalid ").append(str).toString());
     }
 
     public static int a(int i, int i2, String str) {
         if (i < 0 || i >= i2) {
-            throw new IOException(c.a("xD1hPf3S74rTqgSDc5jnM/eBcpku5qNOdxgexTkC6BI=", "jVXD94CSQA8PyfBv", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str));
+            throw new IOException(new StringBuilder().append("Invalid ").append(str).toString());
         }
         return i;
     }

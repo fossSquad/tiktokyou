@@ -26,6 +26,7 @@ import com.ss.android.ugc.aweme.im.message.template.component.StickerCardFallbac
 import com.ss.android.ugc.aweme.im.message.template.component.UserInfoComponent;
 import com.windukk.hook.HookBridge;
 import com.windukk.mod.Main;
+import com.windukk.mod.hooks.commentsticker.b;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -69,7 +70,7 @@ public abstract class z2 {
             Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.message.template.component.SAOutfitInfoComponent");
             Class cls2 = Integer.TYPE;
             Class cls3 = Long.TYPE;
-            com.windukk.mod.hooks.commentsticker.b bVar = new com.windukk.mod.hooks.commentsticker.b(StickerTemplate.class.getConstructor(ImageComponent.class, StickerCardFallbackInfoComponent.class, UserInfoComponent.class, String.class, cls2, cls2, MixStudioComponent.class, AvatarDuoInfoComponent.class, cls, List.class, cls3, cls3, AttachmentComponent.class, PreviewHintComponent.class, BaseRequestComponent.class, BaseResponseComponent.class, BaseHeaderComponent.class, BaseFooterComponent.class, AttachmentComponent.class));
+            b bVar = new b(StickerTemplate.class.getConstructor(ImageComponent.class, StickerCardFallbackInfoComponent.class, UserInfoComponent.class, String.class, cls2, cls2, MixStudioComponent.class, AvatarDuoInfoComponent.class, cls, List.class, cls3, cls3, AttachmentComponent.class, PreviewHintComponent.class, BaseRequestComponent.class, BaseResponseComponent.class, BaseHeaderComponent.class, BaseFooterComponent.class, AttachmentComponent.class));
             w7[] w7VarArr = {com.windukk.mod.o.a, com.windukk.mod.o.b, com.windukk.mod.o.c};
             for (int i = 0; i < 3; i++) {
                 w7 w7Var = w7VarArr[i];
@@ -310,13 +311,13 @@ public abstract class z2 {
             w3 w3Var = w3.a;
             String decrypt2 = "Videos";
             w3Var.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("s2ZgHCo7xf8joLjNqoG4lcQWDHWXRZ/0L8I/0zW9WYg=", "btTnjpsSCM72ixx6", "aes", new StringBuilder(), decrypt2));
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), new StringBuilder().append("TikTokYou/").append(decrypt2).toString());
             file.mkdirs();
         } else {
             w3 w3Var2 = w3.a;
             String decrypt3 = "Photos";
             w3Var2.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("s2ZgHCo7xf8joLjNqoG4lcQWDHWXRZ/0L8I/0zW9WYg=", "btTnjpsSCM72ixx6", "aes", new StringBuilder(), decrypt3));
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), new StringBuilder().append("TikTokYou/").append(decrypt3).toString());
             file.mkdirs();
         }
         file.mkdirs();

@@ -21,7 +21,7 @@ public final class le$after$1 extends HookMethod {
                 le.a(this.a, textView);
             }
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("EkbpVzJqR1yKWh1wM/aR6L6TbrO1PurT+oIxkSk//4A3adUaM86z1+cQh9ff0BIO", "YkOnjjFjaVkMRtX1", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

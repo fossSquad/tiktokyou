@@ -100,9 +100,9 @@ public final class p0 {
                 if (str2 == null || !str2.toLowerCase(Locale.US).endsWith(".ttydyn")) {
                     String path = this.b.getPath();
                     if (path == null) {
-                        str = "u3uip9kily5H0cl0";
+                        str = "vYx6pppoxZgymwC2";
                     } else if (!path.toLowerCase(Locale.US).endsWith(".ttydyn")) {
-                        str = "u3uip9kily5H0cl0";
+                        str = "vYx6pppoxZgymwC2";
                     }
                 }
             }
@@ -123,7 +123,7 @@ public final class p0 {
             b(1, "dynamic_manual_title", "dynamic_manual_subtitle", "ic_dynamic_update", false);
             return;
         }
-        str = "u3uip9kily5H0cl0";
+        str = "vYx6pppoxZgymwC2";
         b(2, "dynamic_manual_incompatible_title", "dynamic_manual_incompatible_subtitle", "ic_dynamic_incompatible", false);
     }
 

@@ -18,7 +18,7 @@ public abstract class so {
     public static volatile long b;
 
     public static void a(boolean z) {
-        cm.a("3NY8qak08y3vcWeqCx+7ns5xJJWM0RZT9NnxM+y0PPw=", "yERGORmT5kt25V1S", "aes", Main.getApplicationContext().getSharedPreferences("audio_banners", 0).edit(), z);
+        Main.getApplicationContext().getSharedPreferences("audio_banners", 0).edit().putBoolean("enabled", z).apply();
     }
 
     public static synchronized List a() {
@@ -28,7 +28,7 @@ public abstract class so {
             }
             ArrayList arrayList = new ArrayList();
             AtomicFile atomicFile = new AtomicFile(new File(Main.getApplicationContext().getFilesDir(), "audio_banners_v1.bin"));
-            if (atomicFile.getBaseFile().exists() || new File(ks.a("s5RiVys+UGYUxmOk2OwOajZ+SunD9EFbdggLc+HBrMU=", "89v0LRn4u6gmXp9h", "aes", new StringBuilder().append(atomicFile.getBaseFile()))).exists()) {
+            if (atomicFile.getBaseFile().exists() || new File(new StringBuilder().append(atomicFile.getBaseFile()).append(".bak").toString()).exists()) {
                 try {
                     DataInputStream dataInputStream = new DataInputStream(atomicFile.openRead());
                     try {

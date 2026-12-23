@@ -35,6 +35,7 @@ import android.widget.Toast;
 import com.bytedance.ies.foundation.activity.BaseActivity;
 import com.windukk.mod.Main;
 import com.windukk.mod.hooks.SettingsHooks;
+import com.windukk.mod.ui.b;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -158,7 +159,7 @@ public final class wf {
         String a3 = k7.a("settings_legal_prefix");
         SpannableString spannableString = new SpannableString(a3 + k7.a("settings_legal_link"));
         int parseColor = this.b.b ? -1 : Color.parseColor("#161823");
-        spannableString.setSpan(new com.windukk.mod.ui.b(this, parseColor), a3.length(), spannableString.length(), 33);
+        spannableString.setSpan(new b(this, parseColor), a3.length(), spannableString.length(), 33);
         spannableString.setSpan(new ForegroundColorSpan(parseColor), a3.length(), spannableString.length(), 33);
         TextView textView3 = new TextView(this.a);
         textView3.setText(spannableString);
@@ -298,7 +299,7 @@ public final class wf {
         textView.setText("TikTok You");
         textView.setTextColor(-1);
         textView.setTextSize(2, 22.0f);
-        x5.a("zjmP6J9CV6FnRvNU2CZsoUiP1Sg+pV9ebxmMouWfV5at7SRqgt82QdjcLqhRmI8V", "oLtEF6RSggMOLtpr", "aes", 1, textView);
+        textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
         textView.setGravity(17);
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
         layoutParams2.topMargin = hi.a(this.b.a, 12.0f);
@@ -340,7 +341,7 @@ public final class wf {
         textView3.setText(k7.a("settings_check_updates"));
         this.y.setTextColor(-1);
         this.y.setTextSize(2, 14.0f);
-        x5.a("JFedjqH4qGB93WaUWhYzy1heURffHweNZKK3brb4x8871v71ezSn7kSu1F6eHd++", "UowJYdqEtV6Cjfue", "aes", 0, this.y);
+        this.y.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         this.y.setGravity(17);
         this.y.setMinWidth(Math.max((int) Math.ceil(r2.getPaint().measureText(k7.a("settings_check_updates"))), (int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates_progress")))));
         LinearLayout.LayoutParams layoutParams5 = new LinearLayout.LayoutParams(-2, -2);
@@ -625,7 +626,7 @@ public final class wf {
         ac.a().getClass();
         bc e = ac.e();
         e.x = z2;
-        cm.a("OlqyzIRqzwVVzdy2OeElRQOgz2dXTr1/NHN3xY+GIFFgpfUXehU2qG0J+f1AV9rM", "GERKDpFaDm4SnuYt", "aes", e.a.edit(), z2);
+        e.a.edit().putBoolean("rainbow_mode_enabled", z2).apply();
         if (!z) {
             re.b();
         }
@@ -679,7 +680,7 @@ public final class wf {
         TextView textView = new TextView(this.a);
         textView.setText(str);
         textView.setTextSize(2, 16.0f);
-        x5.a("dASKvphM9FqtT3G9TDoMd0K6z6adOW4PEotElHbC9G/G5nXmZWZHzRZmNuH9pHaC", "Orv1nL7DPkYqtoa9", "aes", 1, textView);
+        textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
         textView.setTextColor(this.b.e());
         textView.setMaxLines(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
@@ -769,7 +770,7 @@ public final class wf {
         this.m = textView;
         textView.setText("TikTok You");
         textView.setTextSize(2, 16.0f);
-        x5.a("5AVkYopsIqpnI7jV6rZZxbmqv9bGdwjRx8s9vninA1A=", "iZKHVqzwkmnfSBZk", "aes", 1, textView);
+        textView.setTypeface(android.graphics.Typeface.create("sans-serif", 1));
         textView.setTextColor(this.b.e());
         textView.setGravity(17);
         textView.setIncludeFontPadding(false);

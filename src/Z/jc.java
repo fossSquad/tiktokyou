@@ -9,6 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import com.windukk.mod.hooks.EdgeSpeedupHooks;
+import com.windukk.mod.utils.b;
 import java.util.ArrayList;
 
 public final class jc extends Dialog {
@@ -19,7 +20,7 @@ public final class jc extends Dialog {
     public boolean e;
     public boolean f;
     public ValueAnimator g;
-    public com.windukk.mod.utils.b h;
+    public b h;
     public final ArrayList i;
 
     public jc(Activity activity) {
@@ -54,7 +55,7 @@ public final class jc extends Dialog {
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        com.windukk.mod.utils.b bVar = this.h;
+        b bVar = this.h;
         return bVar != null ? bVar.a(motionEvent) : super.dispatchTouchEvent(motionEvent);
     }
 
@@ -65,7 +66,7 @@ public final class jc extends Dialog {
     }
 
     public final void a() {
-        com.windukk.mod.utils.b bVar = this.h;
+        b bVar = this.h;
         if (bVar != null) {
             bVar.a();
         }

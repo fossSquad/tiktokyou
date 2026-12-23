@@ -99,7 +99,7 @@ public final class jl {
         acVar.getClass();
         bc e = ac.e();
         e.A = z;
-        cm.a("pdsMsv+xrItvHCyxnCpl1erWArZONXU/ST26QAJVYpU8UeyEA0vGDf2WInjEgPSC", "kbUSBtdrOqufQLxj", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("keep_unsent_messages", z).apply();
         ac.a().getClass();
         boolean z2 = ac.e().A;
         this.d.setAlpha(z2 ? 1.0f : 0.3f);

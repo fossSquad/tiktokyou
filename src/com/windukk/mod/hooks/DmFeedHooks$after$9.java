@@ -20,7 +20,7 @@ public final class DmFeedHooks$after$9 extends HookMethod {
             Object obj2 = objArr[1];
             vpVar.a(((Long) obj2).longValue(), str);
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("xOp6O/e6BWhgm31LhhsA5jnsmnrJJhBO8wKRztfLvvacyJ1UYeTP9vqB1zCsAVfV", "W6X9BQkQH7RAxK2N", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

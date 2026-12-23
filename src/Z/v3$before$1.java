@@ -41,7 +41,7 @@ public final class v3$before$1 extends HookMethod {
             r4.a(p4Var != null ? Long.valueOf(p4Var.a) : null);
             hookMethodParam.setResult((Object) null);
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("ffqa6rFb3hkCy9OIrrHEmG3EVxOHU72O4s3zba8jz3PjqMfjOpt1miDJqXOpdfuy", "OgsiiQ3zcg2wOaOP", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

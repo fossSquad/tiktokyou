@@ -31,6 +31,6 @@ public final class et {
     public final String toString() {
         List list = this.a;
         String str = this.b;
-        return qp.a("T6i3w/EPfEOebgsm0eQOmgZeUl41qGYQ3PDv/gn5+Rk=", "gb4f3mBlYTdn7Je4", "aes", new StringBuilder().append("DmSenderTitle(names=").append(list), str).append(", maxNameDp=").append(this.c).append(")").toString();
+        return new StringBuilder().append("DmSenderTitle(names=").append(list).append(", suffix=").append(str).append(", maxNameDp=").append(this.c).append(")").toString();
     }
 }

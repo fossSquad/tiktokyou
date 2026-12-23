@@ -117,7 +117,7 @@ public final class ao {
     }
 
     public static final void a(String str) {
-        a.a(d, dm.a("qK81pvmVWHsIV0CtsvGmqeLbtM6fBAQH6MgXnPYQF7I=", "ZC6TyynkXjdEbtCz", "aes", new StringBuilder(), str), 32);
+        a.a(d, new StringBuilder().append("badge_").append(str).toString(), 32);
     }
 
     public static String c(String str) {
@@ -260,7 +260,7 @@ public final class ao {
                 String decrypt6 = "ping";
                 wn.a.getClass();
                 SharedPreferences b2 = wn.b();
-                if (b2 != null && (edit2 = b2.edit()) != null && (putLong = edit2.putLong(dm.a("Hreh6uYjvVMv2KH1IOpQKlTYee6mFW57sQhJON/JU+k=", "ieeokv2wXApXxMWF", "aes", new StringBuilder(), decrypt6), wn.c())) != null) {
+                if (b2 != null && (edit2 = b2.edit()) != null && (putLong = edit2.putLong(new StringBuilder().append("day_").append(decrypt6).toString(), wn.c())) != null) {
                     putLong.apply();
                 }
                 synchronized (aoVar) {

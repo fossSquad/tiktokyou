@@ -21,7 +21,7 @@ INTERNAL = [
     ("public static Context d;", "public static Context appContext;"),
     ("public static Application e;", "public static Application mainApplication;"),
     ('b = "v5.3";', 'MOD_VERSION = "v5.3";'),
-    ("c = 1797959742;", "versionCode = 1797959742;"),
+    ("c = 1797972630;", "versionCode = 1797972630;"),
     ("public static final Context a()", "public static final Context getApplicationContext()"),
     ("Context context = d;", "Context context = appContext;"),
     ("Context applicationContext = e.getApplicationContext();", "Context applicationContext = mainApplication.getApplicationContext();"),

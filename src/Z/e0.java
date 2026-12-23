@@ -54,6 +54,6 @@ public final class e0 {
         String str2 = this.b;
         String str3 = this.c;
         int i = this.d;
-        return qp.a("cFC85FiXOQaha547sTgwJgp+QAp6ruYJj7ZgzNKmRg8=", "9kxz3WX3wdGcrjm6", "aes", qp.a("9ca4bgeBWs8l39+A3cyT+nXPU5pHkyqoprXI1xmAw8g=", "2c36eMDMuMzxKds1", "aes", qp.a("JUIOmAFNQhK5Jgv4On7sf8FnEOlNWH2DOo2CciipfqJOav/jY+O2MjM4B4KsUInH", "ptDDzIW5461tjfV9", "aes", new StringBuilder(), str), str2), str3).append(", streakDays=").append(i).append(", isGroup=").append(this.e).append(")").toString();
+        return new StringBuilder().append("AutoStreakRecipient(uid=").append(str).append(", displayName=").append(str2).append(", avatarUrl=").append(str3).append(", streakDays=").append(i).append(", isGroup=").append(this.e).append(")").toString();
     }
 }

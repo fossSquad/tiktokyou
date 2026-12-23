@@ -300,7 +300,7 @@ public final class ng {
         ac.a().getClass();
         bc e = ac.e();
         e.t = z;
-        cm.a("iPv9odhwynIr2+XUhcDwwkg/ZfiiiU0wPToccZ3+A/dNiVx7X6lnrxIyaDn0blBm", "JipPln3FSz4diD08", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("auto_streak_nudge_enabled", z).apply();
         b0.b();
         ac.a().getClass();
         boolean z2 = ac.e().t;

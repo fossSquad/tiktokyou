@@ -3,6 +3,7 @@ package Z;
 import android.os.Bundle;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.windukk.hook.HookBridge;
+import com.windukk.mod.c;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Collections;
@@ -270,7 +271,7 @@ public final class xl {
     }
 
     public static void a() {
-        v9 v9Var = com.windukk.mod.c.a;
+        v9 v9Var = c.a;
         Class<?> cls = Class.forName("X.03z4", false, w7.class.getClassLoader());
         Class cls2 = Boolean.TYPE;
         Method a2 = v9Var.a(Class.forName(v9Var.a.b), List.class, cls, cls2, cls2);

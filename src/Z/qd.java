@@ -554,7 +554,7 @@ public final class qd {
             FilesKt.copyTo$default(file, file2, true, 0, 4, (Object) null);
             return true;
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("7SpEZO1bYPJDurY4d8qJZTxk8Fhol7Mlp2P1NlDvOmY=", "HsrCDYVuOv1Ixv4v", "aes", qp.a("C70U5geKF0Akf07UOABC/r2/31eBIgqbLu697NSdzAc=", "maiyVO9Zqxp8c0z9", "aes", new StringBuilder(), str), str2), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Failed to copy ").append(str).append(" -> ").append(str2).toString(), new Object[0]), th);
             return false;
         }
     }

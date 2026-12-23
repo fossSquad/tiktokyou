@@ -14,7 +14,7 @@ public final class bk$after$1 extends HookMethod {
                 hookMethodParam.setResult(1000);
             }
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("4DcjxOYnJRPB7SSSBo0IoFZPiEQa5OWaGtcdUfQXrzobcmpwXZifKx5+vi3/bY4i", "ToPXVcfreMJerKZr", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

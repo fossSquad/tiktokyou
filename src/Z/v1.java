@@ -1091,7 +1091,7 @@ public abstract class v1 {
                     } else {
                         decrypt = "gte1000";
                     }
-                    ao.a.a(ao.d, dm.a("3RzZTtDgtPfSt4AGuvqtJCqVLeEYE5ARO/55f7SJgBE=", "bXKzEvUz8tqyWSpL", "aes", new StringBuilder(), decrypt), 32);
+                    ao.a.a(ao.d, new StringBuilder().append("badge_ready_").append(decrypt).toString(), 32);
                     g7.a(4, g7.a("Loaded %d supporter uid(s) from cache", new Object[]{Integer.valueOf(b3.size())}), null);
                 }
             }
@@ -1403,13 +1403,13 @@ public abstract class v1 {
         textView.setTextSize(2, 14.0f);
         textView.setLineSpacing(0.0f, 1.0f);
         textView.setTextColor(parseColor);
-        x5.a("agQxa3pKQ/pjW/2yfRxbd6vJokdB4lQl5T4hPtzb580URxhRidSesAvEZKlGo2j2", "Ki2lEe3k8mzR8wGW", "aes", 0, textView);
+        textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         linearLayout2.addView(textView);
         TextView textView2 = new TextView(activity);
         textView2.setText(k7.a("badge_bulletin_button", "Подробнее"));
         textView2.setTextColor(-1);
         textView2.setTextSize(2, 13.0f);
-        x5.a("3adwHpEdJx+pekXfkZ3DVj545khEQ984awx9XZtexIGJK6NJ84fcYSS+zeuET0cu", "PmIWb5nG5dIjIf2j", "aes", 0, textView2);
+        textView2.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         textView2.setGravity(17);
         textView2.setPadding((int) TypedValue.applyDimension(1, 16.0f, activity.getResources().getDisplayMetrics()), 0, (int) TypedValue.applyDimension(1, 16.0f, activity.getResources().getDisplayMetrics()), 0);
         GradientDrawable gradientDrawable2 = new GradientDrawable();

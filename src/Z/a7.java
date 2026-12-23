@@ -220,7 +220,7 @@ public final class a7 {
         textView.setGravity(17);
         textView.setTextSize(2, 18.0f);
         textView.setTextColor(this.b.b ? -1 : Color.parseColor("#161823"));
-        x5.a("HeGy1WsbvgPxys3gMLvGrq50e8XqRjSkYMnOUndUC3R3b4W5HHtNsjE/rOg37NyZ", "GOMeLAhhnomu2LOE", "aes", 1, textView);
+        textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
         linearLayout.addView(textView);
         TextView textView2 = new TextView(this.a);
         textView2.setText(k7.a("reset_settings_desc"));
@@ -240,7 +240,7 @@ public final class a7 {
         textView3.setGravity(17);
         textView3.setTextColor(this.b.e());
         textView3.setTextSize(2, 15.0f);
-        x5.a("kSJ4WGzwKaA5GYwQOej0ldJrrmRNt36BZmrpbsLSVG0C8hfF3XZtzAP5vDF8CCZ/", "zO1qILVoV6GZ9XoM", "aes", 1, textView3);
+        textView3.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
         int parseColor = this.b.b ? -13882322 : Color.parseColor("#F1F1F2");
         float a2 = hi.a(this.b.a, 26.0f);
         GradientDrawable gradientDrawable2 = new GradientDrawable();
@@ -261,7 +261,7 @@ public final class a7 {
         textView4.setGravity(17);
         textView4.setTextColor(-1);
         textView4.setTextSize(2, 15.0f);
-        x5.a("P411Bwg0g+Ie/3gsFI2K2Uf1kD24N+G3OKX51bnhIkojGpiQt4itoTz6rUiKyAvs", "VQ1HX3TwlUC1XXzr", "aes", 1, textView4);
+        textView4.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
         this.b.getClass();
         int a3 = hi.a();
         float a4 = hi.a(this.b.a, 26.0f);

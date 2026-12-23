@@ -135,7 +135,7 @@ public abstract class uk {
             gradientDrawable.setColor((fcVar.e & 16777215) | 855638016);
             gradientDrawable.setStroke(a(fcVar.a, 1.0f), fcVar.e);
             textView.setTextColor(fcVar.e);
-            textView.setText(dm.a("PaAZMftNdujw13s9CrDGWbKb0hIPxgGsBBf8CpQcwms=", "ks2rIAiMFQTZ4d17", "aes", new StringBuilder(), str));
+            textView.setText(new StringBuilder().append("✓  ").append(str).toString());
         } else {
             gradientDrawable.setColor(0);
             gradientDrawable.setStroke(a(fcVar.a, 1.0f), fcVar.n);

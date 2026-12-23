@@ -22,9 +22,9 @@ class wd extends HookMethod {
         if ((j <= 0 || System.currentTimeMillis() - j >= 1200) && !Boolean.TRUE.equals(SearchHooks.l.get())) {
             SearchHooks.a(obj, f);
             Handler handler = SearchHooks.k;
-            handler.postDelayed(new xd(obj, f, ks.a("eXrGgFHkp1uQetmY1M3/MOJfVxICOPedH2LOWcZORxQ=", "d7bKhh7WjIgZTXsa", "aes", new StringBuilder().append(str))), 80L);
-            handler.postDelayed(new xd(obj, f, ks.a("+7zy1WRxE9wQTR0Fd3Q/1hDiGm2dJdIgEkw23qnp0MU=", "WCJoAQaSblkiEaCK", "aes", new StringBuilder().append(str))), 250L);
-            handler.postDelayed(new xd(obj, f, ks.a("gAjjEi7n5PwjBs8Ou3aj+fry8d3INhtutbyQhxOldcw=", "3LcXOTvInPcn9bW7", "aes", new StringBuilder().append(str))), 600L);
+            handler.postDelayed(new xd(obj, f, new StringBuilder().append(str).append("+80ms").toString()), 80L);
+            handler.postDelayed(new xd(obj, f, new StringBuilder().append(str).append("+250ms").toString()), 250L);
+            handler.postDelayed(new xd(obj, f, new StringBuilder().append(str).append("+600ms").toString()), 600L);
         }
     }
 }

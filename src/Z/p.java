@@ -83,7 +83,7 @@ public final class p {
         acVar.getClass();
         bc e = ac.e();
         e.i = z;
-        cm.a("brq4mrQMx7kc54JJt8E6dmBe/WY/ckL51CkWFTCrSWFwgEGUBaSUrs2J811A9UgP", "05gA4qp17JjpiP9D", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("anti_burnout_hide_system_bars", z).apply();
         this.d.setActive(true);
         this.d.a();
     }
@@ -92,7 +92,7 @@ public final class p {
         acVar.getClass();
         bc e = ac.e();
         e.h = z;
-        cm.a("ZNU5fnJSglDQ7pXmdsVCj3PA+g64SvVXTW2+kTnO3C0Yg9BzeD+sKvX46c59zcqD", "P8UQZeWYloGFPZ7g", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("anti_burnout_enable_on_start", z).apply();
         this.d.setActive(z);
     }
 
@@ -100,7 +100,7 @@ public final class p {
         acVar.getClass();
         bc e = ac.e();
         e.g = z;
-        cm.a("KqFioyX8cDeZcANFs/xHmZcehGWH8Y0j8MaQshH8HuQBUK9jFfX0WOr+dTamySDv", "AU9ulYr0cdmaasSt", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("anti_burnout_show_on_main", z).apply();
         ac.a().getClass();
         boolean z2 = ac.e().g;
         this.e.setAlpha(z2 ? 1.0f : 0.3f);

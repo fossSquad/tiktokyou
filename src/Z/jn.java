@@ -53,7 +53,7 @@ public abstract class jn {
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th);
         }
-        a = ks.a("VbLj0BiKpG2nB+fHkUW8fIa9KhIStRrs2J3NyVeq9ZU=", "XSXpugZHN9RW06Dw", "aes", new StringBuilder().append(activity.getPackageName()));
+        a = new StringBuilder().append(activity.getPackageName()).append(".fileprovider").toString();
         Uri uriForFile = FileProvider.getUriForFile(activity, a, file);
         Intent intent = new Intent("android.intent.action.SEND");
         intent.setType(str);

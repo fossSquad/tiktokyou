@@ -55,7 +55,7 @@ public final class v4 {
                 StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
                 a2 = String.format(Locale.US, "%.1f Mbps", Arrays.copyOf(new Object[]{Float.valueOf(i3 / 1000000.0f)}, 1));
             } else {
-                a2 = ks.a("O8EPiPF+vB81k4XAGq9oMqexHoAMe5FpmKdfMPXJl2k=", "cm4Bmziszm3DfnJW", "aes", new StringBuilder().append(Math.max(1, i3 / 1000)));
+                a2 = new StringBuilder().append(Math.max(1, i3 / 1000)).append(" Kbps").toString();
             }
             arrayList.add(a2);
         }
@@ -90,7 +90,7 @@ public final class v4 {
         }
         List list = (List) obj;
         String str = urlModel.urlKey;
-        return qp.a("MgR7sPlWm2NRM9ax+Do/XOSeXlTwEND+nrflwcZiLsk=", "JowRt7Gh6hqNkUJm", "aes", qp.a("rOXvzUSD1ZEaNbx6MOeife9QBByyuBG7jjyy8qR+Cyo=", "SZZvUCT9q8yVL6J2", "aes", new StringBuilder(), str), urlModel.uri).append(",urls=").append(list != null ? list.size() : 0).toString();
+        return new StringBuilder().append("key=").append(str).append(",uri=").append(urlModel.uri).append(",urls=").append(list != null ? list.size() : 0).toString();
     }
 
     public static final String c(o3 o3Var) {
@@ -297,7 +297,7 @@ public final class v4 {
         } else {
             a2 = a(str, e.urlKey, e.uri);
         }
-        return a(video, e, qp.a("eGOHRdbBUfugAiWd7FTXS+ZYYDhc9GrAP8+C/j7+xPAivg0gxjhxXGnaYuYhHfAv", "SxMG54Vkh5iwmAxk", "aes", new StringBuilder(), str).append("]").toString(), s4.e, a2, zc.b, 860, str);
+        return a(video, e, new StringBuilder().append("video.miscDownloadAddrs[").append(str).append("]").toString(), s4.e, a2, zc.b, 860, str);
     }
 
     public final ArrayList b(Video video) {
@@ -565,7 +565,7 @@ public final class v4 {
             c3 = null;
         }
         String c4 = c(jsonObject, "logo_type");
-        o3 a2 = a(this, video, m3Var.a, qp.a("dRIGpWLMVa7MLRFuyEhymYrQhWBaGYlVqftXLG7p5uFvkSNzLLUgYlLn8oenOhPJ", "oM7o0tj11k0go2xM", "aes", new StringBuilder(), c).append("]").toString(), s4.i, a(c4, c, c2), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
+        o3 a2 = a(this, video, m3Var.a, new StringBuilder().append("video.videoModel[").append(c).append("]").toString(), s4.i, a(c4, c, c2), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
         if (a2 == null || a2.d()) {
             return null;
         }

@@ -27,6 +27,6 @@ public final class wr {
 
     public final String toString() {
         String str = this.a;
-        return qp.a("g6gP/72chRr3689Jf3FLbcfBcZRU+crU5UaUXcO1p14=", "FFDa8dJ0eSsJiIBV", "aes", new StringBuilder(), str).append(", group=").append(this.b).append(")").toString();
+        return new StringBuilder().append("DmSource(id=").append(str).append(", group=").append(this.b).append(")").toString();
     }
 }

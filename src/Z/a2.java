@@ -16,7 +16,7 @@ public abstract class a2 {
             if (trim.isEmpty()) {
                 return "asset:supporter.png";
             }
-            return (a(trim) || trim.startsWith("asset:")) ? trim : dm.a("i9QiuTrrJmVlwRCInEk6WKRBxWPggXGd9818VgwdDUQ=", "AOgc3Ox0ITzbBCvK", "aes", new StringBuilder(), trim);
+            return (a(trim) || trim.startsWith("asset:")) ? trim : new StringBuilder().append("asset:").append(trim).toString();
         }
         return "asset:supporter.png";
     }

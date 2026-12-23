@@ -119,9 +119,9 @@ public abstract class k3 {
             if (th != null) {
                 throw th;
             }
-            throw new IllegalStateException(ks.a("Ltd/9uWw76r/BZHnK+6Oxgy95FTk9NG8WMOdqKa+cLJm6qel1j4PX5yakhm7PMWg", "Ar96mRkPlyVWvBeM", "aes", new StringBuilder().append(str)));
+            throw new IllegalStateException(new StringBuilder().append(str).append(" download failed").toString());
         }
-        throw new IllegalStateException(ks.a("kpD7SwhUoYFK2IwvX6OidnHAR0jHBVQhp6n+cT5oGHV4xYgNfq1fQCrP6NOyH9kV", "xvBx8CwGR2p4wyKS", "aes", new StringBuilder().append(str)).toString());
+        throw new IllegalStateException(new StringBuilder().append(str).append(" track has no URL").toString().toString());
     }
 
     public static final void a(Context context, p4 p4Var, l3 l3Var, fg fgVar, final u3 u3Var, boolean z) {
@@ -365,10 +365,10 @@ public abstract class k3 {
         String string2 = mediaFormat2.getString("mime");
         String str = string2 != null ? string2 : "";
         if (!SetsKt.setOf(new String[]{"video/avc", "video/hevc", "video/mp4v-es", "video/av01"}).contains(string)) {
-            throw new IllegalStateException(dm.a("ybfOJPQt5aFbUltQ7A2VChsPZG+BBo5WcaJ7iixIGW1xMl/nKGaX8wj5Hg8/Uuu2", "QwZUjU72UEkaS7RL", "aes", new StringBuilder(), string).toString());
+            throw new IllegalStateException(new StringBuilder().append("Unsupported DASH video codec: ").append(string).toString().toString());
         }
         if (!SetsKt.setOf(new String[]{"audio/mp4a-latm", "audio/mpeg", "audio/opus", "audio/vorbis"}).contains(str)) {
-            throw new IllegalStateException(dm.a("59RviSOS5lt6IDB15HlEx58qglnUvNiZ7EXAZWOTBFom4hvTuwqEv6Ttx/MvshCR", "kzeIriGtTW6DopWC", "aes", new StringBuilder(), str).toString());
+            throw new IllegalStateException(new StringBuilder().append("Unsupported DASH audio codec: ").append(str).toString().toString());
         }
     }
 
@@ -417,7 +417,7 @@ public abstract class k3 {
         if (obj == null) {
             obj = Long.valueOf(p4Var.a);
         }
-        String a2 = ks.a("wkSnOzYwzesCTWdrdxDX/TsoqOCUKzZNz9R5T1AxWNk=", "dMlhhh4spX8YqM7O", "aes", new StringBuilder().append("TikTok_").append(obj));
+        String a2 = new StringBuilder().append("TikTok_").append(obj).append(".mp4").toString();
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", a2);
         contentValues.put("mime_type", "video/mp4");

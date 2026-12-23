@@ -302,7 +302,7 @@ public abstract class fe {
                 if (byteArrayOutputStream.size() <= 25165824 - read) {
                     byteArrayOutputStream.write(bArr, 0, read);
                 } else {
-                    throw new IOException(ks.a("DGDh8Go7RESoQwdWlCdby1nMW3psd0kkqTo1kt1Ko3Y=", "iAUxhnv2uS7kh0WC", "aes", new StringBuilder().append("Banner image exceeds ").append(25165824)));
+                    throw new IOException(new StringBuilder().append("Banner image exceeds ").append(25165824).append(" bytes").toString());
                 }
             } else {
                 return byteArrayOutputStream.toByteArray();

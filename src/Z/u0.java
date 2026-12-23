@@ -438,7 +438,7 @@ public final class u0 {
             f = obj2;
             return obj2;
         }
-        throw new IllegalStateException(ks.a("TgYs0yUhXsbBprSwdYL+cKqdyov471oIWrC3qvwSEjwu/pIF3aREjcvtUB5ekWpi", "2Dfmq2AEIp3fxrAH", "aes", new StringBuilder().append(cls2.getName())));
+        throw new IllegalStateException(new StringBuilder().append(cls2.getName()).append(".INSTANCE is null").toString());
     }
 
     public static java.util.List a() {

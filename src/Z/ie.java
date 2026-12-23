@@ -268,7 +268,7 @@ public abstract class ie {
         if (obj == null) {
             obj = Long.valueOf(p4Var.a);
         }
-        String a2 = ks.a("YJd44hJ3FdgUttgmaO02a13uAnTVx2L2OuTtgbP2jk4=", "Je1l4tqoFFoaSSat", "aes", new StringBuilder().append("TikTok_").append(obj));
+        String a2 = new StringBuilder().append("TikTok_").append(obj).append(".mp4").toString();
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", a2);
         contentValues.put("mime_type", "video/mp4");

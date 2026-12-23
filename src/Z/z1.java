@@ -81,6 +81,6 @@ public final class z1 {
         String str3 = this.d;
         Boolean bool = this.e;
         String str4 = this.f;
-        return qp.a("h5VW/LvwLbgDlo8cKOhHeFGvIWTsZoYE9WuFOWF6KHw=", "IQ4UQ0lX2FVemEea", "aes", qp.a("aXpttbnvgC8dscenKlopQ7W6Z157cApycwMWYXOWI8g=", "3RPiSb08BPLL1m10", "aes", qp.a("9JbWj4RClJdzU3OZC3aj8fa8dBqJlWtqtg7zTZRj9No=", "4hea3UGN9xxH2hHJ", "aes", qp.a("kj808WMMCMqtA6Sk8v0hhmZGPq4GifzZRSv/JoFLxQI=", "u6xIA5WRhhGbHOjI", "aes", qp.a("SjaYn3ss6ZyiagozAbYCss/UqmM6cLvmnx62SR7bDreIpvxt2wJPxh+dS6XLl5dt", "2bij9WkI4xNUiDZh", "aes", new StringBuilder(), str).append(", isDeveloper=").append(z), str2), str3).append(", tinted=").append(bool), str4), this.g).append(")").toString();
+        return new StringBuilder().append("BadgePayload(uid=").append(str).append(", isDeveloper=").append(z).append(", status=").append(str2).append(", badgeUrl=").append(str3).append(", tinted=").append(bool).append(", text=").append(str4).append(", bannerUrl=").append(this.g).append(")").toString();
     }
 }

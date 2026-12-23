@@ -40,7 +40,6 @@ import Z.pj;
 import Z.pk;
 import Z.qd;
 import com.windukk.mod.hooks.UnlockLimitsHooks;
-import Z.qp;
 import Z.qs;
 import Z.re;
 import Z.rf;
@@ -95,7 +94,7 @@ public final class Main {
     static {
         INSTANCE = new Main();
         MOD_VERSION = "v5.3";
-        versionCode = 1797959742;
+        versionCode = 1797972630;
     }
 
     public static final void a(Runnable runnable, boolean z, Ref.BooleanRef booleanRef) {
@@ -346,7 +345,7 @@ public final class Main {
 
     public static final String userAgent(String str) {
         String str2 = MOD_VERSION;
-        return qp.a("84pSMU5kaVewbBOqZR99vJ7+/F3RlaryfbZjEbXpwV8=", "WF0LqZojjYDVVfIc", "aes", new StringBuilder(), str).append("/").append(str2).append(" (").append(versionCode).append(")").toString();
+        return new StringBuilder().append("TTMod-").append(str).append("/").append(str2).append(" (").append(versionCode).append(")").toString();
     }
 
     public static final Context getApplicationContext() {

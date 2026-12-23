@@ -75,49 +75,49 @@ public final class ac {
     public final void f(boolean z) {
         bc e = e();
         e.e = z;
-        cm.a("w+RFVGCBo5S6oLGchfluSRLlDj4e3UQp4Ca1ftZ0+bk=", "DleVn4vSpZ452z8A", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("hide_photos", z).apply();
     }
 
     public final void g(boolean z) {
         bc e = e();
         e.j = z;
-        cm.a("8nvdXLidsH00nHo9YjEm4Y9KvkZ025vWEpbUrxbL0ss=", "KTYmyR91ECNtBLKv", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("hide_stories", z).apply();
     }
 
     public final void h(boolean z) {
         bc e = e();
         e.z = z;
-        cm.a("93a6qYwfint1g3ildcg1xelqU5AmcMDJoqll0JggyT6wfwUxOTM54xObQe/GOCfC", "aioTGUetTQDbxDDo", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("skip_quality_picker", z).apply();
     }
 
     public final void j(boolean z) {
         bc e = e();
         e.O = z;
-        cm.a("hKi/D0t2lx2xFsfwql6HGh5ytcONFPEjhgYmDtZLlH0hG4yZF/JX27nzGETwFTQc", "R7uKvWH2thVV8zjx", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("ghost_hide_profile_views", z).apply();
     }
 
     public final void k(boolean z) {
         bc e = e();
         e.N = z;
-        cm.a("4sRaQwDzRI5xhhb+zb78bgsewcxvXz+sdb9yHu2+0u0=", "AzABVRgvXbFHKmqC", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("ghost_hide_read", z).apply();
     }
 
     public final void l(boolean z) {
         bc e = e();
         e.P = z;
-        cm.a("CNkzBF2Qer6TEWXxa05hl5HWJ2Tu4D4OGt+GkdUEUH4nkmZ8WzL/qmvRWHxtU5JR", "HMslR7TwB9YxLCXu", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("ghost_hide_story_views", z).apply();
     }
 
     public final void m(boolean z) {
         bc e = e();
         e.M = z;
-        cm.a("norp0fV4XlWqmQ6w4iig4RD+/qgAqnT+1sHkcUEAzLPKRwzT/sFBECDd6meOFHO1", "6k76vDtOiMqc4oJS", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("ghost_hide_typing", z).apply();
     }
 
     public final void n(boolean z) {
         bc e = e();
         e.R = z;
-        cm.a("FwIWR00w84tbTWUI88JAxrs3BWqHj2p0sMtN9id+2eA=", "9Y4MQhUJtuaNDOz5", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("hide_series", z).apply();
     }
 
     public static Set b() {
@@ -146,7 +146,7 @@ public final class ac {
     public final void e(boolean z) {
         bc e = e();
         e.c = z;
-        cm.a("sjGowbV6x8vL41eP+nCkXXxix/qANiPnJepHrOTBCCY=", "Mt2OGEGp8vRSPwPN", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("hide_lives", z).apply();
     }
 
     public final void c(boolean z) {
@@ -160,7 +160,7 @@ public final class ac {
     public final void d(boolean z) {
         bc e = e();
         e.L = z;
-        cm.a("Hm4XSGc5xKJOuaa66nPhSYFn0nKjN8XzYL41ns0VyFV8a/NzSLXMlkq6gvMksPVj", "pEYenneXc5CMHMKa", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("ghost_hide_online", z).apply();
     }
 
     public static void b(String str) {
@@ -181,7 +181,7 @@ public final class ac {
     public final void a(boolean z) {
         bc e = e();
         e.p = z;
-        cm.a("74rtDk6+zUDbp4YwWtQA9+s1ZxI5cu5jYvBMjirb+HouM6AiFgK6sIARjkfQUYrt", "zEnU8i8jmpfmCORc", "aes", e.a.edit(), z);
+        e.a.edit().putBoolean("always_show_progress_bar", z).apply();
     }
 
     public static String f() {

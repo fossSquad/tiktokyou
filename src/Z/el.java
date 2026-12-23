@@ -197,7 +197,7 @@ public abstract class el {
         try {
             runnable.run();
         } catch (Throwable th) {
-            String a2 = dm.a("DLlZ2oIMTOgrqRL+EcO5PPW12F+1t3bWbFalug5hp+Cv1i1KqYkckuWvo1PQgUQ3", "zUZ6oyBDm2ZeVuBm", "aes", new StringBuilder(), str);
+            String a2 = new StringBuilder().append("Comment menu click error for ").append(str).toString();
             Object obj2 = g7.a;
             g7.a(6, String.valueOf(a2), th);
         }

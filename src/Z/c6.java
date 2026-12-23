@@ -105,7 +105,7 @@ public class c6 extends BaseActivity {
         textView3.setText(k7.a("filter_words_add"));
         textView3.setTextSize(2, 14.0f);
         textView3.setTextColor(parseColor);
-        x5.a("U2ElQ0CgmrOPx1R0b59j8LmRDVwZ8NKqOdozJFIjB7TY4j3yhi08GTTk6F1R1ou3", "643CZjp3uMTG6x41", "aes", 0, textView3);
+        textView3.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         textView3.setPadding(a(12.0f), a(8.0f), 0, a(8.0f));
         textView3.setVisibility(8);
         textView3.setOnClickListener(new View.OnClickListener() {

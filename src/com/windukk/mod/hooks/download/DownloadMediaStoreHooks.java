@@ -48,6 +48,6 @@ public final class DownloadMediaStoreHooks {
         String str2 = this.c;
         String str3 = this.d;
         int i = this.e;
-        return qp.a("mHs1HDSXpbVeWm8ZaB3yDlydlpG0bem+CZKg25Rct+o=", "uFs5vqDQ1948GXf4", "aes", qp.a("p7mruHgX2ODYhcqtm5YcQ+JXDuCLC4mdY33Xt0pcy3w=", "nC4qDx3fzZBcUMCj", "aes", qp.a("64nKjP5qAmvzft5qEhAFwkqUQs+r+zjWQklbSnr5EzQ=", "JWjRPXhZNTBFnghV", "aes", new StringBuilder().append("DashTrack(urlModel=").append(urlModel), str), str2), str3).append(", bitRate=").append(i).append(", requestHeaders=").append(this.f).append(")").toString();
+        return new StringBuilder().append("DashTrack(urlModel=").append(urlModel).append(", fileId=").append(str).append(", codec=").append(str2).append(", format=").append(str3).append(", bitRate=").append(i).append(", requestHeaders=").append(this.f).append(")").toString();
     }
 }

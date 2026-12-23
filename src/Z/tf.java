@@ -45,7 +45,7 @@ public final class tf {
         textView.setText(a3);
         textView.setTextColor(-1);
         textView.setTextSize(2, 14.0f);
-        x5.a("mev470oG4DaRU2/WRBB54QuvGe2IHL6Yt58Q7f3PEz74iqj8ZxU2lwU8FYJxVnRX", "JqJYHX8jThsLNajN", "aes", 0, textView);
+        textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         textView.setGravity(17);
         textView.setPadding(hi.a(this.b.a, 20.0f), 0, hi.a(this.b.a, 20.0f), 0);
         GradientDrawable gradientDrawable2 = new GradientDrawable();
@@ -61,7 +61,7 @@ public final class tf {
         textView2.setText(k7.a("bulletin_title"));
         textView2.setTextSize(2, 14.0f);
         textView2.setTextColor(z ? -16777216 : -1);
-        x5.a("89gY06sgibosukoy4RD7+YJgdoO6zWq4+mQiv30thQdP5cVBjlJZh28M0ZJT0kGE", "c6B9tuMoMvGLalwF", "aes", 1, textView2);
+        textView2.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 1));
         linearLayout.addView(textView2);
         TextView textView3 = new TextView(this.a);
         textView3.setText(k7.a("bulletin_subtitle"));

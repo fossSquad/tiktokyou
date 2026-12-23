@@ -57,7 +57,7 @@ public final class g0 {
     public static void c() {
         l0 c2 = z.c();
         if (c2 instanceof k0) {
-            g7.a(4, g7.a(dm.a("kHXs/FiN0iS/KLnWBejgn8Wv4cPTwdEMlIzAeQOA5SgP+Jlux1caTo5U3JA9kW8D", "DrQuILcXuOpEoLyA", "aes", new StringBuilder(), ((k0) c2).a), new Object[0]), null);
+            g7.a(4, g7.a(new StringBuilder().append("Recipient refresh skipped: ").append(((k0) c2).a).toString(), new Object[0]), null);
             return;
         }
         if (c2 instanceof j0) {
@@ -72,7 +72,7 @@ public final class g0 {
                 a((d0) obj, true);
             }
             a((List) j0Var.a);
-            g7.a(4, g7.a(ks.a("BImc8thJ4deg54i/Ti3q6zIw7Zl2SmnpYD+VtsyNIv4IMbjrHT3ic4Tr86zjrIH+", "2wA6uguKOcGJxQ61", "aes", new StringBuilder().append("Recipient refresh: ").append(j0Var.a.size())), new Object[0]), null);
+            g7.a(4, g7.a(new StringBuilder().append("Recipient refresh: ").append(j0Var.a.size()).append(" streak partner(s)").toString(), new Object[0]), null);
             return;
         }
         throw new NoWhenBranchMatchedException();

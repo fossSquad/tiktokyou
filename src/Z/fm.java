@@ -6,7 +6,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Toast;
-import com.vapro.vae.stringfog.StringFogRuntime;
 import com.windukk.mod.Main;
 import com.windukk.stable.NativeCrashGuard;
 import com.windukk.stable.RemoteConfig;
@@ -29,10 +28,6 @@ public abstract class fm {
 
     public static boolean a(Activity activity, Runnable runnable) {
         String a2;
-        String str;
-        String str2;
-        String str3;
-        String str4;
         final List pendingReports = NativeCrashGuard.pendingReports(activity.getApplicationContext());
         boolean isRecovering = RemoteConfig.isRecovering();
         if (pendingReports.isEmpty() && (!isRecovering || b)) {
@@ -46,28 +41,9 @@ public abstract class fm {
                 a2 = a(file);
             }
             boolean startsWith = a2.startsWith("kind=java\n");
-            if (isRecovering) {
-                str = "VZ6IZJczroujUVFTU3ST9mfeT9H3hGIjfuXxU/MbVicWg3W4i06XTTJSS45iCkDb";
-                str2 = "Gy4Ehae64Qf5viIT";
-            } else if (startsWith) {
-                str = "6DROX3bBD0MsBnRliNPlysb5LLs9DhhbaoSDSw8uUfwKMXFUGBmeGksbeeKU58vH";
-                str2 = "YIYJRDZyVnxwYP89";
-            } else {
-                str = "7MXCsY+d0m3emvW7igrJ3Ruaav2jBUUsAYPK9CH2m997e1gvRhXTsu9zP25qKZQ1";
-                str2 = "BBE1hqOEHVbZ1FtE";
-            }
-            String decrypt = StringFogRuntime.decrypt(str, str2, "aes");
-            if (isRecovering) {
-                str3 = "pdYNZ5iOtn2XGtZaB9qpN3H0IFzPlht1D8SXVwXru+iUkT2WmaW0xRd24za/KxB0";
-                str4 = "iYyvJQTMvQ9GXZPa";
-            } else if (startsWith) {
-                str3 = "3VHG09PgE7f8uGvBTo5CvDK0hJ4Z/+w6Yhd0r8EqZRlFJpansvUPNj1AshyE+WOS";
-                str4 = "Uc3aAJu8enIKWLmu";
-            } else {
-                str3 = "kJsOzdb4WXlDfCWdzm4qLm3BJGyPdGAYgLZSJ3wVm5kuBhx+2buF8wkIFKRC1xKk";
-                str4 = "AordQLOsxnj4rJwO";
-            }
-            fc a3 = new fc(activity).b(k7.a(decrypt)).a((CharSequence) k7.a(StringFogRuntime.decrypt(str3, str4, "aes")));
+            String decrypt = isRecovering ? "native_crash_title_safe" : startsWith ? "java_crash_title" : "native_crash_title";
+            String decrypt2 = isRecovering ? "native_crash_subtitle_safe" : startsWith ? "java_crash_subtitle" : "native_crash_subtitle";
+            fc a3 = new fc(activity).b(k7.a(decrypt)).a((CharSequence) k7.a(decrypt2));
             a3.x = runnable;
             if (file != null) {
                 a3.a().addView(a(a3, file, a2));
@@ -299,7 +275,7 @@ public abstract class fm {
     }
 
     public static String a() {
-        return ks.a("qjUKmOesMW5juQkvIeySvC6IRAZiCeK8F87We6l/1n4=", "DpSvbsUxFLMmwHtP", "aes", new StringBuilder().append("ttmod_crash_").append(new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date())).append("_").append(Main.MOD_VERSION));
+        return new StringBuilder().append("ttmod_crash_").append(new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date())).append("_").append(Main.MOD_VERSION).append(".zip").toString();
     }
 
     public static LinearLayout a(final fc fcVar, final Activity activity, final List list, final String str) {

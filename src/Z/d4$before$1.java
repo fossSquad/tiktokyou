@@ -9,7 +9,7 @@ public final class d4$before$1 extends HookMethod {
         try {
             d4.a(hookMethodParam);
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("KUByBoDXo/eAA6d7NX1AlluhdWoDbiTmXBnvgq/vhX4pW5wBImCVBWafZmSOHHFl", "ZflpJNlnyGacYVl5", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
         }
     }
 }

@@ -1,6 +1,4 @@
 package c;
-
-import com.vapro.vae.stringfog.StringFogRuntime;
 import java.io.IOException;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
@@ -65,7 +63,7 @@ public final class e {
                             str = b3;
                             j = a2;
                         } else {
-                            throw new IOException(a.c.a("ML4L9CsgQ+R1ZY92CzT5T8zSQ2VRbB6xaHYzEfp+LJI=", "T8b44kLm6lfC5jq2", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), decrypt));
+                            throw new IOException(new StringBuilder().append("Invalid ").append(decrypt).toString());
                         }
                     } else {
                         if (obj instanceof List) {
@@ -96,13 +94,13 @@ public final class e {
                                                     a2 = j2;
                                                     i = 1;
                                                 } else {
-                                                    throw new IOException(a.c.a("ML4L9CsgQ+R1ZY92CzT5T8zSQ2VRbB6xaHYzEfp+LJI=", "T8b44kLm6lfC5jq2", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str3));
+                                                    throw new IOException(new StringBuilder().append("Invalid ").append(str3).toString());
                                                 }
                                             } else {
-                                                throw new IOException(a.c.a("5tXIHYnK8nxYSu36dfT8x8jXyecnFejFrwkJfdy2focbmQy2uuzOTfb6JP7ahfn6", "iCZPMmpSMehcvwcM", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), b4));
+                                                throw new IOException(new StringBuilder().append("Full payload name must match ").append(b4).toString());
                                             }
                                         } else {
-                                            throw new IOException(a.c.a("pK6GAXT9FPzeVsCrItMYWpO3R665OVWd5n8FRsdnxYXbOm7B0TGcY0eaIc9fTVt9SrjsOYxuozcjyL9oY9pEPg==", "BqFIHNVpt7dy2b1d", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), decrypt2));
+                                            throw new IOException(new StringBuilder().append("dexFiles must be sequential; expected ").append(decrypt2).toString());
                                         }
                                     } else {
                                         throw new IOException("dexFiles entries must be objects");
@@ -162,7 +160,7 @@ public final class e {
                 return str2;
             }
         }
-        throw new IOException(a.c.a("Dz7pQ3XOUIXO78Hziwy8MD0WIeFQkT2YS/rDoHWCa0bv4ksxffApS8xpQcvF+Zj2", "LIDEsd2NzxL6o0zI", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str));
+        throw new IOException(new StringBuilder().append("Missing/invalid ").append(str).toString());
     }
 
     public static long a(Map map, String str) {
@@ -170,13 +168,13 @@ public final class e {
         if (obj instanceof Long) {
             return ((Long) obj).longValue();
         }
-        throw new IOException(a.c.a("uww6aDgcxeZaoSFdSdVFbgOtqLGldYpBMx+Wlxy7f7iakhvEkPzfjgw2WIlr+qf2", "0EdYsmcW2HFYsNA1", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str));
+        throw new IOException(new StringBuilder().append("Missing/invalid ").append(str).toString());
     }
 
     public static String a(String str, String str2) {
         if (str.length() == 64 && str.matches("[0-9a-fA-F]{64}")) {
             return str.toLowerCase(Locale.ROOT);
         }
-        throw new IOException(a.c.a("G94tdMIB1Yim0pNBFKptZzK56d9x6DKqwBm5j77N9pw63arwlHGdm2aGSxsapRbB", "Yd6hYfKiYs8dCo6X", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str2));
+        throw new IOException(new StringBuilder().append("Invalid SHA-256 in ").append(str2).toString());
     }
 }

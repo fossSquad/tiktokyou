@@ -37,7 +37,7 @@ public final class bk {
         Method a2 = j9.a.a(cls, Class.forName("com.bytedance.im.core.conversation.core.model.Conversation"), Activity.class, Class.forName("X.03z4"));
         if (Intrinsics.areEqual(a2.getReturnType(), Object.class)) {
             HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(Boolean.FALSE));
-            g7.a(4, g7.a(qp.a("VXqG01H8R+2xB0vnzSUhJMPq+Kp8AEX6L7E2tbdUohVrAqOeAduyRLlMV2o9mpZm", "3VkLOQ4K5RKD9A7Y", "aes", new StringBuilder(), cls.getName()).append("#").append(a2.getName()).toString(), new Object[0]), null);
+            g7.a(4, g7.a(new StringBuilder().append("Unlocked pinned chats via ").append(cls.getName()).append("#").append(a2.getName()).toString(), new Object[0]), null);
             return;
         }
         throw new IllegalStateException(("Unexpected pinned-chat guard return type: " + a2).toString());

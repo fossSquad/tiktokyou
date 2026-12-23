@@ -103,7 +103,7 @@ public final class sn {
             }
             Throwable th2 = ResultCompat.exceptionOrNull(obj);
             if (th2 != null) {
-                g7.a(6, g7.a(dm.a("FqLGIm0oxMk+MSWRkvMsWsR5hX89YcyuD3pjKu2Io7+n9Ptrfqq/MKMWYlmPyIX+6sCQ8qug4IshMCTCWp48Xw==", "lznjgEP8zJgokdil", "aes", new StringBuilder(), w7Var.b), new Object[0]), th2);
+                g7.a(6, g7.a(new StringBuilder().append("Unsent message icon hook failed for ").append(w7Var.b).toString(), new Object[0]), th2);
             }
         }
     }

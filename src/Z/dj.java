@@ -35,6 +35,6 @@ public final class dj {
         String str = this.a;
         double d = this.b;
         Double d2 = this.c;
-        return qp.a("Q6vjH/rAJOkD2cjv/j/dIh8ROe0qRy+hjNyy3bwLahxEnx4SG7ctwHISewG9ymtl", "09qy6ceOdnyaS2IM", "aes", new StringBuilder(), str).append(", value=").append(d).append(", progress=").append(d2).append(", seconds=").append(this.d).append(")").toString();
+        return new StringBuilder().append("Prediction(label=").append(str).append(", value=").append(d).append(", progress=").append(d2).append(", seconds=").append(this.d).append(")").toString();
     }
 }

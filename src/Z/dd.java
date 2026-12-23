@@ -169,7 +169,7 @@ public final class dd {
         }
         String lowerCase = cdVar.name().toLowerCase(Locale.ROOT);
         ao aoVar = ao.a;
-        ao.a.a(ao.d, dm.a("01Y447UThBCIAL/HPsED5bkl03vClQhJM7/A9MgatHg=", "LQYTUTX2zUWkVhYH", "aes", new StringBuilder(), lowerCase), 32);
+        ao.a.a(ao.d, new StringBuilder().append("ota_").append(lowerCase).toString(), 32);
         if (bdVar != null) {
             c.post(new Runnable() {
                 @Override

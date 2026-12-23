@@ -132,6 +132,13 @@ WRAPPERS = (
     ("a.a", 5, lambda a, p: f"{a[0]}.append({p}).append({a[1]}).toString()"),
     ("b5.a", 5, lambda a, p: f"{a[1]}.setTypeface(Typeface.create({p}, {a[0]}))"),
     ("c5.a", 4, lambda a, p: f"{a[0]}.setText(l6.a({p}))"),
+    ("dm.a", 5, lambda a, p: f"{a[0]}.append({p}).append({a[1]}).toString()"),
+    ("qp.a", 5, lambda a, p: f"{a[0]}.append({p}).append({a[1]})"),
+    ("ks.a", 4, lambda a, p: f"{a[0]}.append({p}).toString()"),
+    ("cm.a", 5, lambda a, p: f"{a[0]}.putBoolean({p}, {a[1]}).apply()"),
+    ("x5.a", 5, lambda a, p: f"{a[1]}.setTypeface(android.graphics.Typeface.create({p}, {a[0]}))"),
+    ("a.c.a", 5, lambda a, p: f"{a[0]}.append({p}).append({a[1]}).toString()"),
+    ("c.a", 5, lambda a, p: f"{a[0]}.append({p}).append({a[1]}).toString()"),
 )
 
 
@@ -387,10 +394,20 @@ def transform_direct(src: str, counts: Counter) -> str:
 
 
 def transform_wrappers(src: str, pkg_a: bool, counts: Counter) -> str:
+    def wrapper_literal(raw: str, pos: int) -> str | None:
+        stripped = raw.strip()
+        if stripped == "StringFogRuntime.ALGORITHM_AES":
+            return '"aes"'
+        if stripped == "StringFogRuntime.ALGORITHM_XOR":
+            return '"xor"'
+        return arg_literal(src, pos, raw)
+
     for name, nargs, build in WRAPPERS:
         if name == "a.a" and not pkg_a:
             continue
-        pattern = re.compile(r"(?<![\w$])" + re.escape(name) + r"\(")
+        if name == "c.a" and not pkg_a:
+            continue
+        pattern = re.compile(r"(?<![\w$.])" + re.escape(name) + r"\(")
         progress = True
         while progress:
             progress = False
@@ -403,7 +420,7 @@ def transform_wrappers(src: str, pkg_a: bool, counts: Counter) -> str:
                 args = split_args(src[open_idx + 1 : end])
                 if len(args) != nargs:
                     continue
-                lits = [arg_literal(src, start, a) for a in args[:3]]
+                lits = [wrapper_literal(a, start) for a in args[:3]]
                 if any(x is None for x in lits):
                     continue
                 algo = unescape_java(lits[2][1:-1])

@@ -66,14 +66,14 @@ public abstract class on {
         String decrypt2 = (a.d ? "_dark" : "_light");
         FrameLayout frameLayout = new FrameLayout(a.a);
         frameLayout.addView(new nn(a, decrypt2), new FrameLayout.LayoutParams(-1, -2));
-        BitmapDrawable a6 = a.a(dm.a("3eq4edolUP6uXMOEf3S5UnXVpNYFF9VEr1qfBY4U7HQ=", "F6YDPcPATGtZPp5z", "aes", new StringBuilder(), dm.a("Fqbler2aB/auo12BMroOhz7iAbUIPT/SPEMvcApbemY=", "P81L3VxlXhTtJUdO", "aes", new StringBuilder(), decrypt2)));
+        BitmapDrawable a6 = a.a(new StringBuilder().append("support_sheet/").append(new StringBuilder().append("edge_left").append(decrypt2).toString()).toString());
         ImageView.ScaleType scaleType = ImageView.ScaleType.FIT_XY;
         ImageView imageView3 = new ImageView(a.a);
         imageView3.setScaleType(scaleType);
         imageView3.setImageDrawable(a6);
         imageView3.setImportantForAccessibility(2);
         frameLayout.addView(imageView3, new FrameLayout.LayoutParams(Main.dp(21.0f), -1, 3));
-        BitmapDrawable a7 = a.a(dm.a("3eq4edolUP6uXMOEf3S5UnXVpNYFF9VEr1qfBY4U7HQ=", "F6YDPcPATGtZPp5z", "aes", new StringBuilder(), dm.a("aGu0P7yi9089I/Fzc/z1DCCQWEy24v3KPH1MNurdRn0=", "oHiCpEUBpFir20MW", "aes", new StringBuilder(), decrypt2)));
+        BitmapDrawable a7 = a.a(new StringBuilder().append("support_sheet/").append(new StringBuilder().append("edge_right").append(decrypt2).toString()).toString());
         ImageView imageView4 = new ImageView(a.a);
         imageView4.setScaleType(scaleType);
         imageView4.setImageDrawable(a7);
@@ -138,7 +138,7 @@ public abstract class on {
         a.addView(imageView, new LinearLayout.LayoutParams(-1, Main.dp(186.0f)));
         TextView a3 = fcVar.a(14.0f, true, fcVar.h);
         a3.setGravity(17);
-        a3.setText(k7.a(qp.a("j5N9E9ddG/3tjFfVCwNvec2BKO6K1JL5GJ6c+CiB3o4=", "kjoYdrbvQuOfHZXl", "aes", new StringBuilder(), str).append("_title").toString()));
+        a3.setText(k7.a(new StringBuilder().append("badge_sheet_").append(str).append("_title").toString()));
         a.addView(a3, new LinearLayout.LayoutParams(-1, -2));
         int a4 = Main.dp(9.0f);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) a3.getLayoutParams();
@@ -146,7 +146,7 @@ public abstract class on {
         a3.setLayoutParams(layoutParams);
         TextView a5 = fcVar.a(14.0f, false, fcVar.i);
         a5.setGravity(17);
-        a5.setText(k7.a(qp.a("bpxRw9dRPOjocEbFGE3S/zulHBU60KoQgzGSyqdWaYE=", "UhT6ZuT0wYP4R74x", "aes", new StringBuilder(), str).append("_subtitle").toString()));
+        a5.setText(k7.a(new StringBuilder().append("badge_sheet_").append(str).append("_subtitle").toString()));
         a.addView(a5, new LinearLayout.LayoutParams(-1, -2));
         int a6 = Main.dp(5.0f);
         LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) a5.getLayoutParams();

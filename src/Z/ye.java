@@ -137,7 +137,7 @@ public abstract class ye {
         try {
             HookBridge.hookAllMethods(TelephonyManager.class, str, new StoryEngagementHooks(supplier));
         } catch (Throwable th) {
-            String a = ks.a("BSgM1PhHr2cg4/gQWHD/DBq1gvkQBHKYOo1ej7csq6Y=", "gMOz51zxXKgAEhnx", "aes", qp.a("tXgJdkYdoMyHmnf5k+SJ8+wPuKKLeShQtFWsKGUWOw15oSvffuSij/nbRnGrCzkB", "TZRCzvSBQO89A6mf", "aes", new StringBuilder(), str));
+            String a = new StringBuilder().append("TelephonyManager.").append(str).append(" hook failed: ").toString();
             Object obj = g7.a;
             g7.a(6, String.valueOf(a), th);
         }

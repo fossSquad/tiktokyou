@@ -30,6 +30,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.recyclerview.widget.RecyclerView;
 import com.ss.android.ugc.aweme.comment.model.Comment;
+import com.windukk.mod.hooks.commentimage.b;
+import com.windukk.mod.hooks.commentimage.c;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -106,9 +108,9 @@ public abstract class fl {
                 str = String.valueOf(System.currentTimeMillis());
             }
             if (size > 1) {
-                a2 = ks.a("tlTRPlN1izpZWtFkaOz4TUc/vmUL4aPtX96v+yeWWG8=", "aPXJJWknqu0P9efn", "aes", qp.a("+2JkXDAB0iNU3bxIaTxA0re7sSJVasxPxGdHIo8bZtEy7vltg3PdDOYah3AE8bIw", "GpdMgK0hwqS8zWGB", "aes", new StringBuilder(), str).append("_").append(size));
+                a2 = new StringBuilder().append("TikTok_comments_").append(str).append("_").append(size).append(".png").toString();
             } else {
-                a2 = ks.a("/99SxAEpmsF/lTLQwEjHzLq4Vcyg1tvBp20Z2qtRRqY=", "pyQakiALhIw75i4V", "aes", qp.a("NSk5T23cYysIvd5KxLhQr7QrmCfN+PBzaFWwbTmMIhw=", "2AW6EXEGibmEgI7h", "aes", new StringBuilder(), str));
+                a2 = new StringBuilder().append("TikTok_comment_").append(str).append(".png").toString();
             }
             a.execute(new Runnable() {
                 @Override
@@ -146,7 +148,7 @@ public abstract class fl {
                 }
                 Iterator it = list.iterator();
                 while (it.hasNext()) {
-                    ((com.windukk.mod.hooks.commentimage.c) it.next()).a();
+                    ((c) it.next()).a();
                 }
             } catch (Throwable th) {
                 th = th;
@@ -161,7 +163,7 @@ public abstract class fl {
                     }
                     Iterator it2 = list.iterator();
                     while (it2.hasNext()) {
-                        ((com.windukk.mod.hooks.commentimage.c) it2.next()).a();
+                        ((c) it2.next()).a();
                     }
                 }
             }
@@ -254,12 +256,12 @@ public abstract class fl {
     public static String a(Comment comment) {
         String cid = comment.getCid();
         if (cid != null && !cid.isEmpty()) {
-            return dm.a("UizY0Q+DYO5A3gGOv2bNkSfsfGY4Z5FUChIlj8+Clbw=", "ixmZqHd0Hzx3thJx", "aes", new StringBuilder(), cid);
+            return new StringBuilder().append("cid:").append(cid).toString();
         }
         return "obj:" + System.identityHashCode(comment);
     }
 
-    public static com.windukk.mod.hooks.commentimage.c a(int i, View view) {
+    public static c a(int i, View view) {
         int width = view.getWidth();
         int height = view.getHeight();
         if (width > 0 && height > 0) {
@@ -271,14 +273,14 @@ public abstract class fl {
                 Canvas canvas = new Canvas(createBitmap);
                 canvas.drawColor(i);
                 view.draw(canvas);
-                return new com.windukk.mod.hooks.commentimage.c(createBitmap, i);
+                return new c(createBitmap, i);
             } catch (Throwable th) {
                 try {
                     createBitmap.recycle();
                     throw th;
                 } finally {
                     for (int size = arrayList.size() - 1; size >= 0; size--) {
-                        com.windukk.mod.hooks.commentimage.b bVar = (com.windukk.mod.hooks.commentimage.b) arrayList.get(size);
+                        b bVar = (b) arrayList.get(size);
                         Drawable drawable = bVar.b;
                         if (drawable != null) {
                             bVar.a.setBackground(drawable);
@@ -338,7 +340,7 @@ public abstract class fl {
             Drawable background = view2.getBackground();
             Drawable foreground = view2.getForeground();
             if (background != null || foreground != null) {
-                arrayList.add(new com.windukk.mod.hooks.commentimage.b(view2, background, foreground));
+                arrayList.add(new b(view2, background, foreground));
                 if (background != null) {
                     view2.setBackground(null);
                 }
@@ -358,26 +360,26 @@ public abstract class fl {
     public static Bitmap a(List list) {
         int i = 0;
         if (list.size() == 1) {
-            return ((com.windukk.mod.hooks.commentimage.c) list.get(0)).a.copy(Bitmap.Config.ARGB_8888, false);
+            return ((c) list.get(0)).a.copy(Bitmap.Config.ARGB_8888, false);
         }
         Iterator it = list.iterator();
         int i2 = 0;
         int i3 = 0;
         while (it.hasNext()) {
-            com.windukk.mod.hooks.commentimage.c cVar = (com.windukk.mod.hooks.commentimage.c) it.next();
+            c cVar = (c) it.next();
             if (!cVar.a.isRecycled()) {
                 i2 = Math.max(i2, cVar.a.getWidth());
                 i3 += cVar.a.getHeight();
             }
         }
         if (i2 > 0 && i3 > 0) {
-            int i4 = ((com.windukk.mod.hooks.commentimage.c) list.get(0)).b;
+            int i4 = ((c) list.get(0)).b;
             Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(createBitmap);
             canvas.drawColor(i4);
             Iterator it2 = list.iterator();
             while (it2.hasNext()) {
-                com.windukk.mod.hooks.commentimage.c cVar2 = (com.windukk.mod.hooks.commentimage.c) it2.next();
+                c cVar2 = (c) it2.next();
                 if (!cVar2.a.isRecycled()) {
                     canvas.drawBitmap(cVar2.a, 0.0f, i, (Paint) null);
                     i += cVar2.a.getHeight();
@@ -603,7 +605,7 @@ public abstract class fl {
         w3 w3Var = w3.a;
         String decrypt = "Photos";
         w3Var.getClass();
-        File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("s2ZgHCo7xf8joLjNqoG4lcQWDHWXRZ/0L8I/0zW9WYg=", "btTnjpsSCM72ixx6", "aes", new StringBuilder(), decrypt));
+        File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), new StringBuilder().append("TikTokYou/").append(decrypt).toString());
         file.mkdirs();
         if (!file.isDirectory() && !file.mkdirs()) {
             throw new IllegalStateException("Cannot create " + file);

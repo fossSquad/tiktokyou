@@ -46,6 +46,6 @@ public final class q4 {
         boolean z = this.c;
         String str2 = this.d;
         String str3 = this.e;
-        return qp.a("e4f7PwVd9CwZENLtFXx7oLWxEtYy88CqTyp8oKXlkT4=", "EGxVTjJuvVSQKwsp", "aes", qp.a("+zjkiZhpkkwCYvv00VXWwIEauIPfY54cEgjhVFqJGdC2BuxtStKOHTuqPRZFaIne", "3uLLBumiPoklPExg", "aes", qp.a("54RAeaBV0vGX+ZmYieK4h075SaFiJ154YKYV0cWJdbA=", "WagmxfjlCjNYC9GJ", "aes", new StringBuilder().append("MediaTarget(sessionId=").append(j), str).append(", audioOnly=").append(z), str2), str3).append(", createdAtMs=").append(this.f).append(")").toString();
+        return new StringBuilder().append("MediaTarget(sessionId=").append(j).append(", fileBase=").append(str).append(", audioOnly=").append(z).append(", fileExtension=").append(str2).append(", mimeType=").append(str3).append(", createdAtMs=").append(this.f).append(")").toString();
     }
 }

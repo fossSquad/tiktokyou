@@ -8,6 +8,7 @@ import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.PhotoModeImageInfo;
 import com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel;
 import com.ss.android.ugc.aweme.feed.model.Video;
+import com.windukk.mod.b;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -124,7 +125,7 @@ public final class xm {
     }
 
     public static final Method a() {
-        v9 v9Var = com.windukk.mod.b.a;
+        v9 v9Var = b.a;
         return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
     }
 

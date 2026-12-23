@@ -1,6 +1,4 @@
 package a;
-
-import com.vapro.vae.stringfog.StringFogRuntime;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -39,20 +37,20 @@ public abstract class e {
                         for (String str : d.a(file)) {
                             for (String str2 : f9b) {
                                 if (str.startsWith(str2)) {
-                                    throw new IOException(c.a("yWTBlDMv/5QkmylJbnIDXTFIilvHl8D0XFKsRk0LeqHc4VgsHGHsPwpSloT3MtkB1IFeveuVFZ8UXrsPzDnk/Q==", "tYyw8nITrvPJoTpU", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str));
+                                    throw new IOException(new StringBuilder().append("Dynamic dex contains stable/runtime class: ").append(str).toString());
                                 }
                             }
                         }
                         for (String str3 : d.b(file)) {
                             for (String str4 : f10c) {
                                 if (str3.startsWith(str4)) {
-                                    throw new IOException(c.a("ZoLXwLZb5x+/3kqZBFl7kHHPw1FT/5kAqzdy/HZniMWItSy68ABEpWR+6Ldrw/9HDKl7NhS3kiAVpcqRsYTdWw==", "aiGlM7jZwSnJUd5I", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str3));
+                                    throw new IOException(new StringBuilder().append("Dynamic dex contains unrelocated reference: ").append(str3).toString());
                                 }
                             }
                         }
                         for (String str5 : d.a(file)) {
                             if (!linkedHashSet.add(str5)) {
-                                throw new IOException(c.a("cBTeyFVt1M0mbgspVk/FHwatR2TsAs9f8SwsNXqMev6klqwVo6123X00ZVkloau+jijYwtwTuXIaXnbaYqEYXQ==", "yirUQRKMK0VB4QRi", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), str5));
+                                throw new IOException(new StringBuilder().append("Dynamic dex set contains duplicate class: ").append(str5).toString());
                             }
                         }
                     } catch (Throwable th) {

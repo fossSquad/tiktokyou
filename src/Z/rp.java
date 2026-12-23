@@ -48,6 +48,6 @@ public final class rp {
         String str4 = this.d;
         String str5 = this.e;
         String str6 = this.f;
-        return qp.a("WNUkhyFwsQjQBMhAZ5U+0A3LwgmENxEEPa/pVvTyVss=", "LPkstAPPGtzppoX5", "aes", qp.a("ZXH9NvFvS2J8mWTIaYhMnBYwa3x6Zyol8rus7SfrCxc=", "kKzrmXj6Xijy0KB9", "aes", qp.a("B6b+LARMcEzyAMmpDynk6ggElqfY0OJHgaTKw2MIocE=", "aOmaHxCnqUZQ5VJW", "aes", qp.a("E9G1Ka7cysqrYslCktJ5MDqDeRTP61h210tEHh74kPE=", "ldg1Nq3csZGEanha", "aes", qp.a("yfX/b0s9nDejUlap6A/p09k8LeWFz0Gvtdl3mhgucUc=", "rtggntsXgUZrpCV5", "aes", qp.a("iOgN1HauGyyxofdXDChYT8DfO1fxSKxUuvWu0nMFSzk=", "F8vYQOtc5SZSzrNQ", "aes", new StringBuilder(), str), str2), str3), str4), str5), str6).append(", attentionSeconds=").append(this.g).append(")").toString();
+        return new StringBuilder().append("Notice(id=").append(str).append(", title=").append(str2).append(", body=").append(str3).append(", button=").append(str4).append(", url=").append(str5).append(", image=").append(str6).append(", attentionSeconds=").append(this.g).append(")").toString();
     }
 }

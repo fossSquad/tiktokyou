@@ -29,6 +29,6 @@ public final class sm {
 
     public final String toString() {
         String str = this.a;
-        return qp.a("eAaqIn8OJYzgHL5QYFa5sHmR7zVJhcW3vBd1Ko8zHgU=", "KbdsLBAFGQBkHSA9", "aes", qp.a("X5a4uLSPVS8I90xyEJ4cYguQcNKpvxXhGQuG8oomABQ=", "ANFRDHLm167CQzVP", "aes", new StringBuilder(), str), this.b).append(")").toString();
+        return new StringBuilder().append("Account(uid=").append(str).append(", secUid=").append(this.b).append(")").toString();
     }
 }

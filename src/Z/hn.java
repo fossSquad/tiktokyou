@@ -38,7 +38,7 @@ public final class hn extends HookMethod {
                 g7.a(6, g7.a("Publish overrides failed", new Object[0]), th2);
             }
         } catch (Throwable th3) {
-            g7.a(6, g7.a(dm.a("bHFElXaXN5E7qYMwgqXLmLzK4pmpy1+pQGw4QKJ/oNkli6jZvr6EKwFYwpLg/fyX", "0KhDaVsjwJcMO21f", "aes", new StringBuilder(), hookMethodParam.method.getName()), new Object[0]), th3);
+            g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th3);
         }
     }
 }

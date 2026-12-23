@@ -27,6 +27,6 @@ public final class dr {
 
     public final String toString() {
         String str = this.a;
-        return qp.a("Mbu/uQTXPkfwHXVAWdGtgT/IPY+OP2VqcA/xLKrNWoM=", "gH6SmTy1jGseVLkv", "aes", new StringBuilder(), str).append(", index=").append(this.b).append(")").toString();
+        return new StringBuilder().append("Target(chat=").append(str).append(", index=").append(this.b).append(")").toString();
     }
 }

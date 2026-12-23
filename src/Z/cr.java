@@ -42,6 +42,6 @@ public final class cr {
         vr vrVar = this.b;
         long j = this.c;
         long j2 = this.d;
-        return qp.a("45xu2j6kLq+xPLq1qaft6WR6fIuj8Vvk4pX5o4KbBsI=", "3cMXgpNAQCkLTg47", "aes", new StringBuilder(), str).append(", share=").append(vrVar).append(", content=").append(j).append(", previousBadge=").append(j2).append(", started=").append(this.e).append(")").toString();
+        return new StringBuilder().append("Read(owner=").append(str).append(", share=").append(vrVar).append(", content=").append(j).append(", previousBadge=").append(j2).append(", started=").append(this.e).append(")").toString();
     }
 }

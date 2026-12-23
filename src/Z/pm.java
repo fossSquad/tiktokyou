@@ -27,6 +27,6 @@ public final class pm {
 
     public final String toString() {
         int i = this.a;
-        return qp.a("DFZPQOi6b5Rgk8TeAv4gITdh2NKE2921ZtZOv8FqlQo=", "vSSWBmkekDoeJnCR", "aes", new StringBuilder().append("Tab(index=").append(i), this.b).append(")").toString();
+        return new StringBuilder().append("Tab(index=").append(i).append(", name=").append(this.b).append(")").toString();
     }
 }

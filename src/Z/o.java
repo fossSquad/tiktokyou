@@ -88,8 +88,23 @@ public final class o extends LinearLayout {
     }
 
     public final void a() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.o.a():void");
+        String str;
+        String str2;
+        String decrypt;
+        boolean z = y5.a().g;
+        boolean z2 = z && this.f;
+        this.b.setVisibility((z2 && ac.e().i) ? 4 : 0);
+        if (z) {
+            decrypt = (z2 ? "ic_settings_burn-in-on" : "ic_settings_burn-in-off");
+        } else {
+            decrypt = "ic_live_badge";
+        }
+        this.c.setImageBitmap(hi.a(this.a.a, decrypt));
+        int i = ac.e().s;
+        float max = z2 ? (100 - Math.max(0, Math.min(100, i))) / 100.0f : 1.0f;
+        this.d.setAlpha(max);
+        this.e.setAlpha(max);
+        this.c.setAlpha(z2 ? Math.max(0.2f, (100 - Math.max(0, Math.min(100, i))) / 100.0f) : 1.0f);
     }
 
     public final void a(LinearLayout linearLayout, String str, int i, int i2) {

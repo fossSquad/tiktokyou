@@ -30,6 +30,6 @@ public final class ad {
     public final String toString() {
         long j = this.a;
         long j2 = this.b;
-        return qp.a("Rr0wn1J0YVgBj2Tc1huliLjzFVRltMY67aLvdtEbsxw=", "U7Q0oKHVxESXCwI8", "aes", new StringBuilder().append("OtaCatalogEntry(stable=").append(j).append(", dynamic=").append(j2), this.c).append(")").toString();
+        return new StringBuilder().append("OtaCatalogEntry(stable=").append(j).append(", dynamic=").append(j2).append(", url=").append(this.c).append(")").toString();
     }
 }

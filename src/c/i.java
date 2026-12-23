@@ -1,6 +1,4 @@
 package c;
-
-import com.vapro.vae.stringfog.StringFogRuntime;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -263,21 +261,21 @@ public abstract class i {
                 if (!replace.isEmpty() && !replace.startsWith("/") && !replace.contains("\u0000")) {
                     for (String str : replace.split("/", -1)) {
                         if (str.isEmpty() || str.equals(".") || str.equals("..")) {
-                            throw new IOException(a.c.a("i2EftliGzKSMR6KH2vL005PHOEk+hJAz+OJnpV8iM7QdGSlZmin7OoXc/tDQ4iOl", "GFgE5HDiG9lM2FlI", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), replace));
+                            throw new IOException(new StringBuilder().append("Unsafe ZIP entry: ").append(replace).toString());
                         }
                     }
                     if (!replace.equals("manifest.json") && !replace.equals("signature.der") && !replace.matches("classes(?:[2-9][0-9]*)?\\.dex") && !replace.startsWith("resources/")) {
-                        throw new IOException(a.c.a("v4GcY/GOfAfI7cmCQ2zz1IMtm8Ptd7+jz0EDH1OnVV5fLB5PuGXmHnhQtxSSIKOP", "3wjtypUqqAIfkX9X", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), replace));
+                        throw new IOException(new StringBuilder().append("Unsupported package entry: ").append(replace).toString());
                     }
                     if (nextElement.getSize() <= 134217728) {
                         if (linkedHashMap.put(replace, nextElement) != null) {
-                            throw new IOException(a.c.a("Ivx4rpiipZWs+47qmaa1k8M0SGClbnHVigzo6MKhP7HWMEPt6H/S7satRq68haNM", "PRMYllp0iBS2xihn", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), replace));
+                            throw new IOException(new StringBuilder().append("Duplicate package entry: ").append(replace).toString());
                         }
                     } else {
-                        throw new IOException(a.c.a("4TYNSKtOO44cziGsNI4QJ6ilwT28GVJ/KnqXQRMzJkfrzqK2J2X12cRStwiLVqXO", "z13poqMUcJ7mzkoS", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), replace));
+                        throw new IOException(new StringBuilder().append("Entry is too large: ").append(replace).toString());
                     }
                 } else {
-                    throw new IOException(a.c.a("v7CRVsc6/oFL8yCejKybiCRy6BhY2EBQCixFbRRFrRy1xtB12DpOHVNwzXtpgDNN", "c8UIsVT1J6xKqWk3", StringFogRuntime.ALGORITHM_AES, new StringBuilder(), replace));
+                    throw new IOException(new StringBuilder().append("Unsafe ZIP entry: ").append(replace).toString());
                 }
             }
         }

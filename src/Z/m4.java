@@ -360,7 +360,7 @@ public final class m4 {
                 StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
                 a2 = String.format(Locale.US, "%.1f Mbps", Arrays.copyOf(new Object[]{Float.valueOf(i / 1000000.0f)}, 1));
             } else {
-                a2 = ks.a("aj1div5DuXN/eucVbYjnOyz9rbUaCI9LGiUEL3VWOM8=", "JGvKMREomidPm7N4", "aes", new StringBuilder().append(Math.max(1, i / 1000)));
+                a2 = new StringBuilder().append(Math.max(1, i / 1000)).append(" Kbps").toString();
             }
             arrayList.add(a2);
         }

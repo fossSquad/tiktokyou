@@ -54,7 +54,7 @@ public final class pr {
         User user = this.b;
         String str2 = this.c;
         int i = this.d;
-        return qp.a("/qY3d4rq2rLb0rOP0KqhbldjXcmmdvHbsc4Flef/RNA=", "QPIc2W3Islr7td36", "aes", qp.a("0x3r3OhzJ50hQtUTqba0h5TuExk9E/61kKeoKQjiSr4=", "ohEFZwAm65JPhek1", "aes", qp.a("fXiUHLNL8+o6nkfYs7M7+VlzNNJgt+iGP6gCIs8wY2o=", "doBgTem4kHqPDean", "aes", new StringBuilder(), str).append(", user=").append(user), str2).append(", memberCount=").append(i), this.e).append(")").toString();
+        return new StringBuilder().append("DmSender(name=").append(str).append(", user=").append(user).append(", avatar=").append(str2).append(", memberCount=").append(i).append(", secondAvatar=").append(this.e).append(")").toString();
     }
 
     public pr(String str, User user, String str2, int i, String str3) {
