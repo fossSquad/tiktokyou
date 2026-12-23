@@ -20,6 +20,11 @@ import java.util.Locale;
 import java.util.function.Function;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
+import android.content.ContentValues;
+import android.net.Uri;
+import android.os.Environment;
+import android.provider.MediaStore;
+import java.io.OutputStream;
 
 public abstract class g7 {
     public static final Object a = new Object();
@@ -237,9 +242,59 @@ public abstract class g7 {
         }
     }
 
-    public static java.lang.String a(android.content.Context r9, java.io.File r10, java.lang.String r11, java.lang.String r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.g7.a(android.content.Context, java.io.File, java.lang.String, java.lang.String):java.lang.String");
+    public static String a(Context context, File file, String name, String mimeType) throws IOException {
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentValues values = new ContentValues();
+            values.put("_display_name", name);
+            values.put("mime_type", mimeType);
+            values.put("relative_path", Environment.DIRECTORY_DOWNLOADS + "/TikTokYou");
+            values.put("is_pending", Integer.valueOf(1));
+            Uri uri = context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+            if (uri == null) {
+                throw new IOException("MediaStore insert returned null");
+            }
+            boolean published = false;
+            try {
+                OutputStream output = context.getContentResolver().openOutputStream(uri);
+                if (output == null) {
+                    throw new IOException("MediaStore output stream is null");
+                }
+                try (OutputStream out = output; FileInputStream input = new FileInputStream(file)) {
+                    byte[] buffer = new byte[65536];
+                    int read;
+                    while ((read = input.read(buffer)) != -1) {
+                        out.write(buffer, 0, read);
+                    }
+                }
+                ContentValues done = new ContentValues();
+                done.put("is_pending", Integer.valueOf(0));
+                context.getContentResolver().update(uri, done, null, null);
+                published = true;
+                return Environment.DIRECTORY_DOWNLOADS + "/TikTokYou/" + name;
+            } catch (Throwable th) {
+                if (!published) {
+                    context.getContentResolver().delete(uri, null, null);
+                }
+                throw th;
+            }
+        }
+        File base = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (base == null) {
+            base = context.getFilesDir();
+        }
+        File dir = new File(base, "TikTokYou");
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IOException("Cannot create " + dir.getAbsolutePath());
+        }
+        File target = new File(dir, name);
+        try (FileInputStream input = new FileInputStream(file); FileOutputStream output = new FileOutputStream(target)) {
+            byte[] buffer = new byte[65536];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+        }
+        return target.getAbsolutePath();
     }
 
     public static int a(File file) {

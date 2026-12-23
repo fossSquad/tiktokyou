@@ -21,6 +21,12 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import ni.shikatu.kotlin.io.CloseableKt;
 
 public abstract class h0 {
     public static final Unit a(Set set, e0 e0Var, Runnable runnable, boolean z) {

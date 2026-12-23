@@ -8,6 +8,8 @@ import com.windukk.hook.HookBridge;
 import java.util.HashMap;
 import java.util.function.Supplier;
 
+import com.windukk.mod.Main;
+import java.io.File;
 public abstract class MandatoryLoginHooks {
     public static volatile Typeface a;
     public static volatile String b;
@@ -48,9 +50,48 @@ public abstract class MandatoryLoginHooks {
         }
     }
 
-    public static android.graphics.Typeface a(java.lang.String r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.n6.a(java.lang.String):android.graphics.Typeface");
+    public static Typeface a(String str) {
+        if (str.equals(b) && a != null) {
+            return a;
+        }
+        Typeface typefaceCreateFromFile = null;
+        try {
+            if ("system".equals(str)) {
+                typefaceCreateFromFile = Typeface.DEFAULT;
+            } else {
+                if (str.startsWith("file:")) {
+                    File file = new File(Main.getApplicationContext().getFilesDir(), "fonts/" + str.substring("file:".length()));
+                    if (file.exists()) {
+                        typefaceCreateFromFile = Typeface.createFromFile(file);
+                    }
+                } else if (str.startsWith("asset:")) {
+                    String strSubstring = str.substring("asset:".length());
+                    ThreadLocal threadLocal = d;
+                    threadLocal.set(Boolean.TRUE);
+                    try {
+                        Typeface typefaceCreateFromAsset = Typeface.createFromAsset(Main.getApplicationContext().getAssets(), "mod_fonts/" + strSubstring);
+                        threadLocal.set(Boolean.FALSE);
+                        typefaceCreateFromFile = typefaceCreateFromAsset;
+                    } catch (Throwable th) {
+                        d.set(Boolean.FALSE);
+                        throw th;
+                    }
+                }
+                if (typefaceCreateFromFile != null) {
+                    b = str;
+                    a = typefaceCreateFromFile;
+                }
+                return typefaceCreateFromFile;
+            }
+            if (typefaceCreateFromFile != null) {
+                b = str;
+                a = typefaceCreateFromFile;
+            }
+            return typefaceCreateFromFile;
+        } catch (Exception e) {
+            g7.a(6, g7.a("FontHooks: failed to load font '%s'", new Object[]{str}), e);
+            return null;
+        }
     }
 
     public static Typeface a(int i, String str) {

@@ -33,6 +33,13 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import ni.shikatu.kotlin.io.CloseableKt;
+import android.content.SharedPreferences;
 
 public final class r0 {
     public static final d2 a = new d2(2097152);
@@ -120,9 +127,65 @@ public final class r0 {
         u0.a(function1);
     }
 
-    public static final ni.shikatu.kotlin.Unit a(final android.app.Activity r9, final java.lang.Runnable r10, java.util.List r11) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.r0.a(android.app.Activity, java.lang.Runnable, java.util.List):ni.shikatu.kotlin.Unit");
+    public static final Unit a(final Activity activity, final Runnable runnable, List list) {
+        u0.a.getClass();
+        ac.a.getClass();
+        SharedPreferences prefs = ac.b;
+        String sticker = prefs != null ? prefs.getString("auto_streak_sticker", "") : null;
+        if (sticker == null) {
+            sticker = "";
+        }
+        if (!StringsKt.isBlank(sticker) && !Intrinsics.areEqual(sticker, "spark_v1")) {
+            SharedPreferences idPrefs = ac.b;
+            String wantedId = idPrefs != null ? idPrefs.getString("auto_streak_sticker_id", "") : null;
+            if (wantedId == null) {
+                wantedId = "";
+            }
+            SharedPreferences namePrefs = ac.b;
+            String wantedName = namePrefs != null ? namePrefs.getString("auto_streak_sticker", "") : null;
+            if (wantedName == null) {
+                wantedName = "";
+            }
+            if (StringsKt.isBlank(wantedName)) {
+                wantedName = "spark_v1";
+            }
+            m0 match = null;
+            for (Object item : list) {
+                m0 candidate = (m0) item;
+                if (!candidate.e && !StringsKt.isBlank(wantedId) && Intrinsics.areEqual(candidate.b, wantedId)) {
+                    match = candidate;
+                    break;
+                }
+            }
+            if (match == null) {
+                for (Object item : list) {
+                    m0 candidate = (m0) item;
+                    if (!candidate.e && Intrinsics.areEqual(candidate.a, wantedName)) {
+                        match = candidate;
+                        break;
+                    }
+                }
+            }
+            if (match != null && match.d != null && !StringsKt.isBlank(match.d)) {
+                String url = match.d;
+                ac.a.getClass();
+                SharedPreferences urlPrefs = ac.b;
+                String saved = urlPrefs != null ? urlPrefs.getString("auto_streak_sticker_url", "") : null;
+                if (saved == null) {
+                    saved = "";
+                }
+                if (!Intrinsics.areEqual(url, saved)) {
+                    ac.c(url);
+                }
+            }
+        }
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public final void run() {
+                r0.a(activity, runnable);
+            }
+        });
+        return Unit.INSTANCE;
     }
 
     public static final void b(Activity activity, Dialog dialog, o0 o0Var, List list) {
@@ -334,9 +397,43 @@ public final class r0 {
         imageView.setImageBitmap(bitmap);
     }
 
-    public static android.graphics.Bitmap a(java.lang.String r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.r0.a(java.lang.String):android.graphics.Bitmap");
+    public static Bitmap a(String str) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(str).openConnection();
+        try {
+            connection.setConnectTimeout(8000);
+            connection.setReadTimeout(8000);
+            connection.setInstanceFollowRedirects(true);
+            InputStream input = connection.getInputStream();
+            byte[] bytes;
+            try {
+                ByteArrayOutputStream output = new ByteArrayOutputStream(Math.min(524288, 16384));
+                byte[] buffer = new byte[8192];
+                int total = 0;
+                while (true) {
+                    int read = input.read(buffer);
+                    if (read < 0) {
+                        bytes = output.toByteArray();
+                        break;
+                    }
+                    total += read;
+                    if (total > 524288) {
+                        bytes = null;
+                        break;
+                    }
+                    output.write(buffer, 0, read);
+                }
+            } catch (Throwable th) {
+                CloseableKt.closeFinally(input, th);
+                throw th;
+            }
+            CloseableKt.closeFinally(input, null);
+            if (bytes == null) {
+                return null;
+            }
+            return a(bytes);
+        } finally {
+            connection.disconnect();
+        }
     }
 
     public static Bitmap a(byte[] bArr) {

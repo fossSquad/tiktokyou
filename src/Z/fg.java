@@ -18,6 +18,8 @@ import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
+import android.app.Activity;
+import com.windukk.mod.Main;
 public final class fg {
     public static final Lazy f = LazyKt.lazy(new Function0() {
         public final Object invoke() {
@@ -168,9 +170,71 @@ public final class fg {
         return (Field) obj;
     }
 
-    public static final void a(Z.fg r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fg.a(Z.fg):void");
+    public static final void a(fg fgVar) {
+        Object obj;
+        Object obj2;
+        Object obj3;
+        int iIntValue;
+        fgVar.getClass();
+        try {
+            Result.Companion companion = Result.Companion;
+            Constructor constructor = (Constructor) g.getValue();
+            p4 p4Var = fgVar.a;
+            Field field = (Field) m.getValue();
+            if (field != null) {
+                try {
+                    obj3 = ResultCompat.constructor(Integer.valueOf(field.getInt(p4Var.b)));
+                } catch (Throwable th) {
+                    Result.Companion companion2 = Result.Companion;
+                    obj3 = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                if (ResultCompat.isFailure(obj3)) {
+                    obj3 = null;
+                }
+                Integer num = (Integer) obj3;
+                if (num != null) {
+                    iIntValue = num.intValue();
+                } else {
+                    iIntValue = 0;
+                }
+                Integer numValueOf = Integer.valueOf(iIntValue);
+                p4 p4Var2 = fgVar.a;
+                obj = ResultCompat.constructor(constructor.newInstance(numValueOf, p4Var2.c, a(p4Var2)));
+            } else {
+                iIntValue = 0;
+                Integer numValueOf2 = Integer.valueOf(iIntValue);
+                p4 p4Var3 = fgVar.a;
+                obj = ResultCompat.constructor(constructor.newInstance(numValueOf2, p4Var3.c, a(p4Var3)));
+            }
+        } catch (Throwable th2) {
+            Result.Companion companion3 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+        }
+        Throwable th3 = ResultCompat.exceptionOrNull(obj);
+        if (th3 != null) {
+            g7.a(6, g7.a("Stock download progress provider unavailable", new Object[0]), th3);
+        }
+        if (ResultCompat.isFailure(obj)) {
+            obj = null;
+        }
+        fgVar.e = obj;
+        if (obj != null) {
+            try {
+                Result.Companion companion4 = Result.Companion;
+                Method method = (Method) h.getValue();
+                Activity activity = (Activity) f3.f.get();
+                method.invoke(obj, (activity == null || activity.isFinishing() || activity.isDestroyed()) ? Main.getApplicationContext() : activity);
+                obj2 = ResultCompat.constructor(((Method) i.getValue()).invoke(obj, Integer.valueOf(RangesKt.coerceAtLeast(fgVar.c.get(), 0))));
+            } catch (Throwable th4) {
+                Result.Companion companion5 = Result.Companion;
+                obj2 = ResultCompat.constructor(ResultKt.createFailure(th4));
+            }
+            Throwable th5 = ResultCompat.exceptionOrNull(obj2);
+            if (th5 != null) {
+                g7.a(6, g7.a("Stock download progress could not be shown", new Object[0]), th5);
+                fgVar.e = null;
+            }
+        }
     }
 
     public final void a(int i2) {

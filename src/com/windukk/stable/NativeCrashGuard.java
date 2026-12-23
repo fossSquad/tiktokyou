@@ -27,6 +27,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.io.FilenameFilter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import ni.shikatu.kotlin.jvm.internal.LongCompanionObject;
 public final class NativeCrashGuard {
     public static final String REPORT_FILE = "report.txt";
 
@@ -234,9 +239,67 @@ public final class NativeCrashGuard {
         }, 15000L);
     }
 
-    public static void a(android.content.Context r18, java.io.File r19, java.lang.String r20, java.lang.String r21, java.io.File r22, java.util.HashMap r23, java.util.Map r24, java.lang.Object r25) {
-
-        throw new UnsupportedOperationException("Method not decompiled: com.windukk.stable.NativeCrashGuard.a(android.content.Context, java.io.File, java.lang.String, java.lang.String, java.io.File, java.util.HashMap, java.util.Map, java.lang.Object):void");
+    public static void a(Context context, File file, String str, String str2, File file2, HashMap map, Map map2, Object obj) throws IOException {
+        boolean safeMode = a((Map) map, map2);
+        boolean hooks = map2 != null && "1".equals(map2.get("hooks"));
+        File reports = new File(file, "reports");
+        String stamp = new SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(new Date());
+        File directory = new File(reports, stamp + "_" + str + (map != null && "java".equals(map.get("kind")) ? "_java" : ""));
+        if (!directory.isDirectory() && !directory.mkdirs()) {
+            throw new IOException("Cannot create " + directory);
+        }
+        File report = new File(directory, "report.txt");
+        if (map != null && !file2.renameTo(report)) {
+            a(file2, report, Long.MAX_VALUE);
+        }
+        String pidText = map != null ? (String) map.get("pid") : null;
+        int pid = -1;
+        if (pidText != null) {
+            try {
+                pid = Integer.parseInt(pidText.trim());
+            } catch (NumberFormatException e2) {
+            }
+        }
+        if (obj != null && Build.VERSION.SDK_INT >= 30) {
+            ApplicationExitInfo exitInfo = (ApplicationExitInfo) obj;
+            if (pid <= 0) {
+                pid = exitInfo.getPid();
+            }
+            a(new File(directory, "exit_info.txt"), exitInfo.toString() + "\n");
+            boolean javaCrash = exitInfo.getReason() == 4;
+            if (map == null) {
+                a(report, (javaCrash ? "kind=java\nexception=Java crash" : "signal=?") + "\npid=" + exitInfo.getPid() + "\nstartup=1\nhooks=" + (hooks ? "1" : "0") + "\ncontext=no in-process report, see " + "exit_info.txt" + "\n\n" + exitInfo.getDescription() + "\n");
+            }
+            if (!javaCrash) {
+                a(exitInfo, new File(directory, "tombstone.pb"));
+            }
+        }
+        File logs = new File(context.getFilesDir(), "tiktokyoulogs");
+        if (pid > 0) {
+            final String suffix = "_pid" + pid + ".log";
+            File[] sessions = logs.listFiles(new FilenameFilter() {
+                @Override
+                public final boolean accept(File dir, String name) {
+                    return NativeCrashGuard.a(suffix, dir, name);
+                }
+            });
+            if (sessions != null && sessions.length > 0) {
+                Arrays.sort(sessions, new Comparator<File>() {
+                    @Override
+                    public final int compare(File first, File second) {
+                        return second.getName().compareTo(first.getName());
+                    }
+                });
+                a(sessions[0], new File(directory, "session.log"), 524288L);
+            }
+        }
+        File nativeLog = new File(logs, "ttmod-native.log");
+        if (nativeLog.isFile()) {
+            a(nativeLog, new File(directory, "ttmod-native.log"), 524288L);
+        }
+        String config = map2 == null ? "" : "\nconfig_revision=" + (String) map2.getOrDefault("config_revision", "?") + "\ndynamic_version=" + (String) map2.getOrDefault("dynamic_version", "?");
+        a(new File(directory, "meta.txt"), "process=" + str2 + "\nsafe_mode=" + (safeMode ? "1" : "0") + config + "\nstable_version=" + 1797959742 + "\nandroid=" + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\ndevice=" + Build.MANUFACTURER + " " + Build.MODEL + "\nfingerprint=" + Build.FINGERPRINT + "\nabis=" + Arrays.toString(Build.SUPPORTED_ABIS) + "\n");
+        b(reports);
     }
 
     public static  boolean a(String str, File file, String str2) {

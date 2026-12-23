@@ -30,6 +30,11 @@ import ni.shikatu.kotlin.io.FilesKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
+import java.lang.reflect.InvocationTargetException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import ni.shikatu.kotlin.collections.ArraysKt;
 public final class qd {
     public static final qd a = new qd();
     public static final ThreadLocal b = ThreadLocal.withInitial(new Supplier() {
@@ -294,9 +299,42 @@ public final class qd {
         q = a5;
     }
 
-    public static com.ss.android.ugc.aweme.base.model.UrlModel a(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel r4, boolean r5) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.qd.a(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel, boolean):com.ss.android.ugc.aweme.base.model.UrlModel");
+    public static UrlModel a(PhotoModeImageUrlModel photoModeImageUrlModel, boolean z) throws IllegalAccessException, InvocationTargetException {
+        Method method;
+        String str;
+        String str2;
+        Field field = i;
+        if (field == null) {
+            field = null;
+        }
+        Object obj = field.get(photoModeImageUrlModel);
+        if (obj == null) {
+            return null;
+        }
+        Field field2 = k;
+        if (field2 == null) {
+            field2 = null;
+        }
+        Object obj2 = field2.get(obj);
+        if (obj2 == null) {
+            return null;
+        }
+        if (z) {
+            method = m;
+            if (method == null) {
+                method = null;
+            }
+        } else {
+            method = l;
+            if (method == null) {
+                method = null;
+            }
+        }
+        Object objInvoke = method.invoke(obj2, null);
+        if (objInvoke instanceof UrlModel) {
+            return (UrlModel) objInvoke;
+        }
+        return null;
     }
 
     public static void b(Object obj) {
@@ -405,9 +443,51 @@ public final class qd {
         return null;
     }
 
-    public static void b(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel r10) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.qd.b(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel):void");
+    public static void b(PhotoModeImageUrlModel model) {
+        if (model == null || d.contains(model)) {
+            return;
+        }
+        UrlModel source = a(model);
+        UrlModel cleaned = null;
+        if (source != null) {
+            ArrayList urls = a(source);
+            ArrayList kept = new ArrayList();
+            int size = urls.size();
+            for (int idx = 0; idx < size; idx++) {
+                Object url = urls.get(idx);
+                if (!c((String) url)) {
+                    kept.add(url);
+                }
+            }
+            if (!kept.isEmpty()) {
+                if (Intrinsics.areEqual(kept, source.urlList)) {
+                    cleaned = source;
+                } else {
+                    UrlModel copy = new UrlModel();
+                    copy.urlList = new ArrayList(kept);
+                    copy.uri = source.uri;
+                    copy.urlKey = source.urlKey;
+                    copy.width = source.width;
+                    copy.height = source.height;
+                    copy.size = source.size;
+                    cleaned = copy;
+                }
+            }
+        }
+        if (cleaned == null) {
+            return;
+        }
+        try {
+            if (f.get(model) != cleaned) {
+                f.set(model, cleaned);
+            }
+            if (g.get(model) != cleaned) {
+                g.set(model, cleaned);
+            }
+            d.add(model);
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Watermark field normalize failed", new Object[0]), th);
+        }
     }
 
     public static ArrayList a(UrlModel urlModel) {
@@ -447,9 +527,83 @@ public final class qd {
         return (StringsKt.endsWith$default(str, "/", false, 2, (Object) null) ? new StringBuilder().append(str) : new StringBuilder().append(str).append("/")).append(str2).toString();
     }
 
-    public static final boolean a(java.lang.String r10) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.qd.a(java.lang.String):boolean");
+    public static final boolean a(String path) throws IOException {
+        qd self = a;
+        File file = new File(path);
+        if (!file.isFile() || file.length() < 12) {
+            return false;
+        }
+        byte[] header = new byte[16];
+        FileInputStream input = new FileInputStream(file);
+        int headerLength;
+        try {
+            headerLength = input.read(header);
+        } catch (Throwable th) {
+            CloseableKt.closeFinally(input, th);
+            throw th;
+        }
+        CloseableKt.closeFinally(input, null);
+        if (headerLength < 12) {
+            return false;
+        }
+        boolean heif = Arrays.equals(ArraysKt.copyOfRange(header, 4, 8), new byte[]{102, 116, 121, 112})
+                && v.contains(new String(header, 8, 4, StandardCharsets.US_ASCII).toLowerCase(Locale.ROOT));
+        if (!heif) {
+            return false;
+        }
+        byte[] bytes = FilesKt.readBytes(file);
+        Object decoded;
+        try {
+            self.a();
+            Object factory = u;
+            if (factory == null) {
+                return false;
+            }
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            Object value = t.invoke(factory, bytes, Integer.valueOf(0), Integer.valueOf(bytes.length), options);
+            decoded = ResultCompat.constructor(value instanceof Bitmap ? (Bitmap) value : null);
+        } catch (Throwable th) {
+            decoded = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable failure = ResultCompat.exceptionOrNull(decoded);
+        if (failure != null) {
+            g7.a(6, g7.a("HeifBitmapFactory decode failed", new Object[0]), failure);
+        }
+        final Bitmap bitmap = (Bitmap) (ResultCompat.isFailure(decoded) ? null : decoded);
+        if (bitmap == null) {
+            return false;
+        }
+        File temp = new File(file.getParentFile(), new StringBuilder().append(file.getName()).append(".conv.tmp").toString());
+        boolean converted = false;
+        try {
+            FileOutputStream output = new FileOutputStream(temp);
+            boolean compressed;
+            try {
+                compressed = bitmap.compress(Bitmap.CompressFormat.JPEG, 95, output);
+            } catch (Throwable th) {
+                CloseableKt.closeFinally(output, th);
+                throw th;
+            }
+            CloseableKt.closeFinally(output, null);
+            if (compressed) {
+                if (!temp.renameTo(file)) {
+                    FilesKt.copyTo$default(temp, file, true, 0, 4, (Object) null);
+                    temp.delete();
+                }
+                converted = true;
+            }
+        } catch (Throwable th) {
+            try {
+                g7.a(6, g7.a("VVIC conversion failed for " + file.getName(), new Object[0]), th);
+                temp.delete();
+            } catch (Throwable th2) {
+                bitmap.recycle();
+                throw th2;
+            }
+        }
+        bitmap.recycle();
+        return converted;
     }
 
     public final synchronized void a() {

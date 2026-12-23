@@ -45,9 +45,79 @@ public final class g0 {
         });
     }
 
-    public static void a(Z.d0 r12, boolean r13) {
+    public static void a(d0 d0Var, boolean z) {
+        if (StringsKt.isBlank(d0Var.a)) {
+            return;
+        }
+        Object result;
+        try {
+            Result.Companion companion = Result.Companion;
+            SharedPreferences prefs = b();
+            if (prefs == null) {
+                return;
+            }
+            String saved = prefs.getString(d0Var.a, null);
+            if (!z && saved != null) {
+                return;
+            }
+            String name = null;
+            String avatar;
+            if (d0Var.d) {
+                Object group = c(d0Var.b);
+                String groupName = c(group);
+                if (groupName != null) {
+                    name = b(groupName);
+                }
+                if (name == null) {
+                    String savedName = a(saved, 0);
+                    name = savedName != null ? b(savedName) : null;
+                }
+                if (name == null) {
+                    name = k7.a("dm_feed_group");
+                }
+                avatar = a(group);
+            } else {
+                Object user = z ? a(d0Var.a) : null;
+                String userName = b(user);
+                if (userName == null) {
+                    userName = a(d0Var.c, d0Var.a);
+                }
+                if (userName != null) {
+                    name = b(userName);
+                }
+                if (name == null) {
+                    String savedName = a(saved, 0);
+                    name = savedName != null ? b(savedName) : null;
+                }
+                avatar = tp.a(user);
+            }
+            if (avatar == null) {
+                avatar = a(saved, 1);
+                if (avatar != null && StringsKt.isBlank(avatar)) {
+                    avatar = null;
+                }
+            }
+            String value = (name != null ? name : "") + "\u0001" + (avatar != null ? avatar : "");
+            if (!Intrinsics.areEqual(saved, value)) {
+                prefs.edit().putString(d0Var.a, value).apply();
+            }
+            result = ResultCompat.constructor(Unit.INSTANCE);
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            result = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable failure = ResultCompat.exceptionOrNull(result);
+        if (failure != null) {
+            g7.a(6, g7.a("Failed to remember recipient", new Object[0]), failure);
+        }
+    }
 
-        throw new UnsupportedOperationException("Method not decompiled: Z.g0.a(Z.d0, boolean):void");
+    // Field of a saved name/avatar entry (separated by U+0001); inlined at every use in the bytecode.
+    private static String a(String saved, int index) {
+        if (saved == null || StringsKt.isBlank(saved)) {
+            return null;
+        }
+        return (String) CollectionsKt.getOrNull(StringsKt.split$default(saved, new char[]{1}, false, 2, 2, (Object) null), index);
     }
 
     public static final String b(d0 d0Var) {

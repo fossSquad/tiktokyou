@@ -21,6 +21,10 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
+import android.graphics.Typeface;
+import android.widget.TextView;
+import com.windukk.mod.hooks.PhotoHooks;
+import java.util.HashMap;
 
 public abstract class fm {
     public static final AtomicBoolean a = new AtomicBoolean(false);
@@ -144,9 +148,98 @@ public abstract class fm {
         }
     }
 
-    public static android.widget.LinearLayout a(Z.fc r16, java.io.File r17, java.lang.String r18) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fm.a(Z.fc, java.io.File, java.lang.String):android.widget.LinearLayout");
+    public static LinearLayout a(fc fcVar, File directory, String report) {
+        File reportFile = new File(directory, NativeCrashGuard.REPORT_FILE);
+        HashMap header = new HashMap();
+        try {
+            for (String line : f3.b(reportFile).split("\n")) {
+                if (line.isEmpty()) {
+                    break;
+                }
+                int separator = line.indexOf(61);
+                if (separator > 0) {
+                    header.put(line.substring(0, separator), line.substring(separator + 1));
+                }
+            }
+        } catch (Throwable th) {
+            Object obj = g7.a;
+            g7.a(6, String.valueOf("Failed to read crash header"), th);
+        }
+        LinearLayout card = fcVar.a(4);
+        String signal = (String) header.get("signal_name");
+        String code = (String) header.get("code_name");
+        if (signal == null || "?".equals(signal)) {
+            signal = (String) header.getOrDefault("exception", "Native crash");
+        }
+        String title = (code == null || "?".equals(code)) ? signal : new StringBuilder().append(signal).append(" · ").append(code).toString();
+        StringBuilder meta = new StringBuilder();
+        String thread = (String) header.get("thread");
+        if (thread != null && !thread.isEmpty()) {
+            meta.append(String.format(k7.a("native_crash_thread"), thread));
+        }
+        String timeText = (String) header.get("time_ms");
+        long time = 0;
+        if (timeText != null) {
+            try {
+                time = Long.parseLong(timeText.trim());
+            } catch (NumberFormatException e) {
+                time = 0;
+            }
+        }
+        if (time > 0) {
+            if (meta.length() > 0) {
+                meta.append(" · ");
+            }
+            meta.append(new SimpleDateFormat("dd.MM HH:mm:ss", Locale.US).format(new Date(time)));
+        }
+        card.addView(fcVar.a((String) null, title, meta.length() > 0 ? meta.toString() : null, (ImageView) null, (Runnable) null));
+        String where = null;
+        for (String rawLine : report.split("\n")) {
+            String line = rawLine.trim();
+            if (line.startsWith("at ")) {
+                where = line.substring(3);
+                break;
+            }
+            if (line.startsWith("#00 pc ")) {
+                String[] parts = line.split("\\s+");
+                if (parts.length >= 4) {
+                    String library = parts[3].substring(parts[3].lastIndexOf(47) + 1);
+                    String offset = parts[2].replaceFirst("^0x0*", "0x");
+                    StringBuilder frame = new StringBuilder().append(library).append(" +");
+                    if ("0x".equals(offset)) {
+                        offset = "0x0";
+                    }
+                    where = frame.append(offset).toString();
+                }
+                break;
+            }
+        }
+        if (where != null) {
+            card.addView(fcVar.a((String) null, k7.a("native_crash_where"), where, (ImageView) null, (Runnable) null));
+        }
+        String context = (String) header.get("context");
+        if (context != null && !context.isEmpty()) {
+            card.addView(fcVar.a((String) null, k7.a("native_crash_context"), context, (ImageView) null, (Runnable) null));
+        }
+        TextView details = fcVar.a(11.0f, false, fcVar.h);
+        details.setTypeface(Typeface.MONOSPACE);
+        details.setTextIsSelectable(true);
+        details.setLineSpacing((float) Main.dp(2.0f), 1.0f);
+        details.setText(report);
+        details.setPadding(Main.dp(16.0f), Main.dp(14.0f), Main.dp(16.0f), Main.dp(14.0f));
+        details.setBackground(fcVar.a((float) Main.dp(16.0f), false));
+        final PhotoHooks panel = fcVar.a(details, 0.35f);
+        panel.setVisibility(8);
+        final ImageView chevron = fcVar.i();
+        chevron.setRotation(90.0f);
+        card.addView(fcVar.a((String) null, k7.a("native_crash_details"), (String) null, chevron, new Runnable() {
+            @Override
+            public final void run() {
+                fm.a(panel, chevron);
+            }
+        }));
+        card.addView(panel);
+        return card;
     }
 
     public static  void a(ScrollView scrollView, ImageView imageView) {

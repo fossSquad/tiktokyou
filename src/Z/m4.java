@@ -419,9 +419,24 @@ public final class m4 {
         return Unit.INSTANCE;
     }
 
-    public static void a(final android.app.Activity r7, final android.app.Dialog r8, final java.util.concurrent.atomic.AtomicBoolean r9, Z.g4 r10, final ni.shikatu.kotlin.jvm.functions.Function1 r11, Z.l4 r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.m4.a(android.app.Activity, android.app.Dialog, java.util.concurrent.atomic.AtomicBoolean, Z.g4, ni.shikatu.kotlin.jvm.functions.Function1, Z.l4):void");
+    public static void a(final Activity activity, final Dialog dialog, final AtomicBoolean atomicBoolean, g4 g4Var, final Function1 function1, final l4 l4Var) {
+        Object obj;
+        try {
+            g4Var.a(new f4() {
+                @Override
+                public final void a(List list) {
+                    m4.a(activity, atomicBoolean, dialog, l4Var, function1, list);
+                }
+            });
+            obj = ResultCompat.constructor(Unit.INSTANCE);
+        } catch (Throwable th) {
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable failure = ResultCompat.exceptionOrNull(obj);
+        if (failure != null) {
+            g7.a(6, g7.a("Download quality loading failed", new Object[0]), failure);
+            l4Var.invoke();
+        }
     }
 
     public static final void a(Activity activity, final AtomicBoolean atomicBoolean, final Dialog dialog, final Function0 function0, final Function1 function1, final List list) {
@@ -628,8 +643,23 @@ public final class m4 {
         return j + " B";
     }
 
-    public static java.lang.String a(java.lang.String r5) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.m4.a(java.lang.String):java.lang.String");
+    public static String a(String str) {
+        switch (str.toLowerCase(Locale.US)) {
+            case "bytevc1":
+            case "hvc1":
+            case "hevc":
+            case "hev1":
+            case "h265":
+                return "HEVC";
+            case "h264":
+            case "avc1":
+            case "avc":
+                return "H264";
+            case "aac":
+            case "mp4a":
+                return "AAC";
+            default:
+                return str.toUpperCase(Locale.US);
+        }
     }
 }

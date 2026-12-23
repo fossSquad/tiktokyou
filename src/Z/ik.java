@@ -41,6 +41,14 @@ import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONException;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.WindowInsets;
+import com.ss.android.ugc.aweme.music.model.Music;
+import com.ss.android.ugc.aweme.feed.model.Video;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 public final class ik {
     public final Activity a;
     public final Aweme b;
@@ -133,8 +141,72 @@ public final class ik {
     }
 
     public final void d() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.d():void");
+        LinearLayout section = a(4, 4);
+        String region = this.b.region;
+        if (region != null && !StringsKt.isBlank(region)) {
+            String code = region.toUpperCase(Locale.ROOT);
+            ImageView icon;
+            if (Intrinsics.areEqual(code, "BY")) {
+                icon = a("belarus");
+            } else {
+                boolean letters = code.length() == 2;
+                for (int i = 0; letters && i < code.length(); i++) {
+                    char ch = code.charAt(i);
+                    if (ch < 'A' || ch > 'Z') {
+                        letters = false;
+                    }
+                }
+                if (letters) {
+                    BitmapDrawable flag = this.f.a(new StringBuilder().append("flags_new/ic_flag_").append(code.toLowerCase(Locale.ROOT)).toString());
+                    if (flag != null) {
+                        icon = new ImageView(this.a);
+                        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        icon.setImageDrawable(flag);
+                    } else {
+                        icon = a("globe");
+                    }
+                } else {
+                    icon = a("globe");
+                }
+            }
+            section.addView(a(this, icon, a("region", new Object[0]), c(code), null, false, null, 56));
+        }
+        if (this.b.createTime > 0) {
+            DateFormat format = SetsKt.setOf(new String[]{"ru", "uk", "be"}).contains(this.d.getLanguage())
+                    ? new SimpleDateFormat("dd.MM.yyyy, HH:mm", this.d)
+                    : DateFormat.getDateTimeInstance(2, 3, this.d);
+            ImageView icon = a("clock");
+            String label = a("published", new Object[0]);
+            String value = format.format(new Date(this.b.createTime * 1000L));
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        Double duration = this.c.f;
+        if (duration != null) {
+            double seconds = duration.doubleValue();
+            ImageView icon = a("tv_play");
+            String label = a("duration", new Object[0]);
+            NumberFormat number = NumberFormat.getNumberInstance(this.d);
+            number.setMaximumFractionDigits(1);
+            number.setMinimumFractionDigits(0);
+            String value = a("seconds", new Object[]{number.format(seconds)});
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        Video video = this.c.e;
+        if (video != null && video.getWidth() > 0 && video.height > 0) {
+            String size = video.getWidth() + "×" + video.height;
+            String text = size;
+            Long fps = this.c.g;
+            if (fps != null) {
+                String withFps = a("resolution_fps", new Object[]{size, this.e.format(fps.longValue())});
+                if (withFps != null) {
+                    text = withFps;
+                }
+            }
+            ImageView icon = a("image");
+            String label = a("resolution", new Object[0]);
+            section.addView(a(this, icon, label, text, null, false, null, 56));
+        }
+        a("publication", section);
     }
 
     public final void e() {
@@ -650,9 +722,41 @@ public final class ik {
         }
     }
 
-    public static final void a(Z.ik r0, android.view.View r1, int r2, int r3, int r4, int r5, int r6, int r7, int r8, int r9) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.a(Z.ik, android.view.View, int, int, int, int, int, int, int, int):void");
+    public static final void a(ik ikVar, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        int iIntValue;
+        LinearLayout linearLayout = ikVar.f.c;
+        Object parent = linearLayout.getParent();
+        View view2 = parent instanceof View ? (View) parent : null;
+        if (view2 != null) {
+            int height = view2.getHeight();
+            Integer numValueOf = height > 0 ? Integer.valueOf(height) : null;
+            if (numValueOf != null) {
+                iIntValue = numValueOf.intValue();
+            } else {
+                iIntValue = ikVar.a.getResources().getDisplayMetrics().heightPixels;
+            }
+        } else {
+            iIntValue = ikVar.a.getResources().getDisplayMetrics().heightPixels;
+        }
+        WindowInsets rootWindowInsets = linearLayout.getRootWindowInsets();
+        int systemWindowInsetTop = rootWindowInsets != null ? rootWindowInsets.getSystemWindowInsetTop() : 0;
+        int paddingBottom = ikVar.s.getPaddingBottom() + ikVar.s.getPaddingTop() + ikVar.h.getHeight() + (linearLayout.getHeight() - ikVar.s.getHeight());
+        ikVar.f.getClass();
+        int iCoerceAtLeast = RangesKt.coerceAtLeast(Math.min(paddingBottom, iIntValue - Math.max(Main.dp(64), systemWindowInsetTop)), 1);
+        int iMin = Math.min(iCoerceAtLeast, (int) (iIntValue * 0.64f));
+        if (iCoerceAtLeast == ikVar.n && iMin == ikVar.m) {
+            return;
+        }
+        ikVar.m = iMin;
+        ikVar.n = iCoerceAtLeast;
+        int i9 = ikVar.o ? iCoerceAtLeast : iMin;
+        if (ikVar.p) {
+            ikVar.a(RangesKt.coerceIn(linearLayout.getLayoutParams().height, iMin, iCoerceAtLeast), false);
+        } else if (ikVar.q != null) {
+            ikVar.a(i9);
+        } else {
+            ikVar.a(i9, false);
+        }
     }
 
     public static final Unit a(ik ikVar, String str) {
@@ -711,8 +815,74 @@ public final class ik {
     }
 
     public final void a() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.a():void");
+        LinearLayout section = a(4, 4);
+        Music music = this.c.s;
+        if (music != null) {
+            String musicId = music.idStr;
+            if (musicId != null && StringsKt.isBlank(musicId)) {
+                musicId = null;
+            }
+            if (musicId == null) {
+                musicId = music.id > 0 ? String.valueOf(music.id) : null;
+            }
+            int duration = music.duration;
+            Integer durationValue = duration > 0 ? Integer.valueOf(duration) : null;
+            Double clip = this.c.t;
+            String clipText = null;
+            if (clip != null) {
+                double seconds = clip.doubleValue();
+                NumberFormat number = NumberFormat.getNumberInstance(this.d);
+                number.setMaximumFractionDigits(1);
+                number.setMinimumFractionDigits(0);
+                if (durationValue != null) {
+                    clipText = a("sound_clip", new Object[]{number.format(seconds), this.e.format((Object) durationValue)});
+                } else {
+                    clipText = a("seconds", new Object[]{number.format(seconds)});
+                }
+            }
+            String title = music.musicName;
+            if (title == null || StringsKt.isBlank(title)) {
+                title = a("audio", new Object[0]);
+            }
+            ImageView icon = a("music");
+            final String openId = musicId;
+            Function0 onClick = openId != null ? new Function0() {
+                public final Object invoke() {
+                    return ik.a(ik.this, openId);
+                }
+            } : null;
+            section.addView(a(this, icon, title, null, clipText, openId != null, onClick, 4));
+        }
+        Double loudness = this.c.u;
+        if (loudness != null) {
+            double lufs = loudness.doubleValue();
+            ImageView icon = a("headphones");
+            String label = a("loudness", new Object[0]);
+            NumberFormat number = NumberFormat.getNumberInstance(this.d);
+            number.setMaximumFractionDigits(1);
+            number.setMinimumFractionDigits(0);
+            String value = a("lufs", new Object[]{number.format(lufs)});
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        if (!this.c.v.isEmpty()) {
+            String composition = CollectionsKt.joinToString$default(this.c.v, ", ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() {
+                public final Object invoke(Object obj) {
+                    return ik.a(ik.this, (Pair) obj);
+                }
+            }, 30, (Object) null);
+            ImageView icon = a("music_box");
+            String label = a("composition", new Object[0]);
+            section.addView(a(this, icon, label, composition, null, false, null, 56));
+        }
+        Music current = this.c.s;
+        if (current != null) {
+            boolean allowed = current.isCommercialMusic || current.isHasCommerceRight();
+            ImageView icon = a("coins");
+            String label = a("commercial", new Object[0]);
+            String value = a(allowed ? "allowed" : "not_allowed", new Object[0]);
+            section.addView(a(this, icon, label, value, null, false, null, 56));
+        }
+        a("audio", section);
     }
 
     public final LinearLayout a(int i, int i2) {
@@ -850,9 +1020,31 @@ public final class ik {
         return a;
     }
 
-    public final void a(java.lang.String r6, java.lang.String r7) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ik.a(java.lang.String, java.lang.String):void");
+    public final void a(String str, String str2) {
+        Object obj;
+        boolean z;
+        String str3;
+        String str4;
+        if (str2 != null) {
+            try {
+                Result.Companion companion = Result.Companion;
+                Object systemService = this.a.getSystemService("clipboard");
+                ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText(str, str2));
+                obj = ResultCompat.constructor(Unit.INSTANCE);
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                obj = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            if (ResultCompat.isSuccess(obj)) {
+                z = true;
+            } else {
+                z = false;
+            }
+        } else {
+            z = false;
+        }
+        Activity activity = this.a;
+        Toast.makeText(activity, a((z ? "copied" : "copy_error"), new Object[0]), 0).show();
     }
 
     public final String a(double d, int i, int i2) {

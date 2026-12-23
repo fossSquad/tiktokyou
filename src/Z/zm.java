@@ -41,9 +41,24 @@ public final class zm {
         return (SharedPreferences) obj;
     }
 
-    public static java.lang.String d() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.zm.d():java.lang.String");
+    public static String d() {
+        String str;
+        String str2 = d;
+        if (str2 != null) {
+            return str2;
+        }
+        SharedPreferences sharedPreferencesB = b();
+        String string = sharedPreferencesB != null ? sharedPreferencesB.getString("preferred", null) : null;
+        if (string == null) {
+            str = (String) b.get(0);
+        } else {
+            str = b.contains(string) ? string : null;
+            if (str == null) {
+                str = (String) b.get(0);
+            }
+        }
+        d = str;
+        return str;
     }
 
     public final synchronized void a(String str) {

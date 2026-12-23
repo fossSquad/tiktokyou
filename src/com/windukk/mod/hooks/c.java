@@ -4,6 +4,13 @@ import Z.m5;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import com.ss.android.ugc.aweme.feed.model.Aweme;
+import java.util.ArrayList;
+import java.util.List;
+import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.jvm.internal.Intrinsics;
+import ni.shikatu.kotlin.ranges.RangesKt;
 
 public class c extends HookMethod {
     final  Class a;

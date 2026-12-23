@@ -22,6 +22,10 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import com.windukk.mod.Main;
 public final class mi {
     public static final mi a;
     public static volatile Object b;
@@ -169,9 +173,45 @@ public final class mi {
         }
     }
 
-    public static void c(java.lang.Object[] r4) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.mi.c(java.lang.Object[]):void");
+    public static void c(Object[] objArr) {
+        Context contextA;
+        Object obj;
+        Context context = null;
+        Object objFirstOrNull = ArraysKt.firstOrNull(objArr);
+        if (objFirstOrNull != null) {
+            if (objFirstOrNull instanceof Context) {
+                contextA = (Context) objFirstOrNull;
+            } else {
+                try {
+                    Result.Companion companion = Result.Companion;
+                    e9 e9Var = va.a;
+                    if (Class.forName("X.0PkP", false, objFirstOrNull.getClass().getClassLoader()).isInstance(objFirstOrNull)) {
+                        Object obj2 = va.a.a(objFirstOrNull.getClass()).get(objFirstOrNull);
+                        if (obj2 instanceof Context) {
+                            context = (Context) obj2;
+                        }
+                        obj = ResultCompat.constructor(context);
+                        contextA = (Context) (ResultCompat.isFailure(obj) ? null : obj);
+                    }
+                    context = null;
+                    obj = ResultCompat.constructor(context);
+                } catch (Throwable th) {
+                    Result.Companion companion2 = Result.Companion;
+                    obj = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                contextA = (Context) (ResultCompat.isFailure(obj) ? null : obj);
+            }
+            if (contextA == null) {
+                contextA = Main.getApplicationContext();
+            }
+        } else {
+            contextA = Main.getApplicationContext();
+        }
+        Intent intent = new Intent(contextA, (Class<?>) sf.class);
+        if (!(contextA instanceof Activity)) {
+            intent.addFlags(268435456);
+        }
+        contextA.startActivity(intent);
     }
 
     public static final void a(mi miVar, HookMethod.HookMethodParam hookMethodParam, Class cls) {

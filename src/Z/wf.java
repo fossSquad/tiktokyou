@@ -41,6 +41,9 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
+import android.content.ClipboardManager;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 public final class wf {
     public ImageView A;
     public LinearLayout B;
@@ -569,8 +572,59 @@ public final class wf {
     }
 
     public final void d() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.wf.d():void");
+        ClipboardManager clipboardManager;
+        Object objInvoke;
+        String strTrim = null;
+        try {
+            e9 e9Var = l9.a;
+            Class<?> cls = Class.forName("X.09UP");
+            v9 v9Var = l9.b;
+            Method methodA = v9Var.a(cls, new Class[0]);
+            if (!Modifier.isStatic(methodA.getModifiers())) {
+                Object obj = l9.a.a(cls).get(null);
+                if (obj != null) {
+                    objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
+                }
+                if (TextUtils.isEmpty(strTrim)) {
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
+                    return;
+                }
+                clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
+                if (clipboardManager == null) {
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
+                } else {
+                    clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+                }
+            }
+            objInvoke = methodA.invoke(null, null);
+            if (objInvoke != null) {
+                if (Boolean.TRUE.equals(se.a(objInvoke.getClass(), "isLogin", new Class[0]).invoke(objInvoke, null))) {
+                    Object objInvoke2 = se.a(objInvoke.getClass(), "getCurUserId", new Class[0]).invoke(objInvoke, null);
+                    if (objInvoke2 instanceof String) {
+                        String str = (String) objInvoke2;
+                        if (!StringUtils.isBlank(str)) {
+                            strTrim = str.trim();
+                        }
+                    }
+                }
+            }
+        } catch (Throwable th) {
+            String strDecrypt = "Failed to resolve current uid: %s";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(strDecrypt), th);
+        }
+        if (TextUtils.isEmpty(strTrim)) {
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
+            return;
+        }
+        clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
+        if (clipboardManager == null) {
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
+        } else {
+            clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+        }
     }
 
     public final void f() {

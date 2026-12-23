@@ -24,6 +24,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.function.Supplier;
+import java.util.List;
+import com.ss.android.ugc.aweme.feed.model.CaptionItemModel;
+import com.ss.android.ugc.aweme.feed.model.CaptionModel;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 public abstract class pk {
     public static volatile String i;
@@ -54,9 +62,53 @@ public abstract class pk {
         return thread;
     }
 
-    public static java.util.List b(java.lang.String r10) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.pk.b(java.lang.String):java.util.List");
+    public static List b(String str) {
+        if (str == null || str.isEmpty()) {
+            return Collections.EMPTY_LIST;
+        }
+        ok entry = (ok) c.get(str);
+        if (entry == null) {
+            d(str);
+            return Collections.EMPTY_LIST;
+        }
+        long position = -1;
+        boolean fromPlayer = false;
+        try {
+            Object player = m.invoke(null, (Object[]) null);
+            if (player != null) {
+                Object value = com.windukk.mod.t.e.a(player.getClass(), new Class[0]).invoke(player, (Object[]) null);
+                if (value instanceof Number && ((Number) value).longValue() >= 0) {
+                    position = ((Number) value).longValue();
+                    fromPlayer = true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        if (!fromPlayer) {
+            synchronized (pk.class) {
+                position = str.equals(i) ? j : -1;
+            }
+        }
+        if (position < 0) {
+            return Collections.EMPTY_LIST;
+        }
+        wk track = entry.a;
+        ArrayList lines = new ArrayList();
+        long from = position - 5000;
+        long to = position + 5000;
+        ArrayList cues = track.c;
+        int size = cues.size();
+        for (int idx = 0; idx < size; idx++) {
+            vk cue = (vk) cues.get(idx);
+            if (cue.b < from || cue.a > to) {
+                continue;
+            }
+            if (!lines.isEmpty() && ((String) lines.get(lines.size() - 1)).equals(cue.c)) {
+                continue;
+            }
+            lines.add(cue.c);
+        }
+        return lines;
     }
 
     public static void c() {
@@ -169,9 +221,101 @@ public abstract class pk {
         }
     }
 
-    public static void c(java.lang.String r11) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.pk.c(java.lang.String):void");
+    public static void c(String aid) throws Exception {
+        Video video = (Video) d.get(aid);
+        if (video == null) {
+            Object feed = l.invoke(null, (Object[]) null);
+            Aweme aweme = null;
+            if (feed != null) {
+                Object value = com.windukk.mod.e.c.a(feed.getClass(), new Class[]{String.class}).invoke(feed, aid);
+                if (value instanceof Aweme) {
+                    aweme = (Aweme) value;
+                }
+            }
+            video = aweme != null ? aweme.getVideo() : null;
+        }
+        if (video == null) {
+            return;
+        }
+        CaptionModel captions = video.getCaptionModel();
+        if (captions == null || captions.captionList == null || captions.captionList.isEmpty()) {
+            return;
+        }
+        // Prefer the original-language caption; otherwise the first one with a URL.
+        CaptionItemModel chosen = null;
+        for (Object entry : captions.captionList) {
+            CaptionItemModel item = (CaptionItemModel) entry;
+            if (item == null) {
+                continue;
+            }
+            String itemUrl = item.url;
+            if (itemUrl == null || itemUrl.isEmpty()) {
+                itemUrl = null;
+                if (item.urlList != null) {
+                    for (Object candidate : item.urlList) {
+                        String candidateUrl = (String) candidate;
+                        if (candidateUrl != null && !candidateUrl.isEmpty()) {
+                            itemUrl = candidateUrl;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (itemUrl == null) {
+                continue;
+            }
+            if (Boolean.TRUE.equals(item.isOriginalCaption)) {
+                chosen = item;
+                break;
+            }
+            if (chosen == null) {
+                chosen = item;
+            }
+        }
+        String url = null;
+        if (chosen != null) {
+            if (chosen.url != null && !chosen.url.isEmpty()) {
+                url = chosen.url;
+            } else if (chosen.urlList != null) {
+                for (Object candidate : chosen.urlList) {
+                    String candidateUrl = (String) candidate;
+                    if (candidateUrl != null && !candidateUrl.isEmpty()) {
+                        url = candidateUrl;
+                        break;
+                    }
+                }
+            }
+        }
+        if (url == null) {
+            c.put(aid, a(wk.b("")));
+            return;
+        }
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        connection.setInstanceFollowRedirects(true);
+        connection.setConnectTimeout(10000);
+        connection.setReadTimeout(15000);
+        connection.setRequestProperty("User-Agent", "TikTok");
+        String body;
+        try {
+            int code = connection.getResponseCode();
+            if (code < 200 || code >= 300) {
+                throw new Exception("http " + code);
+            }
+            try (InputStream input = connection.getInputStream()) {
+                ByteArrayOutputStream output = new ByteArrayOutputStream(Math.max(8192, connection.getContentLength()));
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, read);
+                }
+                body = new String(output.toByteArray(), StandardCharsets.UTF_8);
+            }
+        } catch (Throwable th) {
+            connection.disconnect();
+            throw th;
+        }
+        connection.disconnect();
+        c.put(aid, a(wk.b(body)));
     }
 
     public static void b() {

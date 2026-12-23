@@ -26,6 +26,12 @@ import com.windukk.mod.hooks.MandatoryLoginHooks;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
+import android.database.Cursor;
+import android.net.Uri;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
 public final class x {
     public static final int[] k = {-12165909, -1424314, -12726936, -5616918, -1142217, -1226807, -12342807, -7763575};
@@ -399,8 +405,52 @@ public final class x {
     }
 
     public final void o() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.x.o():void");
+        boolean enabled = ac.a().g();
+        int color = y5.a().r;
+        ArrayList items = this.l;
+        int size = items.size();
+        for (int idx = 0; idx < size; idx++) {
+            com.windukk.mod.ui.a item = (com.windukk.mod.ui.a) items.get(idx);
+            boolean selected;
+            switch (item.c) {
+                case 1:
+                    selected = !enabled;
+                    break;
+                case 2:
+                    selected = enabled && color == 0;
+                    break;
+                case 3:
+                    selected = false;
+                    if (enabled && color != 0 && color != -119980) {
+                        selected = true;
+                        int[] presets = k;
+                        for (int p = 0; p < 8; p++) {
+                            if (presets[p] == color) {
+                                selected = false;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                default:
+                    selected = enabled && color == item.b;
+                    break;
+            }
+            if (item.c == 3) {
+                View swatch = item.a.getChildAt(0);
+                GradientDrawable ring = new GradientDrawable();
+                ring.setColor(0);
+                ring.setCornerRadius(hi.a(this.b.a, 13.0f));
+                ring.setStroke(hi.a(this.b.a, 2.0f), color);
+                swatch.setBackground(ring);
+                swatch.setVisibility(selected ? 0 : 4);
+            } else {
+                FrameLayout frame = item.a;
+                View check = frame.getChildAt(0);
+                ((GradientDrawable) frame.getChildAt(1).getBackground()).setCornerRadius(selected ? hi.a(this.b.a, 10.0f) : hi.a(this.b.a, 36.0f) / 2.0f);
+                check.setVisibility(selected ? 0 : 4);
+            }
+        }
     }
 
     public final void a(int i, View view) {
@@ -567,9 +617,89 @@ public final class x {
         textView.setTextColor(i);
     }
 
-    public final void a(int r9, int r10, android.content.Intent r11) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.x.a(int, int, android.content.Intent):void");
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x009b  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00b4 A[Catch: all -> 0x0118, TRY_LEAVE, TryCatch #4 {all -> 0x0118, blocks: (B:29:0x00ad, B:31:0x00b4, B:43:0x00ce, B:60:0x0117, B:59:0x0114, B:54:0x010e, B:38:0x00c1, B:39:0x00c3, B:41:0x00c9), top: B:28:0x00ad, outer: #3, inners: #1, #5 }] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x004e A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public final void a(int requestCode, int resultCode, Intent intent) {
+        if (requestCode != 1001 || resultCode != -1 || intent == null) {
+            return;
+        }
+        Uri uri = intent.getData();
+        if (uri == null) {
+            return;
+        }
+        String name;
+        try {
+            Cursor cursor = this.a.getContentResolver().query(uri, null, null, null, null);
+            name = null;
+            if (cursor != null) {
+                try {
+                    if (cursor.moveToFirst()) {
+                        int column = cursor.getColumnIndex("_display_name");
+                        if (column >= 0) {
+                            name = cursor.getString(column);
+                        }
+                    }
+                } catch (Throwable th) {
+                    try {
+                        cursor.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                    throw th;
+                }
+                try {
+                    cursor.close();
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception e) {
+            name = null;
+        }
+        if (name == null) {
+            name = "custom_font.ttf";
+        }
+        String lower = name.toLowerCase();
+        if (!lower.endsWith(".ttf") && !lower.endsWith(".otf")) {
+            return;
+        }
+        File dir = new File(this.a.getFilesDir(), "fonts");
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        File target = new File(dir, name);
+        try (InputStream input = this.a.getContentResolver().openInputStream(uri);
+             FileOutputStream output = new FileOutputStream(target)) {
+            if (input == null) {
+                return;
+            }
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) > 0) {
+                output.write(buffer, 0, read);
+            }
+        } catch (IOException e) {
+            g7.a(6, "Failed to copy font: %s", e);
+            return;
+        }
+        ac settings = ac.a();
+        String value = new StringBuilder().append("file:").append(name).toString();
+        settings.getClass();
+        ac.e().c(value);
+        MandatoryLoginHooks.a = null;
+        MandatoryLoginHooks.b = null;
+        MandatoryLoginHooks.c.clear();
+        k();
+        Runnable onChanged = this.b.c;
+        if (onChanged != null) {
+            onChanged.run();
+        }
     }
 
     public final void a(final GridLayout gridLayout, final LinearLayout.LayoutParams layoutParams, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
