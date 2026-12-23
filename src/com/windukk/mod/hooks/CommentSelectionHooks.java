@@ -61,7 +61,7 @@ public abstract class CommentSelectionHooks {
         }
     }
 
-    public static synchronized void b() {
+    public static synchronized void b() throws ReflectiveOperationException {
         synchronized (CommentSelectionHooks.class) {
             if (e != null) {
                 return;

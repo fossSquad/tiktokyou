@@ -19,10 +19,20 @@ public final class bk {
 
     public static void a() {
         v9 v9Var = f9.a;
-        Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.sharepanel.api.experiment.ForwardLimitSetting");
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.ss.android.ugc.aweme.im.sharepanel.api.experiment.ForwardLimitSetting");
+        } catch (ClassNotFoundException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         v9 v9Var2 = f9.a;
         Class cls2 = Integer.TYPE;
-        Method a2 = v9Var2.a(cls, cls2);
+        Method a2;
+        try {
+            a2 = v9Var2.a(cls, cls2);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (Intrinsics.areEqual(a2.getReturnType(), cls2)) {
             HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(1000));
             a2.getName();
@@ -31,7 +41,7 @@ public final class bk {
         throw new IllegalStateException(("Unexpected category share-recipient limit return type: " + a2).toString());
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         v9 v9Var = j9.a;
         Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.chatlist.impl.IMChatListImpl");
         Method a2 = j9.a.a(cls, Class.forName("com.bytedance.im.core.conversation.core.model.Conversation"), Activity.class, Class.forName("X.03z4"));
@@ -44,7 +54,11 @@ public final class bk {
     }
 
     public static void c() {
-        HookBridge.hookMethod(BaseBundle.class.getMethod("getInt", String.class, Integer.TYPE), new bk$after$1());
+        try {
+            HookBridge.hookMethod(BaseBundle.class.getMethod("getInt", String.class, Integer.TYPE), new bk$after$1());
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final void d() {

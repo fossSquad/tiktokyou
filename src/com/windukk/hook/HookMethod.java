@@ -23,7 +23,7 @@ public abstract class HookMethod extends HookCallback {
             if (th == null) {
                 return this.result;
             }
-            throw th;
+            throw util.SneakyThrow.sneakyThrow(th);
         }
 
         public Throwable getThrowable() {
@@ -72,10 +72,10 @@ public abstract class HookMethod extends HookCallback {
     public HookMethod() {
     }
 
-    public void afterHookedMethod(HookMethodParam hookMethodParam) {
+    public void afterHookedMethod(HookMethodParam hookMethodParam) throws Throwable {
     }
 
-    public void beforeHookedMethod(HookMethodParam hookMethodParam) {
+    public void beforeHookedMethod(HookMethodParam hookMethodParam) throws Throwable {
     }
 
     public HookMethod(int i) {

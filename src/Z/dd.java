@@ -70,7 +70,11 @@ public final class dd {
 
     public static final Unit d(Context context, ad adVar) {
         a.getClass();
-        a(context, adVar, true);
+        try {
+            a(context, adVar, true);
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         return Unit.INSTANCE;
     }
 
@@ -143,10 +147,10 @@ public final class dd {
     }
 
     public static void a(final boolean z, final bd bdVar) {
-        final cd cdVar;
+        cd cdVar2;
         f = null;
         try {
-            cdVar = (cd) t.a(new Callable() {
+            cdVar2 = (cd) t.a(new Callable() {
                 @Override
                 public final Object call() {
                     return dd.b(z);
@@ -155,8 +159,9 @@ public final class dd {
         } catch (Throwable th) {
             f = th;
             g7.a(6, g7.a("OTA check failed", new Object[0]), th);
-            cdVar = cd.d;
+            cdVar2 = cd.d;
         }
+        final cd cdVar = cdVar2;
         if (cdVar != cd.d) {
             try {
                 Result.Companion companion = Result.Companion;
@@ -198,7 +203,7 @@ public final class dd {
         });
     }
 
-    public static void a(Context context, ad adVar, boolean z) {
+    public static void a(Context context, ad adVar, boolean z) throws IOException {
         File file = new File(context.getCacheDir(), "tty_ota");
         if (!file.isDirectory() && !file.mkdirs()) {
             throw new IOException("Cannot create OTA cache directory");
@@ -223,7 +228,7 @@ public final class dd {
             if (file2.exists() && !file2.delete()) {
                 g7.a(6, g7.a("OTA: cannot delete %s", new Object[]{file2.getAbsolutePath()}), null);
             }
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 

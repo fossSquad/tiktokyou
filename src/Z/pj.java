@@ -83,9 +83,82 @@ public final class pj {
     public static int z = -1;
     public static final Set A = SetsKt.setOf(new String[]{"content", "action_bar_root", "statusBarBackground", "navigationBarBackground", "navigationBarBackgroundView", "player_view", "view_rootview", "video_visible_area_container", "viewpager"});
 
-    public static final void a(Z.pj r7, android.view.ViewGroup r8, android.view.MotionEvent r9, com.windukk.hook.HookMethod.HookMethodParam r10) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.pj.a(Z.pj, android.view.ViewGroup, android.view.MotionEvent, com.windukk.hook.HookMethod$HookMethodParam):void");
+    public static final void a(pj pjVar, ViewGroup viewGroup, MotionEvent motionEvent, HookMethod.HookMethodParam hookMethodParam) {
+        pjVar.getClass();
+        if (viewGroup.findViewWithTag("UiHideSheet") != null) {
+            return;
+        }
+        Context context = viewGroup.getContext();
+        Activity activity;
+        while (true) {
+            if (!(context instanceof ContextWrapper)) {
+                activity = a();
+                break;
+            }
+            if (context instanceof Activity) {
+                activity = (Activity) context;
+                break;
+            }
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (activity == null || StringsKt.startsWith$default(activity.getClass().getName(), "com.windukk.mod", false, 2, (Object) null)) {
+            return;
+        }
+        if (motionEvent.getActionMasked() == 0) {
+            u = false;
+            v = false;
+            w = null;
+            WeakReference floatingButtonInit = wi.b;
+            float x = motionEvent.getRawX();
+            float y = motionEvent.getRawY();
+            boolean onControl = false;
+            View floatingButton = viewGroup.findViewWithTag("UiHideFloatingButton");
+            if (floatingButton != null && floatingButton.isShown()) {
+                Rect rect = wi.f;
+                floatingButton.getGlobalVisibleRect(rect);
+                onControl = rect.contains((int) x, (int) y);
+            }
+            if (!onControl) {
+                float[] depthInit = si.b;
+                float x2 = motionEvent.getRawX();
+                float y2 = motionEvent.getRawY();
+                View depthControl = viewGroup.findViewWithTag("UiHideDepthControl");
+                if (depthControl != null && depthControl.isShown()) {
+                    Rect rect = si.e;
+                    depthControl.getGlobalVisibleRect(rect);
+                    onControl = rect.contains((int) x2, (int) y2);
+                }
+                if (!onControl) {
+                    View depthHide = viewGroup.findViewWithTag("UiHideDepthHide");
+                    if (depthHide != null && depthHide.isShown()) {
+                        Rect rect = si.e;
+                        depthHide.getGlobalVisibleRect(rect);
+                        onControl = rect.contains((int) x2, (int) y2);
+                    }
+                }
+            }
+            u = onControl;
+        }
+        if (u) {
+            return;
+        }
+        hookMethodParam.setResult(Boolean.TRUE);
+        switch (motionEvent.getActionMasked()) {
+            case 0:
+                a(viewGroup, motionEvent.getRawX(), motionEvent.getRawY(), false);
+                return;
+            case 1:
+            case 3:
+                u = false;
+                v = false;
+                w = null;
+                return;
+            case 2:
+                a(viewGroup, motionEvent.getRawX(), motionEvent.getRawY(), true);
+                return;
+            default:
+                return;
+        }
     }
 
     public static final wj b(pj pjVar, View view) {
@@ -276,7 +349,7 @@ public final class pj {
         w = null;
     }
 
-    public final void f() {
+    public final void f() throws NoSuchMethodException {
         HookBridge.hookMethod(View.class.getDeclaredMethod("onAttachedToWindow", null), new pj$after$1());
         Class cls = Integer.TYPE;
         HookBridge.hookMethod(View.class.getDeclaredMethod("setVisibility", cls), new pj$before$1());
@@ -547,10 +620,7 @@ public final class pj {
                     Result.Companion companion2 = Result.Companion;
                     obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
                 }
-                if (!ResultCompat.isFailure(obj2)) {
-                    r4 = obj2;
-                }
-                View view2 = (View) r4;
+                View view2 = (View) (ResultCompat.isFailure(obj2) ? null : obj2);
                 if (view2 != null) {
                     hashSet.add(view2);
                 }
@@ -904,7 +974,11 @@ public final class pj {
         if (view != null && (a2 = a(viewGroup, view)) != null) {
             rect = a2;
         }
-        gradientDrawable.setBounds(rect2.left + ((int) ((rect.left - r2) * floatValue)), rect2.top + ((int) ((rect.top - r6) * floatValue)), rect2.right + ((int) ((rect.right - r0) * floatValue)), rect2.bottom + ((int) ((rect.bottom - r5) * floatValue)));
+        int i = rect2.left;
+        int i2 = rect2.top;
+        int i3 = rect2.right;
+        int i4 = rect2.bottom;
+        gradientDrawable.setBounds(i + ((int) ((rect.left - i) * floatValue)), i2 + ((int) ((rect.top - i2) * floatValue)), i3 + ((int) ((rect.right - i3) * floatValue)), i4 + ((int) ((rect.bottom - i4) * floatValue)));
         gradientDrawable.invalidateSelf();
     }
 
@@ -1052,23 +1126,24 @@ public final class pj {
     }
 
     public static void a(final String str, View view) {
-        final Context a2;
+        Context a3;
         Context context = view.getContext();
         while (true) {
             if (context instanceof ContextWrapper) {
                 if (context instanceof Activity) {
-                    a2 = (Activity) context;
+                    a3 = (Activity) context;
                     break;
                 }
                 context = ((ContextWrapper) context).getBaseContext();
             } else {
-                a2 = a();
+                a3 = a();
                 break;
             }
         }
-        if (a2 == null) {
-            a2 = view.getContext();
+        if (a3 == null) {
+            a3 = view.getContext();
         }
+        final Context a2 = a3;
         d.post(new Runnable() {
             @Override
             public final void run() {

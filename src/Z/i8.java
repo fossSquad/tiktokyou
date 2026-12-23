@@ -14,10 +14,14 @@ public final class i8 implements Function0 {
     }
 
     public final Object invoke() {
-        Object invoke = this.a.invoke(this.b, null);
-        if (invoke instanceof Aweme) {
-            return (Aweme) invoke;
+        try {
+            Object invoke = this.a.invoke(this.b, null);
+            if (invoke instanceof Aweme) {
+                return (Aweme) invoke;
+            }
+            return null;
+        } catch (ReflectiveOperationException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
         }
-        return null;
     }
 }

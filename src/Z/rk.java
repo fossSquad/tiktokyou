@@ -842,7 +842,7 @@ public final class rk {
 
     public final LinearLayout.LayoutParams a(int i) {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.bottomMargin = hi.a(this.b.a, i);
+        layoutParams.bottomMargin = hi.a(this.b.a, (float) i);
         return layoutParams;
     }
 }

@@ -1,4 +1,6 @@
 package c;
+
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -21,7 +23,7 @@ public abstract class a {
         throw new UnsupportedOperationException("Method not decompiled: c.a.a(java.lang.String, c.c):c.b");
     }
 
-    public static b b(String str, final c cVar) {
+    public static b b(String str, final c cVar) throws IOException {
         Intrinsics.checkNotNullParameter(str, "body");
         Intrinsics.checkNotNullParameter(cVar, "target");
         byte[] bytes = str.getBytes(Charsets.UTF_8);

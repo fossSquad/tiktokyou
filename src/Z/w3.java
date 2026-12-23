@@ -4,7 +4,10 @@ import android.content.ContentValues;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.provider.MediaStore;
 import java.util.Locale;
+import ni.shikatu.kotlin.Result;
+import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
@@ -118,9 +121,35 @@ public final class w3 {
         return Intrinsics.areEqual(lowerCase, lowerCase2) || StringsKt.startsWith$default(lowerCase, new StringBuilder().append(lowerCase2).append("/").toString(), false, 2, (Object) null);
     }
 
-    public static final android.net.Uri a(android.net.Uri r3) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.w3.a(android.net.Uri):android.net.Uri");
+    public static final Uri a(Uri uri) {
+        String str;
+        String strDecrypt;
+        Object obj;
+        if (Build.VERSION.SDK_INT < 29 || uri == null) {
+            str = null;
+        } else {
+            try {
+                Result.Companion companion = Result.Companion;
+                obj = ResultCompat.constructor(MediaStore.getVolumeName(uri));
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                obj = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            if (ResultCompat.isFailure(obj)) {
+                obj = null;
+            }
+            str = (String) obj;
+        }
+        if (str == null) {
+            strDecrypt = "external_primary";
+        } else {
+            strDecrypt = StringsKt.isBlank(str) ? null : str;
+            if (strDecrypt == null) {
+                strDecrypt = "external_primary";
+            }
+        }
+        Uri contentUri = MediaStore.Downloads.getContentUri(strDecrypt);
+        return contentUri;
     }
 
     public static final boolean a(String str, String str2) {

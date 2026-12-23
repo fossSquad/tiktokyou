@@ -104,7 +104,7 @@ public abstract class el {
         }
     }
 
-    public static Object a(final Fragment fragment, Context context, final Object obj) {
+    public static Object a(final Fragment fragment, Context context, final Object obj) throws ReflectiveOperationException {
         v9 v9Var = com.windukk.mod.r0.d;
         final Method a2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
         String decrypt = "ttu_share_comment";
@@ -127,9 +127,44 @@ public abstract class el {
         }
     }
 
-    public static java.lang.Object a(final androidx.fragment.app.Fragment r10, android.content.Context r11, com.ss.android.ugc.aweme.comment.model.Comment r12, java.lang.Object r13, final java.lang.Object r14) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.el.a(androidx.fragment.app.Fragment, android.content.Context, com.ss.android.ugc.aweme.comment.model.Comment, java.lang.Object, java.lang.Object):java.lang.Object");
+    public static Object a(final Fragment fragment, Context context, Comment comment, Object obj, final Object target) throws ReflectiveOperationException {
+        Class<?> cls = obj.getClass();
+        if (com.windukk.mod.l.d.a(cls).getBoolean(obj) || com.windukk.mod.l.b.a(cls).getBoolean(obj) || com.windukk.mod.l.e.a(cls).getInt(obj) != 0) {
+            return null;
+        }
+        e9 awemeField = com.windukk.mod.i.d;
+        Object aweme = awemeField.a(Class.forName(awemeField.a.b)).get(null);
+        if (aweme == null || target == null) {
+            return null;
+        }
+        boolean flag = com.windukk.mod.l.c.a(cls).getBoolean(obj);
+        v9 canRepost = com.windukk.mod.r0.a;
+        Method canRepostMethod = canRepost.a(Class.forName(canRepost.a.b), new Class[]{Comment.class, com.ss.android.ugc.aweme.feed.model.Aweme.class, Boolean.TYPE});
+        if (!Boolean.TRUE.equals(canRepostMethod.invoke(null, comment, aweme, Boolean.valueOf(flag)))) {
+            return null;
+        }
+        Object repostState = com.windukk.mod.l.f.a(cls).get(obj);
+        boolean reposted = false;
+        if (repostState != null) {
+            e9 repostedField = com.windukk.mod.r0.c;
+            reposted = repostedField.a(Class.forName(repostedField.a.b)).getBoolean(repostState);
+        }
+        String label = reposted
+                ? k7.a("comment_remove_repost", "Удалить репост комментария")
+                : k7.a("comment_repost", "Репост комментария");
+        String icon = reposted ? "icon_repost_tick" : "icon_repost";
+        v9 repostAction = com.windukk.mod.r0.b;
+        final Method repostMethod = repostAction.a(Class.forName(repostAction.a.b), new Class[0]);
+        String key = "repost";
+        Integer iconId = a(context.getResources(), context.getPackageName(), icon);
+        Constructor constructor = g;
+        Object listener = a(key, new Runnable() {
+            @Override
+            public final void run() {
+                el.a(repostMethod, target, fragment);
+            }
+        });
+        return constructor.newInstance(key, iconId, label, listener, null, Integer.valueOf(48));
     }
 
     public static void a(Method method, Object obj, Fragment fragment) {
@@ -302,7 +337,12 @@ public abstract class el {
             for (Field field : cls.getDeclaredFields()) {
                 if (DialogFragment.class.isAssignableFrom(field.getType())) {
                     field.setAccessible(true);
-                    Object obj2 = field.get(fragment);
+                    Object obj2;
+                    try {
+                        obj2 = field.get(fragment);
+                    } catch (IllegalAccessException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
                     if (obj2 instanceof DialogFragment) {
                         ((DialogFragment) obj2).dismissAllowingStateLoss();
                         return;

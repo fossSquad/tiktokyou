@@ -77,7 +77,7 @@ public final class sk implements View.OnTouchListener {
                     if (parent != null) {
                         parent.requestDisallowInterceptTouchEvent(true);
                     }
-                    view.postDelayed(this.b, ViewConfiguration.getLongPressTimeout() * 0.7f);
+                    view.postDelayed(this.b, (long) (ViewConfiguration.getLongPressTimeout() * 0.7f));
                 }
                 return false;
             case 1:

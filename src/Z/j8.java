@@ -16,11 +16,15 @@ public final class j8 implements Function0 {
     }
 
     public final Object invoke() {
-        Object invoke = this.a.invoke(this.b, null);
-        boolean z = false;
-        if (invoke != null && Intrinsics.areEqual(this.c.invoke(invoke, null), 0)) {
-            z = true;
+        try {
+            Object invoke = this.a.invoke(this.b, null);
+            boolean z = false;
+            if (invoke != null && Intrinsics.areEqual(this.c.invoke(invoke, null), 0)) {
+                z = true;
+            }
+            return Boolean.valueOf(z);
+        } catch (ReflectiveOperationException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
         }
-        return Boolean.valueOf(z);
     }
 }

@@ -1,4 +1,5 @@
 package Z;
+
 import java.util.concurrent.atomic.AtomicLong;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.functions.Function0;
@@ -10,7 +11,7 @@ public final  class he extends FunctionReferenceImpl implements Function0 {
     }
 
     public final Object invoke() {
-        t3 t3Var = (t3) ((FunctionReferenceImpl) this).receiver;
+        t3 t3Var = (t3) this.receiver;
         t3Var.getClass();
         AtomicLong atomicLong = r4.a;
         r4.a(t3Var.a);

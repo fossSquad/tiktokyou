@@ -9,9 +9,11 @@ import android.os.Parcelable;
 import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -200,8 +202,24 @@ public class bg {
     }
 
     private static void g() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.bg.g():void");
+        if (e) {
+            return;
+        }
+        try {
+            Field fieldA = se.a((Class) Class.forName("android.app.ActivityThread"), "sPackageManager");
+            Object obj = fieldA.get(null);
+            if (obj != null && !Proxy.isProxyClass(obj.getClass())) {
+                Class<?> cls = Class.forName("android.content.pm.IPackageManager");
+                fieldA.set(null, Proxy.newProxyInstance(cls.getClassLoader(), new Class[]{cls}, new i(obj)));
+                e = true;
+                return;
+            }
+            e = obj != null;
+        } catch (Throwable th) {
+            String strDecrypt = "Error while installing IPackageManager proxy %s";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(strDecrypt), th);
+        }
     }
 
     private static void h() {

@@ -108,7 +108,7 @@ public abstract class ns {
         }
     }
 
-    public static synchronized int a(byte[] bArr) {
+    public static synchronized int a(byte[] bArr) throws IOException {
         synchronized (ns.class) {
             DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(bArr));
             if (dataInputStream.readInt() == 1414807874 && dataInputStream.readInt() == 1) {
@@ -187,7 +187,7 @@ public abstract class ns {
         }
     }
 
-    public static ms a(DataInputStream dataInputStream, long j) {
+    public static ms a(DataInputStream dataInputStream, long j) throws IOException {
         long readLong = dataInputStream.readLong();
         int readInt = dataInputStream.readInt();
         if (readInt > 0 && readInt <= 16000 && readInt % 6 == 0) {

@@ -23,7 +23,7 @@ public final class ResourceOverlay {
         }
     }
 
-    public static InputStream open(Context context, String str) {
+    public static InputStream open(Context context, String str) throws IOException {
         if (str != null && !str.isEmpty() && !str.startsWith("/") && !str.contains("\\")) {
             for (String str2 : str.split("/", -1)) {
                 if (str2.isEmpty() || str2.equals(".") || str2.equals("..")) {

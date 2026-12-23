@@ -21,11 +21,15 @@ public abstract class fr {
     public static final ScheduledExecutorService b = Executors.newSingleThreadScheduledExecutor();
     public static final Lazy c = LazyKt.lazy(new Function0() {
         public final Object invoke() {
-            return fr.b();
+            try {
+                return fr.b();
+            } catch (ReflectiveOperationException sneaky) {
+                throw SneakyThrow.sneakyThrow(sneaky);
+            }
         }
     });
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.w0.l.a();
         String decrypt = "setContentReadIndex";
         Class cls = Long.TYPE;
@@ -38,12 +42,12 @@ public abstract class fr {
         HookBridge.hookMethod(a6, new fr$before$1(a3, a4, a5));
     }
 
-    public static final Method b() {
+    public static final Method b() throws ReflectiveOperationException {
         v9 v9Var = com.windukk.mod.w0.k;
         return v9Var.a(Class.forName(v9Var.a.b), Long.TYPE, String.class);
     }
 
-    public static final void b(String str, vr vrVar) {
+    public static final void b(String str, vr vrVar) throws ReflectiveOperationException {
         Object obj;
         Object d;
         Object a2;
@@ -94,7 +98,11 @@ public abstract class fr {
         b.execute(new Runnable() {
             @Override
             public final void run() {
-                fr.b(str, vrVar);
+                try {
+                    fr.b(str, vrVar);
+                } catch (ReflectiveOperationException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }
@@ -103,7 +111,7 @@ public abstract class fr {
         a.remove(drVar, crVar);
     }
 
-    public static boolean a(Object obj) {
+    public static boolean a(Object obj) throws ReflectiveOperationException {
         Object obj2;
         String str;
         ConcurrentHashMap concurrentHashMap = a;

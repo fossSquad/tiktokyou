@@ -5,7 +5,7 @@ import com.windukk.mod.hooks.FontHooks;
 import java.util.List;
 import java.util.Map;
 
-class o5 extends HookMethod {
+public class o5 extends HookMethod {
     final  boolean a;
 
     public o5(boolean z) {

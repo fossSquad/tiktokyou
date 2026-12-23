@@ -71,7 +71,7 @@ public final class DmFeedHooks {
         return (Intrinsics.areEqual(obj, "FRIENDS_TAB") && p()) ? 1003 : null;
     }
 
-    public static void c() {
+    public static void c() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.v0.i.a();
         Field a3 = com.windukk.mod.v0.j.a(a2);
         Field a4 = com.windukk.mod.v0.k.a(a2);
@@ -85,7 +85,7 @@ public final class DmFeedHooks {
         HookBridge.hookMethod(a9, new DmFeedHooks$before$1(a6, a7, v9Var.a(cls, new Class[0]), a8, a5, se.a(a7, "getCustomTextView", new Class[0]), a3, a4, new int[2]));
     }
 
-    public static void d() {
+    public static void d() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.v0.X.a();
         Field a3 = com.windukk.mod.v0.Y.a(a2);
         Class<?> cls = Class.forName("X.03z4", false, w7.class.getClassLoader());
@@ -106,7 +106,7 @@ public final class DmFeedHooks {
         }
     }
 
-    public static void e() {
+    public static void e() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.v0.O.a();
         Method a3 = com.windukk.mod.v0.R.a(a2, new Class[0]);
         Method a4 = com.windukk.mod.v0.S.a(a2, new Class[0]);
@@ -115,7 +115,7 @@ public final class DmFeedHooks {
         HookBridge.hookMethod(a6, new DmFeedHooks$after$1(a3, a5, a4));
     }
 
-    public static void f() {
+    public static void f() throws ReflectiveOperationException {
         Class<?> a2 = com.windukk.mod.v0.f.a();
         Class a3 = com.windukk.mod.v0.g.a();
         Class a4 = com.windukk.mod.v0.E.a();
@@ -371,7 +371,7 @@ public final class DmFeedHooks {
         HookBridge.hookMethod(a2, new DmFeedHooks$before$9());
     }
 
-    public static void m() {
+    public static void m() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.v0.E.a();
         Class a3 = com.windukk.mod.x0.a.a();
         String str = com.windukk.mod.x0.d.c[0];
@@ -497,7 +497,7 @@ public final class DmFeedHooks {
         return z;
     }
 
-    public static final void a(Method method, Method method2, Method method3, Object obj) {
+    public static final void a(Method method, Method method2, Method method3, Object obj) throws ReflectiveOperationException {
         Object invoke = method.invoke(obj, null);
         TextView textView = invoke instanceof TextView ? (TextView) invoke : null;
         if (textView == null) {
@@ -514,7 +514,7 @@ public final class DmFeedHooks {
         }
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.v0.U.a();
         Field a3 = com.windukk.mod.v0.V.a(a2);
         Field a4 = com.windukk.mod.v0.W.a(a2);

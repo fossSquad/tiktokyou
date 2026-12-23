@@ -20,7 +20,11 @@ public final class mq implements Function0 {
     }
 
     public final Object invoke() {
-        Object obj = this.a.get();
-        return Boolean.valueOf(obj != null && this.b.invoke(obj, null) == this.c && Intrinsics.areEqual(this.d.invoke(obj, null), Boolean.TRUE));
+        try {
+            Object obj = this.a.get();
+            return Boolean.valueOf(obj != null && this.b.invoke(obj, null) == this.c && Intrinsics.areEqual(this.d.invoke(obj, null), Boolean.TRUE));
+        } catch (ReflectiveOperationException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
+        }
     }
 }

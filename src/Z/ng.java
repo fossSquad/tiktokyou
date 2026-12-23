@@ -341,13 +341,13 @@ public final class ng {
 
     public final LinearLayout.LayoutParams a(int i, int i2, int i3) {
         if (i > 0) {
-            i = hi.a(this.b.a, i);
+            i = hi.a(this.b.a, (float) i);
         }
         if (i2 > 0) {
-            i2 = hi.a(this.b.a, i2);
+            i2 = hi.a(this.b.a, (float) i2);
         }
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(i, i2);
-        layoutParams.leftMargin = hi.a(this.b.a, i3);
+        layoutParams.leftMargin = hi.a(this.b.a, (float) i3);
         return layoutParams;
     }
 }

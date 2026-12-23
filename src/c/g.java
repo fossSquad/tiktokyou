@@ -1,4 +1,6 @@
 package c;
+
+import Z.SneakyThrow;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,27 +22,35 @@ public final class g extends InputStream {
 
     @Override
     public final int read() {
-        if (this.f40c < this.f39b) {
-            int read = this.f38a.read();
-            if (read >= 0) {
-                this.f40c++;
+        try {
+            if (this.f40c < this.f39b) {
+                int read = this.f38a.read();
+                if (read >= 0) {
+                    this.f40c++;
+                }
+                return read;
             }
-            return read;
+            throw new IOException("Entry exceeds size limit");
+        } catch (IOException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
         }
-        throw new IOException("Entry exceeds size limit");
     }
 
     @Override
     public final int read(byte[] bArr, int i, int i2) {
-        long j = this.f40c;
-        long j2 = this.f39b;
-        if (j < j2) {
-            int read = this.f38a.read(bArr, i, (int) Math.min(i2, j2 - j));
-            if (read > 0) {
-                this.f40c += read;
+        try {
+            long j = this.f40c;
+            long j2 = this.f39b;
+            if (j < j2) {
+                int read = this.f38a.read(bArr, i, (int) Math.min(i2, j2 - j));
+                if (read > 0) {
+                    this.f40c += read;
+                }
+                return read;
             }
-            return read;
+            throw new IOException("Entry exceeds size limit");
+        } catch (IOException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
         }
-        throw new IOException("Entry exceeds size limit");
     }
 }

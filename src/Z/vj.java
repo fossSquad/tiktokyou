@@ -1,4 +1,5 @@
 package Z;
+
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -57,7 +58,11 @@ public abstract class vj {
     public static String a(Object obj) {
         if (a()) {
             try {
-                return (String) b.invoke(a, obj);
+                try {
+                    return (String) b.invoke(a, obj);
+                } catch (IllegalAccessException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             } catch (InvocationTargetException e) {
                 Throwable cause = e.getCause();
                 Throwable th = e;
@@ -65,7 +70,7 @@ public abstract class vj {
                     th = e.getCause();
                 }
                 if (th instanceof Exception) {
-                    throw ((Exception) th);
+                    throw SneakyThrow.sneakyThrow(((Exception) th));
                 }
                 throw new RuntimeException(th);
             }
@@ -76,7 +81,11 @@ public abstract class vj {
     public static Object a(String str, Type type) {
         if (a()) {
             try {
-                return c.invoke(a, str, type);
+                try {
+                    return c.invoke(a, str, type);
+                } catch (IllegalAccessException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             } catch (InvocationTargetException e) {
                 Throwable cause = e.getCause();
                 Throwable th = e;
@@ -84,7 +93,7 @@ public abstract class vj {
                     th = e.getCause();
                 }
                 if (th instanceof Exception) {
-                    throw ((Exception) th);
+                    throw SneakyThrow.sneakyThrow(((Exception) th));
                 }
                 throw new RuntimeException(th);
             }
@@ -92,7 +101,7 @@ public abstract class vj {
         throw new IllegalStateException("Gson is not available");
     }
 
-    public static String a(String str) {
+    public static String a(String str) throws JSONException {
         Object nextValue = new JSONTokener(str.trim()).nextValue();
         boolean z = nextValue instanceof JSONObject;
         if (z || (nextValue instanceof JSONArray)) {

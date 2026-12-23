@@ -1,4 +1,5 @@
 package Z;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -11,7 +12,7 @@ import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
 public abstract class z {
-    public static String a() {
+    public static String a() throws ReflectiveOperationException {
         Object invoke;
         e9 e9Var = l9.a;
         Class<?> cls = Class.forName("X.09UP");
@@ -39,7 +40,7 @@ public abstract class z {
         return str;
     }
 
-    public static List b() {
+    public static List b() throws ReflectiveOperationException {
         Object obj;
         e9 e9Var = mb.a;
         Field a = mb.a.a(Class.forName("X.0FxP"));
@@ -163,7 +164,12 @@ public abstract class z {
 
     public static String a(Object obj, String str) {
         Object obj2;
-        Object obj3 = se.a((Class) obj.getClass(), "userStreak").get(obj);
+        Object obj3;
+        try {
+            obj3 = se.a((Class) obj.getClass(), "userStreak").get(obj);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         List list = obj3 instanceof List ? (List) obj3 : null;
         if (list == null) {
             return null;

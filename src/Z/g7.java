@@ -1,8 +1,12 @@
 package Z;
 
+import android.content.ContentValues;
 import android.content.Context;
+import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.os.Process;
+import android.provider.MediaStore;
 import android.util.Log;
 import com.windukk.hook.HookBridge;
 import com.windukk.mod.Main;
@@ -11,6 +15,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FilenameFilter;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -115,10 +120,19 @@ public abstract class g7 {
         synchronized (a) {
             format = e.format(new Date());
         }
-        File file = new File(jn.a(context), "ttmod_logs_" + format + ".zip");
+        File file;
+        try {
+            file = new File(jn.a(context), "ttmod_logs_" + format + ".zip");
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         boolean pauseNativeLoggingForSnapshot = HookBridge.pauseNativeLoggingForSnapshot();
         try {
-            a(file);
+            try {
+                a(file);
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             return file;
         } finally {
             if (pauseNativeLoggingForSnapshot) {
@@ -180,30 +194,18 @@ public abstract class g7 {
     }
 
     public static void a(String str) {
-        FileOutputStream fileOutputStream;
         synchronized (a) {
             if (c == null) {
                 return;
             }
-            try {
-                fileOutputStream = new FileOutputStream(c, true);
-            } catch (IOException e2) {
-            }
-            try {
+            try (FileOutputStream fileOutputStream = new FileOutputStream(c, true)) {
                 fileOutputStream.write(str.getBytes(StandardCharsets.UTF_8));
-                fileOutputStream.close();
-            } catch (Throwable th) {
-                try {
-                    fileOutputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
+            } catch (IOException e) {
             }
         }
     }
 
-    public static f7 a(Context context) {
+    public static f7 a(Context context) throws IOException {
         File filesDir;
         String format;
         Context applicationContext = context.getApplicationContext();
@@ -224,7 +226,11 @@ public abstract class g7 {
         try {
             boolean pauseNativeLoggingForSnapshot = HookBridge.pauseNativeLoggingForSnapshot();
             try {
-                return new f7(a(applicationContext, file2, str, "application/zip"), file2.length(), a(file2));
+                try {
+                    return new f7(a(applicationContext, file2, str, "application/zip"), file2.length(), a(file2));
+                } catch (IOException e) {
+                    throw SneakyThrow.sneakyThrow(e);
+                }
             } finally {
                 if (pauseNativeLoggingForSnapshot) {
                     HookBridge.resumeNativeLoggingAfterSnapshot();
@@ -237,12 +243,62 @@ public abstract class g7 {
         }
     }
 
-    public static java.lang.String a(android.content.Context r9, java.io.File r10, java.lang.String r11, java.lang.String r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.g7.a(android.content.Context, java.io.File, java.lang.String, java.lang.String):java.lang.String");
+    public static String a(Context context, File file, String name, String mimeType) throws IOException {
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentValues values = new ContentValues();
+            values.put("_display_name", name);
+            values.put("mime_type", mimeType);
+            values.put("relative_path", Environment.DIRECTORY_DOWNLOADS + "/TikTokYou");
+            values.put("is_pending", Integer.valueOf(1));
+            Uri uri = context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+            if (uri == null) {
+                throw new IOException("MediaStore insert returned null");
+            }
+            boolean published = false;
+            try {
+                OutputStream output = context.getContentResolver().openOutputStream(uri);
+                if (output == null) {
+                    throw new IOException("MediaStore output stream is null");
+                }
+                try (OutputStream out = output; FileInputStream input = new FileInputStream(file)) {
+                    byte[] buffer = new byte[65536];
+                    int read;
+                    while ((read = input.read(buffer)) != -1) {
+                        out.write(buffer, 0, read);
+                    }
+                }
+                ContentValues done = new ContentValues();
+                done.put("is_pending", Integer.valueOf(0));
+                context.getContentResolver().update(uri, done, null, null);
+                published = true;
+                return Environment.DIRECTORY_DOWNLOADS + "/TikTokYou/" + name;
+            } catch (Throwable th) {
+                if (!published) {
+                    context.getContentResolver().delete(uri, null, null);
+                }
+                throw th;
+            }
+        }
+        File base = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (base == null) {
+            base = context.getFilesDir();
+        }
+        File dir = new File(base, "TikTokYou");
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IOException("Cannot create " + dir.getAbsolutePath());
+        }
+        File target = new File(dir, name);
+        try (FileInputStream input = new FileInputStream(file); FileOutputStream output = new FileOutputStream(target)) {
+            byte[] buffer = new byte[65536];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+        }
+        return target.getAbsolutePath();
     }
 
-    public static int a(File file) {
+    public static int a(File file) throws IOException {
         int length;
         synchronized (a) {
             File[] d2 = d(b);

@@ -61,7 +61,7 @@ public final class ur {
         return vrVar.a;
     }
 
-    public final void a(final vp vpVar) {
+    public final void a(final vp vpVar) throws ReflectiveOperationException {
         vp vpVar2;
         this.a = true;
         vp vpVar3 = (vp) this.g.get();
@@ -87,7 +87,11 @@ public final class ur {
                 r.execute(new Runnable() {
                     @Override
                     public final void run() {
-                        ur.a(ur.this, vpVar, ftVar);
+                        try {
+                            ur.a(ur.this, vpVar, ftVar);
+                        } catch (ReflectiveOperationException sneaky) {
+                            throw SneakyThrow.sneakyThrow(sneaky);
+                        }
                     }
                 });
                 return;
@@ -220,7 +224,7 @@ public final class ur {
         }
     }
 
-    public static final void a(ur urVar, vp vpVar, ft ftVar) {
+    public static final void a(ur urVar, vp vpVar, ft ftVar) throws ReflectiveOperationException {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
@@ -240,7 +244,7 @@ public final class ur {
         }
     }
 
-    public final boolean a(final ft ftVar) {
+    public final boolean a(final ft ftVar) throws ReflectiveOperationException {
         vr vrVar;
         List list;
         String str = this.f;

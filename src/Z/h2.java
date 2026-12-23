@@ -103,7 +103,7 @@ public abstract class h2 {
             a(context, intent);
             context.startActivity(intent);
             if (concurrentHashMap.size() >= 32) {
-                for (Map.Entry entry : concurrentHashMap.entrySet()) {
+                for (Map.Entry entry : (Iterable<Map.Entry>) concurrentHashMap.entrySet()) {
                     if (currentTimeMillis - ((Long) entry.getValue()).longValue() > 1500) {
                         a.remove(entry.getKey(), entry.getValue());
                     }
@@ -166,9 +166,41 @@ public abstract class h2 {
         }
     }
 
-    public static android.net.Uri a(java.lang.String r4, boolean r5) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.h2.a(java.lang.String, boolean):android.net.Uri");
+    public static Uri a(String str, boolean z) {
+        Uri uriB;
+        Uri uriB2 = b(str);
+        if (uriB2 == null) {
+            try {
+                return c(Uri.parse(str));
+            } catch (Throwable th) {
+                return null;
+            }
+        }
+        if (z) {
+            String host = uriB2.getHost();
+            if (TextUtils.isEmpty(host) || !a(host.toLowerCase(Locale.US), "tiktoklinksafety.com")) {
+                uriB = null;
+            } else {
+                try {
+                    uriB = b(uriB2.getQueryParameter("target"));
+                } catch (Throwable th2) {
+                    uriB = null;
+                }
+            }
+        } else {
+            uriB = null;
+        }
+        if (uriB != null && b(uriB)) {
+            return uriB;
+        }
+        if (b(uriB2)) {
+            return uriB2;
+        }
+        Uri uriA = a(uriB2);
+        if (uriA == null || !b(uriA)) {
+            return null;
+        }
+        return uriA;
     }
 
     public static boolean a(String str) {

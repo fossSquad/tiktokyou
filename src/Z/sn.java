@@ -1,6 +1,14 @@
 package Z;
+
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.ImageView;
 import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
+import com.windukk.mod.Main;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Collections;
@@ -11,6 +19,7 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
+import ni.shikatu.kotlin.ranges.RangesKt;
 
 public final class sn {
     public static final sn a;
@@ -34,9 +43,78 @@ public final class sn {
         d = synchronizedSet2;
     }
 
-    public static final void a(Z.sn r10, android.view.View r11, boolean r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.sn.a(Z.sn, android.view.View, boolean):void");
+    public static final void a(sn snVar, View view, boolean z) {
+        View viewFindViewById;
+        Object obj;
+        snVar.getClass();
+        if (j == 0) {
+            j = view.getResources().getIdentifier("go7", "id", view.getContext().getPackageName());
+        }
+        int i2 = j;
+        if (i2 == 0 || (viewFindViewById = view.findViewById(i2)) == null) {
+            return;
+        }
+        if (z) {
+            viewFindViewById.setAlpha(RangesKt.coerceAtLeast(1.0f - (y5.a().J / 100.0f), 0.1f));
+            d.add(viewFindViewById);
+        } else if (d.remove(viewFindViewById)) {
+            viewFindViewById.setAlpha(1.0f);
+        }
+        ViewParent parent = viewFindViewById.getParent();
+        Object obj2 = null;
+        ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
+        if (viewGroup == null) {
+            return;
+        }
+        ImageView imageView = (ImageView) b.get(viewGroup);
+        ImageView r1 = imageView;
+        if (imageView == null) {
+            if (!z || c.contains(viewGroup)) {
+                return;
+            }
+            try {
+                Result.Companion companion = Result.Companion;
+                Bitmap bitmapA = hi.a(viewGroup.getContext(), "ic_trash");
+                if (bitmapA != null) {
+                    Class<?> cls = viewFindViewById.getLayoutParams().getClass();
+                    ImageView imageView2 = new ImageView(viewGroup.getContext());
+                    imageView2.setId(View.generateViewId());
+                    imageView2.setImageBitmap(bitmapA);
+                    imageView2.setColorFilter(-5461328, PorterDuff.Mode.SRC_IN);
+                    imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    imageView2.setContentDescription(k7.a("unsent_message_label"));
+                    imageView2.setVisibility(8);
+                    int iA = Main.dp(20.0f);
+                    Class<?> cls2 = Integer.TYPE;
+                    Object objNewInstance = cls.getConstructor(cls2, cls2).newInstance(Integer.valueOf(iA), Integer.valueOf(iA));
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) objNewInstance;
+                    cls.getField("leftToRight").setInt(marginLayoutParams, viewFindViewById.getId());
+                    cls.getField("topToTop").setInt(marginLayoutParams, viewFindViewById.getId());
+                    cls.getField("bottomToBottom").setInt(marginLayoutParams, viewFindViewById.getId());
+                    marginLayoutParams.leftMargin = Main.dp(8.0f);
+                    marginLayoutParams.resolveLayoutDirection(viewGroup.getLayoutDirection());
+                    cls.getMethod("validate", null).invoke(marginLayoutParams, null);
+                    viewGroup.addView(imageView2, marginLayoutParams);
+                    obj = ResultCompat.constructor(imageView2);
+                    Throwable th = ResultCompat.exceptionOrNull(obj);
+                    if (th != null) {
+                        g7.a(6, g7.a("Unsent message icon attach failed", new Object[0]), th);
+                    }
+                    obj2 = (ImageView) (ResultCompat.isFailure(obj) ? null : obj);
+                }
+            } catch (Throwable th2) {
+                Result.Companion companion2 = Result.Companion;
+                obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+            }
+            if (obj2 == null) {
+                c.add(viewGroup);
+                return;
+            } else {
+                b.put(viewGroup, obj2);
+                r1 = (ImageView) obj2;
+            }
+        }
+        r1.setVisibility(z ? 0 : 8);
     }
 
     public static final void c() {
@@ -71,7 +149,7 @@ public final class sn {
         }
     }
 
-    public final void b() {
+    public final void b() throws ReflectiveOperationException {
         Object obj;
         v9 v9Var = com.windukk.mod.c0.a;
         Class<?> cls = Class.forName("X.0Ll6");
@@ -108,7 +186,7 @@ public final class sn {
         }
     }
 
-    public static final void a(sn snVar, Object obj) {
+    public static final void a(sn snVar, Object obj) throws ReflectiveOperationException {
         snVar.getClass();
         e9 e9Var = com.windukk.mod.x.a;
         Class<?> cls = Class.forName("X.0CPF");
@@ -131,18 +209,29 @@ public final class sn {
 
     public static final boolean a(sn snVar, Object obj, String str) {
         snVar.getClass();
-        String a2 = z.a();
+        String a2;
+        try {
+            a2 = z.a();
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         if (a2 == null || Intrinsics.areEqual(str, a2)) {
             return false;
         }
-        Object invoke = se.a(obj.getClass(), "getSender", new Class[0]).invoke(obj, null);
-        if ((invoke instanceof Long ? (Long) invoke : null) != null) {
-            return !Intrinsics.areEqual(String.valueOf(r1.longValue()), a2);
+        Object invoke;
+        try {
+            invoke = se.a(obj.getClass(), "getSender", new Class[0]).invoke(obj, null);
+        } catch (ReflectiveOperationException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+        Long l = invoke instanceof Long ? (Long) invoke : null;
+        if (l != null) {
+            return !Intrinsics.areEqual(String.valueOf(l.longValue()), a2);
         }
         return false;
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         Class<?> cls = Class.forName("X.0Eoa");
         Method a2 = se.a(cls, "getLocalExt", new Class[0]);
         e = a2;

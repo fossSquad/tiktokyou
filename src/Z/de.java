@@ -7,8 +7,9 @@ public final class de extends LayerDrawable {
     public final Drawable a;
     public final ce b;
 
-    public de(android.graphics.drawable.Drawable r4, Z.ce r5) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.de.<init>(android.graphics.drawable.Drawable, Z.ce):void");
+    public de(Drawable drawable, ce ceVar) {
+        super(drawable != null ? new Drawable[]{drawable, ceVar} : new Drawable[]{ceVar});
+        this.a = drawable;
+        this.b = ceVar;
     }
 }

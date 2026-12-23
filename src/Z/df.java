@@ -1,5 +1,14 @@
 package Z;
+
+import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
 import com.windukk.hook.HookBridge;
+import java.io.OutputStream;
 import java.lang.reflect.Field;
 
 public abstract class df {
@@ -48,8 +57,45 @@ public abstract class df {
         return null;
     }
 
-    public static boolean a(android.app.Activity r11, android.graphics.Bitmap r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.df.a(android.app.Activity, android.graphics.Bitmap):boolean");
+    public static boolean a(Activity activity, Bitmap bitmap) {
+        OutputStream stream = null;
+        try {
+            String name = System.currentTimeMillis() + ".jpg";
+            ContentResolver resolver = activity.getContentResolver();
+            ContentValues values = new ContentValues();
+            values.put("_display_name", name);
+            values.put("mime_type", "image/jpeg");
+            int sdk = Build.VERSION.SDK_INT;
+            if (sdk >= 29) {
+                values.put("relative_path", w3.b());
+                values.put("is_pending", Integer.valueOf(1));
+            }
+            Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+            if (uri == null) {
+                return false;
+            }
+            stream = resolver.openOutputStream(uri);
+            if (stream == null) {
+                return false;
+            }
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream);
+            stream.close();
+            if (sdk >= 29) {
+                values.clear();
+                values.put("is_pending", Integer.valueOf(0));
+                resolver.update(uri, values, null, null);
+            }
+            return true;
+        } catch (Exception e) {
+            g7.a(6, "Error saving bitmap", e);
+            return false;
+        } finally {
+            if (stream != null) {
+                try {
+                    stream.close();
+                } catch (Exception ignored) {
+                }
+            }
+        }
     }
 }

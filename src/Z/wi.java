@@ -7,7 +7,6 @@ import android.content.Context;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-import android.util.Property;
 import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
@@ -97,7 +96,7 @@ public abstract class wi {
         }
         a = null;
         if (g == ui.a && imageView.isAttachedToWindow()) {
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.ROTATION, 0.0f, -16.0f, 13.0f, -9.0f, 5.0f, -2.0f, 0.0f);
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat((View) imageView, View.ROTATION, 0.0f, -16.0f, 13.0f, -9.0f, 5.0f, -2.0f, 0.0f);
             ofFloat.setDuration(650L);
             ofFloat.setInterpolator(new DecelerateInterpolator());
             ofFloat.start();
@@ -122,7 +121,7 @@ public abstract class wi {
         }
         a = null;
         ViewParent parent = imageView != null ? imageView.getParent() : null;
-        ViewGroup viewGroup = parent instanceof ViewGroup ? parent : null;
+        ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
         if (viewGroup != null) {
             viewGroup.removeView(imageView);
         }
@@ -333,9 +332,118 @@ public abstract class wi {
         a(activity, imageView);
     }
 
-    public static void a(android.app.Activity r12, android.widget.ImageView r13) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.wi.a(android.app.Activity, android.widget.ImageView):void");
+    public static void a(Activity activity, ImageView button) {
+        hi palette = new hi(activity, hi.a((Context) activity), (Runnable) null);
+        int accent = hi.a();
+        int size = (int) TypedValue.applyDimension(1, 56.0f, activity.getResources().getDisplayMetrics());
+        int iconSize = (int) TypedValue.applyDimension(1, 20.0f, activity.getResources().getDisplayMetrics());
+        if (d != ti.c) {
+            pj pjVar = pj.a;
+            if (pj.g) {
+                d = ti.c;
+            }
+        }
+        ui state;
+        switch (d.ordinal()) {
+            case 0:
+                state = ui.a;
+                break;
+            case 1:
+                state = ui.b;
+                break;
+            case 2: {
+                pj pjVar2 = pj.a;
+                state = pj.d() ? ui.d : ui.c;
+                break;
+            }
+            default:
+                throw new NoWhenBranchMatchedException();
+        }
+        switch (d.ordinal()) {
+            case 0: {
+                button.setImageDrawable(palette.a(-1, "ic_pencil"));
+                GradientDrawable background = new GradientDrawable();
+                background.setColor(accent);
+                background.setCornerRadius(size / 2.0f);
+                button.setBackground(background);
+                button.setContentDescription(k7.a("ui_hide_section"));
+                break;
+            }
+            case 1: {
+                button.setImageDrawable(new g3((float) (int) TypedValue.applyDimension(1, 2.4f, activity.getResources().getDisplayMetrics()), iconSize));
+                GradientDrawable background = new GradientDrawable();
+                background.setColor(accent);
+                background.setCornerRadius(size / 2.0f);
+                button.setBackground(background);
+                button.setContentDescription(k7.a("ui_hide_close"));
+                break;
+            }
+            case 2: {
+                pj pjVar3 = pj.a;
+                if (pj.d()) {
+                    button.setImageDrawable(palette.a(accent, "ic_restart"));
+                    button.setContentDescription(k7.a("ui_hide_reset_selection"));
+                } else {
+                    button.setImageDrawable(new zd(accent, (float) (int) TypedValue.applyDimension(1, 2.4f, activity.getResources().getDisplayMetrics()), iconSize, new float[]{0.2f, 0.52f, 0.42f, 0.72f, 0.8f, 0.3f}));
+                    button.setContentDescription(k7.a("ui_hide_confirm"));
+                }
+                GradientDrawable background = new GradientDrawable();
+                background.setColor(-1);
+                background.setCornerRadius(size / 2.0f);
+                button.setBackground(background);
+                break;
+            }
+            default:
+                throw new NoWhenBranchMatchedException();
+        }
+        ui previous = g;
+        g = state;
+        if (previous == null) {
+            a(button);
+            return;
+        }
+        if (previous == state) {
+            return;
+        }
+        ObjectAnimator running = a;
+        if (running != null) {
+            running.cancel();
+        }
+        a = null;
+        button.setCameraDistance(button.getResources().getDisplayMetrics().density * 8000.0f);
+        boolean wasOpen = previous == ui.a || previous == ui.b;
+        boolean isOpen = state == ui.a || state == ui.b;
+        boolean flip = wasOpen != isOpen;
+        if (flip) {
+            button.setRotation(0.0f);
+            button.setRotationY(state == ui.a ? -90.0f : 90.0f);
+            button.setScaleX(0.9f);
+            button.setScaleY(0.9f);
+        } else {
+            float rotation;
+            switch (state.ordinal()) {
+                case 0:
+                    rotation = -120.0f;
+                    break;
+                case 1:
+                    rotation = 90.0f;
+                    break;
+                case 2:
+                    rotation = 0.0f;
+                    break;
+                case 3:
+                    rotation = -180.0f;
+                    break;
+                default:
+                    throw new NoWhenBranchMatchedException();
+            }
+            button.setRotation(rotation);
+            button.setRotationY(0.0f);
+            float scale = state == ui.c ? 0.6f : 0.82f;
+            button.setScaleX(scale);
+            button.setScaleY(scale);
+        }
+        button.animate().rotation(0.0f).rotationY(0.0f).scaleX(1.0f).scaleY(1.0f).setStartDelay(0L).setDuration(flip ? 340L : 300L).setInterpolator(new OvershootInterpolator(flip ? 1.2f : 1.8f)).start();
     }
 
     public static void a(final ImageView imageView) {
@@ -392,7 +500,7 @@ public abstract class wi {
         View view = weakReference != null ? (View) weakReference.get() : null;
         c = null;
         ViewParent parent = view != null ? view.getParent() : null;
-        ViewGroup viewGroup = parent instanceof ViewGroup ? parent : null;
+        ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
         if (viewGroup != null) {
             viewGroup.removeView(view);
         }

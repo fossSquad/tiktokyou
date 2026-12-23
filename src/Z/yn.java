@@ -16,12 +16,14 @@ import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 import javax.net.ssl.SSLException;
+import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
@@ -32,9 +34,45 @@ import org.json.JSONException;
 
 public abstract class yn {
 
-    public static final java.lang.String a(java.lang.Throwable r7) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.yn.a(java.lang.Throwable):java.lang.String");
+    public static final String a(Throwable th) {
+        xn kind = c(th);
+        switch (kind.ordinal()) {
+            case 0:
+                return k7.a("err_offline");
+            case 1:
+                return k7.a("err_dns");
+            case 2:
+                return k7.a("err_timeout");
+            case 3:
+                return k7.a("err_tls");
+            case 4:
+            case 5:
+                return k7.a("err_unreachable");
+            case 6:
+                return k7.a("err_rate_limit");
+            case 7:
+            case 8: {
+                String format = k7.a("err_http");
+                Integer code = b(th);
+                return String.format(format, Arrays.copyOf(new Object[]{Integer.valueOf(code != null ? code.intValue() : 0)}, 1));
+            }
+            case 9:
+                return k7.a("err_bad_data");
+            case 10: {
+                String format = k7.a("err_other");
+                String detail;
+                if (th != null) {
+                    String simpleName = th.getClass().getSimpleName();
+                    String message = th.getMessage();
+                    detail = simpleName + (message != null ? ": " + StringsKt.take(message, 120) : "");
+                } else {
+                    detail = kind.name();
+                }
+                return String.format(format, Arrays.copyOf(new Object[]{detail}, 1));
+            }
+            default:
+                throw new NoWhenBranchMatchedException();
+        }
     }
 
     public static Integer b(Throwable th) {

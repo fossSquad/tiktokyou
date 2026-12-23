@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 public abstract class os {
@@ -37,7 +38,7 @@ public abstract class os {
         }
     }
 
-    public static void b(String str) {
+    public static void b(String str) throws IOException {
         long j;
         byte[] bArr;
         if (str == null || str.isEmpty()) {
@@ -80,7 +81,7 @@ public abstract class os {
         }
     }
 
-    public static void a() {
+    public static void a() throws IOException, JSONException, r {
         Context a = Main.getApplicationContext();
         String d = ns.d();
         dd.a.getClass();

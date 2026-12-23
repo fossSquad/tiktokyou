@@ -1,4 +1,5 @@
 package Z;
+
 import java.util.List;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.functions.Function1;
@@ -10,7 +11,7 @@ public final  class dn extends FunctionReferenceImpl implements Function1 {
     }
 
     public final Object invoke(Object obj) {
-        ((fn) ((FunctionReferenceImpl) this).receiver).a((List) obj);
+        ((fn) this.receiver).a((List) obj);
         return Unit.INSTANCE;
     }
 }

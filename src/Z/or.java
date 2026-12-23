@@ -25,7 +25,7 @@ public final class or {
         a = new or();
     }
 
-    public static void a(Function1 function1) {
+    public static void a(Function1 function1) throws ReflectiveOperationException {
         v9 v9Var = com.windukk.mod.v0.o;
         Method a2 = v9Var.a(Class.forName(v9Var.a.b), Fragment.class, Aweme.class);
         Class a3 = com.windukk.mod.v0.p.a();
@@ -79,7 +79,7 @@ public final class or {
         }
     }
 
-    public static final Aweme a(Method method, Object obj) {
+    public static final Aweme a(Method method, Object obj) throws ReflectiveOperationException {
         Object invoke = method.invoke(obj, null);
         VideoItemParams videoItemParams = invoke instanceof VideoItemParams ? (VideoItemParams) invoke : null;
         if (videoItemParams != null) {
@@ -88,11 +88,11 @@ public final class or {
         return null;
     }
 
-    public static final boolean a(Function1 function1, Method method, Aweme aweme) {
+    public static final boolean a(Function1 function1, Method method, Aweme aweme) throws ReflectiveOperationException {
         return ((Boolean) function1.invoke(aweme)).booleanValue() && Intrinsics.areEqual(method.invoke(null, null, aweme), Boolean.TRUE);
     }
 
-    public static final void a(Object obj, Aweme aweme, WeakHashMap weakHashMap, Method method, Method method2, Method method3, Method method4, Method method5, Function1 function1, Method method6) {
+    public static final void a(Object obj, Aweme aweme, WeakHashMap weakHashMap, Method method, Method method2, Method method3, Method method4, Method method5, Function1 function1, Method method6) throws ReflectiveOperationException {
         Object obj2;
         if (a(method5, obj) == aweme && a(function1, method6, aweme)) {
             synchronized (weakHashMap) {

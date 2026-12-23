@@ -1,4 +1,5 @@
 package Z;
+
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.internal.FunctionReferenceImpl;
 
@@ -8,7 +9,11 @@ public final  class rr extends FunctionReferenceImpl implements Function0 {
     }
 
     public final Object invoke() {
-        ((sq) ((FunctionReferenceImpl) this).receiver).getClass();
-        return sq.a();
+        try {
+            ((sq) ((FunctionReferenceImpl) this).receiver).getClass();
+            return sq.a();
+        } catch (ReflectiveOperationException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
+        }
     }
 }

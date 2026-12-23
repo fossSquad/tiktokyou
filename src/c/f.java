@@ -1,4 +1,5 @@
 package c;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.function.BiConsumer;
@@ -17,7 +18,7 @@ public final class f {
         this.f36a = str;
     }
 
-    public static void a(final String str, final BiConsumer biConsumer) {
+    public static void a(final String str, final BiConsumer biConsumer) throws IOException {
         final f fVar = new f(str);
         fVar.b();
         fVar.b(AbstractJsonLexerKt.BEGIN_LIST);
@@ -48,7 +49,7 @@ public final class f {
         throw new UnsupportedOperationException("Method not decompiled: c.f.b(int):java.io.Serializable");
     }
 
-    public final String c() {
+    public final String c() throws IOException {
         b('\"');
         StringBuilder sb = new StringBuilder();
         while (this.f37b < this.f36a.length()) {
@@ -120,7 +121,7 @@ public final class f {
         throw null;
     }
 
-    public final void a() {
+    public final void a() throws IOException {
         b();
         if (this.f37b == this.f36a.length()) {
             return;
@@ -129,7 +130,7 @@ public final class f {
         throw null;
     }
 
-    public final ArrayList a(int i) {
+    public final ArrayList a(int i) throws IOException {
         this.f37b++;
         final ArrayList arrayList = new ArrayList();
         BiConsumer biConsumer = new BiConsumer() {
@@ -161,7 +162,7 @@ public final class f {
         return true;
     }
 
-    public final void a(String str) {
+    public final void a(String str) throws IOException {
         throw new IOException(str + " at JSON offset " + this.f37b);
     }
 
@@ -176,7 +177,7 @@ public final class f {
         }
     }
 
-    public final void b(char c2) {
+    public final void b(char c2) throws IOException {
         if (a(c2)) {
             return;
         }

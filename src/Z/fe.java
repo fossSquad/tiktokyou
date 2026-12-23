@@ -2,7 +2,13 @@ package Z;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import com.windukk.mod.Main;
 import com.windukk.stable.ResourceOverlay;
@@ -47,9 +53,126 @@ public abstract class fe {
         g = Collections.synchronizedMap(new WeakHashMap());
     }
 
-    public static void a(android.view.View r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fe.a(android.view.View):void");
+    public static void a(View view) {
+        if (view.getWidth() <= 0 || view.getHeight() <= 0) {
+            return;
+        }
+        String uid = null;
+        try {
+            Method profileGetter = a();
+            if (profileGetter != null) {
+                Object holder = profileGetter.invoke(null, view);
+                if (holder != null) {
+                    Object user = holder.getClass().getMethod("getUser", new Class[0]).invoke(holder, new Object[0]);
+                    if (user != null) {
+                        Object id = user.getClass().getMethod("getUid", new Class[0]).invoke(user, new Object[0]);
+                        if (id != null) {
+                            uid = id.toString();
+                        }
+                    }
+                }
+            }
+        } catch (Throwable th) {
+            uid = null;
+        }
+        String badge = null;
+        if (!TextUtils.isEmpty(uid)) {
+            String cached = (String) b.get(uid);
+            if (!TextUtils.isEmpty(cached)) {
+                badge = cached;
+            }
+        }
+        if (badge == null) {
+            WeakReference hostRef = (WeakReference) f.remove(view);
+            View host = hostRef != null ? (View) hostRef.get() : null;
+            if (host != null) {
+                if (host.getBackground() instanceof de) {
+                    host.setBackground(((de) host.getBackground()).a);
+                } else if (host.getBackground() instanceof ce) {
+                    host.setBackground(null);
+                }
+            }
+            e.remove(view);
+            g.remove(view);
+            return;
+        }
+        Bitmap bitmap = (Bitmap) c.get(badge);
+        if (bitmap == null) {
+            a(view.getContext(), badge, view);
+            return;
+        }
+        int[] location = new int[2];
+        ViewGroup container = null;
+        ViewParent parent = view.getParent();
+        while (parent instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) parent;
+            if (group.getId() == 16908290 || group.getClass().getName().contains("DecorView")) {
+                break;
+            }
+            group.getLocationInWindow(location);
+            if (location[1] <= 24) {
+                container = group;
+                break;
+            }
+            parent = group.getParent();
+        }
+        if (container == null) {
+            if (!(view.getBackground() instanceof ce) || !badge.equals(e.get(view))) {
+                view.setBackground(new ce(bitmap, b()));
+                e.put(view, badge);
+                f.put(view, new WeakReference(view));
+            }
+            return;
+        }
+        int[] viewLocation = new int[2];
+        int[] containerLocation = new int[2];
+        view.getLocationInWindow(viewLocation);
+        container.getLocationInWindow(containerLocation);
+        int offset = viewLocation[1] - containerLocation[1];
+        ee style = b();
+        Map baselines = g;
+        Integer baseline = (Integer) baselines.get(view);
+        if (baseline == null) {
+            baseline = Integer.valueOf(offset);
+            baselines.put(view, baseline);
+        }
+        int shift = Math.min(0, offset - baseline.intValue());
+        float width = container.getWidth();
+        style.getClass();
+        int height = Math.max(1, Math.round(width * 0.9292929f)) + shift;
+        Map hosts = f;
+        WeakReference previousRef = (WeakReference) hosts.get(view);
+        View previous = previousRef != null ? (View) previousRef.get() : null;
+        if (previous != null && previous != container) {
+            if (previous.getBackground() instanceof de) {
+                previous.setBackground(((de) previous.getBackground()).a);
+            } else if (previous.getBackground() instanceof ce) {
+                previous.setBackground(null);
+            }
+            baselines.remove(view);
+        }
+        Drawable current = container.getBackground();
+        ce layer;
+        if ((current instanceof de) && ((de) current).b.a == bitmap) {
+            layer = ((de) current).b;
+        } else {
+            Drawable original = current instanceof de ? ((de) current).a : current;
+            layer = new ce(bitmap, style);
+            container.setBackground(new de(original, layer));
+        }
+        if (layer.f != style) {
+            layer.f = style;
+            layer.invalidateSelf();
+        }
+        if (!layer.g || layer.h != shift || layer.i != height) {
+            layer.g = true;
+            layer.h = shift;
+            layer.i = height;
+            layer.invalidateSelf();
+        }
+        e.put(view, badge + "@" + System.identityHashCode(container));
+        hosts.put(view, new WeakReference(container));
+        h(view);
     }
 
     public static void b(final View view) {
@@ -85,9 +208,52 @@ public abstract class fe {
         return true;
     }
 
-    public static void h(android.view.View r6) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fe.h(android.view.View):void");
+    public static void h(View view) {
+        int i2;
+        int iAlpha;
+        int i3;
+        WeakReference weakReference = (WeakReference) f.get(view);
+        View view2 = null;
+        View view3 = weakReference != null ? (View) weakReference.get() : null;
+        if ((view3 instanceof ViewGroup) && (view3.getBackground() instanceof de)) {
+            ce ceVar = ((de) view3.getBackground()).b;
+            View viewFindViewById = view3.findViewById(2131383325);
+            if (viewFindViewById == null) {
+                viewFindViewById = view3.getRootView().findViewById(2131383325);
+            }
+            if (viewFindViewById != null) {
+                Object parent = viewFindViewById.getParent();
+                if (parent instanceof View) {
+                    view2 = (View) parent;
+                    if (!"com.bytedance.tux.navigation.TuxNavBar".equals(view2.getClass().getName())) {
+                        view2 = viewFindViewById;
+                    }
+                } else {
+                    view2 = viewFindViewById;
+                }
+            }
+            if (view2 == null || !(view2.getBackground() instanceof ColorDrawable)) {
+                i2 = 0;
+                iAlpha = 0;
+                i3 = 0;
+            } else {
+                int color = ((ColorDrawable) view2.getBackground()).getColor();
+                i2 = (-16777216) | color;
+                iAlpha = Color.alpha(color);
+                int[] iArr = new int[2];
+                view2.getLocationInWindow(iArr);
+                int i4 = iArr[1];
+                view3.getLocationInWindow(iArr);
+                i3 = i4 - iArr[1];
+            }
+            if (ceVar.j == i2 && ceVar.k == iAlpha && ceVar.l == i3) {
+                return;
+            }
+            ceVar.j = i2;
+            ceVar.k = iAlpha;
+            ceVar.l = i3;
+            ceVar.invalidateSelf();
+        }
     }
 
     public static ee b() {
@@ -191,38 +357,33 @@ public abstract class fe {
     }
 
     public static void a(String str, Context context, WeakReference weakReference) {
-        final View view;
         Bitmap bitmap = null;
         try {
-            if (str.startsWith("asset:")) {
-                InputStream open = ResourceOverlay.open(context, str.substring("asset:".length()));
-                try {
-                    Bitmap a2 = w4.a(a(open), 1280);
-                    open.close();
+            try {
+                if (str.startsWith("asset:")) {
+                    InputStream open = ResourceOverlay.open(context, str.substring("asset:".length()));
+                    Bitmap a2;
+                    try (InputStream inputStream = open) {
+                        a2 = w4.a(a(inputStream), 1280);
+                    }
                     bitmap = a2;
-                } finally {
+                } else {
+                    bitmap = a(context, str);
                 }
-            } else {
-                bitmap = a(context, str);
-            }
-            if (bitmap != null) {
-                c.put(str, bitmap);
+                if (bitmap != null) {
+                    c.put(str, bitmap);
+                }
+            } catch (Throwable th) {
+                g7.a(6, g7.a("Load failed for %s", new Object[]{str}), th);
             }
         } finally {
-            try {
-                if (bitmap == null) {
-                    return;
-                }
-                view.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        fe.a(view);
-                    }
-                });
-            } finally {
-            }
+            d.remove(str);
         }
-        if (bitmap == null && (view = (View) weakReference.get()) != null) {
+        if (bitmap == null) {
+            return;
+        }
+        final View view = (View) weakReference.get();
+        if (view != null) {
             view.post(new Runnable() {
                 @Override
                 public final void run() {
@@ -293,11 +454,16 @@ public abstract class fe {
         return file.isFile() && file.getName().endsWith(new String(a));
     }
 
-    public static byte[] a(InputStream inputStream) {
+    public static byte[] a(InputStream inputStream) throws IOException {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         byte[] bArr = new byte[16384];
         while (true) {
-            int read = inputStream.read(bArr);
+            int read;
+            try {
+                read = inputStream.read(bArr);
+            } catch (IOException e) {
+                throw SneakyThrow.sneakyThrow(e);
+            }
             if (read != -1) {
                 if (byteArrayOutputStream.size() <= 25165824 - read) {
                     byteArrayOutputStream.write(bArr, 0, read);

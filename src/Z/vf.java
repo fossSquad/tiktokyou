@@ -106,9 +106,46 @@ public final class vf extends ScrollView {
     }
 
     @Override
-
-    public final boolean onTouchEvent(android.view.MotionEvent r6) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.vf.onTouchEvent(android.view.MotionEvent):boolean");
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.d.g.get() && !this.c) {
+            return super.onTouchEvent(motionEvent);
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 1) {
+            if (this.c) {
+                this.c = false;
+                if (this.b >= hi.a(this.d.b.a, 72.0f)) {
+                    this.d.b();
+                } else if (!this.d.g.get()) {
+                    this.b = 0.0f;
+                    this.d.f();
+                }
+                this.b = 0.0f;
+                return true;
+            }
+        } else if (actionMasked == 2) {
+            if (!this.c && getScrollY() <= 0 && motionEvent.getY() - this.a > hi.a(this.d.b.a, 12.0f)) {
+                this.c = true;
+            }
+            if (this.c) {
+                float fMin = Math.min(Math.max(0.0f, (motionEvent.getY() - this.a) * 0.45f), hi.a(this.d.b.a, 120.0f));
+                this.b = fMin;
+                this.d.a(fMin);
+                return true;
+            }
+        } else if (actionMasked == 3) {
+            if (this.c) {
+                this.c = false;
+                if (this.b >= hi.a(this.d.b.a, 72.0f)) {
+                    this.d.b();
+                } else if (!this.d.g.get()) {
+                    this.b = 0.0f;
+                    this.d.f();
+                }
+                this.b = 0.0f;
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

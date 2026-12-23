@@ -9,6 +9,7 @@ import android.widget.Toast;
 import com.windukk.stable.NativeCrashGuard;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -37,7 +38,7 @@ public abstract class f3 {
         }
     }
 
-    public static String b(File file) {
+    public static String b(File file) throws IOException {
         long length = file.length();
         if (length > 0 && length <= 2147483647L) {
             int i = (int) length;

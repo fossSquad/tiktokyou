@@ -3,6 +3,7 @@ package Z;
 import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -19,7 +20,6 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ForegroundColorSpan;
-import android.util.Property;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -36,6 +36,8 @@ import com.bytedance.ies.foundation.activity.BaseActivity;
 import com.windukk.mod.Main;
 import com.windukk.mod.hooks.SettingsHooks;
 import com.windukk.mod.ui.b;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -470,7 +472,7 @@ public final class wf {
         if (rotation <= 1.0f) {
             this.w.setRotation(0.0f);
         } else {
-            this.w.animate().rotation(360.0f).setDuration(Math.max(60L, ((360.0f - rotation) * 800.0f) / 360.0f)).setInterpolator(new LinearInterpolator()).withEndAction(new Runnable() {
+            this.w.animate().rotation(360.0f).setDuration(Math.max(60L, (long) (((360.0f - rotation) * 800.0f) / 360.0f))).setInterpolator(new LinearInterpolator()).withEndAction(new Runnable() {
                 @Override
                 public final void run() {
                     wf.this.m();
@@ -569,8 +571,59 @@ public final class wf {
     }
 
     public final void d() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.wf.d():void");
+        ClipboardManager clipboardManager;
+        Object objInvoke;
+        String strTrim = null;
+        try {
+            e9 e9Var = l9.a;
+            Class<?> cls = Class.forName("X.09UP");
+            v9 v9Var = l9.b;
+            Method methodA = v9Var.a(cls, new Class[0]);
+            if (!Modifier.isStatic(methodA.getModifiers())) {
+                Object obj = l9.a.a(cls).get(null);
+                if (obj != null) {
+                    objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
+                }
+                if (TextUtils.isEmpty(strTrim)) {
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
+                    return;
+                }
+                clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
+                if (clipboardManager == null) {
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
+                } else {
+                    clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
+                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+                }
+            }
+            objInvoke = methodA.invoke(null, null);
+            if (objInvoke != null) {
+                if (Boolean.TRUE.equals(se.a(objInvoke.getClass(), "isLogin", new Class[0]).invoke(objInvoke, null))) {
+                    Object objInvoke2 = se.a(objInvoke.getClass(), "getCurUserId", new Class[0]).invoke(objInvoke, null);
+                    if (objInvoke2 instanceof String) {
+                        String str = (String) objInvoke2;
+                        if (!StringUtils.isBlank(str)) {
+                            strTrim = str.trim();
+                        }
+                    }
+                }
+            }
+        } catch (Throwable th) {
+            String strDecrypt = "Failed to resolve current uid: %s";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(strDecrypt), th);
+        }
+        if (TextUtils.isEmpty(strTrim)) {
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
+            return;
+        }
+        clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
+        if (clipboardManager == null) {
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
+        } else {
+            clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
+            Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+        }
     }
 
     public final void f() {
@@ -888,7 +941,7 @@ public final class wf {
                 }
                 this.w.animate().cancel();
                 float rotation = this.w.getRotation();
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.w, (Property<ImageView, Float>) View.ROTATION, rotation, 360.0f + rotation);
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat((View) this.w, View.ROTATION, rotation, 360.0f + rotation);
                 ofFloat.setDuration(800L);
                 ofFloat.setRepeatCount(-1);
                 ofFloat.setRepeatMode(1);

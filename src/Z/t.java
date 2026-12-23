@@ -5,6 +5,7 @@ import android.os.SystemClock;
 import com.windukk.mod.Main;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -98,28 +99,40 @@ public abstract class t {
             return call;
         } catch (Throwable th) {
             b.set(bool);
-            throw th;
+            throw SneakyThrow.sneakyThrow(th);
         }
     }
 
     public static final s a(String str, final String str2, final String str3, final int i, final Map map) {
-        return (s) a(str, new Function2() {
-            public final Object invoke(Object obj, Object obj2) {
-                return t.a(str2, str3, i, map, (OkHttpClient) obj, (String) obj2);
-            }
-        });
+        try {
+            return (s) a(str, new Function2() {
+                public final Object invoke(Object obj, Object obj2) {
+                    try {
+                        return t.a(str2, str3, i, map, (OkHttpClient) obj, (String) obj2);
+                    } catch (IOException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
+                }
+            });
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
-    public static final s a(String str, final String str2, final byte[] bArr, final String str3, final HashMap hashMap) {
+    public static final s a(String str, final String str2, final byte[] bArr, final String str3, final HashMap hashMap) throws IOException {
         final int i = 16384;
         return (s) a(str, new Function2() {
             public final Object invoke(Object obj, Object obj2) {
-                return t.a(str2, i, hashMap, bArr, str3, (OkHttpClient) obj, (String) obj2);
+                try {
+                    return t.a(str2, i, hashMap, bArr, str3, (OkHttpClient) obj, (String) obj2);
+                } catch (IOException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }
 
-    public static final s a(String str, int i, Map map, byte[] bArr, String str2, OkHttpClient okHttpClient, String str3) {
+    public static final s a(String str, int i, Map map, byte[] bArr, String str2, OkHttpClient okHttpClient, String str3) throws IOException {
         return a(okHttpClient, str3, str, (String) null, i, map, RequestBody.Companion.create$default(RequestBody.Companion, bArr, MediaType.Companion.get(str2), 0, 0, 6, (Object) null));
     }
 
@@ -127,11 +140,11 @@ public abstract class t {
         a(zm.b("api/v1/ping"), Main.userAgent("Stats"), (String) null, 1024, MapsKt.mapOf(new Pair[]{TuplesKt.to("X-TTY-Ping", str), TuplesKt.to("X-SSAID", str2)}));
     }
 
-    public static final s a(String str, String str2, int i, Map map, OkHttpClient okHttpClient, String str3) {
+    public static final s a(String str, String str2, int i, Map map, OkHttpClient okHttpClient, String str3) throws IOException {
         return a(okHttpClient, str3, str, str2, i, map, (RequestBody) null);
     }
 
-    public static s a(OkHttpClient okHttpClient, String str, String str2, String str3, int i, Map map, RequestBody requestBody) {
+    public static s a(OkHttpClient okHttpClient, String str, String str2, String str3, int i, Map map, RequestBody requestBody) throws IOException, r {
         String str4;
         String str5;
         Request.Builder url = new Request.Builder().url(str);
@@ -197,19 +210,110 @@ public abstract class t {
 
     public static final void a(String str, final File file, final String str2, final Map map) {
         final long j = 201326592;
-        a(str, new Function2() {
-            public final Object invoke(Object obj, Object obj2) {
-                return t.a(file, str2, j, map, (OkHttpClient) obj, (String) obj2);
+        try {
+            a(str, new Function2() {
+                public final Object invoke(Object obj, Object obj2) {
+                    try {
+                        return t.a(file, str2, j, map, (OkHttpClient) obj, (String) obj2);
+                    } catch (IOException e) {
+                        throw SneakyThrow.sneakyThrow(e);
+                    }
+                }
+            });
+        } catch (IOException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
+    }
+
+    public static final Unit a(File target, String userAgent, long maxBytes, Map headers, OkHttpClient unusedClient, String url) throws IOException {
+        if (maxBytes <= 0) {
+            throw new IOException("Invalid download size limit");
+        }
+        File parent = target.getParentFile();
+        if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
+            throw new IOException("Cannot create download directory");
+        }
+        Request.Builder builder = new Request.Builder().url(url).get();
+        if (userAgent != null && userAgent.length() != 0) {
+            builder.header("User-Agent", userAgent);
+        }
+        for (Object entryObject : headers.entrySet()) {
+            Map.Entry entry = (Map.Entry) entryObject;
+            builder.header((String) entry.getKey(), (String) entry.getValue());
+        }
+        Request request = builder.build();
+        Response response = ((OkHttpClient) e.getValue()).newCall(request).execute();
+        Unit result;
+        try {
+            if (!response.isSuccessful()) {
+                throw new r(response.code(), url);
             }
-        });
+            if (!Intrinsics.areEqual(response.request().url().scheme(), "https")) {
+                throw new IOException("Refusing non-HTTPS download");
+            }
+            ResponseBody body = response.body();
+            long contentLength = body.contentLength();
+            if (contentLength > maxBytes) {
+                throw new IOException("Response too large: " + contentLength);
+            }
+            File part = new File(target.getParentFile(), target.getName() + ".part");
+            try {
+                FileOutputStream output = new FileOutputStream(part);
+                try {
+                    InputStream input = body.byteStream();
+                    try {
+                        byte[] buffer = new byte[65536];
+                        long total = 0;
+                        while (true) {
+                            int read = input.read(buffer);
+                            if (read < 0) {
+                                break;
+                            }
+                            total += read;
+                            if (total > maxBytes) {
+                                throw new IOException("Response exceeds " + maxBytes + " bytes");
+                            }
+                            output.write(buffer, 0, read);
+                        }
+                        if (total <= 0) {
+                            throw new IOException("Empty download");
+                        }
+                        output.flush();
+                        output.getFD().sync();
+                        result = Unit.INSTANCE;
+                    } catch (Throwable th) {
+                        CloseableKt.closeFinally(input, th);
+                        throw th;
+                    }
+                    CloseableKt.closeFinally(input, (Throwable) null);
+                } catch (Throwable th) {
+                    CloseableKt.closeFinally(output, th);
+                    throw th;
+                }
+                CloseableKt.closeFinally(output, (Throwable) null);
+                if (target.exists() && !target.delete()) {
+                    throw new IOException("Cannot replace " + target.getName());
+                }
+                if (!part.renameTo(target)) {
+                    FilesKt.copyTo$default(part, target, true, 0, 4, (Object) null);
+                    if (!part.delete()) {
+                        g7.a(6, g7.a("Cannot delete OTA staging file %s", new Object[]{part.getAbsolutePath()}), (Throwable) null);
+                    }
+                }
+            } catch (Throwable th) {
+                part.delete();
+                target.delete();
+                throw th;
+            }
+        } catch (Throwable th) {
+            CloseableKt.closeFinally(response, th);
+            throw th;
+        }
+        CloseableKt.closeFinally(response, (Throwable) null);
+        return result;
     }
 
-    public static final ni.shikatu.kotlin.Unit a(java.io.File r15, java.lang.String r16, long r17, java.util.Map r19, ni.shikatu.okhttp3.OkHttpClient r20, java.lang.String r21) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.t.a(java.io.File, java.lang.String, long, java.util.Map, ni.shikatu.okhttp3.OkHttpClient, java.lang.String):ni.shikatu.kotlin.Unit");
-    }
-
-    public static Object a(String str, Function2 function2) {
+    public static Object a(String str, Function2 function2) throws IOException {
         Object obj;
         int i;
         OkHttpClient okHttpClient;
@@ -259,6 +363,7 @@ public abstract class t {
         String removePrefix = str2 != null ? StringsKt.removePrefix(str, str2) : null;
         if (removePrefix == null) {
             try {
+                SneakyThrow.mayThrow(IOException.class);
                 return function2.invoke((OkHttpClient) d.getValue(), str);
             } catch (IOException e3) {
                 String str3 = yn.c(e3).a;
@@ -269,7 +374,7 @@ public abstract class t {
         }
         ArrayList arrayList = new ArrayList();
         int i2 = 0;
-        for (String str4 : zm.a.c()) {
+        for (String str4 : (Iterable<String>) zm.a.c()) {
             int i3 = i2 + 1;
             long elapsedRealtime2 = SystemClock.elapsedRealtime();
             try {
@@ -278,6 +383,7 @@ public abstract class t {
                 } else {
                     okHttpClient = (OkHttpClient) f.getValue();
                 }
+                SneakyThrow.mayThrow(IOException.class);
                 Object invoke = function2.invoke(okHttpClient, str4 + removePrefix);
                 zm.a.a(str4);
                 if (i2 > 0) {

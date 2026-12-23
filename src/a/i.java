@@ -1,5 +1,6 @@
 package a;
 
+import Z.SneakyThrow;
 import android.content.Context;
 import com.windukk.stable.DynamicStatus;
 import java.io.ByteArrayOutputStream;
@@ -50,7 +51,7 @@ public final class i {
         this.f15b = new File(context.getNoBackupFilesDir(), "tty_dynamic");
     }
 
-    public static List e(File file) {
+    public static List e(File file) throws IOException {
         if (!file.isDirectory()) {
             return Collections.EMPTY_LIST;
         }
@@ -98,7 +99,7 @@ public final class i {
         return new File(this.f15b, "startup_attempt");
     }
 
-    public final synchronized File c() {
+    public final synchronized File c() throws IOException {
         File file;
         f();
         file = new File(this.f15b, "pending.tmp");
@@ -114,7 +115,7 @@ public final class i {
         throw new UnsupportedOperationException("Method not decompiled: a.i.d():a.g");
     }
 
-    public final synchronized long g() {
+    public final synchronized long g() throws IOException {
         long i;
         f();
         File a2 = a();
@@ -140,15 +141,15 @@ public final class i {
         return i;
     }
 
-    public final  long h() {
+    public final  long h() throws IOException {
         return i(a());
     }
 
-    public final  long i() {
+    public final  long i() throws IOException {
         return i(l());
     }
 
-    public final  long j() {
+    public final  long j() throws IOException {
         return i(k());
     }
 
@@ -160,7 +161,7 @@ public final class i {
         return new File(this.f15b, "previous");
     }
 
-    public final synchronized g m() {
+    public final synchronized g m() throws IOException {
         int parseInt;
         f();
         int i = 0;
@@ -267,7 +268,7 @@ public final class i {
         return new File(this.f15b, "startup_crashes");
     }
 
-    public final synchronized DynamicStatus o() {
+    public final synchronized DynamicStatus o() throws IOException {
         String str;
         String a2;
         String a3;
@@ -291,7 +292,11 @@ public final class i {
             j2 = new h() {
                 @Override
                 public final long a() {
-                    return i.this.e();
+                    try {
+                        return i.this.e();
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             }.a();
         } catch (IOException e5) {
@@ -301,7 +306,11 @@ public final class i {
             j3 = new h() {
                 @Override
                 public final long a() {
-                    return i.this.h();
+                    try {
+                        return i.this.h();
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             }.a();
         } catch (IOException e6) {
@@ -311,7 +320,11 @@ public final class i {
             j4 = new h() {
                 @Override
                 public final long a() {
-                    return i.this.i();
+                    try {
+                        return i.this.i();
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             }.a();
         } catch (IOException e7) {
@@ -321,7 +334,11 @@ public final class i {
             j = new h() {
                 @Override
                 public final long a() {
-                    return i.this.j();
+                    try {
+                        return i.this.j();
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             }.a();
         } catch (IOException e8) {
@@ -341,7 +358,7 @@ public final class i {
         }
     }
 
-    public static long i(File file) {
+    public static long i(File file) throws IOException {
         File file2 = new File(file, "manifest.json");
         if (file2.isFile()) {
             return c.e.a(Files.readAllBytes(file2.toPath())).f34b;
@@ -349,7 +366,7 @@ public final class i {
         return 0L;
     }
 
-    public final boolean a(long j) {
+    public final boolean a(long j) throws IOException {
         if (j <= 0 || !new File(this.f15b, "highest_accepted_version").isFile()) {
             return false;
         }
@@ -370,7 +387,7 @@ public final class i {
         }
     }
 
-    public final void b(long j) {
+    public final void b(long j) throws IOException {
         synchronized (e) {
             f();
             RandomAccessFile randomAccessFile = new RandomAccessFile(new File(this.f15b, "verified_install.lock"), "rw");
@@ -394,17 +411,17 @@ public final class i {
         }
     }
 
-    public final boolean j(File file) {
+    public final boolean j(File file) throws IOException {
         return !e(file).isEmpty() && new File(file, "healthy").isFile() && b(file);
     }
 
-    public final void f() {
+    public final void f() throws IOException {
         if (!this.f15b.isDirectory() && !this.f15b.mkdirs()) {
             throw new IOException("Cannot create dynamic store");
         }
     }
 
-    public final boolean c(long j) {
+    public final boolean c(long j) throws IOException {
         long g = g();
         boolean z = j == g && a(g);
         if (z || j > g) {
@@ -413,7 +430,7 @@ public final class i {
         throw new IOException("Dynamic version " + j + " is not newer than the accepted version " + g);
     }
 
-    public static void c(File file, String str) {
+    public static void c(File file, String str) throws IOException {
         File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
         FileOutputStream fileOutputStream = new FileOutputStream(file2);
         try {
@@ -435,7 +452,7 @@ public final class i {
         }
     }
 
-    public final synchronized void a(g gVar) {
+    public final synchronized void a(g gVar) throws IOException {
         if (gVar.f13c != null) {
             b(new File(gVar.f13c, "healthy"), gVar.e);
         }
@@ -443,7 +460,7 @@ public final class i {
         n().delete();
     }
 
-    public final long e() {
+    public final long e() throws IOException {
         Context context = this.f14a;
         if (context == null) {
             return 0L;
@@ -538,7 +555,7 @@ public final class i {
         }
     }
 
-    public static void c(File file) {
+    public static void c(File file) throws IOException {
         if (file.exists()) {
             File[] listFiles = file.listFiles();
             if (listFiles != null) {
@@ -552,7 +569,7 @@ public final class i {
         }
     }
 
-    public static void b(File file, String str) {
+    public static void b(File file, String str) throws IOException {
         File parentFile = file.getParentFile();
         if (!parentFile.isDirectory() && !parentFile.mkdirs()) {
             throw new IOException("Cannot create state directory");
@@ -560,7 +577,7 @@ public final class i {
         Files.write(file.toPath(), str.getBytes(StandardCharsets.UTF_8), new OpenOption[0]);
     }
 
-    public static void b(File file, File file2) {
+    public static void b(File file, File file2) throws IOException {
         File parentFile = file2.getParentFile();
         if (!parentFile.isDirectory() && !parentFile.mkdirs()) {
             throw new IOException("Cannot create destination");
@@ -577,7 +594,7 @@ public final class i {
         throw new UnsupportedOperationException("Method not decompiled: a.i.a(java.io.File, long, a.f):void");
     }
 
-    public final synchronized void a(File file) {
+    public final synchronized void a(File file) throws IOException {
         e.a(d(file));
         c(k());
         b(file, k());
@@ -594,7 +611,7 @@ public final class i {
         return Integer.parseInt(str.substring("classes".length(), str.length() - ".dex".length()));
     }
 
-    public static void a(ArrayList arrayList) {
+    public static void a(ArrayList arrayList) throws IOException {
         if (!arrayList.isEmpty()) {
             int i = 0;
             while (i < arrayList.size()) {
@@ -609,7 +626,7 @@ public final class i {
         throw new IOException("Bundled dex set is empty");
     }
 
-    public static String a(List list) {
+    public static String a(List list) throws IOException {
         FileInputStream fileInputStream;
         if (list.size() == 1) {
             fileInputStream = new FileInputStream((File) list.get(0));
@@ -666,7 +683,7 @@ public final class i {
         }
     }
 
-    public final void a(File file, String str) {
+    public final void a(File file, String str) throws IOException {
         if (file.exists()) {
             File file2 = new File(new File(this.f15b, "quarantine"), System.currentTimeMillis() + "-" + str);
             File parentFile = file2.getParentFile();
@@ -677,7 +694,7 @@ public final class i {
         }
     }
 
-    public static void a(File file, File file2) {
+    public static void a(File file, File file2) throws IOException {
         if (file.isDirectory()) {
             if (!file2.isDirectory() && !file2.mkdirs()) {
                 throw new IOException("Cannot copy directory");
@@ -696,7 +713,7 @@ public final class i {
         Files.copy(file.toPath(), file2.toPath(), StandardCopyOption.REPLACE_EXISTING);
     }
 
-    public static List d(File file) {
+    public static List d(File file) throws IOException {
         List e2 = e(file);
         if (e2.isEmpty()) {
             throw new IOException("Dynamic dex set is empty in " + file);

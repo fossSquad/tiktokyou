@@ -1,4 +1,5 @@
 package c;
+
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -7,6 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.OpenOption;
+import java.security.GeneralSecurityException;
 import java.security.KeyFactory;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -25,7 +27,7 @@ import java.util.zip.ZipInputStream;
 import ni.shikatu.kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
 public abstract class i {
-    public static e a(InputStream inputStream) {
+    public static e a(InputStream inputStream) throws IOException {
         ZipEntry nextEntry;
         ZipInputStream zipInputStream = new ZipInputStream(new BufferedInputStream(inputStream));
         do {
@@ -64,13 +66,13 @@ public abstract class i {
         }
     }
 
-    public static void a(e eVar, String str) {
+    public static void a(e eVar, String str) throws IOException {
         if (!str.equals(eVar.f33a)) {
             throw new IOException("Variant mismatch: expected " + str + ", package is " + eVar.f33a);
         }
     }
 
-    public static h a(File file, File file2, String str, byte[] bArr) {
+    public static h a(File file, File file2, String str, byte[] bArr) throws GeneralSecurityException, IOException {
         FileInputStream fileInputStream;
         LinkedHashSet linkedHashSet;
         if (file.isFile()) {
@@ -251,7 +253,7 @@ public abstract class i {
         }
     }
 
-    public static LinkedHashMap a(ZipFile zipFile) {
+    public static LinkedHashMap a(ZipFile zipFile) throws IOException {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         Enumeration<? extends ZipEntry> entries = zipFile.entries();
         while (entries.hasMoreElements()) {
@@ -282,7 +284,7 @@ public abstract class i {
         return linkedHashMap;
     }
 
-    public static File a(File file, String str) {
+    public static File a(File file, String str) throws IOException {
         File file2 = new File(file, str);
         if (file2.getCanonicalPath().startsWith(file.getCanonicalPath() + File.separator)) {
             File parentFile = file2.getParentFile();
@@ -304,7 +306,7 @@ public abstract class i {
         throw new UnsupportedOperationException("Method not decompiled: c.i.a(java.io.InputStream, java.io.File):void");
     }
 
-    public static void a(byte[] bArr, byte[] bArr2, byte[] bArr3) {
+    public static void a(byte[] bArr, byte[] bArr2, byte[] bArr3) throws GeneralSecurityException, IOException {
         if (bArr3 != null && bArr3.length != 0) {
             PublicKey generatePublic = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(bArr3));
             if ((generatePublic instanceof ECPublicKey) && ((ECPublicKey) generatePublic).getParams().getCurve().getField().getFieldSize() == 256) {

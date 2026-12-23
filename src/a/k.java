@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit;
 import ni.shikatu.okhttp3.internal.url._UrlKt;
 
 public abstract class k {
-    public static void a(Context context, List list) {
+    public static void a(Context context, List list) throws IOException {
         if (list == null || list.isEmpty()) {
             return;
         }

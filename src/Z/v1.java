@@ -32,6 +32,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.fragment.app.Fragment;
 import com.ss.android.ugc.aweme.base.vm.MentionContainerViewModel;
 import com.ss.android.ugc.aweme.feed.assem.videoauthorinfo.VideoAuthorInfoVM;
 import com.ss.android.ugc.aweme.im.common.model.BaseContact;
@@ -174,7 +175,7 @@ public abstract class v1 {
 
     public static void d(Context context) {
         LinkedHashSet linkedHashSet = new LinkedHashSet();
-        for (x1 x1Var : c.values()) {
+        for (x1 x1Var : (Iterable<x1>) c.values()) {
             if (x1Var != null && a2.a(x1Var.b)) {
                 linkedHashSet.add(b(context, x1Var.b));
             }
@@ -312,7 +313,7 @@ public abstract class v1 {
         return 0;
     }
 
-    public static String k() {
+    public static String k() throws ReflectiveOperationException {
         Object invoke;
         try {
             e9 e9Var = l9.a;
@@ -991,7 +992,7 @@ public abstract class v1 {
         if (a2.a(b2)) {
             if (context != null && r.compareAndSet(false, true)) {
                 try {
-                    for (Map.Entry entry : x0.c(context).entrySet()) {
+                    for (Map.Entry entry : (Iterable<Map.Entry>) x0.c(context).entrySet()) {
                         String b3 = a2.b((String) entry.getKey());
                         String b4 = a2.b((String) entry.getValue());
                         if (a2.a(b3) && a2.a(b4)) {
@@ -1119,9 +1120,67 @@ public abstract class v1 {
         return true;
     }
 
-    public static void a(android.content.Context r12, java.io.File r13, boolean r14, Z.u1 r15) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.v1.a(android.content.Context, java.io.File, boolean, Z.u1):void");
+    // Restored by hand from the Dalvik bytecode: jadx mis-structured the try/catch/finally here.
+    public static void a(Context context, File file, boolean z2, u1 u1Var) {
+        boolean ok = false;
+        int count = 0;
+        String message = null;
+        try {
+            char[] cArr = x0.a;
+            File etagFile = new File(x0.a(context), "supporters_cache.etag");
+            String etag = file.exists() ? x0.a(etagFile) : null;
+            w0 w0VarA = a(etag, z2);
+            C = null;
+            if (w0VarA.a == 304) {
+                x0.b(file);
+                ok = true;
+                count = c.size();
+                message = "Supporters list not modified";
+                ao.a("not_modified");
+                return;
+            }
+            boolean isDelta = w0VarA.d;
+            String body = w0VarA.b;
+            if (isDelta && (body = y0.a(x0.a(file), body, etag)) == null) {
+                Object obj = g7.a;
+                g7.a(4, String.valueOf("Supporters delta did not apply, fetching the full list"), null);
+                w0VarA = a((String) null, z2);
+                body = w0VarA.b;
+            }
+            if (TextUtils.isEmpty(body)) {
+                throw new IOException("Empty supporters list");
+            }
+            LinkedHashMap linkedHashMapB = y0.b(body);
+            if (linkedHashMapB.isEmpty()) {
+                throw new IOException("Invalid supporters list");
+            }
+            x0.a(file, body);
+            if (!TextUtils.isEmpty(w0VarA.c)) {
+                x0.a(etagFile, w0VarA.c);
+            } else if (etagFile.exists()) {
+                etagFile.delete();
+            }
+            a(linkedHashMapB);
+            d(context);
+            ok = true;
+            count = linkedHashMapB.size();
+            String loaded = "Loaded " + count + " supporter uid(s)";
+            message = loaded;
+            ao.a((isDelta && w0VarA.d) ? "delta" : "full");
+            g7.a(4, g7.a("Loaded %d supporter uid(s) from the API", new Object[]{Integer.valueOf(linkedHashMapB.size())}), null);
+        } catch (Throwable th) {
+            C = th;
+            message = yn.a(th);
+            ao.a("failed");
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf("Failed to load supporters list: %s"), th);
+            if (c.isEmpty()) {
+                b(context);
+            }
+        } finally {
+            q.set(false);
+            b(u1Var, ok, count, message);
+        }
     }
 
     public static w0 a(final String str, boolean z2) {
@@ -1148,7 +1207,7 @@ public abstract class v1 {
         g.clear();
         h.clear();
         LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        for (x1 x1Var : linkedHashMap.values()) {
+        for (x1 x1Var : (Iterable<x1>) linkedHashMap.values()) {
             if (x1Var != null && !TextUtils.isEmpty(x1Var.a) && !TextUtils.isEmpty(x1Var.f)) {
                 linkedHashMap2.put(x1Var.a, x1Var.f);
             }
@@ -1186,9 +1245,38 @@ public abstract class v1 {
         }
     }
 
-    public static void a(com.windukk.hook.HookMethod.HookMethodParam r4, int r5) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.v1.a(com.windukk.hook.HookMethod$HookMethodParam, int):void");
+    public static void a(HookMethod.HookMethodParam hookMethodParam, int i2) {
+        Object objAppend;
+        ae aeVarA;
+        Object[] objArr = hookMethodParam.args;
+        if (objArr.length > i2) {
+            Object obj = objArr[i2];
+            if (obj instanceof String) {
+                String str = (String) obj;
+                Object obj2 = hookMethodParam.thisObject;
+                if (TextUtils.isEmpty(str) || (aeVarA = a(obj2)) == null) {
+                    objAppend = str;
+                } else {
+                    String string = str.toString();
+                    String strA = a(aeVarA.a, string);
+                    if (TextUtils.equals(strA, string)) {
+                        objAppend = str;
+                    } else {
+                        objAppend = new SpannableStringBuilder(str).append((CharSequence) strA.substring(string.length()));
+                    }
+                }
+                if (objAppend instanceof String) {
+                    String str2 = (String) objAppend;
+                    if (!TextUtils.equals(str2, str)) {
+                        hookMethodParam.args[i2] = str2;
+                        return;
+                    }
+                }
+                if (objAppend != str) {
+                    hookMethodParam.args[i2] = objAppend.toString();
+                }
+            }
+        }
     }
 
     public static ae a(Object obj) {
@@ -1216,9 +1304,143 @@ public abstract class v1 {
         return new ae(str, x, d(str));
     }
 
-    public static boolean a(android.widget.TextView r12, android.view.MotionEvent r13) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.v1.a(android.widget.TextView, android.view.MotionEvent):boolean");
+    public static boolean a(TextView textView, MotionEvent event) {
+        CharSequence text = textView.getText();
+        Spanned spanned = null;
+        if (text instanceof Spanned) {
+            Spanned candidate = (Spanned) text;
+            w1[] spans = (w1[]) candidate.getSpans(0, candidate.length(), w1.class);
+            if (spans != null && spans.length != 0) {
+                spanned = candidate;
+            }
+        }
+        Map active = k;
+        b2 state = (b2) active.get(textView);
+        int action = event.getActionMasked();
+        if (spanned == null) {
+            if (state != null) {
+                active.remove(textView);
+                ViewParent parent = textView.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            return false;
+        }
+        switch (action) {
+            case 0: {
+                w1 hit = a(textView, spanned, event);
+                if (hit == null) {
+                    active.remove(textView);
+                    ViewParent parent = textView.getParent();
+                    if (parent != null) {
+                        parent.requestDisallowInterceptTouchEvent(false);
+                    }
+                    return false;
+                }
+                active.put(textView, new b2(hit));
+                ViewParent parent = textView.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(true);
+                }
+                return true;
+            }
+            case 1: {
+                if (state == null) {
+                    return false;
+                }
+                w1 hit = a(textView, spanned, event);
+                if (!state.b && hit == state.a) {
+                    x1 badge = state.a.b;
+                    Context context = textView.getContext();
+                    Activity activity;
+                    while (true) {
+                        if (context instanceof ContextWrapper) {
+                            if (context instanceof Activity) {
+                                activity = (Activity) context;
+                                break;
+                            }
+                            context = ((ContextWrapper) context).getBaseContext();
+                        } else {
+                            activity = context instanceof Activity ? (Activity) context : null;
+                            break;
+                        }
+                    }
+                    Fragment fragment = null;
+                    try {
+                        Class<?> fragmentManager = Class.forName("androidx.fragment.app.FragmentManager", false, textView.getClass().getClassLoader());
+                        for (String finder : (String[]) g9.a.c.clone()) {
+                            try {
+                                Object found = se.a(fragmentManager, finder, new Class[]{View.class}).invoke(null, textView);
+                                if (found instanceof Fragment) {
+                                    fragment = (Fragment) found;
+                                }
+                                break;
+                            } catch (Throwable th) {
+                            }
+                        }
+                    } catch (Throwable th) {
+                    }
+                    String name = null;
+                    CharSequence current = textView.getText();
+                    if (current != null) {
+                        String plain = current.toString();
+                        int marker = plain.indexOf("\u00a0\ufffc");
+                        if (marker < 0) {
+                            marker = plain.indexOf(65532);
+                        }
+                        if (marker < 0) {
+                            marker = plain.indexOf("\u2063\u2064\u2063\u2064\u2063");
+                        }
+                        if (marker < 0) {
+                            marker = plain.indexOf("\u2063\u2063\u2064");
+                        }
+                        if (marker > 0) {
+                            plain = plain.substring(0, marker);
+                        }
+                        String cleaned = a((CharSequence) plain);
+                        if (!TextUtils.isEmpty(cleaned)) {
+                            name = cleaned;
+                        }
+                    }
+                    if (name == null && badge != null && !TextUtils.isEmpty(badge.a)) {
+                        String cached = (String) h.get(badge.a);
+                        if (!TextUtils.isEmpty(cached)) {
+                            name = cached;
+                        }
+                    }
+                    // Original debug log (stripped): "Badge clicked uid=%s name=%s activity=%s fragment=%s".
+                    if (activity != null) {
+                        c(activity, badge, name);
+                    }
+                }
+                k.remove(textView);
+                ViewParent parent = textView.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(false);
+                }
+                return true;
+            }
+            case 2:
+                if (state == null) {
+                    return false;
+                }
+                state.b = a(textView, spanned, event) != state.a;
+                return true;
+            case 3: {
+                if (state == null) {
+                    return false;
+                }
+                active.remove(textView);
+                ViewParent parent = textView.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(false);
+                }
+                return true;
+            }
+            default:
+                return state != null;
+        }
     }
 
     public static w1 a(TextView textView, Spanned spanned, MotionEvent motionEvent) {
@@ -1583,7 +1805,7 @@ public abstract class v1 {
                 return;
             }
             StringBuilder sb = new StringBuilder();
-            for (Map.Entry entry : concurrentHashMap.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) concurrentHashMap.entrySet()) {
                 if (!TextUtils.isEmpty((CharSequence) entry.getKey()) && !TextUtils.isEmpty((CharSequence) entry.getValue())) {
                     sb.append((String) entry.getKey()).append('\t').append((String) entry.getValue()).append('\n');
                 }
@@ -1637,7 +1859,7 @@ public abstract class v1 {
         }
     }
 
-    public static String a(IMConversation iMConversation) {
+    public static String a(IMConversation iMConversation) throws ReflectiveOperationException {
         List<String> memberIdList;
         if (iMConversation == null || (memberIdList = iMConversation.getMemberIdList()) == null || memberIdList.isEmpty()) {
             return null;

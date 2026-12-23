@@ -1,9 +1,11 @@
 package Z;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.windukk.mod.Main;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -21,7 +23,11 @@ import ni.shikatu.kotlin.text.StringsKt;
 public final class fg {
     public static final Lazy f = LazyKt.lazy(new Function0() {
         public final Object invoke() {
-            return fg.f();
+            try {
+                return fg.f();
+            } catch (ReflectiveOperationException sneaky) {
+                throw SneakyThrow.sneakyThrow(sneaky);
+            }
         }
     });
     public static final Lazy g = LazyKt.lazy(new Function0() {
@@ -121,34 +127,59 @@ public final class fg {
     }
 
     public static final Method b() {
-        return t8.e.a((Class) f.getValue(), new Class[0]);
+        try {
+            return t8.e.a((Class) f.getValue(), new Class[0]);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method c() {
-        return t8.d.a((Class) f.getValue(), Integer.TYPE);
+        try {
+            return t8.d.a((Class) f.getValue(), Integer.TYPE);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method d() {
-        return t8.b.a((Class) f.getValue(), Integer.TYPE);
+        try {
+            return t8.b.a((Class) f.getValue(), Integer.TYPE);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Method e() {
-        return t8.c.a((Class) f.getValue(), new Class[0]);
+        try {
+            return t8.c.a((Class) f.getValue(), new Class[0]);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
-    public static final Class f() {
+    public static final Class f() throws ReflectiveOperationException {
         v9 v9Var = t8.a;
         return Class.forName("X.1Lfe", false, fg.class.getClassLoader());
     }
 
     public static final Constructor g() {
-        Constructor declaredConstructor = ((Class) f.getValue()).getDeclaredConstructor(Integer.TYPE, Aweme.class, String.class);
+        Constructor declaredConstructor;
+        try {
+            declaredConstructor = ((Class) f.getValue()).getDeclaredConstructor(Integer.TYPE, Aweme.class, String.class);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
         declaredConstructor.setAccessible(true);
         return declaredConstructor;
     }
 
     public static final Method h() {
-        return t8.a.a((Class) f.getValue(), Context.class);
+        try {
+            return t8.a.a((Class) f.getValue(), Context.class);
+        } catch (NoSuchMethodException e) {
+            throw SneakyThrow.sneakyThrow(e);
+        }
     }
 
     public static final Field i() {
@@ -168,9 +199,71 @@ public final class fg {
         return (Field) obj;
     }
 
-    public static final void a(Z.fg r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fg.a(Z.fg):void");
+    public static final void a(fg fgVar) {
+        Object obj;
+        Object obj2;
+        Object obj3;
+        int iIntValue;
+        fgVar.getClass();
+        try {
+            Result.Companion companion = Result.Companion;
+            Constructor constructor = (Constructor) g.getValue();
+            p4 p4Var = fgVar.a;
+            Field field = (Field) m.getValue();
+            if (field != null) {
+                try {
+                    obj3 = ResultCompat.constructor(Integer.valueOf(field.getInt(p4Var.b)));
+                } catch (Throwable th) {
+                    Result.Companion companion2 = Result.Companion;
+                    obj3 = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                if (ResultCompat.isFailure(obj3)) {
+                    obj3 = null;
+                }
+                Integer num = (Integer) obj3;
+                if (num != null) {
+                    iIntValue = num.intValue();
+                } else {
+                    iIntValue = 0;
+                }
+                Integer numValueOf = Integer.valueOf(iIntValue);
+                p4 p4Var2 = fgVar.a;
+                obj = ResultCompat.constructor(constructor.newInstance(numValueOf, p4Var2.c, a(p4Var2)));
+            } else {
+                iIntValue = 0;
+                Integer numValueOf2 = Integer.valueOf(iIntValue);
+                p4 p4Var3 = fgVar.a;
+                obj = ResultCompat.constructor(constructor.newInstance(numValueOf2, p4Var3.c, a(p4Var3)));
+            }
+        } catch (Throwable th2) {
+            Result.Companion companion3 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+        }
+        Throwable th3 = ResultCompat.exceptionOrNull(obj);
+        if (th3 != null) {
+            g7.a(6, g7.a("Stock download progress provider unavailable", new Object[0]), th3);
+        }
+        if (ResultCompat.isFailure(obj)) {
+            obj = null;
+        }
+        fgVar.e = obj;
+        if (obj != null) {
+            try {
+                Result.Companion companion4 = Result.Companion;
+                Method method = (Method) h.getValue();
+                Activity activity = (Activity) f3.f.get();
+                method.invoke(obj, (activity == null || activity.isFinishing() || activity.isDestroyed()) ? Main.getApplicationContext() : activity);
+                obj2 = ResultCompat.constructor(((Method) i.getValue()).invoke(obj, Integer.valueOf(RangesKt.coerceAtLeast(fgVar.c.get(), 0))));
+            } catch (Throwable th4) {
+                Result.Companion companion5 = Result.Companion;
+                obj2 = ResultCompat.constructor(ResultKt.createFailure(th4));
+            }
+            Throwable th5 = ResultCompat.exceptionOrNull(obj2);
+            if (th5 != null) {
+                g7.a(6, g7.a("Stock download progress could not be shown", new Object[0]), th5);
+                fgVar.e = null;
+            }
+        }
     }
 
     public final void a(int i2) {

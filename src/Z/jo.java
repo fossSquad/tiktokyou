@@ -184,7 +184,7 @@ public final class jo {
         };
     }
 
-    public final void a(final long j) {
+    public final void a(final long j) throws Throwable {
         try {
             if (this.b.getVideo().getDuration() > 600000) {
                 mo.b.post(new Runnable() {
@@ -405,7 +405,11 @@ public final class jo {
             this.L = mo.c.submit(new Runnable() {
                 @Override
                 public final void run() {
-                    jo.this.a(d);
+                    try {
+                        jo.this.a(d);
+                    } catch (Throwable sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             });
         }

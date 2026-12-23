@@ -15,7 +15,7 @@ public abstract class l {
     /* renamed from: a, reason: collision with root package name */
     public static boolean f20a;
 
-    public static synchronized void a(Context context, ClassLoader classLoader, List list) {
+    public static synchronized void a(Context context, ClassLoader classLoader, List list) throws ReflectiveOperationException {
         Method declaredMethod;
         Object[] objArr;
         synchronized (l.class) {

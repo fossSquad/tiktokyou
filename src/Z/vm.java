@@ -1,4 +1,6 @@
 package Z;
+
+import java.io.IOException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -58,7 +60,7 @@ public final class vm {
         return CollectionsKt.toList(values);
     }
 
-    public final List a(Function0 function0, final boolean z, Function1 function1) {
+    public final List a(Function0 function0, final boolean z, Function1 function1) throws InterruptedException {
         ArrayList arrayList;
         int i;
         do {
@@ -69,7 +71,15 @@ public final class vm {
                     xm xmVar = xm.a;
                     Function0 function02 = new Function0() {
                         public final Object invoke() {
-                            return vm.a(vm.this, longValue, z);
+                            try {
+                                try {
+                                    return vm.a(vm.this, longValue, z);
+                                } catch (IOException sneaky) {
+                                    throw SneakyThrow.sneakyThrow(sneaky);
+                                }
+                            } catch (ReflectiveOperationException sneaky) {
+                                throw SneakyThrow.sneakyThrow(sneaky);
+                            }
                         }
                     };
                     xmVar.getClass();
@@ -137,7 +147,7 @@ public final class vm {
         return arrayList;
     }
 
-    public static final um a(vm vmVar, long j, boolean z) {
+    public static final um a(vm vmVar, long j, boolean z) throws IOException, ReflectiveOperationException {
         int i;
         Object a;
         switch (vmVar.a.ordinal()) {

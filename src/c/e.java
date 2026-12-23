@@ -1,4 +1,5 @@
 package c;
+
 import java.io.IOException;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
@@ -35,7 +36,7 @@ public final class e {
         this.f = Collections.unmodifiableList(list);
     }
 
-    public static e a(byte[] bArr) {
+    public static e a(byte[] bArr) throws IOException {
         String str;
         long j;
         ArrayList arrayList;
@@ -152,7 +153,7 @@ public final class e {
         throw new IOException("manifest.json must be an object");
     }
 
-    public static String b(Map map, String str) {
+    public static String b(Map map, String str) throws IOException {
         Object obj = map.get(str);
         if (obj instanceof String) {
             String str2 = (String) obj;
@@ -163,7 +164,7 @@ public final class e {
         throw new IOException(new StringBuilder().append("Missing/invalid ").append(str).toString());
     }
 
-    public static long a(Map map, String str) {
+    public static long a(Map map, String str) throws IOException {
         Object obj = map.get(str);
         if (obj instanceof Long) {
             return ((Long) obj).longValue();
@@ -171,7 +172,7 @@ public final class e {
         throw new IOException(new StringBuilder().append("Missing/invalid ").append(str).toString());
     }
 
-    public static String a(String str, String str2) {
+    public static String a(String str, String str2) throws IOException {
         if (str.length() == 64 && str.matches("[0-9a-fA-F]{64}")) {
             return str.toLowerCase(Locale.ROOT);
         }

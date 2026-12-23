@@ -1,6 +1,9 @@
 package Z;
 
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewParent;
 import android.widget.ImageView;
 import android.widget.TextView;
 import com.windukk.hook.HookBridge;
@@ -15,9 +18,67 @@ public abstract class re {
     public static final Map c = Collections.synchronizedMap(new WeakHashMap());
     public static volatile boolean d;
 
-    public static boolean a(android.widget.ImageView r9) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.re.a(android.widget.ImageView):boolean");
+    public static boolean a(ImageView imageView) {
+        Drawable drawable = imageView.getDrawable();
+        if (drawable == null || imageView.getScaleType() == ImageView.ScaleType.CENTER_CROP) {
+            return false;
+        }
+        View view = imageView;
+        for (int depth = 0; view != null && depth < 4; depth++) {
+            if (a(view.getClass().getName()) || a(String.valueOf(view.getTag())) || a(String.valueOf(view.getContentDescription()))) {
+                return false;
+            }
+            int id = view.getId();
+            String entryName = null;
+            if (id != -1) {
+                try {
+                    entryName = view.getResources().getResourceEntryName(id);
+                } catch (Throwable ignored) {
+                }
+            }
+            if (a(entryName)) {
+                return false;
+            }
+            ViewParent parent = view.getParent();
+            view = parent instanceof View ? (View) parent : null;
+        }
+        view = imageView;
+        for (int depth = 0; view != null && depth < 4; depth++) {
+            if (b(view.getClass().getName()) || b(String.valueOf(view.getTag())) || b(String.valueOf(view.getContentDescription()))) {
+                return false;
+            }
+            int id = view.getId();
+            String entryName = null;
+            if (id != -1) {
+                try {
+                    entryName = view.getResources().getResourceEntryName(id);
+                } catch (Throwable ignored) {
+                }
+            }
+            if (b(entryName)) {
+                return false;
+            }
+            ViewParent parent = view.getParent();
+            view = parent instanceof View ? (View) parent : null;
+        }
+        int limit = Math.round(72 * imageView.getResources().getDisplayMetrics().density);
+        int width = imageView.getWidth();
+        int height = imageView.getHeight();
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (width <= 0) {
+            width = intrinsicWidth;
+        }
+        if (height <= 0) {
+            height = intrinsicHeight;
+        }
+        if ((width > 0 && width > limit) || (height > 0 && height > limit)) {
+            return false;
+        }
+        if (intrinsicWidth > 0 && intrinsicHeight > 0 && (intrinsicWidth > limit || intrinsicHeight > limit)) {
+            return false;
+        }
+        return true;
     }
 
     public static synchronized void b() {

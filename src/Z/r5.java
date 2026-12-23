@@ -5,7 +5,7 @@ import com.windukk.hook.HookMethod;
 import com.windukk.mod.hooks.FontHooks;
 import java.util.Map;
 
-class r5 extends HookMethod {
+public class r5 extends HookMethod {
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
         Aweme aweme;
         Boolean bool;

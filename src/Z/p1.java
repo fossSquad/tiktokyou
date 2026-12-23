@@ -5,7 +5,7 @@ import com.ss.android.ugc.aweme.profile.model.User;
 import com.windukk.hook.HookMethod;
 
 public class p1 extends HookMethod {
-    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
+    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
         Object result = hookMethodParam.getResult();
         if (result instanceof User) {
             User user = (User) result;
