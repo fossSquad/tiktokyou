@@ -20,16 +20,17 @@ INTERNAL = [
     ("public static final int c;", "public static final int versionCode;"),
     ("public static Context d;", "public static Context appContext;"),
     ("public static Application e;", "public static Application mainApplication;"),
-    ('b = "v5.2";', 'MOD_VERSION = "v5.2";'),
-    ("c = 1795797831;", "versionCode = 1795797831;"),
+    ('b = "v5.3";', 'MOD_VERSION = "v5.3";'),
+    ("c = 1797959742;", "versionCode = 1797959742;"),
     ("public static final Context a()", "public static final Context getApplicationContext()"),
     ("Context context = d;", "Context context = appContext;"),
     ("Context applicationContext = e.getApplicationContext();", "Context applicationContext = mainApplication.getApplicationContext();"),
     ("d = applicationContext;", "appContext = applicationContext;"),
     ("e = application;", "mainApplication = application;"),
     ("d = context;", "appContext = context;"),
-    ("Main main = a;", "Main main = INSTANCE;"),
     ("public static final String a(String str)", "public static final String userAgent(String str)"),
+    ("String str2 = b;", "String str2 = MOD_VERSION;"),
+    ("append(c).append(\")\")", "append(versionCode).append(\")\")"),
     ("public static final int a(float f)", "public static final int dp(float f)"),
     ("public static final void a(Context context)", "public static final void verifySignature(Context context)"),
     ("return (int) TypedValue.applyDimension(1, f, a().getResources().getDisplayMetrics());",
@@ -137,17 +138,27 @@ def main() -> int:
             print(f"ERROR: internal pattern found {cnt} times: {old!r}")
             return 1
         main_text = main_text.replace(old, new)
-    files[MAIN] = main_text
+    files[MAIN] = re.sub(r"(?<![\w$.])a\.getClass\(\);", "INSTANCE.getClass();", main_text)
+
+    def rewrite_a(m: re.Match) -> str:
+        raw = m.group(1)
+        arg = raw.strip()
+        if arg == "context":
+            return "Main.verifySignature(" + raw + ")"
+        if arg.startswith('"') and arg.endswith('"'):
+            return "Main.userAgent(" + raw + ")"
+        if re.fullmatch(r"(?:booleanRef\d*|z\d*)", arg):
+            return m.group(0)
+        return "Main.dp(" + raw + ")"
 
     rules = [
         (r"Main\.a\(\s*\)", lambda m: "Main.getApplicationContext()"),
-        (r"Main\.a\(([^()]*)\)", lambda m: "Main.verifySignature(" + m.group(1) + ")"
-            if m.group(1).strip() == "context" else "Main.dp(" + m.group(1) + ")"),
-        (r"Main\.b(?![\w$])", lambda m: "Main.MOD_VERSION"),
-        (r"Main\.c(?![\w$])", lambda m: "Main.versionCode"),
-        (r"Main\.d(?![\w$])", lambda m: "Main.appContext"),
-        (r"Main\.e(?![\w$])", lambda m: "Main.mainApplication"),
-        (r"Main\.a(?![\w$])", lambda m: "Main.INSTANCE"),
+        (r"Main\.a\(((?:[^(),]|\((?:[^()]|\([^()]*\))*\))+)\)", rewrite_a),
+        (r"Main\.b(?![\w$(])", lambda m: "Main.MOD_VERSION"),
+        (r"Main\.c(?![\w$(])", lambda m: "Main.versionCode"),
+        (r"Main\.d(?![\w$(])", lambda m: "Main.appContext"),
+        (r"Main\.e(?![\w$(])", lambda m: "Main.mainApplication"),
+        (r"Main\.a(?![\w$(])", lambda m: "Main.INSTANCE"),
     ]
     counts = [0] * len(rules)
     changed = 0
@@ -164,9 +175,10 @@ def main() -> int:
     leftovers = 0
     for t in files.values():
         mask = code_mask(t)
-        for m in re.finditer(r"Main\.[a-e](?![\w$])", t):
+        for m in re.finditer(r"Main\.[a-e](?![\w$(])", t):
             if mask[m.start()]:
                 leftovers += 1
+                print("LEFTOVER", t[m.start():m.start() + 60].splitlines()[0])
     main_bare = sum(len(re.findall(r"(?<![\w$.])[a-e](?![\w$.])", t))
                     for p, t in files.items() if p == MAIN)
     errors = 0

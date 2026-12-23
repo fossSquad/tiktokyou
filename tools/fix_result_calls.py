@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite jadx-mangled Result call sites to the Z.RCompat bridge.
+"""Rewrite jadx-mangled Result call sites to the Z.ResultCompat bridge.
 
 String/comment positions are masked out via clean_jadx._classify so that
 @Metadata blobs are never touched.
@@ -44,7 +44,7 @@ def main() -> int:
             if name not in NAMES:
                 continue
             out.append(s[last:m.start()])
-            out.append("RCompat." + name)
+            out.append(("ResultCompat." + {"m6constructorimpl": "constructor", "m9exceptionOrNullimpl": "exceptionOrNull", "m12isFailureimpl": "isFailure", "m13isSuccessimpl": "isSuccess", "m5boximpl": "box"}[name]))
             last = m.end()
             counts[name] += 1
             changed += 1

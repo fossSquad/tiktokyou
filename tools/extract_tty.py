@@ -5,20 +5,21 @@ Stages:
   unzip   - extract classes*.dex + assets/tty/bundled/classes.dex from the
             APK (or copy an already-extracted tree)
   locate  - find mod-related dexes: the bundled payload
-            (assets/tty/bundled/classes.dex), stable dexes containing the
-            marker b"windukk", and shim dexes containing b"RuntimeRegistered"
-            or b"ni/shikatu"
-  jadx    - decompile each found dex with the jadx CLI (--no-res)
+            (assets/tty/bundled/classes.dex), stable dexes containing >=2
+            references to b"Lcom/windukk/stable/" (so a patched host
+            classes.dex with one entrypoint reference is skipped), and shim
+            dexes containing b"RuntimeRegistered" or b"ni/shikatu"
+  jadx    - decompile each found dex with the jadx CLI (--no-res) into
+            decomp/payload (bundled classes.dex) or decomp/<dex-stem>
   merge   - merge all decompiled sources/ trees into <out>/src
   post    - run deterministic post-processors from tools/ in order:
             deobf_stringfog.py, clean_jadx.py --apply, rename_anon.py,
-            rename_main.py, find_unused_imports.py --remove
+            rename_main.py, rename_hooks.py --apply,
+            find_unused_imports.py --remove, check_balance.py
   report  - counts + reminders for version-sensitive steps
 
-The rename_hooks.py MAP is evidence-based (log strings / Main labels /
-@Metadata) and MUST be reviewed per upstream version; this script never runs
-it automatically. Same for rename_main.py's INTERNAL table if Main.java
-structure changed.
+The rename_hooks.py MAP and rename_main.py INTERNAL patterns are version-
+sensitive and must be reviewed per upstream version.
 
 Usage:
   python3 tools/extract_tty.py --apk <mod.apk> --out <dir> [--stages all]
@@ -36,7 +37,8 @@ PROJECT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import env  # noqa: E402
 PAYLOAD = "assets/tty/bundled/classes.dex"
-STABLE_MARKER = b"windukk"
+STABLE_MARKER = b"Lcom/windukk/stable/"
+STABLE_MIN_HITS = 2  # patched host classes.dex has 1 reference, stable dex has many
 SHIM_MARKERS = (b"RuntimeRegistered", b"ni/shikatu")
 
 POST_CHAIN = [
@@ -78,7 +80,7 @@ def stage_locate(apkdir: pathlib.Path):
     stable, shim = [], []
     for p in sorted(apkdir.glob("classes*.dex")):
         data = p.read_bytes()
-        if STABLE_MARKER in data:
+        if data.count(STABLE_MARKER) >= STABLE_MIN_HITS:
             stable.append(p)
         if any(m in data for m in SHIM_MARKERS):
             shim.append(p)
@@ -111,7 +113,8 @@ def dexes_of(found):
 def stage_jadx(dexes, out: pathlib.Path, jadx: str):
     merged = out / "decomp"
     for dex in dexes:
-        target = merged / dex.stem
+        name = "payload" if dex.name == "classes.dex" and dex.parent.name == "bundled" else dex.stem
+        target = merged / name
         if target.exists():
             print(f"jadx: {target} exists, skipping")
             continue

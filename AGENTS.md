@@ -6,7 +6,7 @@
 - Use JDK 21 for both Gradle and `JAVA_HOME`. Python support compilation hardcodes Java 21, so `-PjavaToolchain` alone does not change the full pipeline.
 - Set `ANDROID_HOME` or `ANDROID_SDK_ROOT`; use `ANDROID_JAR` and `ANDROID_BUILD_TOOLS` to pin SDK files. Python tools do not read `local.properties`, and `supportJar` does not receive Gradle's `-PandroidJar` or `-Pjavac` overrides.
 - Python dependencies: `python3 -m pip install -r requirements.txt`. Host generation needs dex2jar (`DEX2JAR`); extraction needs jadx (`JADX`). Vanilla APK patching requires `tools/bin/apktool.jar` specifically.
-- Generate the ignored host library from a vanilla APK matching the mod's base version: `./gradlew libGen -Papk=/path/to/vanilla.apk`. The recovered version is TikTok You 5.2 / TikTok 47.9.3; README specifies the arm7+arm8 APK.
+- Generate the ignored host library from a vanilla APK matching the mod's base version: `./gradlew libGen -Papk=/path/to/vanilla.apk`. The recovered version is TikTok You 5.3 / TikTok 48.2.4; README specifies the arm7+arm8 APK.
 - Compile verification: `./gradlew classes`. Full DEX verification: `./gradlew buildDex`, producing `build/mod/stable.dex` and `build/mod/payload.dex`. Both automatically build support and Maven dependencies; `libGen` is not automatic.
 - Focused support build: `./gradlew supportJar`. Inspect `build/support-jar/vendored-files.txt`: the script can exclude failing sources and use vendored classes, so task success alone does not prove edited sources compiled.
 - DEX-only stage selection: `./gradlew buildDex -Pstages=payload` or `-Pstages=stable`. Both still run Gradle's `classes` dependency; neither verifies the omitted DEX stage.
@@ -19,7 +19,7 @@
 - The support layer is compiled separately by `tools/build_support_jar.py` and `tools/build_dex.py`: `src/{a,b,c,org,util}`, `com/windukk/{stable,hook}`, `com/vapro`, and the host `CommonUtils` package. Check both scripts when changing source membership.
 - Runtime starts at the injected `AwemeHostApplication.attachBaseContext` call to `StableBootstrap.start`. Bootstrap loads the dynamic module, then reflectively invokes `com.windukk.mod.Main.start(Application, Context)`. Preserve that reflection contract.
 - `src/androidx`, the host `BaseActivity` stub, and `src/dalvik` supply compile-time APIs only. DEX packaging excludes these classes to avoid shadowing device/host classes and causing runtime crashes.
-- `src/ni` is recovered shim source, not the active Gradle dependency. Compilation uses Maven libraries relocated into `ni.shikatu.*`; `tools/strip_synthetic.py` makes Kotlin `$default` bridges callable by javac. Runtime shim DEX files come from the reference APK.
+- `src/ni` is no longer tracked: Kotlin/OkHttp/Okio shim sources (`ni.shikatu.*`) came from Maven relocated into `ni.shikatu.*`; `tools/strip_synthetic.py` makes Kotlin `$default` bridges callable by javac. Runtime shim DEX files come from the reference APK.
 
 ## Repository map
 
@@ -32,7 +32,7 @@
 - `src/util/PkgBridge.java`: typed bridge into short-named `a`, `b`, and `c` packages. It avoids ambiguous package/class references in recovered Java.
 - `src/com/windukk/hook/`: Java hook API, native bridge, callback dispatch, and callback priority support. `src/com/vapro/vae/` contains StringFog runtime support.
 - `src/com/bytedance`, `src/com/ss`, and `src/com/zhiliaoapp`: recovered host-facing classes. Only explicitly selected stubs/support files compile; the normal host classpath comes from `libs/tiktok.jar`.
-- `src/org/`: support annotations and recovered third-party classes. Support JAR packaging explicitly excludes `org/bouncycastle/` and `org/conscrypt/`; do not assume every recovered class ships.
+- `src/org/`: support annotations and recovered third-party classes. Support JAR packaging explicitly excludes `org/bouncycastle/` and `org/conscrypt/`; do not assume every recovered class ships. Kotlin/OkHttp/Okio shims (`ni.shikatu.*`) and LSPosed HiddenApiBypass (`org.lsposed.hiddenapibypass.*`) are Maven dependencies; their extracted sources are deliberately omitted from `src`.
 - `src/assets/tty/`: bundled module metadata and assets. Other asset directories hold icons, badges, and banners. `src/res/` contains recovered Android resources; `src/proprietary/` holds non-source artifacts such as `libttmod.so` and the binary manifest.
 - `tools/`: actual build/extraction/patch implementation. `env.py` handles Python tool discovery; `gen_lib.py` plus `prepare_host_jar.py` normalize the host classpath. Recovery/rename scripts are maintenance tools, not automatic prerequisites for normal builds.
 - `build/lib/`: generated support and shaded compile dependencies. `build/classes/java/main/`: payload class files. `build/mod/`: packaged DEX files. `build/extract/` and `build/patch/`: extraction and APK outputs. Do not treat these as source directories.

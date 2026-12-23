@@ -6,10 +6,15 @@ Usage:
   python3 tty-src/tools/rename_hooks.py [root] --apply    # rewrite files
 
 Name sources:
-  - authoritative Kotlin @Metadata: ch=CleanLinkHooks, m3=DownloadMediaStoreHooks
-  - Main.start() module labels (me=signature_faker ... y1=browser)
+  - authoritative Kotlin @Metadata: k2 child=CleanLinkHooks$init$1,
+    d4 child=DownloadMediaStoreHooks$hookPhotoGalleryTempDir$1
+  - Main.start() module labels and feature flags (2026-12 5.3): p2=ConfigHooks,
+    rq=DmFeedHooks, np=CommentSelectionHooks
   - log strings inside classes (ah=FrameMetricsLeakHooks, wc=PublishTabHooks,
     fh=SimpleModeHooks, kc=EdgeSpeedupHooks, xe=StoryEngagementHooks)
+
+5.3 note: a5 (FeedHooks) stays deferred and is moved manually; b0
+(AutoStreakHooks) is deferred and remains in Z for now.
 """
 import pathlib
 import re
@@ -24,7 +29,7 @@ HOOK_PKG = "com.windukk.mod.hooks"
 
 # Names that collide with jadx-generated locals/fields inside package Z
 # (e.g. `i3` loop counters, `n` fields).  Deferred until a scope-aware pass.
-DEFER = {"n", "i3", "j2", "q", "e6", "t", "a5"}
+DEFER = {"n", "i3", "q", "e6", "a5", "b0"}
 
 MAP = [
     ("ah", "FrameMetricsLeakHooks", ""),
@@ -36,28 +41,26 @@ MAP = [
     ("n", "AntiBurnoutHooks", ""),
     ("n6", "MandatoryLoginHooks", ""),
     ("k1", "BadgeHooks", ""),
-    ("o2", "CommentStickerHooks", ""),
-    ("q2", "ConfigHooks", ""),
-    ("jd", "RegionHooks", ""),
-    ("a5", "FeedHooks", ""),
+    ("p2", "ConfigHooks", ""),
     ("kc", "EdgeSpeedupHooks", ""),
     ("xe", "StoryEngagementHooks", ""),
     ("yd", "SearchHooks", ""),
     ("i3", "DownloadHooks", ""),
     ("cc", "PhotoHooks", ""),
-    ("j2", "CommentHooks", ""),
-    ("od", "SavePhotoHooks", ""),
+    ("a5", "FeedHooks", ""),
     ("be", "SeekBarHooks", ""),
     ("qg", "UnlockLimitsHooks", ""),
     ("kb", "OfflineModeHooks", ""),
     ("q", "AuthHooks", ""),
     ("e6", "InboxHooks", ""),
     ("s5", "FontHooks", ""),
-    ("t", "AutoStreakHooks", ""),
     ("ig", "ThemeHooks", ""),
     ("l5", "FlagSecureHooks", ""),
     ("y1", "BrowserHooks", ""),
     ("m3", "DownloadMediaStoreHooks", "download"),
+    ("rq", "DmFeedHooks", ""),
+    ("np", "CommentSelectionHooks", ""),
+    ("b0", "AutoStreakHooks", ""),
 ]
 
 MODIFIERS = {"public", "private", "protected", "final", "static", "abstract",

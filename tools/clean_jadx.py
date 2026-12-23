@@ -10,6 +10,8 @@ Artifacts handled:
   - trailing comments after @Override (e.g. "@Override // java.lang.Runnable")
   - bare no-op string statements ("also(...)"; / "application";) left by Kotlin intrinsics
   - /* synthetic */ markers
+  - /* compiled from: ... */ and /* loaded from: ... */ provenance comments
+  - raw smali dump comment blocks left inside failed-decompile methods
 
 Check mode is the default; pass --apply to write.  Verifies that brace balance is
 unchanged per file and that no artifact patterns remain; aborts without writing
@@ -22,10 +24,13 @@ import pathlib
 BLOCK = re.compile(r"/\*\s*JADX\s+(?:INFO|WARN|ERROR|DEBUG):.*?\*/", re.S)
 LINE = re.compile(r"//\s*JADX\s+(?:INFO|WARN|ERROR|DEBUG):[^\n]*")
 FAILBLOCK = re.compile(
-    r"/\*(?:(?!\*/).)*?"
-    r"(?:Code decompiled incorrectly|Method dump skipped|show-bad-code|comments-level debug)"
-    r"(?:(?!\*/).)*?\*/",
+    r"/\*\s*(?:Code decompiled incorrectly|Method dump skipped)[\s\S]*?\*/",
     re.S,
+)
+PROVENANCE = re.compile(r"/\*\s*(?:compiled from|loaded from):[\s\S]*?\*/")
+BLOCK_COMMENT = re.compile(r"/\*[\s\S]*?\*/")
+SMALI_HINT = re.compile(
+    r"(?:^|\n)\s*(?:r\d+\s*=|(?:java|android|com|Z|ni|kotlin)[^\n]*\br\d+\s*=|L[0-9a-f]+:|\s*r\d+\s*=\s*move-exception|move-exception|invoke-(?:static|virtual|direct|interface|super))"
 )
 FROMCLASS = re.compile(r"//\s*from class:[^\n]*")
 OVERRIDE = re.compile(r"(@Override\b[^\S\n]*)//[^\n]*")
@@ -165,8 +170,15 @@ def sub_masked(text: str, rx, repl, mask_fn):
 def process(text: str, counts: dict) -> str:
     text, c = sub_masked(text, BLOCK, lambda m: "", string_mask)
     counts["JADX block comments"] += c
-    text, c = sub_masked(text, FAILBLOCK, lambda m: "", string_mask)
-    counts["decompile failure comments"] += c
+    # Failure comments can contain nested "JADX WARN" artifacts that the
+    # generic block-comment regex leaves behind.  Run until stable.
+    total = 0
+    while True:
+        text, c = sub_masked(text, FAILBLOCK, lambda m: "", string_mask)
+        total += c
+        if c == 0:
+            break
+    counts["decompile failure comments"] += total
     text, c = sub_masked(text, LINE, lambda m: "", string_mask)
     counts["JADX line comments"] += c
     text, c = sub_masked(text, FROMCLASS, lambda m: "", string_mask)
@@ -175,8 +187,30 @@ def process(text: str, counts: dict) -> str:
     counts["@Override trailing comments"] += c
     text, c = sub_masked(text, SYNTH, lambda m: "", string_mask)
     counts["synthetic markers"] += c
+    # Remove raw smali dump blocks left inside failed-decompile methods.
+    # Blank string/char literals so a "/*" inside a string cannot swallow a
+    # real comment that follows it.
+    masked = re.sub(
+        r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'',
+        lambda m: " " * len(m.group(0)),
+        text,
+    )
+    out = []
+    last = 0
+    smali_removed = 0
+    for m in BLOCK_COMMENT.finditer(masked):
+        block = text[m.start():m.end()]
+        if SMALI_HINT.search(block):
+            out.append(text[last:m.start()])
+            last = m.end()
+            smali_removed += 1
+    out.append(text[last:])
+    text = "".join(out)
+    counts["smali dump comments"] += smali_removed
     text, c = sub_masked(text, BARESTR, lambda m: "", string_mask)
     counts["bare string statements"] += c
+    text, c = sub_masked(text, PROVENANCE, lambda m: "", string_mask)
+    counts["provenance comments"] += c
     text = re.sub(r"[ \t]+$", "", text, flags=re.M)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text
@@ -194,7 +228,9 @@ def main() -> int:
         "from class comments": 0,
         "@Override trailing comments": 0,
         "synthetic markers": 0,
+        "smali dump comments": 0,
         "bare string statements": 0,
+        "provenance comments": 0,
     }
     changed = 0
     errors = 0
