@@ -22,8 +22,6 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class mi {
     public static final mi a;
     public static volatile Object b;
@@ -60,13 +58,13 @@ public final class mi {
         Class<?> cls;
         ArrayList arrayList;
         v9 v9Var = xa.a;
-        Class<?> cls2 = Class.forName("X.1Cji");
+        Class<?> cls2 = Class.forName("X.14nY");
         ClassLoader classLoader = cls2.getClassLoader();
         if (classLoader != null) {
-            Class<?> cls3 = Class.forName("X.1Cj5", false, classLoader);
-            Class<?> cls4 = Class.forName("X.1CdG", false, classLoader);
+            Class<?> cls3 = Class.forName("X.14mG", false, classLoader);
+            Class<?> cls4 = Class.forName("X.14le", false, classLoader);
             v9 v9Var2 = bb.a;
-            Class<?> cls5 = Class.forName("X.1CjB", false, classLoader);
+            Class<?> cls5 = Class.forName("X.14nB", false, classLoader);
             v9 v9Var3 = ab.a;
             Class<?> cls6 = Class.forName("com.ss.android.ugc.aweme.setting.ui.rvmpcompose.group.privacy.cell.PrivacyItemVM", false, classLoader);
             v9 v9Var4 = xa.a;
@@ -172,69 +170,7 @@ public final class mi {
     }
 
     public static void c(java.lang.Object[] r4) {
-        /*
-            java.lang.Object r4 = ni.shikatu.kotlin.collections.ArraysKt.firstOrNull(r4)
-            if (r4 == 0) goto L5b
-            boolean r0 = r4 instanceof android.content.Context
-            if (r0 == 0) goto Ld
-            android.content.Context r4 = (android.content.Context) r4
-            goto L59
-        Ld:
-            r0 = 0
-            ni.shikatu.kotlin.Result$Companion r1 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L43
-            Z.e9 r1 = Z.va.a     // Catch: java.lang.Throwable -> L43
-            java.lang.Class r1 = r4.getClass()     // Catch: java.lang.Throwable -> L43
-            java.lang.ClassLoader r1 = r1.getClassLoader()     // Catch: java.lang.Throwable -> L43
-            java.lang.String r2 = "X.0mik"
-            r3 = 0
-            java.lang.Class r1 = java.lang.Class.forName(r2, r3, r1)     // Catch: java.lang.Throwable -> L43
-            boolean r1 = r1.isInstance(r4)     // Catch: java.lang.Throwable -> L43
-            if (r1 != 0) goto L28
-            goto L3d
-        L28:
-            Z.e9 r1 = Z.va.a     // Catch: java.lang.Throwable -> L43
-            java.lang.Class r2 = r4.getClass()     // Catch: java.lang.Throwable -> L43
-            java.lang.reflect.Field r1 = r1.a(r2)     // Catch: java.lang.Throwable -> L43
-            java.lang.Object r4 = r1.get(r4)     // Catch: java.lang.Throwable -> L43
-            boolean r1 = r4 instanceof android.content.Context     // Catch: java.lang.Throwable -> L43
-            if (r1 == 0) goto L3d
-            android.content.Context r4 = (android.content.Context) r4     // Catch: java.lang.Throwable -> L43
-            goto L3e
-        L3d:
-            r4 = r0
-        L3e:
-            java.lang.Object r4 = ni.shikatu.kotlin.Result.constructor-impl(r4)     // Catch: java.lang.Throwable -> L43
-            goto L4e
-        L43:
-            r4 = move-exception
-            ni.shikatu.kotlin.Result$Companion r1 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r4 = ni.shikatu.kotlin.ResultKt.createFailure(r4)
-            java.lang.Object r4 = ni.shikatu.kotlin.Result.constructor-impl(r4)
-        L4e:
-            boolean r1 = ni.shikatu.kotlin.Result.isFailure-impl(r4)
-            if (r1 == 0) goto L55
-            goto L56
-        L55:
-            r0 = r4
-        L56:
-            r4 = r0
-            android.content.Context r4 = (android.content.Context) r4
-        L59:
-            if (r4 != 0) goto L5f
-        L5b:
-            android.content.Context r4 = com.windukk.mod.Main.a()
-        L5f:
-            android.content.Intent r0 = new android.content.Intent
-            java.lang.Class<Z.sf> r1 = Z.sf.class
-            r0.<init>(r4, r1)
-            boolean r1 = r4 instanceof android.app.Activity
-            if (r1 != 0) goto L6f
-            r1 = 268435456(0x10000000, float:2.524355E-29)
-            r0.addFlags(r1)
-        L6f:
-            r4.startActivity(r0)
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.mi.c(java.lang.Object[]):void");
     }
 
@@ -454,8 +390,8 @@ public final class mi {
 
     public static Object a(ClassLoader classLoader) {
         Object obj;
-        Class<?> cls = Class.forName("X.0BMm", false, classLoader);
-        Class<?> cls2 = Class.forName("X.1CdZ", false, classLoader);
+        Class<?> cls = Class.forName("X.0Bxv", false, classLoader);
+        Class<?> cls2 = Class.forName("X.14lv", false, classLoader);
         Class<?> cls3 = Class.forName("kotlin.jvm.functions.Function1", false, classLoader);
         Class<?> cls4 = Class.forName("kotlin.jvm.functions.Function2", false, classLoader);
         Constructor<?> declaredConstructor = cls2.getDeclaredConstructor(cls, cls, String.class, String.class, String.class, cls3, cls4);
@@ -473,7 +409,7 @@ public final class mi {
         try {
             Constructor<?> declaredConstructor2 = cls.getDeclaredConstructor(Integer.TYPE);
             declaredConstructor2.setAccessible(true);
-            obj = declaredConstructor2.newInstance(2130976933);
+            obj = declaredConstructor2.newInstance(2130976761);
         } catch (Throwable th) {
             a(th);
             obj = null;

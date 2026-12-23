@@ -2,11 +2,11 @@ package b;
 public abstract class a {
     public static boolean a(String str, String str2) {
         if (str != null && str.length() == str2.length()) {
-            int lowerCase = 0;
-            for (int i = 0; i < str.length(); i++) {
-                lowerCase |= Character.toLowerCase(str.charAt(i)) ^ Character.toLowerCase(str2.charAt(i));
+            int i = 0;
+            for (int i2 = 0; i2 < str.length(); i2++) {
+                i |= Character.toLowerCase(str.charAt(i2)) ^ Character.toLowerCase(str2.charAt(i2));
             }
-            if (lowerCase == 0) {
+            if (i == 0) {
                 return true;
             }
         }

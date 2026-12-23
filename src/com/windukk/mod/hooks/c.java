@@ -1,25 +1,30 @@
 package com.windukk.mod.hooks;
-import Z.*;
 
+import Z.m5;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class c extends HookMethod {
     final  Class a;
     final  Method b;
     final  Field c;
+    final  Field d;
+    final  Field e;
+    final  Field f;
+    final  Method g;
 
-    public c(Class cls, Method method, Field field) {
+    public c(Field field, Field field2, Field field3, Field field4, Class cls, Method method, Method method2) {
+        this.c = field;
+        this.d = field2;
+        this.e = field3;
+        this.f = field4;
         this.a = cls;
         this.b = method;
-        this.c = field;
+        this.g = method2;
     }
 
-    public void beforeHookedMethod(com.windukk.hook.HookMethod.HookMethodParam r18) throws java.lang.Throwable {
-
-        throw new UnsupportedOperationException("Method not decompiled: com.windukk.mod.hooks.c.beforeHookedMethod(com.windukk.hook.HookMethod$HookMethodParam):void");
+    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
+        m5.a(hookMethodParam.thisObject, this.c, this.d, this.e, this.f, this.a, this.b, this.g);
     }
 }

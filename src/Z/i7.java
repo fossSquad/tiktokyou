@@ -4,8 +4,6 @@ import android.content.ComponentName;
 import com.android.tools.r8.RecordTag;
 import java.util.Objects;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class i7 extends RecordTag {
     public final String a;
     public final ComponentName b;
@@ -45,10 +43,21 @@ public final class i7 extends RecordTag {
     }
 
     public final int hashCode() {
-        return i7$$ExternalSyntheticRecord0.m(this.c, this.a, this.b);
+        return (((this.c * 31) + Objects.hashCode(this.a)) * 31) + Objects.hashCode(this.b);
     }
 
     public final String toString() {
-        return i7$$ExternalSyntheticRecord1.m($record$getFieldsAsObjects(), i7.class, "a;b;c");
+        Object[] fields = $record$getFieldsAsObjects();
+        String[] names = "a;b;c".split(";");
+        StringBuilder sb = new StringBuilder();
+        sb.append(i7.class.getSimpleName()).append("[");
+        for (int i = 0; i < names.length; i++) {
+            sb.append(names[i]).append("=").append(fields[i]);
+            if (i != names.length - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

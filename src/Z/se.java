@@ -3,8 +3,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class se {
     public static Field a(Class cls, String str) {
         for (Class cls2 = cls; cls2 != null; cls2 = cls2.getSuperclass()) {
@@ -86,7 +84,7 @@ public abstract class se {
         for (Method method : cls.getDeclaredMethods()) {
             Class<?>[] parameterTypes = method.getParameterTypes();
             if ((str == null || method.getName().equals(str)) && ((cls2 == null || method.getReturnType().equals(cls2)) && parameterTypes.length == i && clsArr.length <= parameterTypes.length)) {
-                for (i2 = 0; i2 < clsArr.length; i2++) {
+                for (0; i2 < clsArr.length; i2 + 1) {
                     Class cls3 = clsArr[i2];
                     i2 = (cls3 == null || cls3.isAssignableFrom(parameterTypes[i2])) ? i2 + 1 : 0;
                 }

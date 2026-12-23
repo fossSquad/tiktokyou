@@ -28,8 +28,6 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class fc {
     public com.windukk.mod.utils.a A;
     public final Activity a;
@@ -98,16 +96,14 @@ public final class fc {
         return this;
     }
 
-    public final fc b(String str) {
-        if (this.p == null) {
-            ImageView imageView = new ImageView(this.a);
-            this.p = imageView;
-            imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Main.dp(86.0f), Main.dp(86.0f));
-            layoutParams.topMargin = Main.dp(24.0f);
-            this.o.addView(this.p, 0, layoutParams);
+    public final fc b(CharSequence charSequence) {
+        if (this.q == null) {
+            TextView a = a(16.0f, true, this.h);
+            this.q = a;
+            a.setGravity(17);
+            this.o.addView(this.q, this.p == null ? 0 : 1, new LinearLayout.LayoutParams(-1, -2));
         }
-        this.p.setImageDrawable(a(str));
+        this.q.setText(charSequence);
         this.o.setVisibility(0);
         d();
         return this;
@@ -226,23 +222,42 @@ public final class fc {
         c();
     }
 
+    public static  void b(Runnable runnable, View view) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
     public static  void c(Runnable runnable, View view) {
         if (runnable != null) {
             runnable.run();
         }
     }
 
-    public final fc b(CharSequence charSequence) {
-        if (this.q == null) {
-            TextView a = a(16.0f, true, this.h);
-            this.q = a;
-            a.setGravity(17);
-            this.o.addView(this.q, this.p == null ? 0 : 1, new LinearLayout.LayoutParams(-1, -2));
+    public final TextView b(CharSequence charSequence, final Runnable runnable) {
+        return a(charSequence, new Runnable() {
+            @Override
+            public final void run() {
+                fc.this.b(runnable);
+            }
+        });
+    }
+
+    public final void b(ImageView imageView, boolean z) {
+        String str;
+        String str2;
+        BitmapDrawable a = a((z ? "ic_radio_active" : "ic_radio_inactive"));
+        if (a != null) {
+            a.setColorFilter(z ? this.e : this.n, PorterDuff.Mode.SRC_IN);
         }
-        this.q.setText(charSequence);
-        this.o.setVisibility(0);
-        d();
-        return this;
+        imageView.setImageDrawable(a);
+        imageView.setSelected(z);
+    }
+
+    public final TextView c(CharSequence charSequence) {
+        TextView a = a(14.0f, true, this.h);
+        a.setText(charSequence);
+        return a;
     }
 
     public final void c() {
@@ -272,6 +287,13 @@ public final class fc {
         }
     }
 
+    public static Typeface b() {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return Typeface.create(Typeface.SANS_SERIF, 500, false);
+        }
+        return Typeface.create("sans-serif", 0);
+    }
+
     public final LinearLayout a() {
         if (this.s == null) {
             this.s = a(12);
@@ -280,32 +302,6 @@ public final class fc {
             c();
         }
         return this.s;
-    }
-
-    public static  void b(Runnable runnable, View view) {
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public final void b(CharSequence charSequence, final Runnable runnable) {
-        a(charSequence, new Runnable() {
-            @Override
-            public final void run() {
-                fc.this.b(runnable);
-            }
-        });
-    }
-
-    public final void b(ImageView imageView, boolean z) {
-        String str;
-        String str2;
-        BitmapDrawable a = a((z ? "ic_radio_active" : "ic_radio_inactive"));
-        if (a != null) {
-            a.setColorFilter(z ? this.e : this.n, PorterDuff.Mode.SRC_IN);
-        }
-        imageView.setImageDrawable(a);
-        imageView.setSelected(z);
     }
 
     public final TextView a(CharSequence charSequence, final Runnable runnable) {
@@ -324,13 +320,6 @@ public final class fc {
         }
         this.t.addView(a, new LinearLayout.LayoutParams(-1, -2));
         return a;
-    }
-
-    public static Typeface b() {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return Typeface.create(Typeface.SANS_SERIF, 500, false);
-        }
-        return Typeface.create("sans-serif", 0);
     }
 
     public static void a(View view, boolean z) {
@@ -388,16 +377,14 @@ public final class fc {
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
-        TextView a = a(14.0f, true, this.h);
-        a.setText(str2);
-        linearLayout.addView(a, new LinearLayout.LayoutParams(-1, -2));
+        linearLayout.addView(c(str2), new LinearLayout.LayoutParams(-1, -2));
         if (!TextUtils.isEmpty(str3)) {
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
             layoutParams.topMargin = Main.dp(5.0f);
-            TextView a2 = a(14.0f, false, this.i);
-            a2.setLineSpacing(Main.dp(2.0f), 1.0f);
-            a2.setText(str3);
-            linearLayout.addView(a2, layoutParams);
+            TextView a = a(14.0f, false, this.i);
+            a.setLineSpacing(Main.dp(2.0f), 1.0f);
+            a.setText(str3);
+            linearLayout.addView(a, layoutParams);
         }
         e.addView(linearLayout, h());
         if (!TextUtils.isEmpty(str3)) {

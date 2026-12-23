@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import com.windukk.mod.Main;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -21,18 +22,10 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.jvm.internal.StringCompanionObject;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class dg {
-    public static final dg a;
-    public static final Handler b;
-    public static final AtomicBoolean c;
-
-    static {
-        a = new dg();
-        b = new Handler(Looper.getMainLooper());
-        c = new AtomicBoolean(false);
-    }
+    public static final dg a = new dg();
+    public static final Handler b = new Handler(Looper.getMainLooper());
+    public static final AtomicBoolean c = new AtomicBoolean(false);
 
     public static void a(final int i) {
         b.postDelayed(new Runnable() {
@@ -50,7 +43,6 @@ public final class dg {
         }
         Activity activity = (Activity) f3.f.get();
         dg dgVar = a;
-        dgVar.getClass();
         if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
             dgVar.a(activity);
         } else if (i < 20) {
@@ -84,7 +76,20 @@ public final class dg {
                 final Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
                 final Ref.IntRef intRef = new Ref.IntRef();
                 intRef.element = 4;
-                a2 = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
+                fc fcVar = new fc(activity);
+                String decrypt = "ic_startup_logo";
+                if (fcVar.p == null) {
+                    ImageView imageView = new ImageView(fcVar.a);
+                    fcVar.p = imageView;
+                    imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Main.dp(86.0f), Main.dp(86.0f));
+                    layoutParams.topMargin = Main.dp(24.0f);
+                    fcVar.o.addView(fcVar.p, 0, layoutParams);
+                }
+                fcVar.p.setImageDrawable(fcVar.a(decrypt));
+                fcVar.o.setVisibility(0);
+                fcVar.d();
+                a2 = fcVar.b(k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
                 a2.v = false;
                 a2.b.setCancelable(false);
                 LinearLayout a3 = a2.a(12);
@@ -92,13 +97,13 @@ public final class dg {
                 a4.addView(a2.a("ic_startup_faq", k7.a("startup_faq", "Ознакомьтесь с нашим FAQ"), null, a2.i(), new Runnable() {
                     @Override
                     public final void run() {
-                        dg.a(dgVar, activity);
+                        dg.a(dg.this, activity);
                     }
                 }));
                 a4.addView(a2.a("ic_startup_legal", k7.a("privacy_information", "Правовая информация"), null, a2.i(), new Runnable() {
                     @Override
                     public final void run() {
-                        dg.b(dgVar, activity);
+                        dg.b(dg.this, activity);
                     }
                 }));
                 a3.addView(a4);
@@ -128,7 +133,7 @@ public final class dg {
                 a2.c(k7.a("startup_close", "Закрыть приложение"), new Runnable() {
                     @Override
                     public final void run() {
-                        dg.c(dgVar, activity);
+                        dg.c(dg.this, activity);
                     }
                 });
                 a(intRef, a8);
@@ -170,22 +175,16 @@ public final class dg {
         }
     }
 
-    public static final void b(dg dgVar, Activity activity) {
-        String decrypt = "https://ttyou.app/legal.html";
-        dgVar.getClass();
-        a(activity, decrypt);
-    }
-
     public static final void b(Ref.BooleanRef booleanRef, fc fcVar, ImageView imageView) {
         boolean z = !booleanRef.element;
         booleanRef.element = z;
         fcVar.a(imageView, z);
     }
 
-    public static final void a(dg dgVar, Activity activity) {
-        String decrypt = "https://ttyou.app/kb";
+    public static final void b(dg dgVar, Activity activity) {
+        String a2 = qs.a.a().a("legal", "https://ttyou.app/legal.html");
         dgVar.getClass();
-        a(activity, decrypt);
+        a(activity, a2);
     }
 
     public static final void a(Ref.BooleanRef booleanRef, fc fcVar, ImageView imageView) {
@@ -215,6 +214,7 @@ public final class dg {
 
     public static final void a() {
         dd.a();
+        qs.a();
     }
 
     public static final void a(Ref.IntRef intRef, TextView textView) {
@@ -239,6 +239,12 @@ public final class dg {
     public static final void a(cg cgVar) {
         b.removeCallbacks(cgVar);
         c.set(false);
+    }
+
+    public static final void a(dg dgVar, Activity activity) {
+        String a2 = qs.a.a().a("faq", "https://ttyou.app/kb");
+        dgVar.getClass();
+        a(activity, a2);
     }
 
     public static void a(Activity activity, String str) {

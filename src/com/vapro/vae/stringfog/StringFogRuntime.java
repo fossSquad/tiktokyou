@@ -4,13 +4,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import ni.shikatu.okhttp3.internal.url._UrlKt;
 
 public final class StringFogRuntime {
     public static final String ALGORITHM_AES = "aes";
     public static final String ALGORITHM_XOR = "xor";
     private static final Map<String, IStringFog> REGISTRY;
-
-    // bytes: "z9N!kX3pKARnZqh3"
     static final byte[] DEFAULT_KEY = {122, 57, 78, 33, 107, 88, 51, 112, 75, 65, 82, 110, 90, 113, 104, 51};
     private static final IStringFog DEFAULT_FOG = new XorFog();
 
@@ -68,24 +67,24 @@ public final class StringFogRuntime {
 
     public static String decrypt(byte[] bArr) {
         if (bArr == null || bArr.length == 0) {
-            return "";
+            return _UrlKt.FRAGMENT_ENCODE_SET;
         }
         try {
             return decodeUtf8(DEFAULT_FOG.decrypt(bArr, DEFAULT_KEY));
         } catch (Throwable th) {
-            return "";
+            return _UrlKt.FRAGMENT_ENCODE_SET;
         }
     }
 
     public static String decrypt(byte[] bArr, String str, String str2) {
         if (bArr == null || bArr.length == 0) {
-            return "";
+            return _UrlKt.FRAGMENT_ENCODE_SET;
         }
         try {
             IStringFog iStringFog = REGISTRY.get(str2);
-            return iStringFog == null ? "" : decodeUtf8(iStringFog.decrypt(bArr, keyBytes(str)));
+            return iStringFog == null ? _UrlKt.FRAGMENT_ENCODE_SET : decodeUtf8(iStringFog.decrypt(bArr, keyBytes(str)));
         } catch (Throwable th) {
-            return "";
+            return _UrlKt.FRAGMENT_ENCODE_SET;
         }
     }
 }

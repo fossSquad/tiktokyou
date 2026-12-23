@@ -19,8 +19,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class b extends HookMethod {
     final  Constructor a;
 
@@ -109,7 +107,7 @@ public class b extends HookMethod {
                                 method.setAccessible(true);
                                 Long l = (Long) method.invoke(commentStickerStruct, null);
                                 Integer num = stickerItem.stickerVariant;
-                                hookMethodParam.setResult((StickerTemplate) constructor.newInstance(imageComponent, null, null, null, Integer.valueOf(i), Integer.valueOf(num != null ? num.intValue() : i), null, null, stickerItem.blockedActions, Long.valueOf(l == null ? 0L : l.longValue()), Long.valueOf(setId != null ? setId.longValue() : 0L), null, null, baseRequestComponent, null, null, null, null));
+                                hookMethodParam.setResult((StickerTemplate) constructor.newInstance(imageComponent, null, null, null, Integer.valueOf(i), Integer.valueOf(num != null ? num.intValue() : i), null, null, null, stickerItem.blockedActions, Long.valueOf(l == null ? 0L : l.longValue()), Long.valueOf(setId != null ? setId.longValue() : 0L), null, null, baseRequestComponent, null, null, null, null));
                                 y2Var.a.getStickerType();
                             }
                         }

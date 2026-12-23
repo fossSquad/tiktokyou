@@ -1,41 +1,21 @@
 package c;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
 
-public final class d extends InputStream {
-    public final BufferedInputStream a;
-    public final long b = 134217728;
+public final class d {
 
-    public long f2c;
+    /* renamed from: a, reason: collision with root package name */
+    public final String f30a;
 
-    public d(InputStream inputStream) {
-        this.a = new BufferedInputStream(inputStream);
-    }
+    /* renamed from: b, reason: collision with root package name */
+    public final String f31b;
 
-    @Override
-    public final int read() throws IOException {
-        if (this.f2c >= this.b) {
-            throw new IOException("Entry exceeds size limit");
-        }
-        int i = this.a.read();
-        if (i >= 0) {
-            this.f2c++;
-        }
-        return i;
-    }
+    /* renamed from: c, reason: collision with root package name */
+    public final String f32c;
+    public final long d;
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) throws IOException {
-        long j = this.f2c;
-        long j2 = this.b;
-        if (j < j2) {
-            int i3 = this.a.read(bArr, i, (int) Math.min(i2, j2 - j));
-            if (i3 > 0) {
-                this.f2c += (long) i3;
-            }
-            return i3;
-        }
-        throw new IOException("Entry exceeds size limit");
+    public d(long j, String str, String str2) {
+        this.f30a = str;
+        this.f31b = str;
+        this.f32c = str2;
+        this.d = j;
     }
 }

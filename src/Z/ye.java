@@ -5,8 +5,6 @@ import com.windukk.hook.HookBridge;
 import com.windukk.mod.hooks.StoryEngagementHooks;
 import java.util.function.Supplier;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class ye {
     public static void a() {
         a("getNetworkType", new Supplier() {
@@ -139,7 +137,7 @@ public abstract class ye {
         try {
             HookBridge.hookAllMethods(TelephonyManager.class, str, new StoryEngagementHooks(supplier));
         } catch (Throwable th) {
-            String a = d3.a("i2aF/Sv9GPrW7WM3JiWONvnIiXmSaBiYPqYlxMvLDQY=", "IU0U9HG6zQyORHzw", "aes", io.a("XqkU9Tttlo3KjLm2Btq96QzpgeOylr4kiyNeszw/V8u0nvk8ZJ1QX4fZtlu5XGAW", "DYPuji4nd5fQZXqt", "aes", new StringBuilder(), str));
+            String a = ks.a("BSgM1PhHr2cg4/gQWHD/DBq1gvkQBHKYOo1ej7csq6Y=", "gMOz51zxXKgAEhnx", "aes", qp.a("tXgJdkYdoMyHmnf5k+SJ8+wPuKKLeShQtFWsKGUWOw15oSvffuSij/nbRnGrCzkB", "TZRCzvSBQO89A6mf", "aes", new StringBuilder(), str));
             Object obj = g7.a;
             g7.a(6, String.valueOf(a), th);
         }

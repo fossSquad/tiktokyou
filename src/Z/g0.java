@@ -8,6 +8,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
@@ -19,20 +20,23 @@ import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.MapsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
+import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.ranges.RangesKt;
+import ni.shikatu.kotlin.sequences.SequencesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class g0 {
     public static final g0 a;
     public static volatile LinkedHashMap b;
     public static final ExecutorService c;
+    public static volatile Set d;
 
     static {
         a = new g0();
+        d = SetsKt.emptySet();
         c = Executors.newSingleThreadExecutor(new ThreadFactory() {
             @Override
             public final Thread newThread(Runnable runnable) {
@@ -41,10 +45,37 @@ public final class g0 {
         });
     }
 
-    public static final Thread a(Runnable runnable) {
-        Thread thread = new Thread(runnable, "ttmod-recipients-refresh");
-        thread.setDaemon(true);
-        return thread;
+    public static void a(Z.d0 r12, boolean r13) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.g0.a(Z.d0, boolean):void");
+    }
+
+    public static final String b(d0 d0Var) {
+        return d0Var.a;
+    }
+
+    public static void c() {
+        l0 c2 = z.c();
+        if (c2 instanceof k0) {
+            g7.a(4, g7.a(dm.a("kHXs/FiN0iS/KLnWBejgn8Wv4cPTwdEMlIzAeQOA5SgP+Jlux1caTo5U3JA9kW8D", "DrQuILcXuOpEoLyA", "aes", new StringBuilder(), ((k0) c2).a), new Object[0]), null);
+            return;
+        }
+        if (c2 instanceof j0) {
+            j0 j0Var = (j0) c2;
+            ArrayList arrayList = j0Var.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                a.getClass();
+                a((d0) obj, true);
+            }
+            a((List) j0Var.a);
+            g7.a(4, g7.a(ks.a("BImc8thJ4deg54i/Ti3q6zIw7Zl2SmnpYD+VtsyNIv4IMbjrHT3ic4Tr86zjrIH+", "2wA6uguKOcGJxQ61", "aes", new StringBuilder().append("Recipient refresh: ").append(j0Var.a.size())), new Object[0]), null);
+            return;
+        }
+        throw new NoWhenBranchMatchedException();
     }
 
     public static SharedPreferences b() {
@@ -64,36 +95,6 @@ public final class g0 {
             return context.getSharedPreferences("ttmod_streak_recipients", 0);
         }
         return null;
-    }
-
-    public static void c() {
-        l0 c2 = z.c();
-        if (c2 instanceof k0) {
-            g7.a(4, g7.a(dm.a("RbgiHSJp89KL2IAYDXj9OrcjyLaHIAFnKzg/WdEt1x2pGXaK1NIORos5n3Cj8H2M", "c3TQWjzSG4SbfUAI", "aes", new StringBuilder(), ((k0) c2).a), new Object[0]), null);
-            return;
-        }
-        if (c2 instanceof j0) {
-            j0 j0Var = (j0) c2;
-            ArrayList arrayList = j0Var.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                d0 d0Var = (d0) obj;
-                a.getClass();
-                a(d0Var.c, d0Var.a, true);
-            }
-            a((List) j0Var.a);
-            g7.a(4, g7.a(d3.a("ykW3hydXbhYCC//1tCJIgMRfKMUY3GSYE2fDU5y2PLX60QPLDGZKskstUTCZhpfr", "auJct1gycf1f7nOg", "aes", new StringBuilder().append("Recipient refresh: ").append(j0Var.a.size())), new Object[0]), null);
-            return;
-        }
-        throw new NoWhenBranchMatchedException();
-    }
-
-    public static void a(java.lang.Object r10, java.lang.String r11, boolean r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.g0.a(java.lang.Object, java.lang.String, boolean):void");
     }
 
     public static void b(final Function0 function0) {
@@ -123,11 +124,29 @@ public final class g0 {
         return null;
     }
 
+    public static String b(String str) {
+        String obj;
+        CharSequence b2 = v1.b((CharSequence) str);
+        String obj2 = b2 != null ? b2.toString() : null;
+        if (obj2 == null || (obj = StringsKt.trim(obj2).toString()) == null || StringsKt.isBlank(obj)) {
+            return null;
+        }
+        return obj;
+    }
+
+    public static final boolean a(d0 d0Var) {
+        return d0Var.d;
+    }
+
+    public static final Thread a(Runnable runnable) {
+        Thread thread = new Thread(runnable, "ttmod-recipients-refresh");
+        thread.setDaemon(true);
+        return thread;
+    }
+
     public static final List a() {
         Object obj;
         List sortedWith;
-        String str;
-        String str2;
         Integer num;
         g0 g0Var = a;
         try {
@@ -138,39 +157,26 @@ public final class g0 {
                 sortedWith = CollectionsKt.emptyList();
             } else {
                 LinkedHashMap linkedHashMap = b;
+                Set set = d;
                 Map<String, ?> all = b2.getAll();
                 ArrayList arrayList = new ArrayList();
                 for (Map.Entry<String, ?> entry : all.entrySet()) {
                     String key = entry.getKey();
                     Object value = entry.getValue();
-                    String str3 = null;
+                    e0 e0Var = null;
                     if (linkedHashMap == null || linkedHashMap.containsKey(key)) {
-                        String str4 = value instanceof String ? (String) value : null;
-                        List split$default = str4 != null ? StringsKt.split$default(str4, new char[]{1}, false, 2, 2, (Object) null) : null;
+                        String str = value instanceof String ? (String) value : null;
+                        List split$default = str != null ? StringsKt.split$default(str, new char[]{1}, false, 2, 2, (Object) null) : null;
                         if (split$default == null) {
                             split$default = CollectionsKt.emptyList();
                         }
-                        String str5 = (String) CollectionsKt.getOrNull(split$default, 0);
-                        if (str5 != null) {
-                            CharSequence b3 = v1.b((CharSequence) str5);
-                            String obj2 = b3 != null ? b3.toString() : null;
-                            if (obj2 != null && (str = StringsKt.trim(obj2).toString()) != null && !StringsKt.isBlank(str)) {
-                                str2 = (String) CollectionsKt.getOrNull(split$default, 1);
-                                if (str2 != null && !StringsKt.isBlank(str2)) {
-                                    str3 = str2;
-                                }
-                                str3 = new e0(key, str, str3, (linkedHashMap != null || (num = (Integer) linkedHashMap.get(key)) == null) ? 0 : num.intValue());
-                            }
-                        }
-                        str = null;
-                        str2 = (String) CollectionsKt.getOrNull(split$default, 1);
-                        if (str2 != null) {
-                            str3 = str2;
-                        }
-                        str3 = new e0(key, str, str3, (linkedHashMap != null || (num = (Integer) linkedHashMap.get(key)) == null) ? 0 : num.intValue());
+                        String str2 = (String) CollectionsKt.getOrNull(split$default, 0);
+                        String b3 = str2 != null ? b(str2) : null;
+                        String str3 = (String) CollectionsKt.getOrNull(split$default, 1);
+                        e0Var = new e0((linkedHashMap == null || (num = (Integer) linkedHashMap.get(key)) == null) ? 0 : num.intValue(), key, b3, (str3 == null || StringsKt.isBlank(str3)) ? null : str3, set.contains(key));
                     }
-                    if (str3 != null) {
-                        arrayList.add(str3);
+                    if (e0Var != null) {
+                        arrayList.add(e0Var);
                     }
                 }
                 sortedWith = CollectionsKt.sortedWith(arrayList, new f0());
@@ -189,6 +195,60 @@ public final class g0 {
             obj = emptyList;
         }
         return (List) obj;
+    }
+
+    public static Object c(String str) {
+        Object obj;
+        Object invoke;
+        try {
+            Result.Companion companion = Result.Companion;
+            e9 e9Var = com.windukk.mod.w0.a;
+            Object obj2 = e9Var.a(Class.forName(e9Var.a.b)).get(null);
+            v9 v9Var = com.windukk.mod.w0.b;
+            Object invoke2 = v9Var.a(Class.forName(v9Var.a.b), Class.forName("X.0FAb")).invoke(null, obj2);
+            if (invoke2 == null) {
+                invoke = null;
+            } else {
+                v9 v9Var2 = com.windukk.mod.w0.d;
+                invoke = v9Var2.a(Class.forName(v9Var2.a.b), String.class).invoke(invoke2, str);
+            }
+            obj = ResultCompat.constructor(invoke);
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable th2 = ResultCompat.exceptionOrNull(obj);
+        if (th2 != null) {
+            g7.a(6, g7.a("Conversation lookup failed for conv=%s", new Object[]{str}), th2);
+        }
+        if (ResultCompat.isFailure(obj)) {
+            return null;
+        }
+        return obj;
+    }
+
+    public static String c(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        Object b2 = se.b(obj, "getName");
+        String str = b2 instanceof String ? (String) b2 : null;
+        if (str == null || StringsKt.isBlank(str)) {
+            str = null;
+        }
+        if (str != null) {
+            return str;
+        }
+        Object b3 = se.b(obj, "getCoreInfo");
+        if (b3 == null) {
+            return null;
+        }
+        Object b4 = se.b(b3, "getName");
+        String str2 = b4 instanceof String ? (String) b4 : null;
+        if (str2 == null || StringsKt.isBlank(str2)) {
+            return null;
+        }
+        return str2;
     }
 
     public static final void a(Function0 function0) {
@@ -210,6 +270,30 @@ public final class g0 {
         function0.invoke();
     }
 
+    public static String a(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        Object b2 = se.b(obj, "getIcon");
+        String str = b2 instanceof String ? (String) b2 : null;
+        if (str == null || StringsKt.isBlank(str)) {
+            str = null;
+        }
+        if (str != null) {
+            return str;
+        }
+        Object b3 = se.b(obj, "getCoreInfo");
+        if (b3 == null) {
+            return null;
+        }
+        Object b4 = se.b(b3, "getIcon");
+        String str2 = b4 instanceof String ? (String) b4 : null;
+        if (str2 == null || StringsKt.isBlank(str2)) {
+            return null;
+        }
+        return str2;
+    }
+
     public static Object a(String str) {
         Object obj;
         try {
@@ -227,26 +311,6 @@ public final class g0 {
             return null;
         }
         return obj;
-    }
-
-    public static String a(Object obj) {
-        String str;
-        List a2;
-        Object firstOrNull;
-        if (obj == null) {
-            return null;
-        }
-        Iterator it = CollectionsKt.listOf(new String[]{"getDisplayAvatar", "getAvatarMedium", "getAvatarThumb"}).iterator();
-        while (it.hasNext()) {
-            Object b2 = se.b(obj, (String) it.next());
-            if (b2 == null || (a2 = se.a(b2, "getUrlList")) == null || (firstOrNull = CollectionsKt.firstOrNull(a2)) == null || (str = firstOrNull.toString()) == null || StringsKt.isBlank(str)) {
-                str = null;
-            }
-            if (str != null) {
-                return str;
-            }
-        }
-        return null;
     }
 
     public static String a(Object obj, String str) {
@@ -342,5 +406,14 @@ public final class g0 {
             linkedHashMap.put(pair.getFirst(), pair.getSecond());
         }
         b = linkedHashMap;
+        d = SequencesKt.toSet(SequencesKt.map(SequencesKt.filter(CollectionsKt.asSequence(list), new Function1() {
+            public final Object invoke(Object obj4) {
+                return Boolean.valueOf(g0.a((d0) obj4));
+            }
+        }), new Function1() {
+            public final Object invoke(Object obj4) {
+                return g0.b((d0) obj4);
+            }
+        }));
     }
 }

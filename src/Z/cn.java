@@ -4,17 +4,19 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 import com.windukk.mod.Main;
+import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
+import ni.shikatu.kotlin.Result;
+import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.MapsKt;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class cn {
     public static final cn a;
     public static final ScheduledExecutorService b;
@@ -119,9 +121,67 @@ public final class cn {
         }
     }
 
-    public static void b(boolean r9) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.cn.b(boolean):void");
+    public static void b(boolean z) {
+        Object obj;
+        Object obj2;
+        try {
+            Result.Companion companion = Result.Companion;
+            obj = ResultCompat.constructor(Main.getApplicationContext());
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        if (ResultCompat.isFailure(obj)) {
+            obj = null;
+        }
+        final Context context = (Context) obj;
+        if (context == null) {
+            return;
+        }
+        SharedPreferences sharedPreferences = context.getSharedPreferences("tty_api_sync", 0);
+        String string = sharedPreferences.getString("state", null);
+        final String string2 = sharedPreferences.getString("etag", null);
+        if (string == null) {
+            string2 = null;
+        }
+        try {
+            Callable callable = new Callable() {
+                @Override
+                public final Object call() {
+                    return cn.a(string2, context);
+                }
+            };
+            s sVar = (s) (z ? t.a(callable) : callable.call());
+            if (sVar.a != 304) {
+                string = sVar.a();
+            }
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            if (sVar.a != 304 && string != null) {
+                edit.putString("state", string);
+                edit.putString("etag", sVar.c);
+            }
+            edit.putLong("synced_at", System.currentTimeMillis());
+            edit.remove("failed_at");
+            edit.apply();
+            if (string == null) {
+                return;
+            }
+            try {
+                Result.Companion companion3 = Result.Companion;
+                obj2 = ResultCompat.constructor(new JSONObject(string));
+            } catch (Throwable th2) {
+                Result.Companion companion4 = Result.Companion;
+                obj2 = ResultCompat.constructor(ResultKt.createFailure(th2));
+            }
+            JSONObject jSONObject = (JSONObject) (ResultCompat.isFailure(obj2) ? null : obj2);
+            if (jSONObject == null) {
+                return;
+            }
+            a(context, jSONObject, z);
+        } catch (Throwable th3) {
+            sharedPreferences.edit().putLong("failed_at", System.currentTimeMillis()).apply();
+            g7.a(4, g7.a("API sync failed: %s", new Object[]{th3}), null);
+        }
     }
 
     public static final s a(String str, Context context) {
@@ -129,5 +189,15 @@ public final class cn {
         String a2 = Main.userAgent("Sync");
         dd.a.getClass();
         return t.a(b2, a2, str, 4096, MapsKt.plus(dd.a(context), MapsKt.mapOf(TuplesKt.to("Cache-Control", "no-cache"))));
+    }
+
+    public static void a(android.content.Context r8, org.json.JSONObject r9, boolean r10) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.cn.a(android.content.Context, org.json.JSONObject, boolean):void");
+    }
+
+    public static final Unit a(String str) {
+        os.a(str);
+        return Unit.INSTANCE;
     }
 }

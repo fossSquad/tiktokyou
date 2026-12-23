@@ -1,21 +1,15 @@
 package Z;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-public final class s2 implements Runnable {
-    public final  Class a;
-    public final  Object b;
+public final class s2 {
+    public long a = -1;
+    public long b;
+    public long c;
 
-    public s2(Class cls, Object obj) {
-        this.a = cls;
-        this.b = obj;
-    }
-
-    @Override
-    public final void run() {
-        try {
-            pb.b.a(this.a, new Class[0]).invoke(this.b, null);
-        } catch (Throwable th) {
+    public final boolean a(long j, long j2, long j3) {
+        long j4 = this.a;
+        if (j4 < 0 || j >= this.b || j2 <= j4) {
+            return j3 >= j - 100 && j3 < j2 - Math.min(400L, (j2 - j) / 4);
         }
+        return false;
     }
 }

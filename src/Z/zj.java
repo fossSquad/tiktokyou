@@ -19,8 +19,6 @@ import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.kotlinx.serialization.json.Json;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class zj {
     public static final void a(yj yjVar, EditText editText, Ref.BooleanRef booleanRef, String str, wj wjVar, Activity activity, Ref.BooleanRef booleanRef2, fc fcVar, String str2) {
         String str3 = yjVar.a;
@@ -97,7 +95,7 @@ public abstract class zj {
         final String a = a(yjVar.a, yjVar.b);
         fc fcVar = new fc(activity);
         fcVar.c.setTag("UiHideSheet");
-        final fc a2 = fcVar.b((CharSequence) k7.a("ui_hide_sheet_title")).a((CharSequence) a);
+        final fc a2 = fcVar.b(k7.a("ui_hide_sheet_title")).a((CharSequence) a);
         a2.r.setMaxLines(1);
         a2.r.setEllipsize(TextUtils.TruncateAt.END);
         ec ecVar = new ec(a2);
@@ -148,7 +146,7 @@ public abstract class zj {
         a2.a(k7.a("filter_save"), new Runnable() {
             @Override
             public final void run() {
-                zj.a(yjVar, editText, booleanRef, b, wjVar2, activity, booleanRef2, a2, a);
+                zj.a(yj.this, editText, booleanRef, b, wjVar2, activity, booleanRef2, a2, a);
             }
         });
         a2.d(k7.a("filter_cancel"), null);

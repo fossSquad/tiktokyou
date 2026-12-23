@@ -1,14 +1,23 @@
 package Z;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-public abstract class i8 {
-    public static final w7 a;
-    public static final v9 b;
+import com.ss.android.ugc.aweme.feed.model.Aweme;
+import java.lang.reflect.Method;
+import ni.shikatu.kotlin.jvm.functions.Function0;
 
-    static {
-        w7 w7Var = new w7("COMMENT_TRANSLATION_GATE_PRIMARY", "X.0Az7");
-        a = w7Var;
-        b = new v9(w7Var, "ENABLED", new String[]{"LIZ"});
+public final class i8 implements Function0 {
+    public final  Method a;
+    public final  Object b;
+
+    public i8(Method method, Object obj) {
+        this.a = method;
+        this.b = obj;
+    }
+
+    public final Object invoke() {
+        Object invoke = this.a.invoke(this.b, null);
+        if (invoke instanceof Aweme) {
+            return (Aweme) invoke;
+        }
+        return null;
     }
 }

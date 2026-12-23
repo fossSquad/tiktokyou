@@ -14,13 +14,10 @@ import java.util.Set;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
-import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class xl {
     public static final xl a;
     public static final ClassLoader b;
@@ -28,8 +25,9 @@ public final class xl {
     public static Method d;
     public static Field e;
     public static Field f;
-    public static List g;
+    public static Field g;
     public static final Set h;
+    public static Field i;
 
     static {
         a = new xl();
@@ -218,7 +216,10 @@ public final class xl {
         e = a2;
         Field a3 = se.a((Class) cls2, "send_input_status_body");
         f = a3;
-        g = CollectionsKt.listOf(new Field[]{se.a((Class) cls2, "mark_conversation_read_body"), se.a((Class) cls2, "batch_mark_read_body")});
+        Field a4 = se.a((Class) cls2, "mark_conversation_read_body");
+        g = a4;
+        Field a5 = se.a((Class) cls2, "batch_mark_read_body");
+        i = a5;
         Method b2 = se.b(com.windukk.mod.a0.a.a(), com.windukk.mod.a0.b.c[0], null, 4, cls);
         HookBridge.hookMethod(b2, new xl$before$6());
     }
@@ -270,7 +271,7 @@ public final class xl {
 
     public static void a() {
         v9 v9Var = com.windukk.mod.c.a;
-        Class<?> cls = Class.forName("X.02wj", false, w7.class.getClassLoader());
+        Class<?> cls = Class.forName("X.03z4", false, w7.class.getClassLoader());
         Class cls2 = Boolean.TYPE;
         Method a2 = v9Var.a(Class.forName(v9Var.a.b), List.class, cls, cls2, cls2);
         HookBridge.hookMethod(a2, new xl$before$8());

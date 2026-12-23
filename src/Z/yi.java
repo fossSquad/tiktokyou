@@ -12,8 +12,6 @@ import ni.shikatu.kotlin.Triple;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class yi {
     public static final List a = CollectionsKt.listOf(new Triple[]{new Triple("ic_pencil", "ui_hide_guide_step1_title", "ui_hide_guide_step1_text"), new Triple("ic_chevron_updown", "ui_hide_guide_step2_title", "ui_hide_guide_step2_text"), new Triple("ic_delete", "ui_hide_guide_step3_title", "ui_hide_guide_step3_text"), new Triple("ic_check_active", "ui_hide_guide_step4_title", "ui_hide_guide_step4_text")});
 
@@ -21,7 +19,7 @@ public abstract class yi {
         if (y5.a().a.getBoolean("ui_hide_guide_shown", false) || uVar.isFinishing() || uVar.isDestroyed()) {
             return;
         }
-        cm.a("O3g5w4SpucAqsU1iR6rsGpURtL1JUJ5/tdjtn0rFKAnvysu20AXpqpUuA4kifD2D", "Yf7Kg4VN69nGOlHM", "aes", y5.a().a.edit(), true);
+        cm.a("3NO1hqvPDxbqb0dVIp/xgwDtSQcBa3dsCaYFi/NZ7BOKmkzI5gac13qvS/pyzcrc", "PMs6uMXqqe6lQIwx", "aes", y5.a().a.edit(), true);
         a((Activity) uVar, true);
     }
 
@@ -38,7 +36,7 @@ public abstract class yi {
     public static final void a(Activity activity, boolean z) {
         fc fcVar = new fc(activity);
         fcVar.c.setTag("UiHideSheet");
-        final fc a2 = fcVar.b((CharSequence) k7.a("ui_hide_guide_title")).a((CharSequence) k7.a("ui_hide_guide_subtitle"));
+        final fc a2 = fcVar.b(k7.a("ui_hide_guide_title")).a((CharSequence) k7.a("ui_hide_guide_subtitle"));
         LinearLayout a3 = a2.a(4);
         Iterator it = a.iterator();
         while (true) {

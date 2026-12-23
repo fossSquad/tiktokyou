@@ -35,8 +35,6 @@ import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class v3 {
     public static final ThreadLocal a = ThreadLocal.withInitial(new Supplier() {
         @Override
@@ -68,7 +66,7 @@ public abstract class v3 {
         ((Handler) b.getValue()).postDelayed(new Runnable() {
             @Override
             public final void run() {
-                v3.c(p4Var);
+                v3.c(p4.this);
             }
         }, 300000L);
     }
@@ -162,15 +160,15 @@ public abstract class v3 {
     public static void g() {
         Object obj;
         e9 e9Var = r8.a;
-        Class<?> cls = Class.forName("X.18pZ");
+        Class<?> cls = Class.forName("X.1Mss");
         c = cls;
         e9 e9Var2 = q7.a;
         Class<?> cls2 = Class.forName("com.ss.android.ugc.trill.download.protocol.download.AwemeVideoDownloadAbilityProtocol");
         d = cls2;
         e9 e9Var3 = u8.a;
-        Class<?> cls3 = Class.forName("X.14YW");
+        Class<?> cls3 = Class.forName("X.1Msp");
         e9 e9Var4 = q8.a;
-        Class<?> cls4 = Class.forName("X.18vW");
+        Class<?> cls4 = Class.forName("X.1Uko");
         e9 e9Var5 = r8.a;
         Class cls5 = c;
         if (cls5 == null) {
@@ -215,14 +213,14 @@ public abstract class v3 {
         l = (Field) (ResultCompat.isFailure(obj) ? null : obj);
     }
 
-    public static boolean a(java.lang.Object r39, final java.lang.reflect.Member r40, final java.lang.Object[] r41) {
+    public static boolean a(java.lang.Object r25, final java.lang.reflect.Member r26, final java.lang.Object[] r27) {
 
         throw new UnsupportedOperationException("Method not decompiled: Z.v3.a(java.lang.Object, java.lang.reflect.Member, java.lang.Object[]):boolean");
     }
 
     public static void b() {
         v9 v9Var = p8.a;
-        Class<?> cls = Class.forName("X.1QZ7");
+        Class<?> cls = Class.forName("X.1V4n");
         String str = p8.a.c[0];
         HookBridge.hookAllMethods(cls, str, new v3$before$2());
         g7.a(4, g7.a("Hooked download factory quality picker (session scoped)", new Object[0]), null);
@@ -276,7 +274,7 @@ public abstract class v3 {
             try {
                 Result.Companion companion = Result.Companion;
                 v9 v9Var = s8.a;
-                Object invoke = s8.a.a(Class.forName("X.0D7D", false, v3.class.getClassLoader()), String.class).invoke(null, str);
+                Object invoke = s8.a.a(Class.forName("X.0FCP", false, v3.class.getClassLoader()), String.class).invoke(null, str);
                 String str8 = invoke instanceof String ? (String) invoke : null;
                 if (str8 == null || StringsKt.isBlank(str8)) {
                     str8 = null;
@@ -395,7 +393,7 @@ public abstract class v3 {
             CollectionsKt.addAll(arrayList, listArr[i2]);
         }
         List a2 = v4Var.a(arrayList);
-        v4.a("merged", a2);
+        v4.a(a2, "merged");
         a(p4Var, a2, member, objArr);
         return Unit.INSTANCE;
     }
@@ -463,7 +461,7 @@ public abstract class v3 {
             CollectionsKt.addAll(arrayList, listArr[i2]);
         }
         List a2 = v4Var.a(arrayList);
-        v4.a("merged", a2);
+        v4.a(a2, "merged");
         objectRef.element = a2;
         f4Var.a(a2);
         return Unit.INSTANCE;
@@ -528,7 +526,7 @@ public abstract class v3 {
 
     public static void a() {
         e9 e9Var = o8.a;
-        Class<?> cls = Class.forName("X.1QZB");
+        Class<?> cls = Class.forName("X.1V4p");
         Field a2 = o8.a.a(cls);
         e9 e9Var2 = q7.a;
         Class cls2 = d;

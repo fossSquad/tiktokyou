@@ -1,5 +1,7 @@
 package com.windukk.hook;
 
+import com.windukk.hook.HookBridge;
+import com.windukk.hook.HookMethod;
 import java.lang.reflect.InvocationTargetException;
 
 final class CallbackDispatcher {
@@ -17,10 +19,7 @@ final class CallbackDispatcher {
                 objArr = HookBridge.EMPTY_ARRAY;
             }
             hookMethodParam.args = objArr;
-        } else if (objArr == null || objArr.length == 0) {
-            hookMethodParam.thisObject = null;
-            hookMethodParam.args = HookBridge.EMPTY_ARRAY;
-        } else {
+        } else if (objArr != null && objArr.length != 0) {
             hookMethodParam.thisObject = objArr[0];
             int length = objArr.length - 1;
             if (length == 0) {
@@ -30,6 +29,9 @@ final class CallbackDispatcher {
                 hookMethodParam.args = objArr2;
                 System.arraycopy(objArr, 1, objArr2, 0, length);
             }
+        } else {
+            hookMethodParam.thisObject = null;
+            hookMethodParam.args = HookBridge.EMPTY_ARRAY;
         }
         Object[] snapshot = hookInfo.getCallbacks().getSnapshot();
         int length2 = snapshot.length;
@@ -37,20 +39,23 @@ final class CallbackDispatcher {
             return invokeOriginal(hookInfo, hookMethodParam.thisObject, hookMethodParam.args);
         }
         int i = 0;
-        do {
+        while (true) {
             try {
                 ((HookMethod) snapshot[i]).beforeHookedMethod(hookMethodParam);
                 if (hookMethodParam.returnEarly) {
                     i++;
                     break;
                 }
-                i++;
             } catch (Throwable th) {
                 HookBridge.log(th);
                 hookMethodParam.setResult(null);
                 hookMethodParam.returnEarly = false;
             }
-        } while (i < length2);
+            i++;
+            if (i >= length2) {
+                break;
+            }
+        }
         if (!hookMethodParam.returnEarly) {
             try {
                 hookMethodParam.setResult(invokeOriginal(hookInfo, hookMethodParam.thisObject, hookMethodParam.args));

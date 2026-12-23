@@ -10,13 +10,11 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class z {
     public static String a() {
         Object invoke;
         e9 e9Var = l9.a;
-        Class<?> cls = Class.forName("X.03sH");
+        Class<?> cls = Class.forName("X.09UP");
         v9 v9Var = l9.b;
         Method a = v9Var.a(cls, new Class[0]);
         if (Modifier.isStatic(a.getModifiers())) {
@@ -44,13 +42,13 @@ public abstract class z {
     public static List b() {
         Object obj;
         e9 e9Var = mb.a;
-        Field a = mb.a.a(Class.forName("X.0Dh8"));
+        Field a = mb.a.a(Class.forName("X.0FxP"));
         a.setAccessible(true);
         Object obj2 = a.get(null);
         if (obj2 == null) {
             return null;
         }
-        Class<?> cls = Class.forName("X.0DwE");
+        Class<?> cls = Class.forName("X.0Ffy");
         ArrayList arrayList = new ArrayList(2);
         String[] strArr = {"USER", "CONVERSATION"};
         int i = 0;
@@ -87,11 +85,12 @@ public abstract class z {
     public static l0 c() {
         Object obj;
         Object j0Var;
-        String a;
+        String str;
+        String str2;
         try {
             Result.Companion companion = Result.Companion;
-            String a2 = a();
-            if (a2 == null) {
+            String a = a();
+            if (a == null) {
                 j0Var = new k0("current user is unavailable");
             } else {
                 List b = b();
@@ -103,11 +102,25 @@ public abstract class z {
                     for (Object obj2 : b) {
                         if (obj2 != null && a(obj2)) {
                             Object obj3 = se.a((Class) obj2.getClass(), "convId").get(obj2);
-                            String str = obj3 instanceof String ? (String) obj3 : null;
-                            if (str != null) {
-                                String str2 = StringsKt.isBlank(str) ? null : str;
-                                if (str2 != null && (a = a(obj2, a2)) != null && hashSet.add(str2)) {
-                                    arrayList.add(new d0(obj2, a, str2));
+                            String str3 = obj3 instanceof String ? (String) obj3 : null;
+                            if (str3 != null) {
+                                String str4 = !StringsKt.isBlank(str3) ? str3 : null;
+                                if (str4 != null) {
+                                    boolean b2 = b(obj2);
+                                    String a2 = a(obj2, a);
+                                    if (b2) {
+                                        str = str4;
+                                    } else if (a2 != null) {
+                                        str = a2;
+                                    }
+                                    if (hashSet.add(str4)) {
+                                        if (a2 != null) {
+                                            str2 = a2;
+                                        } else {
+                                            str2 = "";
+                                        }
+                                        arrayList.add(new d0(str, str4, obj2, b2, str2));
+                                    }
                                 }
                             }
                         }
@@ -136,7 +149,7 @@ public abstract class z {
         Object obj2;
         try {
             Result.Companion companion = Result.Companion;
-            obj2 = ResultCompat.constructor(Boolean.valueOf(Intrinsics.areEqual(nb.a.a(Class.forName("X.0I0F"), obj.getClass()).invoke(null, obj), Boolean.TRUE)));
+            obj2 = ResultCompat.constructor(Boolean.valueOf(Intrinsics.areEqual(nb.a.a(Class.forName("X.0GJw"), obj.getClass()).invoke(null, obj), Boolean.TRUE)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
@@ -183,5 +196,23 @@ public abstract class z {
             return null;
         }
         return str2;
+    }
+
+    public static boolean b(Object obj) {
+        Object obj2;
+        try {
+            Result.Companion companion = Result.Companion;
+            Object obj3 = se.a((Class) obj.getClass(), "convType").get(obj);
+            Integer num = obj3 instanceof Integer ? (Integer) obj3 : null;
+            obj2 = ResultCompat.constructor(Boolean.valueOf(num != null && num.intValue() == 2));
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Boolean bool = Boolean.FALSE;
+        if (ResultCompat.isFailure(obj2)) {
+            obj2 = bool;
+        }
+        return ((Boolean) obj2).booleanValue();
     }
 }

@@ -1,13 +1,12 @@
 package com.windukk.stable;
 
-import a.d;
-import a.g;
-import a.h;
+import a.f;
+import a.i;
+import a.k;
 import android.content.Context;
 import android.net.Uri;
-import c.b;
 import c.e;
-import c.f;
+import c.h;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -18,111 +17,113 @@ import java.io.InputStream;
 public final class DynamicUpdates {
     public static final long MAX_PACKAGE_BYTES = 201326592;
 
-    public static void a(final Context context, g gVar, File file) {
-        File fileC = gVar.c();
+    public static void a(final Context context, i iVar, File file) {
+        File c2 = iVar.c();
         try {
-            final e eVarA = f.a(file, fileC, "release", a(context));
-            gVar.a(fileC, eVarA.a.b, new d() {
+            final h a2 = c.i.a(file, c2, "release", a(context));
+            iVar.a(c2, a2.f41a.f34b, new f() {
+                @Override
                 public final void run() {
-                    h.a(context, eVarA.a.f);
+                    k.a(context, a2.f41a.f);
                 }
             });
         } catch (Throwable th) {
-            g.c(fileC);
+            i.c(c2);
             throw th;
         }
     }
 
     public static DynamicStatus getStatus(Context context) {
-        return new g(context).o();
+        return new i(context).o();
     }
 
     public static long highestAcceptedVersion(Context context) {
-        return new g(context).g();
+        return new i(context).g();
     }
 
-    public static void importFile(Context context, Uri uri) throws IOException {
-        File fileCreateTempFile = File.createTempFile("tty-dynamic-import-", ".tmp", context.getCacheDir());
+    public static void importFile(Context context, Uri uri) {
+        File createTempFile = File.createTempFile("tty-dynamic-import-", ".tmp", context.getCacheDir());
         try {
-            InputStream inputStreamOpenInputStream = context.getContentResolver().openInputStream(uri);
+            InputStream openInputStream = context.getContentResolver().openInputStream(uri);
             try {
-                if (inputStreamOpenInputStream == null) {
-                    throw new IOException("Cannot open selected file");
+                if (openInputStream != null) {
+                    a(openInputStream, createTempFile);
+                    openInputStream.close();
+                    importPackage(context, createTempFile);
+                    return;
                 }
-                a(inputStreamOpenInputStream, fileCreateTempFile);
-                inputStreamOpenInputStream.close();
-                importPackage(context, fileCreateTempFile);
-                fileCreateTempFile.delete();
-            } catch (Throwable th) {
-                if (inputStreamOpenInputStream != null) {
+                throw new IOException("Cannot open selected file");
+            } finally {
+            }
+        } finally {
+            createTempFile.delete();
+        }
+    }
+
+    public static void importPackage(Context context, File file) {
+        if (file != null && file.isFile()) {
+            i iVar = new i(context);
+            boolean z = false;
+            if (file.length() >= 4) {
+                FileInputStream fileInputStream = new FileInputStream(file);
+                try {
+                    if (fileInputStream.read() == 100 && fileInputStream.read() == 101 && fileInputStream.read() == 120) {
+                        if (fileInputStream.read() == 10) {
+                            z = true;
+                        }
+                    }
+                    fileInputStream.close();
+                } catch (Throwable th) {
                     try {
-                        inputStreamOpenInputStream.close();
+                        fileInputStream.close();
                     } catch (Throwable th2) {
                         th.addSuppressed(th2);
                     }
+                    throw th;
                 }
-                throw th;
             }
-        } catch (Throwable th3) {
-            fileCreateTempFile.delete();
-            throw th3;
-        }
-    }
-
-    public static void importPackage(Context context, File file) throws IOException {
-        if (file == null || !file.isFile()) {
-            throw new IOException("Package does not exist");
-        }
-        g gVar = new g(context);
-        boolean z = false;
-        if (file.length() >= 4) {
-            FileInputStream fileInputStream = new FileInputStream(file);
-            try {
-                if (fileInputStream.read() == 100 && fileInputStream.read() == 101 && fileInputStream.read() == 120 && fileInputStream.read() == 10) {
-                    z = true;
-                }
-                fileInputStream.close();
-            } catch (Throwable th) {
-                try {
-                    fileInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
+            if (!z) {
+                a(context, iVar, file);
+                return;
             }
-        }
-        if (z) {
             throw new IOException("Raw dex import is disabled in release builds");
         }
-        a(context, gVar, file);
+        throw new IOException("Package does not exist");
     }
 
     public static long otaVersionFloor(Context context) {
-        long jG;
-        g gVar = new g(context);
-        synchronized (gVar) {
-            jG = gVar.g();
-            if (jG > 0 && gVar.a(jG)) {
-                jG--;
+        long g;
+        i iVar = new i(context);
+        synchronized (iVar) {
+            g = iVar.g();
+            if (g > 0) {
+                if (iVar.a(g)) {
+                    g--;
+                }
             }
         }
-        return jG;
+        return g;
     }
 
-    public static void preview(Context context, Uri uri) throws IOException {
-        InputStream inputStreamOpenInputStream = context.getContentResolver().openInputStream(uri);
+    public static void preview(Context context, Uri uri) {
+        InputStream openInputStream = context.getContentResolver().openInputStream(uri);
         try {
-            if (inputStreamOpenInputStream == null) {
-                throw new IOException("Cannot open selected file");
+            if (openInputStream != null) {
+                e a2 = c.i.a(openInputStream);
+                c.i.a(a2, "release");
+                c.i.a(a2, "release");
+                if (1797959742 == a2.f35c) {
+                    new i(context).b(a2.f34b);
+                    openInputStream.close();
+                    return;
+                }
+                throw new IOException("Stable API mismatch: expected " + 1797959742 + ", package is " + a2.f35c);
             }
-            b bVarA = f.a(inputStreamOpenInputStream);
-            f.a(bVarA, "release");
-            new g(context).b(bVarA.b);
-            inputStreamOpenInputStream.close();
+            throw new IOException("Cannot open selected file");
         } catch (Throwable th) {
-            if (inputStreamOpenInputStream != null) {
+            if (openInputStream != null) {
                 try {
-                    inputStreamOpenInputStream.close();
+                    openInputStream.close();
                 } catch (Throwable th2) {
                     th.addSuppressed(th2);
                 }
@@ -132,64 +133,65 @@ public final class DynamicUpdates {
     }
 
     public static void scheduleBundled(Context context) {
-        g gVar = new g(context);
-        synchronized (gVar) {
-            gVar.f();
-            g.c(gVar.k());
-            g.b(new File(gVar.b, "force_bundled"), "1");
+        i iVar = new i(context);
+        synchronized (iVar) {
+            iVar.f();
+            i.c(iVar.k());
+            i.b(new File(iVar.f15b, "force_bundled"), "1");
         }
     }
 
     public static void scheduleRollback(Context context) {
-        g gVar = new g(context);
-        synchronized (gVar) {
-            if (!gVar.j(gVar.l())) {
+        i iVar = new i(context);
+        synchronized (iVar) {
+            if (iVar.j(iVar.l())) {
+                File c2 = iVar.c();
+                i.a(iVar.l(), c2);
+                new File(c2, "healthy").delete();
+                iVar.a(c2);
+            } else {
                 throw new IOException("No previous compatible healthy dynamic dex");
             }
-            File fileC = gVar.c();
-            g.a(gVar.l(), fileC);
-            new File(fileC, "healthy").delete();
-            gVar.a(fileC);
         }
     }
 
     public static int stableApiVersion() {
-        return 1795797831;
+        return 1797959742;
     }
 
     public static long workingDynamicVersion(Context context) {
-        long jI;
-        g gVar = new g(context);
-        synchronized (gVar) {
-            gVar.f();
-            File fileA = gVar.a();
-            if (g.e(fileA).isEmpty() || !gVar.b(fileA)) {
-                jI = gVar.j(gVar.l()) ? g.i(gVar.l()) : gVar.e();
+        long i;
+        i iVar = new i(context);
+        synchronized (iVar) {
+            iVar.f();
+            File a2 = iVar.a();
+            if (!i.e(a2).isEmpty() && iVar.b(a2)) {
+                i = i.i(iVar.a());
             } else {
-                jI = g.i(gVar.a());
+                i = iVar.j(iVar.l()) ? i.i(iVar.l()) : iVar.e();
             }
         }
-        return jI;
+        return i;
     }
 
-    public static byte[] a(Context context) throws IOException {
-        InputStream inputStreamOpen = context.getAssets().open("tty/public_key.der");
+    public static byte[] a(Context context) {
+        InputStream open = context.getAssets().open("tty/public_key.der");
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             byte[] bArr = new byte[4096];
             while (true) {
-                int i = inputStreamOpen.read(bArr);
-                if (i == -1) {
+                int read = open.read(bArr);
+                if (read == -1) {
                     byte[] byteArray = byteArrayOutputStream.toByteArray();
-                    inputStreamOpen.close();
+                    open.close();
                     return byteArray;
                 }
-                byteArrayOutputStream.write(bArr, 0, i);
+                byteArrayOutputStream.write(bArr, 0, read);
             }
         } catch (Throwable th) {
-            if (inputStreamOpen != null) {
+            if (open != null) {
                 try {
-                    inputStreamOpen.close();
+                    open.close();
                 } catch (Throwable th2) {
                     th.addSuppressed(th2);
                 }
@@ -198,21 +200,21 @@ public final class DynamicUpdates {
         }
     }
 
-    public static void a(InputStream inputStream, File file) throws IOException {
+    public static void a(InputStream inputStream, File file) {
         FileOutputStream fileOutputStream = new FileOutputStream(file);
         try {
             byte[] bArr = new byte[65536];
             long j = 0;
             while (true) {
-                int i = inputStream.read(bArr);
-                if (i == -1) {
+                int read = inputStream.read(bArr);
+                if (read == -1) {
                     fileOutputStream.getFD().sync();
                     fileOutputStream.close();
                     return;
                 } else {
-                    j += (long) i;
+                    j += read;
                     if (j <= MAX_PACKAGE_BYTES) {
-                        fileOutputStream.write(bArr, 0, i);
+                        fileOutputStream.write(bArr, 0, read);
                     } else {
                         throw new IOException("Selected file is too large");
                     }

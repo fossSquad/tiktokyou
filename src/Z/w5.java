@@ -13,8 +13,6 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.function.LongConsumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class w5 {
     public final t5 a;
     public final Runnable b;
@@ -50,7 +48,7 @@ public final class w5 {
 
     public final void a() {
         String str;
-        fc a = new fc(this.a).b((CharSequence) k7.a("filter_date_sheet_title")).a((CharSequence) k7.a("filter_date_sheet_desc"));
+        fc a = new fc(this.a).b(k7.a("filter_date_sheet_title")).a((CharSequence) k7.a("filter_date_sheet_desc"));
         final long[] jArr = {y5.a().D};
         ec ecVar = new ec(a);
         String a2 = k7.a("filter_input_from");
@@ -156,7 +154,7 @@ public final class w5 {
     }
 
     public final void a(String str, String str2, long j, final LongConsumer longConsumer) {
-        final fc a = new fc(this.a).b((CharSequence) str).a((CharSequence) str2);
+        final fc a = new fc(this.a).b(str).a((CharSequence) str2);
         a.w = true;
         final ec ecVar = new ec(a);
         String a2 = k7.a("filter_input_from");
@@ -191,12 +189,7 @@ public final class w5 {
                 w5.a(editText, longConsumer, a, view);
             }
         });
-        a.B.add(new Runnable() {
-            @Override
-            public final void run() {
-                ecVar.a();
-            }
-        });
+        a.B.add(new Runnable() { @Override public final void run() { ecVar.a(); } });
         a.g();
     }
 

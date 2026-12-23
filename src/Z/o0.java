@@ -17,8 +17,6 @@ import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class o0 {
     public final i0 a;
     public final LinearLayout b;
@@ -110,7 +108,7 @@ public final class o0 {
         view.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                o0.a(m0Var, o0Var, view2);
+                o0.a(m0.this, o0Var, view2);
             }
         });
         return Unit.INSTANCE;

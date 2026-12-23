@@ -7,8 +7,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class wn {
     public static final wn a;
     public static final TimeZone b;
@@ -22,7 +20,7 @@ public final class wn {
     public static final boolean a(String str) {
         a.getClass();
         SharedPreferences b2 = b();
-        return !(b2 != null && b2.getLong(dm.a("gRJ10rImgj35f3ujIT4uro/iTxlLik3yVP8qvtZUBlM=", "dTB5XbyzaC3VNdbJ", "aes", new StringBuilder(), str), Long.MIN_VALUE) == c());
+        return !(b2 != null && b2.getLong(dm.a("5BIk2O7S11ejPLm46NNaZc80Rt0LF4lAJNRVbuhSJ74=", "8WHHRXMYiKcc9ZNq", "aes", new StringBuilder(), str), Long.MIN_VALUE) == c());
     }
 
     public static SharedPreferences b() {

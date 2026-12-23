@@ -9,6 +9,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.PARAMETER, ElementType.LOCAL_VARIABLE, ElementType.FIELD})
 @Documented
 @Retention(RetentionPolicy.CLASS)
+
 public @interface PropertyKey {
     String resourceBundle();
 }

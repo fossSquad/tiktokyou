@@ -2,39 +2,39 @@ package Z;
 
 import android.os.Handler;
 import com.windukk.hook.HookMethod;
-import java.util.Arrays;
-import java.util.LinkedHashSet;
+import com.windukk.stable.RemoteConfig;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class kk extends HookMethod {
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
         Object[] objArr = hookMethodParam.args;
-        if (objArr == null || objArr.length < 3 || !(objArr[0] instanceof String)) {
+        if (objArr == null || objArr.length < 3) {
             return;
         }
-        Handler handler = pk.a;
-        if (ac.a() == null || !ac.e().d) {
-            return;
-        }
-        ac a = ac.a();
-        LinkedHashSet linkedHashSet = new LinkedHashSet(Arrays.asList(o7.a));
-        if (a != null) {
-            bc e = ac.e();
-            if (e.S == null) {
-                e.S = new LinkedHashSet();
+        Object obj = objArr[0];
+        if (obj instanceof String) {
+            kt ktVar = kt.l;
+            jt.a((String) obj);
+            try {
+                if (RemoteConfig.isFeatureEnabled("audio_banner_skip")) {
+                    Object[] objArr2 = hookMethodParam.args;
+                    qo.a(((Long) objArr2[1]).longValue(), ((Long) hookMethodParam.args[2]).longValue(), (String) objArr2[0]);
+                }
+            } catch (Throwable th) {
+                String decrypt = "Audio banner progress error";
+                Object obj2 = g7.a;
+                g7.a(6, String.valueOf(decrypt), th);
             }
-            LinkedHashSet linkedHashSet2 = e.S;
-            linkedHashSet.addAll(linkedHashSet2);
-        }
-        int hashCode = linkedHashSet.hashCode();
-        if (hashCode != pk.q || pk.p.length != linkedHashSet.size()) {
-            pk.p = (String[]) linkedHashSet.toArray(new String[0]);
-            pk.q = hashCode;
-        }
-        if (pk.p.length > 0) {
-            Object[] objArr2 = hookMethodParam.args;
-            pk.a(((Long) objArr2[1]).longValue(), ((Long) hookMethodParam.args[2]).longValue(), (String) objArr2[0]);
+            if (RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
+                Handler handler = pk.a;
+                if (ac.a() == null || !ac.e().d) {
+                    return;
+                }
+                pk.d();
+                if (pk.p.length > 0) {
+                    Object[] objArr3 = hookMethodParam.args;
+                    pk.a(((Long) objArr3[1]).longValue(), ((Long) hookMethodParam.args[2]).longValue(), (String) objArr3[0]);
+                }
+            }
         }
     }
 }

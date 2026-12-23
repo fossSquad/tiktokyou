@@ -29,8 +29,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class af extends BaseActivity {
     public static final int q = Color.parseColor("#F5F5F5");
     public static final int r = Color.parseColor("#1E1E1E");
@@ -58,7 +56,7 @@ public class af extends BaseActivity {
 
     public final void a(int i, View view) {
         int i2 = y5.a().b;
-        if (i2 < 0 || i2 >= 191) {
+        if (i2 < 0 || i2 >= ue.a.length) {
             i2 = 0;
         }
         if (i2 == i) {
@@ -109,7 +107,7 @@ public class af extends BaseActivity {
 
     public final void b() {
         this.a.clear();
-        for (int i = 0; i < 191; i++) {
+        for (int i = 0; i < ue.a.length; i++) {
             this.a.add(Integer.valueOf(i));
         }
         this.a.sort(new Comparator() {
@@ -126,7 +124,6 @@ public class af extends BaseActivity {
 
     public final void b(String str) {
         String lowerCase;
-        String lowerCase2;
         LinearLayout linearLayout = this.e;
         if (linearLayout == null) {
             return;
@@ -138,18 +135,18 @@ public class af extends BaseActivity {
             lowerCase = str.trim().toLowerCase(Locale.getDefault());
         }
         int i = y5.a().b;
-        if (i < 0 || i >= 191) {
+        if (i < 0 || i >= ue.a.length) {
             i = 0;
         }
-        boolean isEmpty = TextUtils.isEmpty(lowerCase);
-        if (isEmpty) {
+        boolean z = TextUtils.isEmpty(lowerCase) && ue.a.length > 0;
+        if (z) {
             LinearLayout linearLayout2 = this.e;
             String a = k7.a("region_selected_country");
             TextView textView = new TextView(this);
             textView.setText(a);
             textView.setTextSize(2, 14.0f);
             textView.setTextColor(t);
-            x5.a("6KJn1zveXUs1dQL7xfteyhA7KqtcSH4zn7vNCVRKkKB83DeKCEpoGeUhCPaFHR9X", "85neAaBf2jIm7lTa", "aes", 0, textView);
+            x5.a("Hk6OjObtDvyZolde65hgWdAD1OftmxJjJtQogvUTlZpYG0QOv8ikOySowORyRflt", "jXdhTt2zDvYa7mLK", "aes", 0, textView);
             textView.setPadding(a(20.0f), a(10.0f), 0, a(10.0f));
             linearLayout2.addView(textView);
             this.e.addView(a(Collections.singletonList(Integer.valueOf(i)), i));
@@ -163,22 +160,18 @@ public class af extends BaseActivity {
             i2++;
             Integer num = (Integer) obj;
             int intValue = num.intValue();
-            if (!isEmpty || intValue != i) {
+            if (!z || intValue != i) {
                 te teVar = ue.a[intValue];
                 if (!TextUtils.isEmpty(lowerCase)) {
-                    String a2 = k7.a(teVar.b, teVar.c);
-                    if (a2 == null) {
-                        lowerCase2 = "";
-                    } else {
-                        lowerCase2 = a2.trim().toLowerCase(Locale.getDefault());
-                    }
-                    if (!lowerCase2.contains(lowerCase) && !teVar.c.trim().toLowerCase(Locale.getDefault()).contains(lowerCase)) {
+                    teVar.getClass();
+                    if (!teVar.a(Locale.getDefault()).trim().toLowerCase(Locale.getDefault()).contains(lowerCase) && !teVar.c.trim().toLowerCase(Locale.getDefault()).contains(lowerCase)) {
                     }
                 }
-                String a3 = k7.a(teVar.b, teVar.c);
+                teVar.getClass();
+                String a2 = teVar.a(Locale.getDefault());
                 String str2 = "#";
-                if (a3 != null && !af$$ExternalSyntheticBackport0.m(a3)) {
-                    int codePointAt = a3.codePointAt(0);
+                if (!StringUtils.isBlank(a2)) {
+                    int codePointAt = a2.codePointAt(0);
                     if (Character.isLetter(codePointAt)) {
                         str2 = new String(Character.toChars(Character.toUpperCase(codePointAt)));
                     }
@@ -192,7 +185,7 @@ public class af extends BaseActivity {
             }
         }
         if (linkedHashMap.isEmpty()) {
-            if (isEmpty) {
+            if (z) {
                 return;
             }
             LinearLayout linearLayout3 = this.e;
@@ -212,7 +205,7 @@ public class af extends BaseActivity {
             textView3.setText(str3);
             textView3.setTextSize(2, 14.0f);
             textView3.setTextColor(t);
-            x5.a("6KJn1zveXUs1dQL7xfteyhA7KqtcSH4zn7vNCVRKkKB83DeKCEpoGeUhCPaFHR9X", "85neAaBf2jIm7lTa", "aes", 0, textView3);
+            x5.a("Hk6OjObtDvyZolde65hgWdAD1OftmxJjJtQogvUTlZpYG0QOv8ikOySowORyRflt", "jXdhTt2zDvYa7mLK", "aes", 0, textView3);
             textView3.setPadding(a(20.0f), a(10.0f), 0, a(10.0f));
             linearLayout4.addView(textView3);
             this.e.addView(a((List) entry.getValue(), i));
@@ -233,6 +226,7 @@ public class af extends BaseActivity {
         scrollView.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
         final TextView textView = new TextView(this);
         textView.setText(k7.a("region_picker_title"));
+        gs.a(textView, this.b, ss.e);
         textView.setTextSize(2, 28.0f);
         textView.setTextColor(this.b ? -1 : -16777216);
         textView.setTypeface(Typeface.create("sans-serif-medium", 1));
@@ -262,7 +256,7 @@ public class af extends BaseActivity {
         TextView textView2 = new TextView(this);
         textView2.setText(k7.a("region_picker_title"));
         textView2.setTextSize(2, 16.0f);
-        x5.a("K0sE6zQfxUG3FiwUtU5Pqjh8Tiam/iWnygGRstTdre0=", "HLN2IB3PDl7qoxkY", "aes", 1, textView2);
+        x5.a("fWOp36PPyt4uyhdkSaxZ6c1kiWj/i4zf/tzOAOCgk1s=", "OnRZkePM8kwyRvCg", "aes", 1, textView2);
         textView2.setTextColor(this.b ? -1 : -16777216);
         textView2.setVisibility(4);
         FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-2, -2);
@@ -296,9 +290,11 @@ public class af extends BaseActivity {
         Collator collator = this.f;
         te[] teVarArr = ue.a;
         te teVar = teVarArr[num.intValue()];
-        String a = k7.a(teVar.b, teVar.c);
+        teVar.getClass();
+        String a = teVar.a(Locale.getDefault());
         te teVar2 = teVarArr[num2.intValue()];
-        return collator.compare(a, k7.a(teVar2.b, teVar2.c));
+        teVar2.getClass();
+        return collator.compare(a, teVar2.a(Locale.getDefault()));
     }
 
     public final LinearLayout a(boolean z) {
@@ -426,9 +422,10 @@ public class af extends BaseActivity {
         imageView.setImageDrawable(we.a(this, teVar, a(20.0f)));
         linearLayout.addView(imageView, new LinearLayout.LayoutParams(a(20.0f), a(20.0f)));
         TextView textView = new TextView(this);
-        textView.setText(k7.a(teVar.b, teVar.c));
+        teVar.getClass();
+        textView.setText(teVar.a(Locale.getDefault()));
         textView.setTextSize(2, 16.0f);
-        x5.a("xuYL32I0Yjb0HR7BSJQ0FpQGhn+bTZCq8t68JIRr2LYDt5zBbyBEsEH9Q1ViCFe2", "ugFEtcJH58MmgHWY", "aes", 0, textView);
+        x5.a("bhJ1BHiXuZKe4vdO4ajSndCE//LbdVLqsFP1INY6tCwNo290mGn2O5L9E31Fc/sn", "7TWBFqvjsWDjq3Ge", "aes", 0, textView);
         textView.setTextColor(this.b ? -1 : -16777216);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams.leftMargin = a(12.0f);

@@ -18,8 +18,6 @@ import android.widget.TextView;
 import com.bytedance.ies.foundation.activity.BaseActivity;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class b7 extends BaseActivity {
     public static final int f = Color.parseColor("#F5F5F5");
     public static final int g = Color.parseColor("#1E1E1E");
@@ -61,7 +59,7 @@ public class b7 extends BaseActivity {
         TextView textView = new TextView(this);
         textView.setText(i7Var.a());
         textView.setTextSize(2, 16.0f);
-        x5.a("B7shKvQ6rHOQSD4ckHBzWqkm3Ae39YHnq35MKcEnDGNgqxfu9xxHvDRpNGnmPEij", "JG7h9avb9lrZAYdQ", "aes", 0, textView);
+        x5.a("Mv3erGcK5QNK1MpwWGLueTuchOiYpVXHk9dcc2Dp+sQvxGXo5Ale8Cw3IfwFsOIL", "buaefNH5htFhoh5C", "aes", 0, textView);
         textView.setTextColor(this.a ? -1 : -16777216);
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams2.leftMargin = a(14.0f);
@@ -138,7 +136,7 @@ public class b7 extends BaseActivity {
         TextView textView2 = new TextView(this);
         textView2.setText(k7.a("icon_picker_title"));
         textView2.setTextSize(2, 16.0f);
-        x5.a("/bePy6hwQ4yezlqHMO2WloT7KE6Ty9T2pQDI5gJuxm4=", "m4cAuXI2feqJnbwA", "aes", 1, textView2);
+        x5.a("rzJQ4tXcarVE0/ZV5PFhfdG3CL/8KRj9VWkIckCY3xQ=", "oUQL0WDSNepAF19s", "aes", 1, textView2);
         textView2.setTextColor(this.a ? -1 : -16777216);
         FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-2, -2);
         layoutParams3.gravity = 49;

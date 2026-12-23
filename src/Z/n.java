@@ -1,13 +1,17 @@
 package Z;
 
 import android.animation.ObjectAnimator;
+import android.app.Activity;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -16,12 +20,13 @@ import com.ss.android.ugc.aweme.feed.ui.FeedFragment;
 import com.windukk.hook.HookBridge;
 import com.windukk.mod.Main;
 import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class n {
     public static final String[] a;
     public static final WeakHashMap b;
@@ -35,10 +40,20 @@ public abstract class n {
     public static int j;
     public static Bitmap k;
     public static Bitmap l;
+    public static final WeakHashMap m;
+    public static boolean n;
+    public static Class o;
+    public static Field p;
+    public static Method q;
+    public static Class r;
+    public static Field s;
+    public static Method t;
+    public static Method u;
 
     static {
-        a = new String[]{"widget_container", "zy2", "oxr", "gradual_bottom", "title_shadow", "video_sticker_container_area", "video_seek_bar", "ctt"};
+        a = new String[]{"widget_container", "title_bar_container", "q47", "gradual_bottom", "title_shadow", "video_sticker_container_area", "video_seek_bar", "e8p"};
         b = new WeakHashMap();
+        m = new WeakHashMap();
         c = new WeakHashMap();
         d = new WeakHashMap();
         e = false;
@@ -47,6 +62,7 @@ public abstract class n {
         h = -1;
         i = -1;
         j = -1;
+        n = false;
     }
 
     public static void a() {
@@ -54,9 +70,11 @@ public abstract class n {
             if (ac.a() != null && ac.e().g && ac.e().h) {
                 ac.e().c(true);
             }
-            HookBridge.hookMethod(View.class.getDeclaredMethod("onAttachedToWindow", null), new f());
-            HookBridge.hookMethod(FeedFragment.class.getMethod("onViewCreated", View.class, Bundle.class), new e());
-            HookBridge.hookMethod(View.class.getDeclaredMethod("setVisibility", Integer.TYPE), new d());
+            b();
+            HookBridge.hookMethod(View.class.getDeclaredMethod("onAttachedToWindow", null), new i());
+            HookBridge.hookMethod(FeedFragment.class.getMethod("onViewCreated", View.class, Bundle.class), new h());
+            HookBridge.hookMethod(View.class.getDeclaredMethod("setVisibility", Integer.TYPE), new f());
+            HookBridge.hookMethod(ImageView.class.getDeclaredMethod("setImageDrawable", Drawable.class), new g());
         } catch (Throwable th) {
             String decrypt = "Initialization error";
             Object obj = g7.a;
@@ -64,29 +82,37 @@ public abstract class n {
         }
     }
 
-    public static void b(View view) {
-        if (j == -1 || view == null || !y5.a().g) {
-            return;
+    public static void b() {
+        try {
+            o = Class.forName("com.ss.android.ugc.aweme.feed.ui.BaseFeedListFragment", false, FeedFragment.class.getClassLoader());
+            Class a2 = com.windukk.mod.x0.a.a();
+            p = com.windukk.mod.x0.b.a(a2);
+            String str = com.windukk.mod.x0.d.c[0];
+            String str2 = com.windukk.mod.x0.c.c[0];
+            for (Method method : a2.getDeclaredMethods()) {
+                if (Modifier.isStatic(method.getModifiers()) && str.equals(method.getName()) && method.getParameterTypes().length == 1) {
+                    method.setAccessible(true);
+                    q = method;
+                } else if (!Modifier.isStatic(method.getModifiers()) && str2.equals(method.getName()) && method.getParameterTypes().length == 3) {
+                    HookBridge.hookMethod(method, new d());
+                }
+            }
+            Class a3 = com.windukk.mod.z0.a.a();
+            t = com.windukk.mod.z0.b.a(a3, new Class[0]);
+            u = com.windukk.mod.z0.c.a(a3, new Class[0]);
+            r = com.windukk.mod.y0.a.a();
+            s = com.windukk.mod.y0.b.a(r);
+            String str3 = com.windukk.mod.y0.c.c[0];
+            for (Method method2 : r.getDeclaredMethods()) {
+                if (!Modifier.isStatic(method2.getModifiers()) && str3.equals(method2.getName()) && method2.getParameterTypes().length == 4) {
+                    HookBridge.hookMethod(method2, new e());
+                }
+            }
+        } catch (Throwable th) {
+            String decrypt = "Anti-burnout navigation hook failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
         }
-        WeakHashMap weakHashMap = c;
-        if (weakHashMap.containsKey(view)) {
-            e(view);
-            g(view);
-            f(view);
-            return;
-        }
-        weakHashMap.put(view, Boolean.TRUE);
-        e(view);
-        view.setVisibility(0);
-        view.setAlpha(1.0f);
-        view.setClickable(true);
-        view.setLongClickable(true);
-        view.setContentDescription("Anti-burnout");
-        view.addOnAttachStateChangeListener(new j());
-        view.setOnClickListener(new k());
-        view.setOnLongClickListener(new l());
-        g(view);
-        f(view);
     }
 
     public static void c(View view, m mVar) {
@@ -126,29 +152,6 @@ public abstract class n {
                 i3++;
             }
         }
-    }
-
-    public static m d(View view) {
-        View rootView = view.getRootView();
-        if ((rootView instanceof ViewGroup) || !(view instanceof ViewGroup)) {
-            view = rootView;
-        }
-        if (!(view instanceof ViewGroup)) {
-            return null;
-        }
-        ViewGroup viewGroup = (ViewGroup) view;
-        WeakHashMap weakHashMap = b;
-        m mVar = (m) weakHashMap.get(viewGroup);
-        if (mVar != null) {
-            return mVar;
-        }
-        m mVar2 = new m(viewGroup);
-        weakHashMap.put(viewGroup, mVar2);
-        viewGroup.addOnLayoutChangeListener(new g(mVar2));
-        mVar2.d = new h(mVar2);
-        viewGroup.getViewTreeObserver().addOnPreDrawListener(mVar2.d);
-        viewGroup.addOnAttachStateChangeListener(new i(viewGroup, mVar2));
-        return mVar2;
     }
 
     public static void e(View view) {
@@ -192,52 +195,9 @@ public abstract class n {
         }
     }
 
-    public static void f(View view) {
-        int i2;
-        Bitmap bitmap;
-        boolean b2 = b();
-        if (view.getVisibility() != 0) {
-            view.setVisibility(0);
-        }
-        if (view instanceof ImageView) {
-            ImageView imageView = (ImageView) view;
-            Context context = view.getContext();
-            if (context == null) {
-                bitmap = null;
-            } else if (b2) {
-                if (k == null) {
-                    String decrypt = "ic_settings_burn-in-on";
-                    boolean z = sf.j;
-                    k = hi.a(context, decrypt);
-                }
-                bitmap = k;
-            } else {
-                if (l == null) {
-                    String decrypt2 = "ic_settings_burn-in-off";
-                    boolean z2 = sf.j;
-                    l = hi.a(context, decrypt2);
-                }
-                bitmap = l;
-            }
-            if (bitmap != null) {
-                imageView.setImageBitmap(bitmap);
-                imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-                int a2 = Main.dp(14.0f);
-                imageView.setPadding(a2, a2, a2, a2);
-            }
-        }
-        float f2 = 1.0f;
-        if (b2) {
-            if (ac.a() == null || (i2 = ac.e().s) >= 100) {
-                f2 = 0.0f;
-            } else if (i2 > 0) {
-                f2 = (100 - i2) / 100.0f;
-            }
-            f2 = Float.max(0.2f, f2);
-        }
-        view.setAlpha(f2);
-        view.setActivated(b2);
-        view.setSelected(b2);
+    public static void f(android.view.View r8) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.n.f(android.view.View):void");
     }
 
     public static void g(View view) {
@@ -291,8 +251,8 @@ public abstract class n {
             }
         }
         h = context.getResources().getIdentifier("widget_container", "id", context.getPackageName());
-        i = context.getResources().getIdentifier("zy2", "id", context.getPackageName());
-        j = context.getResources().getIdentifier("kga", "id", context.getPackageName());
+        i = context.getResources().getIdentifier("title_bar_container", "id", context.getPackageName());
+        j = context.getResources().getIdentifier("ls3", "id", context.getPackageName());
         e = true;
     }
 
@@ -316,6 +276,117 @@ public abstract class n {
         return false;
     }
 
+    public static boolean c(Z.m r4, boolean r5) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.n.c(Z.m, boolean):boolean");
+    }
+
+    public static m a(View view, boolean z) {
+        Activity b2 = b(view.getContext());
+        ViewGroup a2 = a(view, b2, z);
+        if (a2 == null) {
+            return null;
+        }
+        WeakHashMap weakHashMap = b;
+        m mVar = (m) weakHashMap.get(a2);
+        if (mVar != null) {
+            return mVar;
+        }
+        m mVar2 = new m(a2, b2);
+        mVar2.i = true;
+        weakHashMap.put(a2, mVar2);
+        a2.addOnLayoutChangeListener(new j(mVar2));
+        mVar2.m = new k(mVar2);
+        a2.getViewTreeObserver().addOnPreDrawListener(mVar2.m);
+        a2.addOnAttachStateChangeListener(new l(a2, mVar2));
+        return mVar2;
+    }
+
+    public static void c(m mVar) {
+        ViewGroup viewGroup;
+        if (mVar.i && (viewGroup = (ViewGroup) mVar.a.get()) != null) {
+            boolean z = mVar.n && ac.a() != null && ac.e().i;
+            if (z || mVar.j) {
+                mVar.j = z;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    WindowInsetsController windowInsetsController = viewGroup.getWindowInsetsController();
+                    if (windowInsetsController == null) {
+                        return;
+                    }
+                    if (z) {
+                        windowInsetsController.setSystemBarsBehavior(2);
+                        windowInsetsController.hide(WindowInsets.Type.systemBars());
+                        return;
+                    } else {
+                        windowInsetsController.show(WindowInsets.Type.systemBars());
+                        return;
+                    }
+                }
+                int systemUiVisibility = viewGroup.getSystemUiVisibility();
+                viewGroup.setSystemUiVisibility(z ? systemUiVisibility | 4102 : systemUiVisibility & (-4103));
+            }
+        }
+    }
+
+    public static Activity b(Context context) {
+        Context baseContext;
+        int i2 = 0;
+        while (i2 < 12 && context != null) {
+            if (context instanceof Activity) {
+                return (Activity) context;
+            }
+            if (!(context instanceof ContextWrapper) || (baseContext = ((ContextWrapper) context).getBaseContext()) == context) {
+                return null;
+            }
+            i2++;
+            context = baseContext;
+        }
+        return null;
+    }
+
+    public static void b(View view) {
+        if (j == -1 || view == null || !y5.a().g) {
+            return;
+        }
+        WeakHashMap weakHashMap = c;
+        if (weakHashMap.containsKey(view)) {
+            e(view);
+            g(view);
+            f(view);
+            return;
+        }
+        weakHashMap.put(view, Boolean.TRUE);
+        e(view);
+        view.setVisibility(0);
+        view.setAlpha(1.0f);
+        view.setClickable(true);
+        view.setLongClickable(true);
+        view.setContentDescription("Anti-burnout");
+        view.addOnAttachStateChangeListener(new b());
+        view.setOnClickListener(new c());
+        view.setOnLongClickListener(new com.windukk.mod.hooks.d());
+        g(view);
+        f(view);
+    }
+
+    public static ViewGroup a(View view, Activity activity, boolean z) {
+        if (view != null && activity != null) {
+            String name = activity.getClass().getName();
+            if ("com.ss.android.ugc.aweme.main.MainActivity".equals(name) || "com.ss.android.ugc.aweme.homepage.msadapt.DoubleFragmentMainActivity".equals(name)) {
+                Window window = activity.getWindow();
+                View decorView = window != null ? window.getDecorView() : null;
+                if (!(decorView instanceof ViewGroup)) {
+                    return null;
+                }
+                if ((!z || view.isAttachedToWindow()) && view.getRootView() != decorView) {
+                    return null;
+                }
+                return (ViewGroup) decorView;
+            }
+        }
+        return null;
+    }
+
     public static void c() {
         Iterator it = c.keySet().iterator();
         while (it.hasNext()) {
@@ -330,6 +401,18 @@ public abstract class n {
         }
     }
 
+    public static void a(boolean z) {
+        ArrayList arrayList = new ArrayList(b.values());
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            c((m) obj, z);
+        }
+        c();
+    }
+
     public static void a(m mVar, long j2, boolean z) {
         ViewGroup viewGroup = (ViewGroup) mVar.a.get();
         if (viewGroup == null) {
@@ -341,7 +424,7 @@ public abstract class n {
         if (z) {
             mVar.f = true;
         }
-        viewGroup.postDelayed(new c(mVar), j2);
+        viewGroup.postDelayed(new com.windukk.mod.hooks.f(mVar), j2);
     }
 
     public static void a(View view, m mVar) {
@@ -376,51 +459,8 @@ public abstract class n {
                     alpha = 1.0f;
                 }
                 weakHashMap.put(view, Float.valueOf(alpha));
-                if (b()) {
+                if (mVar.n) {
                     a(view, mVar, false);
-                }
-            }
-        }
-    }
-
-    public static void b(m mVar, boolean z) {
-        ViewGroup viewGroup;
-        ViewGroup viewGroup2 = (ViewGroup) mVar.a.get();
-        if (viewGroup2 == null || g == 0) {
-            return;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (z || uptimeMillis - mVar.l >= 60) {
-            mVar.l = uptimeMillis;
-            a(mVar);
-            c(viewGroup2, mVar);
-            boolean z2 = false;
-            if (mVar.h) {
-                a(mVar, false);
-            }
-            if (mVar.i && (viewGroup = (ViewGroup) mVar.a.get()) != null) {
-                ac a2 = ac.a();
-                if (mVar.h && a2 != null && ac.e().i) {
-                    z2 = true;
-                }
-                if (z2 || mVar.j) {
-                    mVar.j = z2;
-                    if (Build.VERSION.SDK_INT >= 30) {
-                        WindowInsetsController windowInsetsController = viewGroup.getWindowInsetsController();
-                        if (windowInsetsController == null) {
-                            return;
-                        }
-                        if (z2) {
-                            windowInsetsController.setSystemBarsBehavior(2);
-                            windowInsetsController.hide(WindowInsets.Type.systemBars());
-                            return;
-                        } else {
-                            windowInsetsController.show(WindowInsets.Type.systemBars());
-                            return;
-                        }
-                    }
-                    int systemUiVisibility = viewGroup.getSystemUiVisibility();
-                    viewGroup.setSystemUiVisibility(z2 ? systemUiVisibility | 4102 : systemUiVisibility & (-4103));
                 }
             }
         }
@@ -443,10 +483,10 @@ public abstract class n {
 
     public static void a(View view, m mVar, boolean z) {
         float floatValue;
-        if (ac.a() != null && ac.e().f) {
+        int i2;
+        if (mVar.n) {
             if (!mVar.e) {
-                int i2 = ac.e().s;
-                if (i2 >= 100) {
+                if (ac.a() == null || (i2 = ac.e().s) >= 100) {
                     floatValue = 0.0f;
                 } else if (i2 > 0) {
                     floatValue = (100 - i2) / 100.0f;
@@ -471,24 +511,28 @@ public abstract class n {
         }
     }
 
-    public static void a(View view) {
-        ObjectAnimator objectAnimator = (ObjectAnimator) d.remove(view);
-        if (objectAnimator != null) {
-            objectAnimator.cancel();
+    public static void b(m mVar, boolean z) {
+        ViewGroup viewGroup = (ViewGroup) mVar.a.get();
+        if (viewGroup == null || g == 0) {
+            return;
+        }
+        if (!mVar.n) {
+            c(mVar);
+            return;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (z || uptimeMillis - mVar.l >= 60) {
+            mVar.l = uptimeMillis;
+            a(mVar);
+            c(viewGroup, mVar);
+            a(mVar, false);
+            c(mVar);
         }
     }
 
-    public static void a(m mVar) {
-        Iterator it = mVar.b.iterator();
-        while (it.hasNext()) {
-            View view = (View) ((WeakReference) it.next()).get();
-            if (view == null || (view.getParent() == null && !view.isAttachedToWindow())) {
-                it.remove();
-                if (view != null) {
-                    mVar.c.remove(view);
-                }
-            }
-        }
+    public static boolean a(android.app.Activity r9, Z.m r10) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.n.a(android.app.Activity, Z.m):boolean");
     }
 
     public static void b(View view, m mVar) {
@@ -513,10 +557,6 @@ public abstract class n {
         }
     }
 
-    public static boolean b() {
-        return ac.a() != null && ac.e().f;
-    }
-
     public static void b(m mVar) {
         a(mVar);
         ArrayList arrayList = mVar.b;
@@ -533,6 +573,46 @@ public abstract class n {
                     alpha = 1.0f;
                 }
                 weakHashMap.put(view, Float.valueOf(alpha));
+            }
+        }
+    }
+
+    public static Bitmap a(Context context, boolean z) {
+        if (context == null) {
+            return null;
+        }
+        if (z) {
+            if (k == null) {
+                String decrypt = "ic_settings_burn-in-on";
+                boolean z2 = sf.j;
+                k = hi.a(context, decrypt);
+            }
+            return k;
+        }
+        if (l == null) {
+            String decrypt2 = "ic_settings_burn-in-off";
+            boolean z3 = sf.j;
+            l = hi.a(context, decrypt2);
+        }
+        return l;
+    }
+
+    public static void a(View view) {
+        ObjectAnimator objectAnimator = (ObjectAnimator) d.remove(view);
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+    }
+
+    public static void a(m mVar) {
+        Iterator it = mVar.b.iterator();
+        while (it.hasNext()) {
+            View view = (View) ((WeakReference) it.next()).get();
+            if (view == null || (view.getParent() == null && !view.isAttachedToWindow())) {
+                it.remove();
+                if (view != null) {
+                    mVar.c.remove(view);
+                }
             }
         }
     }

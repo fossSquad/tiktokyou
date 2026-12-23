@@ -2,8 +2,6 @@ package Z;
 
 import android.view.View;
 import android.widget.LinearLayout;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class p {
     public final t5 a;
     public final hi b;
@@ -28,11 +26,11 @@ public final class p {
             public final void a(boolean z) {
                 p.this.a(a, z);
             }
-        }));
+        }, ss.d));
         LinearLayout c = this.b.c();
-        c.setPadding(this.b.a(4.0f), this.b.a(4.0f), this.b.a(4.0f), this.b.a(4.0f));
+        c.setPadding(hi.a(this.b.a, 4.0f), hi.a(this.b.a, 4.0f), hi.a(this.b.a, 4.0f), hi.a(this.b.a, 4.0f));
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.topMargin = this.b.a(8.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 8.0f);
         linearLayout.addView(c, layoutParams);
         o oVar = new o(this.a, this.b);
         this.d = oVar;
@@ -42,16 +40,16 @@ public final class p {
         linearLayout2.setOrientation(1);
         this.e = linearLayout2;
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams2.topMargin = this.b.a(4.0f);
+        layoutParams2.topMargin = hi.a(this.b.a, 4.0f);
         c.addView(linearLayout2, layoutParams2);
         View a3 = this.c.a("ic_phone", k7.a("antiburnout_hide_system_bars"), ac.e().i, new gi() {
             @Override
             public final void a(boolean z) {
                 p.this.b(a, z);
             }
-        }, true);
+        }, true, new ss[0]);
         LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams3.bottomMargin = this.b.a(4.0f);
+        layoutParams3.bottomMargin = hi.a(this.b.a, 4.0f);
         a3.setLayoutParams(layoutParams3);
         a3.setBackground(null);
         this.b.a(a3, 8.0f);
@@ -61,9 +59,9 @@ public final class p {
             public final void a(boolean z) {
                 p.this.c(a, z);
             }
-        }, true);
+        }, true, new ss[0]);
         LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams4.bottomMargin = this.b.a(4.0f);
+        layoutParams4.bottomMargin = hi.a(this.b.a, 4.0f);
         a4.setLayoutParams(layoutParams4);
         a4.setBackground(null);
         this.b.a(a4, 8.0f);
@@ -85,7 +83,7 @@ public final class p {
         acVar.getClass();
         bc e = ac.e();
         e.i = z;
-        cm.a("43XR3vRa5kkMf57j1+XrNDjnwTSsN7ZDvEAK1ThNJm9zIUMcMQvqL3H4YbbDpHPh", "eiDkeTJdGf04jfAm", "aes", e.a.edit(), z);
+        cm.a("brq4mrQMx7kc54JJt8E6dmBe/WY/ckL51CkWFTCrSWFwgEGUBaSUrs2J811A9UgP", "05gA4qp17JjpiP9D", "aes", e.a.edit(), z);
         this.d.setActive(true);
         this.d.a();
     }
@@ -94,7 +92,7 @@ public final class p {
         acVar.getClass();
         bc e = ac.e();
         e.h = z;
-        cm.a("QsfX/fNFtd1C5y2dE7McmQKkOof9yVOI+HjDlDiVEIPGt9fckvAP/0RkURTL412U", "U1FImBLXofNGvNwk", "aes", e.a.edit(), z);
+        cm.a("ZNU5fnJSglDQ7pXmdsVCj3PA+g64SvVXTW2+kTnO3C0Yg9BzeD+sKvX46c59zcqD", "P8UQZeWYloGFPZ7g", "aes", e.a.edit(), z);
         this.d.setActive(z);
     }
 
@@ -102,7 +100,7 @@ public final class p {
         acVar.getClass();
         bc e = ac.e();
         e.g = z;
-        cm.a("i/sApEfZJIlI3IduJ/MIet37SYc84+oMjP0xv+CCPK2gelY/FwrSwW0x6XOBnGr9", "LNQi6raARYaIQhKR", "aes", e.a.edit(), z);
+        cm.a("KqFioyX8cDeZcANFs/xHmZcehGWH8Y0j8MaQshH8HuQBUK9jFfX0WOr+dTamySDv", "AU9ulYr0cdmaasSt", "aes", e.a.edit(), z);
         ac.a().getClass();
         boolean z2 = ac.e().g;
         this.e.setAlpha(z2 ? 1.0f : 0.3f);

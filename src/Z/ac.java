@@ -2,14 +2,13 @@ package Z;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import com.windukk.stable.RemoteConfig;
 import java.util.HashSet;
 import java.util.Set;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.JvmStatic;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ac {
     public static final ac a;
     public static SharedPreferences b;
@@ -51,7 +50,7 @@ public final class ac {
         int i = e().b;
         if (i >= 0) {
             te[] teVarArr = ue.a;
-            if (i < 191) {
+            if (i < teVarArr.length) {
                 teVar = teVarArr[i];
                 return teVar;
             }
@@ -68,50 +67,57 @@ public final class ac {
         throw new IllegalStateException("ModSettings.init() has not been called".toString());
     }
 
+    public static boolean i() {
+        e();
+        return RemoteConfig.isFeatureEnabled("hide_ads");
+    }
+
     public final void f(boolean z) {
         bc e = e();
         e.e = z;
-        cm.a("1B3AROARY56oLZhi61pK31Fc7jNQ0Hymos1X+wO+So8=", "NFqnVAb8086WcMvh", "aes", e.a.edit(), z);
+        cm.a("w+RFVGCBo5S6oLGchfluSRLlDj4e3UQp4Ca1ftZ0+bk=", "DleVn4vSpZ452z8A", "aes", e.a.edit(), z);
     }
 
     public final void g(boolean z) {
         bc e = e();
         e.j = z;
-        cm.a("opU5Qpoq0yIblZzdB1N5Yk/9tdW5O5HAX6I84wXEguM=", "4DPaWcB3l3HLqB4x", "aes", e.a.edit(), z);
+        cm.a("8nvdXLidsH00nHo9YjEm4Y9KvkZ025vWEpbUrxbL0ss=", "KTYmyR91ECNtBLKv", "aes", e.a.edit(), z);
     }
 
     public final void h(boolean z) {
         bc e = e();
         e.z = z;
-        cm.a("TM/xgO9Exonx7S0JbMJXBw0qSSoqG2M1EVTKVP0lhq8W7s/+nrMcXbwxqsXoIswu", "bQkySpaWKxh9MQbn", "aes", e.a.edit(), z);
-    }
-
-    public final void i(boolean z) {
-        e().m(z);
+        cm.a("93a6qYwfint1g3ildcg1xelqU5AmcMDJoqll0JggyT6wfwUxOTM54xObQe/GOCfC", "aioTGUetTQDbxDDo", "aes", e.a.edit(), z);
     }
 
     public final void j(boolean z) {
         bc e = e();
         e.O = z;
-        cm.a("lidqW0Sl8WjecqrKN/Wcvo8aCa41/1RMPWhCVAn73nhHb4uJUgIv9OM7Y9KC6mFM", "zuJFvqZj141YzfMb", "aes", e.a.edit(), z);
+        cm.a("hKi/D0t2lx2xFsfwql6HGh5ytcONFPEjhgYmDtZLlH0hG4yZF/JX27nzGETwFTQc", "R7uKvWH2thVV8zjx", "aes", e.a.edit(), z);
     }
 
     public final void k(boolean z) {
         bc e = e();
         e.N = z;
-        cm.a("ERimBBgcROIJLDqWuoUQ8h+JbZ/Q4iL0p4Ws2oVwuXo=", "pYxBmzKr9e0uxLit", "aes", e.a.edit(), z);
+        cm.a("4sRaQwDzRI5xhhb+zb78bgsewcxvXz+sdb9yHu2+0u0=", "AzABVRgvXbFHKmqC", "aes", e.a.edit(), z);
     }
 
     public final void l(boolean z) {
         bc e = e();
         e.P = z;
-        cm.a("gtkEKcBOnQHcxOp1v7mRCvuCHlWv4XJ1dIpOGJlL0C8m0VP5SOtKJk1AkSfIA22D", "9JcLgWUeHvVV9KFW", "aes", e.a.edit(), z);
+        cm.a("CNkzBF2Qer6TEWXxa05hl5HWJ2Tu4D4OGt+GkdUEUH4nkmZ8WzL/qmvRWHxtU5JR", "HMslR7TwB9YxLCXu", "aes", e.a.edit(), z);
     }
 
     public final void m(boolean z) {
         bc e = e();
         e.M = z;
-        cm.a("JXfuMLdl/uzOXgA5sjYr7C9hI55rcYKoRm0uZAd8Ew6psC7ClIl+w3pIBgyb798t", "5UY6GX4xqgGB0pKF", "aes", e.a.edit(), z);
+        cm.a("norp0fV4XlWqmQ6w4iig4RD+/qgAqnT+1sHkcUEAzLPKRwzT/sFBECDd6meOFHO1", "6k76vDtOiMqc4oJS", "aes", e.a.edit(), z);
+    }
+
+    public final void n(boolean z) {
+        bc e = e();
+        e.R = z;
+        cm.a("FwIWR00w84tbTWUI88JAxrs3BWqHj2p0sMtN9id+2eA=", "9Y4MQhUJtuaNDOz5", "aes", e.a.edit(), z);
     }
 
     public static Set b() {
@@ -140,17 +146,21 @@ public final class ac {
     public final void e(boolean z) {
         bc e = e();
         e.c = z;
-        cm.a("nCECUIGwsysj9qvzA91rp6IeZfg/Z/SG1+pTgHtur1k=", "gGJvKNG2wvUfIBvl", "aes", e.a.edit(), z);
+        cm.a("sjGowbV6x8vL41eP+nCkXXxix/qANiPnJepHrOTBCCY=", "Mt2OGEGp8vRSPwPN", "aes", e.a.edit(), z);
     }
 
     public final void c(boolean z) {
         e().e(z);
     }
 
+    public final void i(boolean z) {
+        e().m(z);
+    }
+
     public final void d(boolean z) {
         bc e = e();
         e.L = z;
-        cm.a("O4CPmmlf/+2CcrASQNdDRj2FA6u8X0FV3lFoz3iiCfw54YiXfVk0kCCv/VU8i0nO", "CT13CfAbW38D3gRk", "aes", e.a.edit(), z);
+        cm.a("Hm4XSGc5xKJOuaa66nPhSYFn0nKjN8XzYL41ns0VyFV8a/NzSLXMlkq6gvMksPVj", "pEYenneXc5CMHMKa", "aes", e.a.edit(), z);
     }
 
     public static void b(String str) {
@@ -171,7 +181,7 @@ public final class ac {
     public final void a(boolean z) {
         bc e = e();
         e.p = z;
-        cm.a("iIIakPZ4yZqbzFz97bqU8sc8VbZOU8muN/8fXSaBDO200p0FAxz6PQnGzLxCNHxs", "b7e5EMPbfYtrHwyP", "aes", e.a.edit(), z);
+        cm.a("74rtDk6+zUDbp4YwWtQA9+s1ZxI5cu5jYvBMjirb+HouM6AiFgK6sIARjkfQUYrt", "zEnU8i8jmpfmCORc", "aes", e.a.edit(), z);
     }
 
     public static String f() {

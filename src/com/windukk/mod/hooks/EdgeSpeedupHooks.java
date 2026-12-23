@@ -1,5 +1,4 @@
 package com.windukk.mod.hooks;
-import Z.*;
 
 import android.R;
 import android.animation.TimeInterpolator;
@@ -16,8 +15,6 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class EdgeSpeedupHooks {
     public static void a(jc jcVar, LinearLayout linearLayout, int i, float f, View view, com.windukk.mod.utils.a aVar) {
         if (jcVar == null || linearLayout == null) {
@@ -65,7 +62,7 @@ public abstract class EdgeSpeedupHooks {
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                EdgeSpeedupHooks.a(jcVar, ((Float) valueAnimator2.getAnimatedValue()).floatValue());
+                EdgeSpeedupHooks.a(jc.this, ((Float) valueAnimator2.getAnimatedValue()).floatValue());
             }
         });
         ofFloat.addListener(new ic(jcVar, runnable));

@@ -7,8 +7,6 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class yf extends View {
     public final Paint a;
     public final RectF b;
@@ -27,7 +25,7 @@ public final class yf extends View {
         hiVar.getClass();
         this.c = hi.a();
         this.d = hiVar.b ? -12961220 : -1842202;
-        this.e = hiVar.a(3.0f);
+        this.e = hi.a(hiVar.a, 3.0f);
         this.f = z;
         this.g = z ? 1.0f : 0.0f;
         setClickable(true);

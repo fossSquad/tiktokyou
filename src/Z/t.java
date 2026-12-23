@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -30,13 +31,13 @@ import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.okhttp3.Cache;
 import ni.shikatu.okhttp3.Dispatcher;
+import ni.shikatu.okhttp3.MediaType;
 import ni.shikatu.okhttp3.OkHttpClient;
 import ni.shikatu.okhttp3.Request;
+import ni.shikatu.okhttp3.RequestBody;
 import ni.shikatu.okhttp3.Response;
 import ni.shikatu.okhttp3.ResponseBody;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class t {
     public static final AtomicBoolean a = new AtomicBoolean();
     public static final ThreadLocal b = ThreadLocal.withInitial(new Supplier() {
@@ -109,22 +110,42 @@ public abstract class t {
         });
     }
 
+    public static final s a(String str, final String str2, final byte[] bArr, final String str3, final HashMap hashMap) {
+        final int i = 16384;
+        return (s) a(str, new Function2() {
+            public final Object invoke(Object obj, Object obj2) {
+                return t.a(str2, i, hashMap, bArr, str3, (OkHttpClient) obj, (String) obj2);
+            }
+        });
+    }
+
+    public static final s a(String str, int i, Map map, byte[] bArr, String str2, OkHttpClient okHttpClient, String str3) {
+        return a(okHttpClient, str3, str, (String) null, i, map, RequestBody.Companion.create$default(RequestBody.Companion, bArr, MediaType.Companion.get(str2), 0, 0, 6, (Object) null));
+    }
+
     public static final void a(String str, String str2) {
-        a(zm.b("api/v1/ping"), Main.userAgent("Stats"), null, 1024, MapsKt.mapOf(new Pair[]{TuplesKt.to("X-TTY-Ping", str), TuplesKt.to("X-SSAID", str2)}));
+        a(zm.b("api/v1/ping"), Main.userAgent("Stats"), (String) null, 1024, MapsKt.mapOf(new Pair[]{TuplesKt.to("X-TTY-Ping", str), TuplesKt.to("X-SSAID", str2)}));
     }
 
     public static final s a(String str, String str2, int i, Map map, OkHttpClient okHttpClient, String str3) {
-        Request.Builder builder = new Request.Builder().url(str3).get();
-        if (str != null && str.length() != 0) {
-            builder.header("User-Agent", str);
-        }
+        return a(okHttpClient, str3, str, str2, i, map, (RequestBody) null);
+    }
+
+    public static s a(OkHttpClient okHttpClient, String str, String str2, String str3, int i, Map map, RequestBody requestBody) {
+        String str4;
+        String str5;
+        Request.Builder url = new Request.Builder().url(str);
+        Request.Builder method = url.method((requestBody == null ? "GET" : "POST"), requestBody);
         if (str2 != null && str2.length() != 0) {
-            builder.header("If-None-Match", str2);
+            method.header("User-Agent", str2);
+        }
+        if (str3 != null && str3.length() != 0) {
+            method.header("If-None-Match", str3);
         }
         for (Map.Entry entry : map.entrySet()) {
-            builder.header((String) entry.getKey(), (String) entry.getValue());
+            method.header((String) entry.getKey(), (String) entry.getValue());
         }
-        Response execute = okHttpClient.newCall(builder.build()).execute();
+        Response execute = okHttpClient.newCall(method.build()).execute();
         try {
             if (a.compareAndSet(false, true)) {
                 execute.protocol();
@@ -137,37 +158,38 @@ public abstract class t {
                 CloseableKt.closeFinally(execute, (Throwable) null);
                 return sVar;
             }
-            if (!execute.isSuccessful()) {
-                throw new r(code, str3);
-            }
-            ResponseBody body = execute.body();
-            long contentLength = body.contentLength();
-            long j = i;
-            if (contentLength <= j) {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream((1 > contentLength || contentLength > j) ? 8192 : (int) contentLength);
-                InputStream byteStream = body.byteStream();
-                try {
-                    byte[] bArr = new byte[8192];
-                    while (true) {
-                        int read = byteStream.read(bArr);
-                        if (read >= 0) {
-                            if (byteArrayOutputStream.size() + read <= i) {
-                                byteArrayOutputStream.write(bArr, 0, read);
+            if (execute.isSuccessful()) {
+                ResponseBody body = execute.body();
+                long contentLength = body.contentLength();
+                long j = i;
+                if (contentLength <= j) {
+                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream((1 > contentLength || contentLength > j) ? 8192 : (int) contentLength);
+                    InputStream byteStream = body.byteStream();
+                    try {
+                        byte[] bArr = new byte[8192];
+                        while (true) {
+                            int read = byteStream.read(bArr);
+                            if (read >= 0) {
+                                if (byteArrayOutputStream.size() + read <= i) {
+                                    byteArrayOutputStream.write(bArr, 0, read);
+                                } else {
+                                    throw new IOException("Response exceeds " + i + " bytes");
+                                }
                             } else {
-                                throw new IOException("Response exceeds " + i + " bytes");
+                                Unit unit = Unit.INSTANCE;
+                                CloseableKt.closeFinally(byteStream, (Throwable) null);
+                                s sVar2 = new s(code, byteArrayOutputStream.toByteArray(), header$default, httpUrl, execute.headers());
+                                CloseableKt.closeFinally(execute, (Throwable) null);
+                                return sVar2;
                             }
-                        } else {
-                            Unit unit = Unit.INSTANCE;
-                            CloseableKt.closeFinally(byteStream, (Throwable) null);
-                            s sVar2 = new s(code, byteArrayOutputStream.toByteArray(), header$default, httpUrl, execute.headers());
-                            CloseableKt.closeFinally(execute, (Throwable) null);
-                            return sVar2;
                         }
+                    } finally {
                     }
-                } finally {
+                } else {
+                    throw new IOException("Response too large: " + contentLength);
                 }
             } else {
-                throw new IOException("Response too large: " + contentLength);
+                throw new r(code, str);
             }
         } finally {
         }

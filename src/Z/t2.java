@@ -1,21 +1,41 @@
 package Z;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-public final class t2 implements Runnable {
-    public final  Class a;
-    public final  Object b;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import com.windukk.mod.Main;
 
-    public t2(Class cls, Object obj) {
-        this.a = cls;
-        this.b = obj;
+public final class t2 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public final ImageView c;
+
+    public t2(Context context) {
+        super(context);
+        TextView textView = new TextView(context);
+        textView.setGravity(17);
+        textView.setTextColor(-1);
+        textView.setTypeface(fc.f());
+        textView.setTextSize(14.0f);
+        float a = Main.dp(20.0f);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(-7829368);
+        gradientDrawable.setCornerRadius(a);
+        textView.setBackground(gradientDrawable);
+        this.a = textView;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(textView, -1, -1);
+        addView(imageView, -1, -1);
+        addView(imageView2, new FrameLayout.LayoutParams(Main.dp(24.0f), Main.dp(24.0f), 8388693));
     }
 
-    @Override
-    public final void run() {
-        try {
-            pb.b.a(this.a, new Class[0]).invoke(this.b, null);
-        } catch (Throwable th) {
-        }
+    public final void a(Z.pr r9) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.t2.a(Z.pr):void");
     }
 }

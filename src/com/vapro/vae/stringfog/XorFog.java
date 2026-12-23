@@ -5,15 +5,15 @@ public final class XorFog implements IStringFog {
         if (bArr == null || bArr.length == 0) {
             return bArr;
         }
-        if (bArr2 == null || bArr2.length == 0) {
-            return (byte[]) bArr.clone();
+        if (bArr2 != null && bArr2.length != 0) {
+            int length = bArr2.length;
+            byte[] bArr3 = new byte[bArr.length];
+            for (int i = 0; i < bArr.length; i++) {
+                bArr3[i] = (byte) (bArr[i] ^ bArr2[i % length]);
+            }
+            return bArr3;
         }
-        int length = bArr2.length;
-        byte[] bArr3 = new byte[bArr.length];
-        for (int i = 0; i < bArr.length; i++) {
-            bArr3[i] = (byte) (bArr[i] ^ bArr2[i % length]);
-        }
-        return bArr3;
+        return (byte[]) bArr.clone();
     }
 
     @Override

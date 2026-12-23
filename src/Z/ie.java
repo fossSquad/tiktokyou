@@ -3,8 +3,6 @@ package Z;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
@@ -31,15 +29,12 @@ import java.util.concurrent.atomic.AtomicLong;
 import ni.shikatu.kotlin.Lazy;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
-import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.io.ByteStreamsKt;
 import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class ie {
     public static final ExecutorService a = Executors.newSingleThreadExecutor(new ThreadFactory() {
         @Override
@@ -102,7 +97,7 @@ public abstract class ie {
                 if (z) {
                     Function0 function0 = new Function0() {
                         public final Object invoke() {
-                            return ie.a(t3Var, th);
+                            return ie.a(t3.this, th);
                         }
                     };
                     fgVar.getClass();
@@ -110,7 +105,7 @@ public abstract class ie {
                 } else {
                     Function0 function02 = new Function0() {
                         public final Object invoke() {
-                            return ie.b(t3Var, th);
+                            return ie.b(t3.this, th);
                         }
                     };
                     fgVar.getClass();
@@ -261,83 +256,9 @@ public abstract class ie {
         }
     }
 
-    public static void a(o3 o3Var, File file) {
-        String str;
-        int i;
-        int i2;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        try {
-            mediaExtractor.setDataSource(file.getAbsolutePath());
-            String decrypt = "video/";
-            int trackCount = mediaExtractor.getTrackCount();
-            int i3 = 0;
-            while (true) {
-                str = "";
-                if (i3 >= trackCount) {
-                    i3 = -1;
-                    break;
-                }
-                String string = mediaExtractor.getTrackFormat(i3).getString("mime");
-                if (string == null) {
-                    string = "";
-                }
-                if (StringsKt.startsWith$default(string, decrypt, false, 2, (Object) null)) {
-                    break;
-                } else {
-                    i3++;
-                }
-            }
-            String decrypt2 = "audio/";
-            int trackCount2 = mediaExtractor.getTrackCount();
-            int i4 = 0;
-            while (true) {
-                if (i4 >= trackCount2) {
-                    i = -1;
-                    break;
-                }
-                String string2 = mediaExtractor.getTrackFormat(i4).getString("mime");
-                if (string2 == null) {
-                    string2 = "";
-                }
-                if (StringsKt.startsWith$default(string2, decrypt2, false, 2, (Object) null)) {
-                    i = i4;
-                    break;
-                }
-                i4++;
-            }
-            if (i3 >= 0) {
-                ci ciVar = o3Var.f;
-                if ((ciVar != ci.a && ciVar != ci.c) || i >= 0) {
-                    MediaFormat trackFormat = mediaExtractor.getTrackFormat(i3);
-                    String string3 = trackFormat.getString("mime");
-                    if (string3 != null) {
-                        str = string3;
-                    }
-                    if (SetsKt.setOf(new String[]{"video/avc", "video/hevc", "video/mp4v-es", "video/av01"}).contains(str)) {
-                        String decrypt3 = "width";
-                        int integer = trackFormat.containsKey(decrypt3) ? trackFormat.getInteger(decrypt3) : 0;
-                        String decrypt4 = "height";
-                        int integer2 = trackFormat.containsKey(decrypt4) ? trackFormat.getInteger(decrypt4) : 0;
-                        int i5 = o3Var.j;
-                        if (i5 > 0 && (i2 = o3Var.k) > 0 && integer > 0 && integer2 > 0) {
-                            boolean z = integer == i5 && integer2 == i2;
-                            boolean z2 = integer == i2 && integer2 == i5;
-                            if (!z && !z2) {
-                                throw new IllegalStateException(("Unexpected dimensions: " + integer + "x" + integer2 + " instead of " + i5 + "x" + i2).toString());
-                            }
-                        }
-                        AtomicLong atomicLong = r4.a;
-                        r4.a(str, Integer.valueOf(integer), Integer.valueOf(integer2), Boolean.valueOf(i >= 0));
-                        return;
-                    }
-                    throw new IllegalStateException(("Unsupported video codec: " + str).toString());
-                }
-                throw new IllegalStateException("Downloaded MP4 has no audio track".toString());
-            }
-            throw new IllegalStateException("Downloaded MP4 has no video track".toString());
-        } finally {
-            mediaExtractor.release();
-        }
+    public static void a(Z.o3 r16, java.io.File r17) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.ie.a(Z.o3, java.io.File):void");
     }
 
     public static void a(Context context, p4 p4Var, File file) {
@@ -347,7 +268,7 @@ public abstract class ie {
         if (obj == null) {
             obj = Long.valueOf(p4Var.a);
         }
-        String a2 = d3.a("WlBArRuNka5jhVfM6MQF0YxOrzDT/jVMSZXrG/30Z9o=", "QDjQTXPDMrlw3zZV", "aes", new StringBuilder().append("TikTok_").append(obj));
+        String a2 = ks.a("YJd44hJ3FdgUttgmaO02a13uAnTVx2L2OuTtgbP2jk4=", "Je1l4tqoFFoaSSat", "aes", new StringBuilder().append("TikTok_").append(obj));
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", a2);
         contentValues.put("mime_type", "video/mp4");

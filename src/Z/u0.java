@@ -22,8 +22,6 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class u0 {
     public static final u0 a;
     public static final ExecutorService b;
@@ -188,7 +186,7 @@ public final class u0 {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
-            Constructor<?> declaredConstructor = Class.forName("X.0DNP").getDeclaredConstructor(null);
+            Constructor<?> declaredConstructor = Class.forName("X.0Jbs").getDeclaredConstructor(null);
             declaredConstructor.setAccessible(true);
             obj = ResultCompat.constructor(declaredConstructor.newInstance(null));
         } catch (Throwable th) {
@@ -258,7 +256,7 @@ public final class u0 {
         }
         try {
             Result.Companion companion = Result.Companion;
-            Method[] declaredMethods = Class.forName("X.0DqR").getDeclaredMethods();
+            Method[] declaredMethods = Class.forName("X.0Jbd").getDeclaredMethods();
             int length = declaredMethods.length;
             int i = 0;
             while (true) {
@@ -341,7 +339,7 @@ public final class u0 {
         try {
             Result.Companion companion = Result.Companion;
             e9 e9Var = n8.a;
-            Class<?> cls = Class.forName("X.02q9");
+            Class<?> cls = Class.forName("X.030C");
             Object obj3 = n8.a.a(cls).get(null);
             Context context = obj3 instanceof Context ? (Context) obj3 : null;
             if (context == null) {
@@ -434,13 +432,13 @@ public final class u0 {
         }
         ClassLoader classLoader = cls.getClassLoader();
         e9 e9Var = w8.a;
-        Class<?> cls2 = Class.forName("X.04Vx", false, classLoader);
+        Class<?> cls2 = Class.forName("X.03SP", false, classLoader);
         Object obj2 = w8.a.a(cls2).get(null);
         if (obj2 != null) {
             f = obj2;
             return obj2;
         }
-        throw new IllegalStateException(d3.a("eCsP8BWhuWs57Lj670n9jEulzYyZHUe4QjdbfolVvhOpKsI2YlIErDjoZb4Gn7fO", "yIIuv0Xpd5R3txmG", "aes", new StringBuilder().append(cls2.getName())));
+        throw new IllegalStateException(ks.a("TgYs0yUhXsbBprSwdYL+cKqdyov471oIWrC3qvwSEjwu/pIF3aREjcvtUB5ekWpi", "2Dfmq2AEIp3fxrAH", "aes", new StringBuilder().append(cls2.getName())));
     }
 
     public static java.util.List a() {

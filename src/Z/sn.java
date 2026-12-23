@@ -12,8 +12,6 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class sn {
     public static final sn a;
     public static final Map b;
@@ -76,19 +74,19 @@ public final class sn {
     public final void b() {
         Object obj;
         v9 v9Var = com.windukk.mod.c0.a;
-        Class<?> cls = Class.forName("X.0NBI");
+        Class<?> cls = Class.forName("X.0Ll6");
         Method a2 = com.windukk.mod.c0.a.a(cls, new Class[0]);
         f = a2;
         e9 e9Var = com.windukk.mod.d0.a;
         e9 e9Var2 = com.windukk.mod.d0.a;
-        Field a3 = e9Var.a(Class.forName("X.0NAA"));
+        Field a3 = e9Var.a(Class.forName("X.0Ldt"));
         g = a3;
         e9 e9Var3 = com.windukk.mod.w.a;
         e9 e9Var4 = com.windukk.mod.w.a;
-        Field a4 = e9Var3.a(Class.forName("X.0NAF"));
+        Field a4 = e9Var3.a(Class.forName("X.0Ldy"));
         h = a4;
         if (e == null) {
-            Method a5 = se.a(Class.forName("X.0Bzr"), "getLocalExt", new Class[0]);
+            Method a5 = se.a(Class.forName("X.0Eoa"), "getLocalExt", new Class[0]);
             e = a5;
         }
         w7[] w7VarArr = {com.windukk.mod.b0.a, com.windukk.mod.b0.b};
@@ -105,7 +103,7 @@ public final class sn {
             }
             Throwable th2 = ResultCompat.exceptionOrNull(obj);
             if (th2 != null) {
-                g7.a(6, g7.a(dm.a("B2EhgVaW6CF1r0gJrv0Z4JBJcu3lxbc0WPO8cc8chSJGBPAB/6mc0xaUHz5SSo8cArgDpKQkm1nGyw5DxcAR4Q==", "qLN2l2fyDCHanOZd", "aes", new StringBuilder(), w7Var.b), new Object[0]), th2);
+                g7.a(6, g7.a(dm.a("FqLGIm0oxMk+MSWRkvMsWsR5hX89YcyuD3pjKu2Io7+n9Ptrfqq/MKMWYlmPyIX+6sCQ8qug4IshMCTCWp48Xw==", "lznjgEP8zJgokdil", "aes", new StringBuilder(), w7Var.b), new Object[0]), th2);
             }
         }
     }
@@ -113,17 +111,17 @@ public final class sn {
     public static final void a(sn snVar, Object obj) {
         snVar.getClass();
         e9 e9Var = com.windukk.mod.x.a;
-        Class<?> cls = Class.forName("X.0Bgf");
+        Class<?> cls = Class.forName("X.0CPF");
         v9 v9Var = com.windukk.mod.y.a;
-        Class<?> cls2 = Class.forName("X.0Dql");
+        Class<?> cls2 = Class.forName("X.0HS4");
         Object invoke = com.windukk.mod.y.a.a(cls2, cls2).invoke(null, com.windukk.mod.x.a.a(cls).get(null));
         if (invoke != null) {
             Object invoke2 = com.windukk.mod.x.b.a(invoke.getClass(), new Class[0]).invoke(invoke, null);
             if (invoke2 != null) {
-                Class<?> cls3 = Class.forName("X.0Xci");
-                Class<?> cls4 = Class.forName("X.0DTz");
+                Class<?> cls3 = Class.forName("X.0KSs");
+                Class<?> cls4 = Class.forName("X.0FTn");
                 v9 v9Var2 = com.windukk.mod.v.a;
-                se.b(Class.forName("X.0Bf2"), com.windukk.mod.v.a.c[0], null, 6, Class.forName("X.0Bzr"), String.class, cls3, cls4).invoke(invoke2, obj, "ttmod_unsent", cls3.getConstructor(String.class).newInstance(String.valueOf(System.currentTimeMillis())), cls4.getConstructor(String.class).newInstance("ttmod_keep_unsent"), Boolean.FALSE, null);
+                se.b(Class.forName("X.0CNi"), com.windukk.mod.v.a.c[0], null, 6, Class.forName("X.0Eoa"), String.class, cls3, cls4).invoke(invoke2, obj, "ttmod_unsent", cls3.getConstructor(String.class).newInstance(String.valueOf(System.currentTimeMillis())), cls4.getConstructor(String.class).newInstance("ttmod_keep_unsent"), Boolean.FALSE, null);
                 return;
             }
             throw new IllegalStateException("IM message ext service is unavailable".toString());
@@ -145,11 +143,11 @@ public final class sn {
     }
 
     public static void a() {
-        Class<?> cls = Class.forName("X.0Bzr");
+        Class<?> cls = Class.forName("X.0Eoa");
         Method a2 = se.a(cls, "getLocalExt", new Class[0]);
         e = a2;
         v9 v9Var = com.windukk.mod.z.a;
-        Method b2 = se.b(Class.forName("X.0Dcd"), com.windukk.mod.z.a.c[0], null, 3, cls, String.class);
+        Method b2 = se.b(Class.forName("X.0HMB"), com.windukk.mod.z.a.c[0], null, 3, cls, String.class);
         HookBridge.hookMethod(b2, new sn$before$1());
     }
 }

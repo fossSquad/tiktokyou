@@ -5,8 +5,6 @@ import com.ss.android.ugc.aweme.feed.model.Aweme;
 import java.util.concurrent.atomic.AtomicBoolean;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class p4 {
     public final long a;
     public final Object b;
@@ -56,6 +54,6 @@ public final class p4 {
         String str = this.e;
         AtomicBoolean atomicBoolean = this.f;
         o3 o3Var = this.g;
-        return io.a("1LW4HLJODyScA60ZfGMHyBLKkkDm0Rf5mi9Bm37yw6o=", "YyvZMnLgDqXon9LX", "aes", io.a("VeZ+eYx3uLRhkcBLGnaEpy/LFT/1S31q+O1WyscF0+I=", "Z3djGXB4bQZCLbaT", "aes", new StringBuilder().append("DownloadSession(id=").append(j).append(", downloadData=").append(obj).append(", aweme=").append(aweme).append(", originalUrl=").append(urlModel), str).append(", handled=").append(atomicBoolean).append(", selected=").append(o3Var), this.h).append(")").toString();
+        return qp.a("budT0cnf3aMmc3fvgB7ZqpC+6ZOt4KIVMUkNBuvH3eo=", "MeOuvbm2eJXve3JQ", "aes", qp.a("qkWUOUpXqKMA0zIWzdk/9eGm8fvTC6M1r65WQ9TpNto=", "COyMoYWRpcAgdody", "aes", new StringBuilder().append("DownloadSession(id=").append(j).append(", downloadData=").append(obj).append(", aweme=").append(aweme).append(", originalUrl=").append(urlModel), str).append(", handled=").append(atomicBoolean).append(", selected=").append(o3Var), this.h).append(")").toString();
     }
 }

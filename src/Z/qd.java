@@ -30,8 +30,6 @@ import ni.shikatu.kotlin.io.FilesKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class qd {
     public static final qd a = new qd();
     public static final ThreadLocal b = ThreadLocal.withInitial(new Supplier() {
@@ -108,21 +106,21 @@ public final class qd {
 
     public static void b() {
         v9 v9Var = v8.a;
-        Class<?> cls = Class.forName("X.1HeJ");
+        Class<?> cls = Class.forName("X.1Xpa");
         String str = v8.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$after$1());
     }
 
     public static void c() {
         v9 v9Var = ba.a;
-        Class<?> cls = Class.forName("X.18vq");
+        Class<?> cls = Class.forName("X.1IWY");
         String str = ba.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$before$1());
     }
 
     public static void d() {
         v9 v9Var = ca.a;
-        Class<?> cls = Class.forName("X.18pR");
+        Class<?> cls = Class.forName("X.1MX4");
         String str = ca.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$after$2());
     }
@@ -138,7 +136,7 @@ public final class qd {
 
     public static void f() {
         e9 e9Var = eb.a;
-        Class<?> cls = Class.forName("X.1Xep");
+        Class<?> cls = Class.forName("X.1Y3B");
         String str = eb.b.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$before$2());
     }
@@ -284,7 +282,7 @@ public final class qd {
 
     public static void m() {
         e9 e9Var = eb.a;
-        Field a2 = eb.a.a(Class.forName("X.1Xep"));
+        Field a2 = eb.a.a(Class.forName("X.1Y3B"));
         n = a2;
         e9 e9Var2 = tb.a;
         Class<?> cls = Class.forName("com.ss.android.ugc.aweme.services.watermark.WaterMarkBuilder");
@@ -297,54 +295,7 @@ public final class qd {
     }
 
     public static com.ss.android.ugc.aweme.base.model.UrlModel a(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel r4, boolean r5) {
-        /*
-            java.lang.reflect.Field r0 = Z.qd.i
-            java.lang.String r1 = "aes"
-            r2 = 0
-            if (r0 != 0) goto Lf
-            java.lang.String r0 = "tmKAzhbNOybc9C30thjaTeQa3bUkqqvBbA7kY82Vek0="
-            java.lang.String r3 = "HwUY1uSTxJuKlY3s"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r3, r1)
-            r0 = r2
-        Lf:
-            java.lang.Object r4 = r0.get(r4)
-            if (r4 != 0) goto L16
-            return r2
-        L16:
-            java.lang.reflect.Field r0 = Z.qd.k
-            if (r0 != 0) goto L22
-            java.lang.String r0 = "i6QrM8RNzReZYINteHhZrb73MpZ8JI+PjiM6btfZDnQXdkmuAbTgKZltz+ug8/Iv"
-            java.lang.String r3 = "12StsdqspYR1sVnf"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r3, r1)
-            r0 = r2
-        L22:
-            java.lang.Object r4 = r0.get(r4)
-            if (r4 != 0) goto L29
-            return r2
-        L29:
-            if (r5 == 0) goto L34
-            java.lang.reflect.Method r5 = Z.qd.m
-            if (r5 != 0) goto L40
-            java.lang.String r5 = "81brsZsbYXOaL84yzxlRgIGBzU28oZZL/o7KGO/pMm4m7+WOZW20s44BnWB2O7HyZ0biQc9nfLZP5PQuBSiDKA=="
-            java.lang.String r0 = "aiBKdD2xTSJjVvIh"
-            goto L3c
-        L34:
-            java.lang.reflect.Method r5 = Z.qd.l
-            if (r5 != 0) goto L40
-            java.lang.String r5 = "gGMu/Oagp6cpvT9LSEl5rJRZfQH7xamuw3zJwv5S5vZRrpMpNV4U+8q+T74Guoid"
-            java.lang.String r0 = "78fNX5JugJ5MfhrH"
-        L3c:
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r1)
-            r5 = r2
-        L40:
-            java.lang.Object r4 = r5.invoke(r4, r2)
-            boolean r5 = r4 instanceof com.ss.android.ugc.aweme.base.model.UrlModel
-            if (r5 == 0) goto L4b
-            com.ss.android.ugc.aweme.base.model.UrlModel r4 = (com.ss.android.ugc.aweme.base.model.UrlModel) r4
-            return r4
-        L4b:
-            return r2
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.qd.a(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel, boolean):com.ss.android.ugc.aweme.base.model.UrlModel");
     }
 
@@ -455,120 +406,7 @@ public final class qd {
     }
 
     public static void b(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel r10) {
-        /*
-            java.lang.String r0 = "aes"
-            if (r10 == 0) goto Lcb
-            java.util.Set r1 = Z.qd.d
-            boolean r1 = r1.contains(r10)
-            if (r1 == 0) goto Le
-            goto Lcb
-        Le:
-            com.ss.android.ugc.aweme.base.model.UrlModel r1 = a(r10)
-            r2 = 0
-            r3 = 0
-            if (r1 != 0) goto L17
-            goto L40
-        L17:
-            java.util.ArrayList r4 = a(r1)
-            java.util.ArrayList r5 = new java.util.ArrayList
-            r5.<init>()
-            int r6 = r4.size()
-            r7 = r2
-        L25:
-            if (r7 >= r6) goto L3a
-            java.lang.Object r8 = r4.get(r7)
-            int r7 = r7 + 1
-            r9 = r8
-            java.lang.String r9 = (java.lang.String) r9
-            boolean r9 = c(r9)
-            if (r9 != 0) goto L25
-            r5.add(r8)
-            goto L25
-        L3a:
-            boolean r4 = r5.isEmpty()
-            if (r4 == 0) goto L42
-        L40:
-            r1 = r3
-            goto L6c
-        L42:
-            java.util.List r4 = r1.urlList
-            boolean r4 = ni.shikatu.kotlin.jvm.internal.Intrinsics.areEqual(r5, r4)
-            if (r4 == 0) goto L4b
-            goto L6c
-        L4b:
-            com.ss.android.ugc.aweme.base.model.UrlModel r4 = new com.ss.android.ugc.aweme.base.model.UrlModel
-            r4.<init>()
-            java.util.ArrayList r6 = new java.util.ArrayList
-            r6.<init>(r5)
-            r4.urlList = r6
-            java.lang.String r5 = r1.uri
-            r4.uri = r5
-            java.lang.String r5 = r1.urlKey
-            r4.urlKey = r5
-            int r5 = r1.width
-            r4.width = r5
-            int r5 = r1.height
-            r4.height = r5
-            long r5 = r1.size
-            r4.size = r5
-            r1 = r4
-        L6c:
-            if (r1 != 0) goto L6f
-            goto Lcb
-        L6f:
-            java.lang.reflect.Field r4 = Z.qd.f     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto L7b
-            java.lang.String r4 = "PymWPaKqQgiNSy7magXmEBG82y/oVHM4M77+ES7GkiuOLaHid0RUCvP96A0RUcfK"
-            java.lang.String r5 = "LCzwmoHCmgDS96y4"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            r4 = r3
-        L7b:
-            java.lang.Object r4 = r4.get(r10)     // Catch: java.lang.Throwable -> Lb8
-            if (r4 == r1) goto L90
-            java.lang.reflect.Field r4 = Z.qd.f     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto L8d
-            java.lang.String r4 = "MHpLi1k4dqMuesb2QG28H2IE2TfZi3yRkvUkp/YO5naP7DZ544sDTV1KGMowHhd3"
-            java.lang.String r5 = "oCalDFwewGDN2qQW"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            r4 = r3
-        L8d:
-            r4.set(r10, r1)     // Catch: java.lang.Throwable -> Lb8
-        L90:
-            java.lang.reflect.Field r4 = Z.qd.g     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto L9c
-            java.lang.String r4 = "myDssTjQG3xGA3pTZaIN1lgNajI+ztR9acVZYcsHQb5mIO0XET0Vb2kkmGgTl3cv"
-            java.lang.String r5 = "WRWAA18EXK3eVgvf"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            r4 = r3
-        L9c:
-            java.lang.Object r4 = r4.get(r10)     // Catch: java.lang.Throwable -> Lb8
-            if (r4 == r1) goto Lb2
-            java.lang.reflect.Field r4 = Z.qd.g     // Catch: java.lang.Throwable -> Lb8
-            if (r4 != 0) goto Lae
-            java.lang.String r4 = "HLfyTTkmRmcSmXGVou6IfWTHmu/xznMO4oHB6GxdvQ+Z4OCTrYVDnYW/0QK6jeBd"
-            java.lang.String r5 = "2qUBplNAviRrootz"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)     // Catch: java.lang.Throwable -> Lb8
-            goto Laf
-        Lae:
-            r3 = r4
-        Laf:
-            r3.set(r10, r1)     // Catch: java.lang.Throwable -> Lb8
-        Lb2:
-            java.util.Set r1 = Z.qd.d     // Catch: java.lang.Throwable -> Lb8
-            r1.add(r10)     // Catch: java.lang.Throwable -> Lb8
-            return
-        Lb8:
-            r10 = move-exception
-            java.lang.String r1 = "CpguSFEIpMvDlQW6k9IFXxiyXqcwq/CX0V4Nx6x/syfX34acFvNstsW6lyFLgiVa2b0QEhQ6OnfI7jbz4KeyIQ=="
-            java.lang.String r3 = "gSIFQLmXbEhOZi69"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r1, r3, r0)
-            java.lang.Object[] r1 = new java.lang.Object[r2]
-            java.lang.String r0 = Z.g7.a(r0, r1)
-            r1 = 6
-            Z.g7.a(r1, r0, r10)
-        Lcb:
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.qd.b(com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel):void");
     }
 
@@ -716,7 +554,7 @@ public final class qd {
             FilesKt.copyTo$default(file, file2, true, 0, 4, (Object) null);
             return true;
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("vmDsqhxjHVH5SsICxFCjjYgSKoi7LrYBz1Q/eZ5yQyA=", "Eo0Alx0Ijv25vFAb", "aes", io.a("Jssgi2Gi4zx3j++fMUPd0H9FHS8N5aw7qFDOOomqoj8=", "HhLutK6dd6sfEccN", "aes", new StringBuilder(), str), str2), new Object[0]), th);
+            g7.a(6, g7.a(dm.a("7SpEZO1bYPJDurY4d8qJZTxk8Fhol7Mlp2P1NlDvOmY=", "HsrCDYVuOv1Ixv4v", "aes", qp.a("C70U5geKF0Akf07UOABC/r2/31eBIgqbLu697NSdzAc=", "maiyVO9Zqxp8c0z9", "aes", new StringBuilder(), str), str2), new Object[0]), th);
             return false;
         }
     }

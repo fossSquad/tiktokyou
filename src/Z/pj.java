@@ -45,8 +45,6 @@ import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.kotlinx.serialization.json.Json;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class pj {
     public static volatile boolean f;
     public static volatile boolean g;
@@ -72,7 +70,7 @@ public final class pj {
     public static final Rect e = new Rect();
     public static final ArrayList h = new ArrayList();
     public static volatile Map i = MapsKt.emptyMap();
-    public static final List j = CollectionsKt.listOf(new String[]{"v9j|0:06Ok|gone", "lq1|0:06Rq:f3n|gone", "oxr|2:05e7:oxf|gone", "oxr|1:05e7:oxi|gone"});
+    public static final List j = CollectionsKt.listOf(new String[]{"wdu|0:06wb|gone", "mxp|0:05uE:gg9|gone", "q47|2:060b:q3v|gone", "q47|1:060b:q3y|gone"});
     public static final Lazy k = LazyKt.lazy(new Function0() {
         public final Object invoke() {
             return pj.m();

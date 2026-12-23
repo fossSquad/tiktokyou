@@ -12,8 +12,6 @@ import android.view.ViewConfiguration;
 import android.widget.OverScroller;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class bi extends View {
     public final Paint a;
     public final Paint b;
@@ -40,10 +38,10 @@ public final class bi extends View {
         this.b = paint2;
         this.c = new RectF();
         this.i = i;
-        int a = hiVar.a(37.0f);
+        int a = hi.a(hiVar.a, 37.0f);
         this.e = a;
-        this.f = hiVar.a(8.0f) + a;
-        this.g = hiVar.a(4.0f);
+        this.f = hi.a(hiVar.a, 8.0f) + a;
+        this.g = hi.a(hiVar.a, 4.0f);
         this.d = new OverScroller(i0Var);
         this.h = ViewConfiguration.get(i0Var).getScaledTouchSlop();
         paint.setTextAlign(Paint.Align.CENTER);

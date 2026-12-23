@@ -6,8 +6,6 @@ import android.widget.LinearLayout;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class qj extends sf {
     public rj i;
 
@@ -28,7 +26,7 @@ public final class qj extends sf {
         Runnable runnable = new Runnable() {
             @Override
             public final void run() {
-                rjVar.a();
+                rj.this.a();
             }
         };
         agVar.f = decrypt;
@@ -40,7 +38,7 @@ public final class qj extends sf {
         setContentView(agVar.a(a2, new Consumer() {
             @Override
             public final void accept(Object obj) {
-                rjVar2.a((LinearLayout) obj);
+                rj.this.a((LinearLayout) obj);
             }
         }));
         rj rjVar3 = this.i;

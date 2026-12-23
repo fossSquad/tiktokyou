@@ -1,17 +1,19 @@
 package Z;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class d0 {
     public final String a;
     public final String b;
     public final Object c;
+    public final boolean d;
+    public final String e;
 
-    public d0(Object obj, String str, String str2) {
+    public d0(String str, String str2, Object obj, boolean z, String str3) {
         this.a = str;
         this.b = str2;
         this.c = obj;
+        this.d = z;
+        this.e = str3;
     }
 
     public final boolean equals(Object obj) {
@@ -22,16 +24,18 @@ public final class d0 {
             return false;
         }
         d0 d0Var = (d0) obj;
-        return Intrinsics.areEqual(this.a, d0Var.a) && Intrinsics.areEqual(this.b, d0Var.b) && Intrinsics.areEqual(this.c, d0Var.c);
+        return Intrinsics.areEqual(this.a, d0Var.a) && Intrinsics.areEqual(this.b, d0Var.b) && Intrinsics.areEqual(this.c, d0Var.c) && this.d == d0Var.d && Intrinsics.areEqual(this.e, d0Var.e);
     }
 
     public final int hashCode() {
-        return this.c.hashCode() + ((this.b.hashCode() + (this.a.hashCode() * 31)) * 31);
+        return this.e.hashCode() + ((Boolean.hashCode(this.d) + ((this.c.hashCode() + ((this.b.hashCode() + (this.a.hashCode() * 31)) * 31)) * 31)) * 31);
     }
 
     public final String toString() {
         String str = this.a;
         String str2 = this.b;
-        return io.a("UsoHIGgPgxiv/vduaDdZoYThiHn09VF+NNkdL5oSCLky+RmZBV7KsSX18u4wmw2k", "HcEqkFMo01gASCju", "aes", io.a("Ykkp5NqsFzVgdyz4xUcd/mneEM8zsYSTQ/4M9TSzrqRUNoOLGbfYONW0dISP/lWF", "Ru6uJBSW6kCeHgQA", "aes", new StringBuilder(), str), str2).append(", streakData=").append(this.c).append(")").toString();
+        Object obj = this.c;
+        boolean z = this.d;
+        return qp.a("2Ecjmha2pxpSPw332VkU8LVTOyq6mqyX4Z6MfyruPk8=", "a9AI70C3NpeCSC0J", "aes", qp.a("AAYeYQDdo90OBV0YllbgdM9Hfj+3FnC+GYdEw0PLT8S1xKA6byKxHT28ak0RWAx/", "51Cd0ZknMdq0pfGm", "aes", qp.a("y43wRQj9GPBxsNy2TwbvvyjQyZNtFTaxVupuUwKNNHesKql8kw1xglWenD9KlTAT", "iYjys5k7vMdRfk5q", "aes", new StringBuilder(), str), str2).append(", streakData=").append(obj).append(", isGroup=").append(z), this.e).append(")").toString();
     }
 }

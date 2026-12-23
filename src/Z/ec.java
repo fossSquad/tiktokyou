@@ -11,8 +11,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.windukk.mod.Main;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ec {
     public final LinearLayout a;
     public final EditText b;
@@ -74,10 +72,7 @@ public final class ec {
             a2.setText(" ");
             this.e = a2;
             a2.setVisibility(4);
-            LinearLayout linearLayout = this.f;
-            TextView textView = this.e;
-            this.g.getClass();
-            linearLayout.addView(textView, new LinearLayout.LayoutParams(-1, -2));
+            this.f.addView(this.e, new LinearLayout.LayoutParams(-1, -2));
         }
         return this.f;
     }

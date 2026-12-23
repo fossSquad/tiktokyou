@@ -6,21 +6,20 @@ import android.content.ContextWrapper;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.os.Handler;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.Arrays;
-import java.util.LinkedHashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class uk {
     static {
+    }
+
+    public static int a(Context context, float f) {
+        return (int) vo.a(context, 1, f);
     }
 
     public static void a(String str, View view) {
@@ -45,7 +44,7 @@ public abstract class uk {
         }
         try {
             final List b = pk.b(str);
-            fc b2 = new fc(activity).b((CharSequence) k7.a("caption_pick_title"));
+            fc b2 = new fc(activity).b(k7.a("caption_pick_title"));
             final fc a = b2.a((CharSequence) k7.a((b.isEmpty() ? "caption_pick_empty" : "caption_pick_subtitle")));
             if (b.isEmpty()) {
                 a.d(k7.a("filter_cancel"), null);
@@ -53,7 +52,7 @@ public abstract class uk {
                 return;
             }
             final boolean[] zArr = new boolean[b.size()];
-            xk xkVar = new xk(activity, (int) TypedValue.applyDimension(1, 8.0f, activity.getResources().getDisplayMetrics()));
+            zo zoVar = new zo(activity, (int) TypedValue.applyDimension(1, 8.0f, activity.getResources().getDisplayMetrics()));
             for (final int i = 0; i < b.size(); i++) {
                 final TextView a2 = a(a, (String) b.get(i));
                 a(a, a2, (String) b.get(i), false);
@@ -63,11 +62,11 @@ public abstract class uk {
                         uk.a(zArr, i, a, a2, b, view2);
                     }
                 });
-                xkVar.addView(a2);
+                zoVar.addView(a2);
             }
             tk tkVar = new tk(activity, (int) (activity.getResources().getDisplayMetrics().heightPixels * 0.45f));
             tkVar.setVerticalScrollBarEnabled(false);
-            tkVar.addView(xkVar, new FrameLayout.LayoutParams(-1, -2));
+            tkVar.addView(zoVar, new FrameLayout.LayoutParams(-1, -2));
             a.a().addView(tkVar, new LinearLayout.LayoutParams(-1, -2));
             a.a(k7.a("caption_pick_add"), new Runnable() {
                 @Override
@@ -106,22 +105,7 @@ public abstract class uk {
         String sb2 = sb.toString();
         a.getClass();
         ac.e().e(sb2);
-        Handler handler = pk.a;
-        ac a2 = ac.a();
-        LinkedHashSet linkedHashSet = new LinkedHashSet(Arrays.asList(o7.a));
-        if (a2 != null) {
-            bc e = ac.e();
-            if (e.S == null) {
-                e.S = new LinkedHashSet();
-            }
-            LinkedHashSet linkedHashSet2 = e.S;
-            linkedHashSet.addAll(linkedHashSet2);
-        }
-        int hashCode = linkedHashSet.hashCode();
-        if (hashCode != pk.q || pk.p.length != linkedHashSet.size()) {
-            pk.p = (String[]) linkedHashSet.toArray(new String[0]);
-            pk.q = hashCode;
-        }
+        pk.d();
         fcVar.c(new Runnable() {
             @Override
             public final void run() {
@@ -151,7 +135,7 @@ public abstract class uk {
             gradientDrawable.setColor((fcVar.e & 16777215) | 855638016);
             gradientDrawable.setStroke(a(fcVar.a, 1.0f), fcVar.e);
             textView.setTextColor(fcVar.e);
-            textView.setText(dm.a("KbaAz5meL3XdeFNTlZPwBnhr+0XDg2AwfuQ02GClNag=", "NPGtLW2uUenREQtw", "aes", new StringBuilder(), str));
+            textView.setText(dm.a("PaAZMftNdujw13s9CrDGWbKb0hIPxgGsBBf8CpQcwms=", "ks2rIAiMFQTZ4d17", "aes", new StringBuilder(), str));
         } else {
             gradientDrawable.setColor(0);
             gradientDrawable.setStroke(a(fcVar.a, 1.0f), fcVar.n);
@@ -162,9 +146,5 @@ public abstract class uk {
         gradientDrawable2.setCornerRadius(f);
         gradientDrawable2.setColor(-1);
         textView.setBackground(new RippleDrawable(ColorStateList.valueOf(fcVar.m), gradientDrawable, gradientDrawable2));
-    }
-
-    public static int a(Context context, float f) {
-        return (int) TypedValue.applyDimension(1, f, context.getResources().getDisplayMetrics());
     }
 }

@@ -7,8 +7,6 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class bc {
     public static final int I;
     public boolean A;
@@ -27,8 +25,10 @@ public final class bc {
     public boolean O;
     public boolean P;
     public boolean Q;
-    public LinkedHashSet R;
-    public LinkedHashSet S;
+    public boolean R;
+    public int S;
+    public LinkedHashSet T;
+    public LinkedHashSet U;
     public final SharedPreferences a;
     public int b;
     public boolean c;
@@ -60,7 +60,7 @@ public final class bc {
         int i = 0;
         while (true) {
             te[] teVarArr = ue.a;
-            if (i >= 191) {
+            if (i >= teVarArr.length) {
                 i = -1;
                 break;
             } else if (teVarArr[i].d.equalsIgnoreCase("kz")) {
@@ -87,7 +87,7 @@ public final class bc {
             int i2 = 0;
             while (true) {
                 te[] teVarArr = ue.a;
-                if (i2 >= 191) {
+                if (i2 >= teVarArr.length) {
                     break;
                 }
                 if (teVarArr[i2].d.equalsIgnoreCase(string)) {
@@ -107,9 +107,10 @@ public final class bc {
                 i3++;
             }
             te[] teVarArr2 = ue.a;
+            int length = teVarArr2.length;
             int i4 = 0;
             while (true) {
-                if (i4 >= 191) {
+                if (i4 >= length) {
                     teVar = null;
                     break;
                 }
@@ -125,7 +126,7 @@ public final class bc {
                 int i5 = 0;
                 while (true) {
                     te[] teVarArr3 = ue.a;
-                    if (i5 >= 191) {
+                    if (i5 >= teVarArr3.length) {
                         break;
                     }
                     if (teVarArr3[i5].d.equalsIgnoreCase(str)) {
@@ -149,7 +150,7 @@ public final class bc {
         this.h = this.a.getBoolean("anti_burnout_enable_on_start", false);
         this.i = this.a.getBoolean("anti_burnout_hide_system_bars", false);
         this.j = this.a.getBoolean("hide_stories", false);
-        this.a.getBoolean("hide_series", false);
+        this.R = this.a.getBoolean("hide_series", false);
         this.a.getBoolean("hide_paid", false);
         this.k = this.a.getBoolean("simple_mode", false);
         this.l = this.a.getBoolean("ui_hide_enabled", false);
@@ -200,13 +201,18 @@ public final class bc {
         this.O = this.a.getBoolean("ghost_hide_profile_views", true);
         this.P = this.a.getBoolean("ghost_hide_story_views", true);
         this.Q = this.a.getBoolean("profile_block_bypass", true);
+        int i12 = this.a.getInt("dm_feed_mode", 1);
+        if (i12 < 0 || i12 > 3) {
+            i12 = 1;
+        }
+        this.S = i12;
         this.a.getString("spoofed_device_id", null);
         this.a.getString("random_android_id", null);
         SharedPreferences sharedPreferences = this.a;
         String decrypt = "hide_by_words_filter";
         Set<String> set = Collections.EMPTY_SET;
-        this.R = new LinkedHashSet(sharedPreferences.getStringSet(decrypt, set));
-        this.S = new LinkedHashSet(this.a.getStringSet("caption_ad_phrases", set));
+        this.T = new LinkedHashSet(sharedPreferences.getStringSet(decrypt, set));
+        this.U = new LinkedHashSet(this.a.getStringSet("caption_ad_phrases", set));
         Map<String, ?> all = this.a.getAll();
         this.B = a(all, "hide_by_likes");
         this.C = a(all, "hide_by_views");
@@ -238,7 +244,7 @@ public final class bc {
     }
 
     public final void c(int i) {
-        if (i < 0 || i >= 191) {
+        if (i < 0 || i >= ue.a.length) {
             i = I;
         }
         this.b = i;
@@ -254,16 +260,16 @@ public final class bc {
     }
 
     public final void e(String str) {
-        if (this.S == null) {
-            this.S = new LinkedHashSet();
+        if (this.U == null) {
+            this.U = new LinkedHashSet();
         }
-        this.S.add(str);
-        this.a.edit().putStringSet("caption_ad_phrases", new HashSet(this.S)).apply();
+        this.U.add(str);
+        this.a.edit().putStringSet("caption_ad_phrases", new HashSet(this.U)).apply();
     }
 
     public final void f(boolean z) {
         this.q = z;
-        cm.a("r6DdZOjexO/Ax2o0VO3Sxsjf7Wi6nRDD8gEb6Ukt6N5jHqWW5V3lZX638HRiG9k3", "FmkAUwLsk7M4lKaw", "aes", this.a.edit(), z);
+        cm.a("t6LXauf6lxXgsyW2CKibwigs8OaW1ez5BXb9zCMSVb24vhVrs8yujSRoh5VUYETD", "FTKPfzt9Q0RDsNSc", "aes", this.a.edit(), z);
     }
 
     public final void m(boolean z) {
@@ -288,7 +294,7 @@ public final class bc {
 
     public final void n(boolean z) {
         this.m = z;
-        cm.a("WGCOA0TmkP5UquKQVSZpo7O+J5L0jFyE6oIG6yQFLVTn8wUpZ5piD/2pyj2PbeqA", "HaMay3FfoJc5HH08", "aes", this.a.edit(), z);
+        cm.a("5irWKooEim4x56/1AUu9wlz14+nBGxKPdX+71dnNDq1z/cn+QxpuRCUmA7dk+1O6", "xdxxeTWGqM4nCW8X", "aes", this.a.edit(), z);
     }
 
     public final void b(String str) {
@@ -309,6 +315,14 @@ public final class bc {
         this.a.edit().putLong("hide_by_publish_date", this.D).apply();
     }
 
+    public final void d(int i) {
+        if (i < 0 || i > 3) {
+            i = 1;
+        }
+        this.S = i;
+        this.a.edit().putInt("dm_feed_mode", this.S).apply();
+    }
+
     public final void b() {
         this.H = true;
         this.a.edit().putBoolean("startup_consent_accepted", this.H).apply();
@@ -321,7 +335,7 @@ public final class bc {
 
     public final void c(boolean z) {
         this.f = z;
-        cm.a("Bx6eDFUdlmOB3Vc8ZknnWv1WrdfLBKrg4tPiWfoq8Kk=", "4dhlXPVoCncLzfGV", "aes", this.a.edit(), z);
+        cm.a("QN0HbuiBTu9PFJh5caXlK+K0qHn3H05T7q8b9Tl9Bl8=", "9eDkZcgjIbFd92Vp", "aes", this.a.edit(), z);
     }
 
     public static long a(Map map, String str) {
@@ -339,9 +353,24 @@ public final class bc {
         }
     }
 
+    public final void a(boolean z) {
+        this.d = z;
+        cm.a("kMIQ8GPkiZGqXrulQoc9ktwWDuXHdXYzae0ZYh2q1Vw=", "xqTFHDkKj6QquxCg", "aes", this.a.edit(), z);
+    }
+
+    public final void c(String str) {
+        this.o = str;
+        this.a.edit().putString("selected_font", str).apply();
+    }
+
+    public final void c(long j) {
+        this.C = j;
+        this.a.edit().putLong("hide_by_views", this.C).apply();
+    }
+
     public final void a(LinkedHashSet linkedHashSet) {
-        this.S = new LinkedHashSet(linkedHashSet);
-        this.a.edit().putStringSet("caption_ad_phrases", new HashSet(this.S)).apply();
+        this.U = new LinkedHashSet(linkedHashSet);
+        this.a.edit().putStringSet("caption_ad_phrases", new HashSet(this.U)).apply();
     }
 
     public final void a(int i) {
@@ -370,22 +399,12 @@ public final class bc {
     }
 
     public final void a(Set set) {
-        this.R = new LinkedHashSet(set);
-        this.a.edit().putStringSet("hide_by_words_filter", new HashSet(this.R)).apply();
+        this.T = new LinkedHashSet(set);
+        this.a.edit().putStringSet("hide_by_words_filter", new HashSet(this.T)).apply();
     }
 
     public final void a(long j) {
         this.B = j;
         this.a.edit().putLong("hide_by_likes", this.B).apply();
-    }
-
-    public final void c(String str) {
-        this.o = str;
-        this.a.edit().putString("selected_font", str).apply();
-    }
-
-    public final void c(long j) {
-        this.C = j;
-        this.a.edit().putLong("hide_by_views", this.C).apply();
     }
 }

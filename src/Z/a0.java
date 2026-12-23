@@ -7,8 +7,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class a0 implements Runnable {
     @Override
     public final void run() {
@@ -38,8 +36,7 @@ public final class a0 implements Runnable {
                 Context applicationContext = context.getApplicationContext();
                 ac.a(applicationContext);
             }
-            ac.a.getClass();
-            if (!ac.e().t) {
+            if (!b0.c()) {
                 b0.a(context);
                 AtomicBoolean atomicBoolean = b0.c;
                 atomicBoolean.set(false);

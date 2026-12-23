@@ -25,8 +25,6 @@ import com.windukk.mod.hooks.CleanLinkHooks;
 import com.windukk.mod.hooks.FrameMetricsLeakHooks;
 import com.windukk.mod.hooks.SimpleModeHooks;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class zh {
     public static volatile int a;
     public static volatile int b;
@@ -120,10 +118,10 @@ public abstract class zh {
             }
             try {
                 v9 v9Var = r9.a;
-                Class<?> cls = Class.forName("X.01er");
+                Class<?> cls = Class.forName("X.01de");
                 e9 e9Var = s9.a;
-                Class<?> cls2 = Class.forName("X.00Rg");
-                rh rhVar = new rh(Class.forName("X.1RMo"), cls2, s9.a.c[0], true, Class.forName("X.00RK"), Class.forName("X.01Rw"));
+                Class<?> cls2 = Class.forName("X.00RA");
+                rh rhVar = new rh(Class.forName("X.1W3u"), cls2, s9.a.c[0], true, Class.forName("X.00Qo"), Class.forName("X.01Ht"));
                 HookBridge.hookAllMethods(cls, r9.a.c[0], rhVar);
                 HookBridge.hookAllMethods(cls, r9.b.c[0], rhVar);
             } catch (ClassNotFoundException e8) {

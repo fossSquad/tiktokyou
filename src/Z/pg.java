@@ -3,38 +3,25 @@ package Z;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.drawable.BitmapDrawable;
 import android.os.SystemClock;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
-import com.windukk.stable.ResourceOverlay;
-import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
-import java.util.Arrays;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import ni.shikatu.kotlin.Lazy;
 import ni.shikatu.kotlin.LazyKt;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
-import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.ArraysKt;
-import ni.shikatu.kotlin.io.CloseableKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class pg {
     public static final pg a;
     public static final ConcurrentHashMap b;
@@ -44,10 +31,17 @@ public final class pg {
     public static final Lazy f;
     public static final Lazy g;
     public static long h;
+    public static final Set i;
+    public static final ConcurrentHashMap j;
+    public static final ConcurrentHashMap k;
+    public static final Lazy l;
 
     static {
         a = new pg();
+        i = SetsKt.setOf(new String[]{"save", "save_photo", "now_save", "save_no_watermark"});
         b = new ConcurrentHashMap();
+        j = new ConcurrentHashMap();
+        k = new ConcurrentHashMap();
         c = new Object();
         d = LazyKt.lazy(new Function0() {
             public final Object invoke() {
@@ -64,6 +58,11 @@ public final class pg {
                 return pg.b();
             }
         });
+        l = LazyKt.lazy(new Function0() {
+            public final Object invoke() {
+                return pg.e();
+            }
+        });
         g = LazyKt.lazy(new Function0() {
             public final Object invoke() {
                 return pg.d();
@@ -71,12 +70,9 @@ public final class pg {
         });
     }
 
-    public static final void a(Activity activity, Aweme aweme) {
-        try {
-            new ik(activity, aweme).e();
-        } catch (Throwable th) {
-            g7.a(6, g7.a("Aweme info sheet failed", new Object[0]), th);
-        }
+    public static final Set a() {
+        String[] strArr = (String[]) com.windukk.mod.l0.f.c.clone();
+        return ArraysKt.toSet(strArr);
     }
 
     public static final String b() {
@@ -91,35 +87,21 @@ public final class pg {
         return com.windukk.mod.l0.e.c[0];
     }
 
-    public static final Set a() {
-        String[] strArr = (String[]) com.windukk.mod.l0.f.c.clone();
-        return ArraysKt.toSet(strArr);
+    public static final String e() {
+        return com.windukk.mod.l0.g.c[0];
     }
 
-    public static Aweme a(Object obj) {
+    public static Aweme b(Object obj) {
         Object obj2;
-        Field field;
         ConcurrentHashMap concurrentHashMap = b;
         Class<?> cls = obj.getClass();
         Object obj3 = concurrentHashMap.get(cls);
         if (obj3 == null) {
             pg pgVar = a;
+            Class<?> cls2 = obj.getClass();
             pgVar.getClass();
-            loop0: for (Class<?> cls2 = obj.getClass(); cls2 != null && !Intrinsics.areEqual(cls2, Object.class); cls2 = cls2.getSuperclass()) {
-                Field[] declaredFields = cls2.getDeclaredFields();
-                int length = declaredFields.length;
-                for (int i = 0; i < length; i++) {
-                    field = declaredFields[i];
-                    if (!Modifier.isStatic(field.getModifiers()) && Aweme.class.isAssignableFrom(field.getType())) {
-                        field.setAccessible(true);
-                        break loop0;
-                    }
-                }
-            }
-            field = null;
-            if (field != null) {
-                obj3 = field;
-            } else {
+            obj3 = a(cls2, Aweme.class);
+            if (obj3 == null) {
                 obj3 = c;
             }
             Object putIfAbsent = concurrentHashMap.putIfAbsent(cls, obj3);
@@ -127,13 +109,13 @@ public final class pg {
                 obj3 = putIfAbsent;
             }
         }
-        Field field2 = obj3 instanceof Field ? (Field) obj3 : null;
-        if (field2 == null) {
+        Field field = obj3 instanceof Field ? (Field) obj3 : null;
+        if (field == null) {
             return null;
         }
         try {
             Result.Companion companion = Result.Companion;
-            Object obj4 = field2.get(obj);
+            Object obj4 = field.get(obj);
             obj2 = ResultCompat.constructor(obj4 instanceof Aweme ? (Aweme) obj4 : null);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
@@ -142,107 +124,145 @@ public final class pg {
         return (Aweme) (ResultCompat.isFailure(obj2) ? null : obj2);
     }
 
-    public static Object a(Class cls, final Object obj, final Aweme aweme, final boolean z) {
+    public static Aweme a(Object obj, Class cls, int i2) {
+        Object obj2;
+        if (i2 > 3) {
+            return null;
+        }
+        Aweme b2 = b(obj);
+        if (b2 != null) {
+            return b2;
+        }
+        ConcurrentHashMap concurrentHashMap = j;
+        Class<?> cls2 = obj.getClass();
+        Object obj3 = concurrentHashMap.get(cls2);
+        if (obj3 == null) {
+            pg pgVar = a;
+            Class<?> cls3 = obj.getClass();
+            pgVar.getClass();
+            obj3 = a(cls3, cls);
+            if (obj3 == null) {
+                obj3 = c;
+            }
+            Object putIfAbsent = concurrentHashMap.putIfAbsent(cls2, obj3);
+            if (putIfAbsent != null) {
+                obj3 = putIfAbsent;
+            }
+        }
+        Field field = obj3 instanceof Field ? (Field) obj3 : null;
+        if (field == null) {
+            return null;
+        }
+        try {
+            Result.Companion companion = Result.Companion;
+            obj2 = ResultCompat.constructor(field.get(obj));
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        if (ResultCompat.isFailure(obj2)) {
+            obj2 = null;
+        }
+        if (obj2 == null || obj2 == obj) {
+            return null;
+        }
+        return a(obj2, cls, i2 + 1);
+    }
+
+    public static Aweme a(Object obj) {
+        Object obj2;
+        String str;
+        Object obj3;
+        Object obj4;
+        if (obj == null) {
+            return null;
+        }
+        ConcurrentHashMap concurrentHashMap = k;
+        Class<?> cls = obj.getClass();
+        Object obj5 = concurrentHashMap.get(cls);
+        Object obj6 = obj5;
+        if (obj5 == null) {
+            pg pgVar = a;
+            String decrypt = "itemType";
+            pgVar.getClass();
+            for (Class<?> cls2 = obj.getClass(); cls2 != null && !Intrinsics.areEqual(cls2, Object.class); cls2 = cls2.getSuperclass()) {
+                try {
+                    Result.Companion companion = Result.Companion;
+                    obj4 = ResultCompat.constructor(cls2.getDeclaredField(decrypt));
+                } catch (Throwable th) {
+                    Result.Companion companion2 = Result.Companion;
+                    obj4 = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                if (ResultCompat.isFailure(obj4)) {
+                    obj4 = null;
+                }
+                Field field = (Field) obj4;
+                if (field != null && !Modifier.isStatic(field.getModifiers())) {
+                    field.setAccessible(true);
+                    obj3 = field;
+                    break;
+                }
+            }
+            obj3 = null;
+            if (obj3 == null) {
+                obj3 = c;
+            }
+            Object putIfAbsent = concurrentHashMap.putIfAbsent(cls, obj3);
+            obj6 = obj3;
+            if (putIfAbsent != null) {
+                obj6 = putIfAbsent;
+            }
+        }
+        Field field2 = obj6 instanceof Field ? (Field) obj6 : null;
+        if (field2 != null) {
+            try {
+                Result.Companion companion3 = Result.Companion;
+                Object obj7 = field2.get(obj);
+                obj2 = ResultCompat.constructor(obj7 instanceof String ? (String) obj7 : null);
+            } catch (Throwable th2) {
+                Result.Companion companion4 = Result.Companion;
+                obj2 = ResultCompat.constructor(ResultKt.createFailure(th2));
+            }
+            if (ResultCompat.isFailure(obj2)) {
+                obj2 = null;
+            }
+            str = (String) obj2;
+        } else {
+            str = null;
+        }
+        if (Intrinsics.areEqual(str, "comment")) {
+            return null;
+        }
+        return b(obj);
+    }
+
+    public static Field a(Class cls, Class cls2) {
+        while (cls != null && !Intrinsics.areEqual(cls, Object.class)) {
+            Field[] declaredFields = cls.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (!Modifier.isStatic(field.getModifiers()) && cls2.isAssignableFrom(field.getType())) {
+                    field.setAccessible(true);
+                    return field;
+                }
+            }
+            cls = cls.getSuperclass();
+        }
+        return null;
+    }
+
+    public static Object a(Class cls, final Object obj, final Aweme aweme, final boolean z, final boolean z2) {
         Object newProxyInstance = Proxy.newProxyInstance(cls.getClassLoader(), new Class[]{cls}, new InvocationHandler() {
             @Override
             public final Object invoke(Object obj2, Method method, Object[] objArr) {
-                return pg.a(obj, aweme, z, obj2, method, objArr);
+                return pg.a(obj, aweme, z, z2, obj2, method, objArr);
             }
         });
         return newProxyInstance;
     }
 
-    public static final Object a(Object obj, Aweme aweme, boolean z, Object obj2, Method method, Object[] objArr) {
-        String decrypt;
-        a.getClass();
-        String name = method.getName();
-        Class<?>[] parameterTypes = method.getParameterTypes();
-        if (Intrinsics.areEqual(name, "equals") && parameterTypes.length == 1) {
-            return Boolean.valueOf(obj2 == (objArr != null ? objArr[0] : null));
-        }
-        if (Intrinsics.areEqual(name, "hashCode") && parameterTypes.length == 0) {
-            return Integer.valueOf(System.identityHashCode(obj2));
-        }
-        if (Intrinsics.areEqual(name, "toString") && parameterTypes.length == 0) {
-            return "TTModAwemeInfoAction";
-        }
-        if (Intrinsics.areEqual(name, "key") && parameterTypes.length == 0) {
-            return "ttmod_aweme_info";
-        }
-        if (Intrinsics.areEqual(name, "enable") && parameterTypes.length == 0) {
-            return Boolean.TRUE;
-        }
-        Object value = e.getValue();
-        if (Intrinsics.areEqual(name, (String) value) && parameterTypes.length == 0 && Intrinsics.areEqual(method.getReturnType(), String.class)) {
-            return k7.a("aweme_info_title");
-        }
-        Object value2 = f.getValue();
-        if (Intrinsics.areEqual(name, (String) value2) && parameterTypes.length == 0 && Intrinsics.areEqual(method.getReturnType(), Integer.TYPE)) {
-            return 0;
-        }
-        Object value3 = g.getValue();
-        if (Intrinsics.areEqual(name, (String) value3) && parameterTypes.length == 0 && Intrinsics.areEqual(method.getReturnType(), Boolean.TYPE)) {
-            return Boolean.FALSE;
-        }
-        if (parameterTypes.length == 1 && Intrinsics.areEqual(parameterTypes[0], TextView.class)) {
-            Object obj3 = objArr != null ? objArr[0] : null;
-            TextView textView = obj3 instanceof TextView ? (TextView) obj3 : null;
-            if (textView != null) {
-                textView.setText(k7.a("aweme_info_title"));
-            }
-            return null;
-        }
-        if (parameterTypes.length == 3 && Intrinsics.areEqual(parameterTypes[0], ImageView.class)) {
-            Object obj4 = objArr != null ? objArr[0] : null;
-            ImageView imageView = obj4 instanceof ImageView ? (ImageView) obj4 : null;
-            if (imageView == null) {
-                return null;
-            }
-            try {
-                if (hi.a(imageView.getContext())) {
-                    decrypt = "ic_aweme_info_dark";
-                } else if (z) {
-                    decrypt = "ic_aweme_info_light_long_click_panel";
-                } else {
-                    decrypt = "ic_aweme_info_light";
-                }
-                InputStream open = ResourceOverlay.open(imageView.getContext(), "mod_icons/" + decrypt + ".png");
-                try {
-                    Bitmap decodeStream = BitmapFactory.decodeStream(open);
-                    if (decodeStream == null) {
-                        CloseableKt.closeFinally(open, (Throwable) null);
-                        return null;
-                    }
-                    Resources resources = imageView.getResources();
-                    imageView.setImageDrawable(new BitmapDrawable(resources, decodeStream));
-                    Unit unit = Unit.INSTANCE;
-                    CloseableKt.closeFinally(open, (Throwable) null);
-                    return null;
-                } finally {
-                }
-            } catch (Throwable th) {
-                g7.a(6, g7.a("Aweme info icon failed", new Object[0]), th);
-                return null;
-            }
-        } else {
-            if (((Set) d.getValue()).contains(name) && parameterTypes.length == 2) {
-                a(objArr != null ? objArr[0] : null, aweme);
-                return null;
-            }
-            if (objArr == null) {
-                try {
-                    objArr = new Object[0];
-                } catch (InvocationTargetException e2) {
-                    g7.a(6, g7.a(d3.a("BI7RrbdN/lOlpAvZm0adXN8m5W3UqHg/V1sHvrRKvjk=", "4q1UWAXdECEgcSdb", "aes", io.a("t041kIyfny/HsPk9G50gDYU4aETKzFiHLVfO/Uk61+wT/nbC9KIWa72NcLbkwB6L", "fCw77evHe1srkDYy", "aes", new StringBuilder(), name)), new Object[0]), e2.getTargetException());
-                    Class<?> returnType = method.getReturnType();
-                    return a((Class) returnType);
-                } catch (Throwable th2) {
-                    Class<?> returnType2 = method.getReturnType();
-                    return a((Class) returnType2);
-                }
-            }
-            return method.invoke(obj, Arrays.copyOf(objArr, objArr.length));
-        }
+    public static final java.lang.Object a(java.lang.Object r16, com.ss.android.ugc.aweme.feed.model.Aweme r17, boolean r18, boolean r19, java.lang.Object r20, java.lang.reflect.Method r21, java.lang.Object[] r22) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.pg.a(java.lang.Object, com.ss.android.ugc.aweme.feed.model.Aweme, boolean, boolean, java.lang.Object, java.lang.reflect.Method, java.lang.Object[]):java.lang.Object");
     }
 
     public static Object a(Class cls) {
@@ -270,7 +290,7 @@ public final class pg {
         return Intrinsics.areEqual(cls, Character.TYPE) ? (char) 0 : null;
     }
 
-    public static void a(Object obj, final Aweme aweme) {
+    public static void a(Object obj, final Aweme aweme, final boolean z) {
         Object obj2;
         long uptimeMillis = SystemClock.uptimeMillis();
         if (uptimeMillis - h < 600) {
@@ -299,8 +319,20 @@ public final class pg {
         activity.runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                pg.a(activity, aweme);
+                pg.a(z, activity, aweme);
             }
         });
+    }
+
+    public static final void a(boolean z, Activity activity, Aweme aweme) {
+        try {
+            if (z) {
+                mo.a(activity, aweme);
+                return;
+            }
+            new ik(activity, aweme).e();
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Aweme info sheet failed", new Object[0]), th);
+        }
     }
 }

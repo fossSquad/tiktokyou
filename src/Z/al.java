@@ -20,8 +20,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class al extends View {
     public static final float[] c0 = {17.0f, 17.0f, 17.0f, 17.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     public final Bitmap A;
@@ -316,7 +314,7 @@ public final class al extends View {
                 float a3 = alVar.a(str, 9.759f, true) + 16.514f;
                 Paint paint = alVar.d;
                 if (i4 == 0) {
-                    i2 = cl.a(alVar.I, alVar.P, 0.16f);
+                    i2 = cl.a(0.16f, alVar.I, alVar.P);
                 } else {
                     i2 = alVar.K;
                 }
@@ -390,7 +388,7 @@ public final class al extends View {
 
     public final void a(Canvas canvas, float f, Bitmap bitmap, String str, String str2, boolean z, boolean z2, String str3, String str4) {
         float f2;
-        Object r10;
+        ?? r10;
         String str5;
         float f3;
         float f4;

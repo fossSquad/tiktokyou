@@ -2,6 +2,7 @@ package Z;
 
 import android.net.Uri;
 import com.ss.android.ugc.aweme.base.model.UrlModel;
+import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.Video;
 import com.windukk.mod.hooks.download.DownloadMediaStoreHooks;
 import java.io.Serializable;
@@ -40,8 +41,6 @@ import ni.shikatu.kotlinx.serialization.json.JsonNull;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
 import ni.shikatu.kotlinx.serialization.json.JsonPrimitive;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class v4 {
     public static final v4 a = new v4();
 
@@ -56,7 +55,7 @@ public final class v4 {
                 StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
                 a2 = String.format(Locale.US, "%.1f Mbps", Arrays.copyOf(new Object[]{Float.valueOf(i3 / 1000000.0f)}, 1));
             } else {
-                a2 = d3.a("D7t1I86KSJ4U1xAhMadZFnwrNhaWQPGU+YYUEC5IBNE=", "PsleieryN0M5w9o3", "aes", new StringBuilder().append(Math.max(1, i3 / 1000)));
+                a2 = ks.a("O8EPiPF+vB81k4XAGq9oMqexHoAMe5FpmKdfMPXJl2k=", "cm4Bmziszm3DfnJW", "aes", new StringBuilder().append(Math.max(1, i3 / 1000)));
             }
             arrayList.add(a2);
         }
@@ -91,47 +90,26 @@ public final class v4 {
         }
         List list = (List) obj;
         String str = urlModel.urlKey;
-        return io.a("xpN/1eAxXtphbzTp+TeZG5BCxzncdkPU5QbaoXMwaxw=", "4idKHzasELwD8EVL", "aes", io.a("75YI5D8/6enW9N/+DMTjx2br/Gk10wEKtp0vFSbsO/s=", "VTpDXw7zCZDMWo60", "aes", new StringBuilder(), str), urlModel.uri).append(",urls=").append(list != null ? list.size() : 0).toString();
+        return qp.a("MgR7sPlWm2NRM9ax+Do/XOSeXlTwEND+nrflwcZiLsk=", "JowRt7Gh6hqNkUJm", "aes", qp.a("rOXvzUSD1ZEaNbx6MOeife9QBByyuBG7jjyy8qR+Cyo=", "SZZvUCT9q8yVL6J2", "aes", new StringBuilder(), str), urlModel.uri).append(",urls=").append(list != null ? list.size() : 0).toString();
     }
 
     public static final String c(o3 o3Var) {
         return a(o3Var.a);
     }
 
-    public static boolean d(UrlModel urlModel) {
-        Object obj;
-        StringBuilder sb = new StringBuilder();
-        sb.append(urlModel.urlKey).append(' ').append(urlModel.uri);
-        try {
-            Result.Companion companion = Result.Companion;
-            obj = ResultCompat.constructor(urlModel.urlList);
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        if (ResultCompat.isFailure(obj)) {
-            obj = null;
-        }
-        List list = (List) obj;
+    public static final ArrayList d(o3 o3Var) {
+        List list = o3Var.a.urlList;
         if (list == null) {
             list = CollectionsKt.emptyList();
         }
-        Iterator it = CollectionsKt.take(list, 3).iterator();
-        while (it.hasNext()) {
-            sb.append(' ').append((String) it.next());
-        }
-        String lowerCase = sb.toString().toLowerCase(Locale.US);
-        List listOf = CollectionsKt.listOf(new String[]{"mime_type=audio", "mime_type%3daudio", "audio_mpeg", "audio_mp4", "/audio/"});
-        if ((listOf instanceof Collection) && listOf.isEmpty()) {
-            return false;
-        }
-        Iterator it2 = listOf.iterator();
-        while (it2.hasNext()) {
-            if (StringsKt.contains$default(lowerCase, (CharSequence) it2.next(), false, 2, (Object) null)) {
-                return true;
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            String str = (String) obj;
+            if (StringsKt.startsWith$default(str, "https://", false, 2, (Object) null) || StringsKt.startsWith$default(str, "http://", false, 2, (Object) null)) {
+                arrayList.add(obj);
             }
         }
-        return false;
+        return arrayList;
     }
 
     public static UrlModel e(Object obj, String str) {
@@ -147,7 +125,7 @@ public final class v4 {
             if (a2 instanceof JsonArray) {
                 List createListBuilder = CollectionsKt.createListBuilder();
                 a((JsonElement) a2, createListBuilder);
-                return b(str, CollectionsKt.build(createListBuilder));
+                return b(CollectionsKt.build(createListBuilder), str);
             }
             jsonObject = null;
         }
@@ -167,7 +145,7 @@ public final class v4 {
         while (it3.hasNext()) {
             a((JsonElement) jsonObject.get((String) it3.next()), arrayList);
         }
-        if (arrayList.isEmpty() || (b = b(b(c(jsonObject, "url_key"), c(jsonObject, "uri"), c(jsonObject, "file_id"), str), arrayList)) == null) {
+        if (arrayList.isEmpty() || (b = b((List) arrayList, b(c(jsonObject, "url_key"), c(jsonObject, "uri"), c(jsonObject, "file_id"), str))) == null) {
             return null;
         }
         b.uri = b(c(jsonObject, "uri"), c(jsonObject, "file_id"), str);
@@ -181,79 +159,7 @@ public final class v4 {
         return a(urlModel, "getWidth");
     }
 
-    public static String c(UrlModel urlModel) {
-        Object obj;
-        StringBuilder sb = new StringBuilder();
-        sb.append(urlModel != null ? urlModel.urlKey : null).append(' ').append(urlModel != null ? urlModel.uri : null);
-        try {
-            Result.Companion companion = Result.Companion;
-            obj = ResultCompat.constructor(urlModel != null ? urlModel.urlList : null);
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        if (ResultCompat.isFailure(obj)) {
-            obj = null;
-        }
-        List list = (List) obj;
-        if (list == null) {
-            list = CollectionsKt.emptyList();
-        }
-        Iterator it = CollectionsKt.take(list, 2).iterator();
-        while (it.hasNext()) {
-            sb.append(' ').append((String) it.next());
-        }
-        String lowerCase = sb.toString().toLowerCase(Locale.US);
-        if (StringsKt.contains$default(lowerCase, "bytevc2", false, 2, (Object) null)) {
-            return "bytevc2";
-        }
-        if (!StringsKt.contains$default(lowerCase, "h264", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "avc", false, 2, (Object) null)) {
-            if (!StringsKt.contains$default(lowerCase, "bytevc1", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "h265", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "hevc", false, 2, (Object) null)) {
-                if (!StringsKt.contains$default(lowerCase, "aac", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "m4a", false, 2, (Object) null)) {
-                    if (StringsKt.contains$default(lowerCase, "mp3", false, 2, (Object) null)) {
-                        return "mp3";
-                    }
-                    return null;
-                }
-                return "aac";
-            }
-            return "hevc";
-        }
-        return "avc";
-    }
-
-    public final o3 a(Video video, JsonElement jsonElement, String str) {
-        dk a2;
-        UrlModel e = e(jsonElement, str);
-        if (e == null) {
-            return null;
-        }
-        if (StringsKt.equals(str, "suffix_scene", true)) {
-            a2 = dk.b;
-        } else {
-            a2 = a(str, e.urlKey, e.uri);
-        }
-        return a(video, e, io.a("yhAq6fCFNvI6OlciBePasY5yRNAIO5G+pjAofmW3UOsgiEdzwb1JvR0wcDPHJ1jM", "49EG4hAaaks0xsTn", "aes", new StringBuilder(), str).append("]").toString(), s4.e, a2, zc.b, 860, str);
-    }
-
-    public static String c(Object obj, String str) {
-        Object b = se.b(obj, str);
-        String str2 = b instanceof String ? (String) b : null;
-        if (str2 == null || StringsKt.isBlank(str2)) {
-            return null;
-        }
-        return str2;
-    }
-
-    public static String c(JsonObject jsonObject, String str) {
-        JsonPrimitive jsonPrimitive = (JsonElement) jsonObject.get(str);
-        if (jsonPrimitive == null || Intrinsics.areEqual(jsonPrimitive, JsonNull.INSTANCE)) {
-            return null;
-        }
-        return jsonPrimitive instanceof JsonPrimitive ? JsonElementKt.getContentOrNull(jsonPrimitive) : jsonPrimitive.toString();
-    }
-
-    public final ArrayList b(Video video) {
+    public final ArrayList c(Video video) {
         Video video2 = video;
         String str = "aes";
         boolean z = true;
@@ -339,9 +245,153 @@ public final class v4 {
         return arrayList;
     }
 
-    public final java.util.ArrayList a(com.ss.android.ugc.aweme.feed.model.Video r37) {
+    public static String c(UrlModel urlModel) {
+        Object obj;
+        StringBuilder sb = new StringBuilder();
+        sb.append(urlModel != null ? urlModel.urlKey : null).append(' ').append(urlModel != null ? urlModel.uri : null);
+        try {
+            Result.Companion companion = Result.Companion;
+            obj = ResultCompat.constructor(urlModel != null ? urlModel.urlList : null);
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        if (ResultCompat.isFailure(obj)) {
+            obj = null;
+        }
+        List list = (List) obj;
+        if (list == null) {
+            list = CollectionsKt.emptyList();
+        }
+        Iterator it = CollectionsKt.take(list, 2).iterator();
+        while (it.hasNext()) {
+            sb.append(' ').append((String) it.next());
+        }
+        String lowerCase = sb.toString().toLowerCase(Locale.US);
+        if (StringsKt.contains$default(lowerCase, "bytevc2", false, 2, (Object) null)) {
+            return "bytevc2";
+        }
+        if (!StringsKt.contains$default(lowerCase, "h264", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "avc", false, 2, (Object) null)) {
+            if (!StringsKt.contains$default(lowerCase, "bytevc1", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "h265", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "hevc", false, 2, (Object) null)) {
+                if (!StringsKt.contains$default(lowerCase, "aac", false, 2, (Object) null) && !StringsKt.contains$default(lowerCase, "m4a", false, 2, (Object) null)) {
+                    if (StringsKt.contains$default(lowerCase, "mp3", false, 2, (Object) null)) {
+                        return "mp3";
+                    }
+                    return null;
+                }
+                return "aac";
+            }
+            return "hevc";
+        }
+        return "avc";
+    }
 
-        throw new UnsupportedOperationException("Method not decompiled: Z.v4.a(com.ss.android.ugc.aweme.feed.model.Video):java.util.ArrayList");
+    public final o3 a(Video video, JsonElement jsonElement, String str) {
+        dk a2;
+        UrlModel e = e(jsonElement, str);
+        if (e == null) {
+            return null;
+        }
+        if (StringsKt.equals(str, "suffix_scene", true)) {
+            a2 = dk.b;
+        } else {
+            a2 = a(str, e.urlKey, e.uri);
+        }
+        return a(video, e, qp.a("eGOHRdbBUfugAiWd7FTXS+ZYYDhc9GrAP8+C/j7+xPAivg0gxjhxXGnaYuYhHfAv", "SxMG54Vkh5iwmAxk", "aes", new StringBuilder(), str).append("]").toString(), s4.e, a2, zc.b, 860, str);
+    }
+
+    public final ArrayList b(Video video) {
+        ArrayList arrayList = new ArrayList();
+        for (Triple triple : CollectionsKt.listOf(new Triple[]{new Triple("getPlayAddrH264", "video.playAddrH264", 360), new Triple("getPlayAddr", "video.playAddr", 340), new Triple("getH264PlayAddr", "video.h264PlayAddrLegacy", 320), new Triple("getPlayAddrBytevc1", "video.playAddrBytevc1", 300)})) {
+            Video video2 = video;
+            o3 a2 = a(video2, d(video, (String) triple.component1()), (String) triple.component2(), s4.h, dk.c, zc.c, ((Number) triple.component3()).intValue(), null);
+            if (a2 == null) {
+                video = video2;
+            } else {
+                arrayList.add(a2);
+                video = video2;
+            }
+        }
+        return arrayList;
+    }
+
+    public final ArrayList a(Aweme aweme, Video video) {
+        long j;
+        UrlModel a2;
+        UrlModel a3;
+        Video video2 = video;
+        ArrayList arrayList = new ArrayList();
+        String str = "aes";
+        List list = (List) se.a(List.class, video2, "bitRateAudio");
+        String decrypt = "video.bitRateAudio";
+        if (list == null) {
+            list = CollectionsKt.emptyList();
+        }
+        Iterator it = list.iterator();
+        while (true) {
+            j = 2147483647L;
+            if (!it.hasNext()) {
+                break;
+            }
+            Object b = se.b(it.next(), "getAudioMeta");
+            if (b != null && (a3 = a(b)) != null) {
+                int coerceAtMost = (int) RangesKt.coerceAtMost(b(b, "getBitrate"), 2147483647L);
+                s4 s4Var = s4.j;
+                dk dkVar = dk.a;
+                zc zcVar = zc.d;
+                ci ciVar = ci.b;
+                String c = c(b, "getQuality");
+                String c2 = c(b, "getCodecType");
+                String c3 = c(b, "getFormat");
+                String str2 = str;
+                ArrayList arrayList2 = arrayList;
+                o3 a4 = a(this, video2, a3, decrypt, s4Var, dkVar, zcVar, ciVar, coerceAtMost, 0, 0, 0, c, c2, c3, 150, null, null, null, null, 753664);
+                if (a4 == null) {
+                    arrayList = arrayList2;
+                    str = str2;
+                } else {
+                    arrayList2.add(a4);
+                    arrayList = arrayList2;
+                    str = str2;
+                }
+            }
+        }
+        ArrayList arrayList3 = arrayList;
+        String str3 = str;
+        Iterator it2 = CollectionsKt.listOf(new UrlModel[]{d(video2, "getPlayAddr"), d(video2, "getPlayAddrH264"), d(video2, "getPlayAddrBytevc1")}).iterator();
+        while (it2.hasNext()) {
+            List a5 = se.a((UrlModel) it2.next(), "getAudioBitrate");
+            if (a5 != null) {
+                Iterator it3 = a5.iterator();
+                while (it3.hasNext()) {
+                    Object b2 = se.b(it3.next(), "getAudioMeta");
+                    if (b2 != null && (a2 = a(b2)) != null) {
+                        String str4 = str3;
+                        o3 a6 = a(this, video2, a2, "video.audioBitrate", s4.j, dk.a, zc.d, ci.b, (int) RangesKt.coerceAtMost(b(b2, "getBitrate"), j), 0, 0, 0, c(b2, "getQuality"), c(b2, "getCodecType"), c(b2, "getFormat"), 100, null, null, null, null, 753664);
+                        if (a6 == null) {
+                            video2 = video;
+                            j = 2147483647L;
+                            str3 = str4;
+                        } else {
+                            arrayList3.add(a6);
+                            video2 = video;
+                            j = 2147483647L;
+                            str3 = str4;
+                        }
+                    }
+                }
+                video2 = video;
+            }
+        }
+        String str5 = str3;
+        if (aweme != null) {
+            UrlModel d = d(se.b(aweme, "getMusic"), "getPlayUrl");
+            o3 a7 = a(this, video, d, "aweme.music.playUrl", s4.j, dk.a, zc.d, ci.b, 0, 0, 0, 0, "music", c(d), null, 20, null, null, null, null, 753664);
+            if (a7 != null) {
+                arrayList3.add(a7);
+            }
+        }
+        return arrayList3;
     }
 
     public static final boolean b(o3 o3Var) {
@@ -383,7 +433,7 @@ public final class v4 {
         return 0L;
     }
 
-    public static UrlModel b(String str, List list) {
+    public static UrlModel b(List list, String str) {
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
             if (a((String) obj)) {
@@ -401,9 +451,26 @@ public final class v4 {
         return urlModel;
     }
 
-    public static UrlModel d(Object obj, String str) {
+    public static String c(Object obj, String str) {
         Object b = se.b(obj, str);
-        return (UrlModel) (UrlModel.class.isInstance(b) ? UrlModel.class.cast(b) : null);
+        String str2 = b instanceof String ? (String) b : null;
+        if (str2 == null || StringsKt.isBlank(str2)) {
+            return null;
+        }
+        return str2;
+    }
+
+    public static String c(JsonObject jsonObject, String str) {
+        JsonPrimitive jsonPrimitive = (JsonElement) jsonObject.get(str);
+        if (jsonPrimitive == null || Intrinsics.areEqual(jsonPrimitive, JsonNull.INSTANCE)) {
+            return null;
+        }
+        return jsonPrimitive instanceof JsonPrimitive ? JsonElementKt.getContentOrNull(jsonPrimitive) : jsonPrimitive.toString();
+    }
+
+    public final java.util.ArrayList a(com.ss.android.ugc.aweme.feed.model.Video r37) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.v4.a(com.ss.android.ugc.aweme.feed.model.Video):java.util.ArrayList");
     }
 
     public static String b(String... strArr) {
@@ -417,6 +484,47 @@ public final class v4 {
 
     public static int e(UrlModel urlModel) {
         return a(urlModel, "getHeight");
+    }
+
+    public static boolean d(UrlModel urlModel) {
+        Object obj;
+        StringBuilder sb = new StringBuilder();
+        sb.append(urlModel.urlKey).append(' ').append(urlModel.uri);
+        try {
+            Result.Companion companion = Result.Companion;
+            obj = ResultCompat.constructor(urlModel.urlList);
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        if (ResultCompat.isFailure(obj)) {
+            obj = null;
+        }
+        List list = (List) obj;
+        if (list == null) {
+            list = CollectionsKt.emptyList();
+        }
+        Iterator it = CollectionsKt.take(list, 3).iterator();
+        while (it.hasNext()) {
+            sb.append(' ').append((String) it.next());
+        }
+        String lowerCase = sb.toString().toLowerCase(Locale.US);
+        List listOf = CollectionsKt.listOf(new String[]{"mime_type=audio", "mime_type%3daudio", "audio_mpeg", "audio_mp4", "/audio/"});
+        if ((listOf instanceof Collection) && listOf.isEmpty()) {
+            return false;
+        }
+        Iterator it2 = listOf.iterator();
+        while (it2.hasNext()) {
+            if (StringsKt.contains$default(lowerCase, (CharSequence) it2.next(), false, 2, (Object) null)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static UrlModel d(Object obj, String str) {
+        Object b = se.b(obj, str);
+        return (UrlModel) (UrlModel.class.isInstance(b) ? UrlModel.class.cast(b) : null);
     }
 
     public static void a(LinkedHashSet linkedHashSet, Object obj, String str) {
@@ -457,7 +565,7 @@ public final class v4 {
             c3 = null;
         }
         String c4 = c(jsonObject, "logo_type");
-        o3 a2 = a(this, video, m3Var.a, io.a("8suhA6E+tU/arg2VezK/L/5ZHPkQlkdLwalHFpP+7nBkrGgYHddcSHW6AI8qEVmv", "2VLflG9VGir4vsTA", "aes", new StringBuilder(), c).append("]").toString(), s4.i, a(c4, c, c2), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
+        o3 a2 = a(this, video, m3Var.a, qp.a("dRIGpWLMVa7MLRFuyEhymYrQhWBaGYlVqftXLG7p5uFvkSNzLLUgYlLn8oenOhPJ", "oM7o0tj11k0go2xM", "aes", new StringBuilder(), c).append("]").toString(), s4.i, a(c4, c, c2), a(c, c2, c3) ? zc.a : zc.d, ci.c, m3Var.e, a(jsonObject, "quality"), a(a(jsonObject, "vwidth"), a(jsonObject, "width"), f(m3Var.a)), a(a(jsonObject, "vheight"), a(jsonObject, "height"), e(m3Var.a)), c, m3Var.c, m3Var.d, 820, null, c4, new l3(m3Var, m3Var2), null, 819200);
         if (a2 == null || a2.d()) {
             return null;
         }
@@ -937,7 +1045,7 @@ public final class v4 {
         return j + " B";
     }
 
-    public static void a(String str, List list) {
+    public static void a(List list, String str) {
         int i = 0;
         for (Object obj : list) {
             int i2 = i + 1;

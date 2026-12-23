@@ -25,8 +25,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.ToLongFunction;
 import ni.shikatu.kotlin.collections.MapsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class fe {
     public static final char[] a;
     public static final ConcurrentHashMap b;
@@ -88,91 +86,7 @@ public abstract class fe {
     }
 
     public static void h(android.view.View r6) {
-        /*
-            java.util.Map r0 = Z.fe.f
-            java.lang.Object r6 = r0.get(r6)
-            java.lang.ref.WeakReference r6 = (java.lang.ref.WeakReference) r6
-            r0 = 0
-            if (r6 == 0) goto L12
-            java.lang.Object r6 = r6.get()
-            android.view.View r6 = (android.view.View) r6
-            goto L13
-        L12:
-            r6 = r0
-        L13:
-            boolean r1 = r6 instanceof android.view.ViewGroup
-            if (r1 == 0) goto La4
-            android.graphics.drawable.Drawable r1 = r6.getBackground()
-            boolean r1 = r1 instanceof Z.de
-            if (r1 != 0) goto L21
-            goto La4
-        L21:
-            android.graphics.drawable.Drawable r1 = r6.getBackground()
-            Z.de r1 = (Z.de) r1
-            Z.ce r1 = r1.b
-            r2 = 2131383804(0x7f0a55fc, float:1.8387992E38)
-            android.view.View r3 = r6.findViewById(r2)
-            if (r3 != 0) goto L3a
-            android.view.View r3 = r6.getRootView()
-            android.view.View r3 = r3.findViewById(r2)
-        L3a:
-            if (r3 != 0) goto L3d
-            goto L61
-        L3d:
-            android.view.ViewParent r0 = r3.getParent()
-            boolean r2 = r0 instanceof android.view.View
-            if (r2 == 0) goto L60
-            android.view.View r0 = (android.view.View) r0
-            java.lang.String r2 = "oX2xiHYtAyV3U2JI"
-            java.lang.String r4 = "aes"
-            java.lang.String r5 = "dVqAMdXhmeBOFA5lQgzdmDtfKXjU+SddgDwHRpOdF9Y4/hYH0w0MUFKjqiVpJpDxb1M/aNyrOUAyo5qCFs6haQ=="
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r2, r4)
-            java.lang.Class r4 = r0.getClass()
-            java.lang.String r4 = r4.getName()
-            boolean r2 = r2.equals(r4)
-            if (r2 == 0) goto L60
-            goto L61
-        L60:
-            r0 = r3
-        L61:
-            if (r0 == 0) goto L8c
-            android.graphics.drawable.Drawable r2 = r0.getBackground()
-            boolean r2 = r2 instanceof android.graphics.drawable.ColorDrawable
-            if (r2 == 0) goto L8c
-            android.graphics.drawable.Drawable r2 = r0.getBackground()
-            android.graphics.drawable.ColorDrawable r2 = (android.graphics.drawable.ColorDrawable) r2
-            int r2 = r2.getColor()
-            r3 = -16777216(0xffffffffff000000, float:-1.7014118E38)
-            r3 = r3 | r2
-            int r2 = android.graphics.Color.alpha(r2)
-            r4 = 2
-            int[] r4 = new int[r4]
-            r0.getLocationInWindow(r4)
-            r0 = 1
-            r5 = r4[r0]
-            r6.getLocationInWindow(r4)
-            r6 = r4[r0]
-            int r5 = r5 - r6
-            goto L8f
-        L8c:
-            r3 = 0
-            r2 = r3
-            r5 = r2
-        L8f:
-            int r6 = r1.j
-            if (r6 != r3) goto L9b
-            int r6 = r1.k
-            if (r6 != r2) goto L9b
-            int r6 = r1.l
-            if (r6 == r5) goto La4
-        L9b:
-            r1.j = r3
-            r1.k = r2
-            r1.l = r5
-            r1.invalidateSelf()
-        La4:
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.fe.h(android.view.View):void");
     }
 
@@ -205,7 +119,7 @@ public abstract class fe {
     public static byte[] b(String str) {
         String a2 = Main.userAgent("ProfileBanner");
         AtomicBoolean atomicBoolean = t.a;
-        return t.a(str, a2, null, 25165824, MapsKt.emptyMap()).b;
+        return t.a(str, a2, (String) null, 25165824, MapsKt.emptyMap()).b;
     }
 
     public static void b(File file) {
@@ -388,7 +302,7 @@ public abstract class fe {
                 if (byteArrayOutputStream.size() <= 25165824 - read) {
                     byteArrayOutputStream.write(bArr, 0, read);
                 } else {
-                    throw new IOException(d3.a("lsW8oallhODsQeo4cPI36s+6rDDG3KMXlmp42oPNpFc=", "iu4LEplXp7iJCGWY", "aes", new StringBuilder().append("Banner image exceeds ").append(25165824)));
+                    throw new IOException(ks.a("DGDh8Go7RESoQwdWlCdby1nMW3psd0kkqTo1kt1Ko3Y=", "iAUxhnv2uS7kh0WC", "aes", new StringBuilder().append("Banner image exceeds ").append(25165824)));
                 }
             } else {
                 return byteArrayOutputStream.toByteArray();

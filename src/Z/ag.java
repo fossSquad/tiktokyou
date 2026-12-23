@@ -9,10 +9,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ag {
     public final sf a;
     public final hi b;
@@ -23,6 +22,7 @@ public final class ag {
     public String g;
     public Runnable h;
     public ImageView i;
+    public BiConsumer j;
 
     public ag(sf sfVar, hi hiVar, int i, int i2, Consumer consumer) {
         this.a = sfVar;
@@ -40,7 +40,7 @@ public final class ag {
         this.e.accept(frameLayout);
         final ScrollView scrollView = new ScrollView(this.a);
         scrollView.setVerticalScrollBarEnabled(false);
-        scrollView.setPadding(0, this.b.a(56.0f) + this.c, 0, this.d);
+        scrollView.setPadding(0, hi.a(this.b.a, 56.0f) + this.c, 0, this.d);
         scrollView.setClipToPadding(false);
         frameLayout.addView(scrollView, new FrameLayout.LayoutParams(-1, -1));
         if (this.f != null) {
@@ -48,7 +48,7 @@ public final class ag {
         }
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
-        linearLayout.setPadding(this.b.a(8.0f), 0, this.b.a(8.0f), this.b.a(20.0f) + this.d);
+        linearLayout.setPadding(hi.a(this.b.a, 8.0f), 0, hi.a(this.b.a, 8.0f), hi.a(this.b.a, 20.0f) + this.d);
         scrollView.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
         final TextView textView = new TextView(this.a);
         textView.setText(str);
@@ -56,21 +56,21 @@ public final class ag {
         textView.setTextColor(this.b.e());
         textView.setTypeface(Typeface.create("sans-serif-medium", 1));
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams.leftMargin = this.b.a(16.0f);
-        layoutParams.topMargin = this.b.a(8.0f);
-        layoutParams.bottomMargin = this.b.a(14.0f);
+        layoutParams.leftMargin = hi.a(this.b.a, 16.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 8.0f);
+        layoutParams.bottomMargin = hi.a(this.b.a, 14.0f);
         textView.setLayoutParams(layoutParams);
         linearLayout.addView(textView);
         consumer.accept(linearLayout);
         final TextView textView2 = new TextView(this.a);
         textView2.setText(str);
         textView2.setTextSize(2, 16.0f);
-        x5.a("F2vwctlcGol1IYrMtWcl/xRmcfKa9MvNcakKU6TY3Rs=", "ezRqywcki51rB36l", "aes", 1, textView2);
+        x5.a("nIxJO9f7x55Mq1ySzCQp2XMjSEa+KTojfxkEu5qHs+E=", "OsU7k34zQJzW94pg", "aes", 1, textView2);
         textView2.setTextColor(this.b.e());
         textView2.setVisibility(4);
         FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-2, -2);
         layoutParams2.gravity = 49;
-        layoutParams2.topMargin = this.b.a(16.0f) + this.c;
+        layoutParams2.topMargin = hi.a(this.b.a, 16.0f) + this.c;
         textView2.setLayoutParams(layoutParams2);
         LinearLayout linearLayout2 = new LinearLayout(this.a);
         linearLayout2.setOrientation(1);
@@ -79,7 +79,7 @@ public final class ag {
         layoutParams3.gravity = 48;
         frameLayout.addView(linearLayout2, layoutParams3);
         FrameLayout frameLayout2 = new FrameLayout(this.a);
-        frameLayout2.setLayoutParams(new LinearLayout.LayoutParams(-1, this.b.a(56.0f) + this.c));
+        frameLayout2.setLayoutParams(new LinearLayout.LayoutParams(-1, hi.a(this.b.a, 56.0f) + this.c));
         frameLayout2.addView(textView2);
         linearLayout2.addView(frameLayout2);
         a(frameLayout);
@@ -99,6 +99,10 @@ public final class ag {
                 ag.this.b(scrollView, textView, textView2);
             }
         });
+        BiConsumer biConsumer = this.j;
+        if (biConsumer != null) {
+            biConsumer.accept(frameLayout, scrollView);
+        }
         return frameLayout;
     }
 
@@ -124,9 +128,9 @@ public final class ag {
                 ag.this.b(view);
             }
         });
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(this.b.a(24.0f), this.b.a(24.0f));
-        layoutParams.leftMargin = this.b.a(16.0f);
-        layoutParams.topMargin = this.b.a(16.0f) + this.c;
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(hi.a(this.b.a, 24.0f), hi.a(this.b.a, 24.0f));
+        layoutParams.leftMargin = hi.a(this.b.a, 16.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 16.0f) + this.c;
         layoutParams.gravity = 51;
         frameLayout.addView(imageView, layoutParams);
     }
@@ -142,9 +146,9 @@ public final class ag {
                 ag.this.a(view);
             }
         });
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(this.b.a(24.0f), this.b.a(24.0f));
-        layoutParams.rightMargin = this.b.a(16.0f);
-        layoutParams.topMargin = this.b.a(16.0f) + this.c;
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(hi.a(this.b.a, 24.0f), hi.a(this.b.a, 24.0f));
+        layoutParams.rightMargin = hi.a(this.b.a, 16.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 16.0f) + this.c;
         layoutParams.gravity = 53;
         imageView.setLayoutParams(layoutParams);
         return imageView;

@@ -9,8 +9,10 @@ import android.os.Looper;
 import android.view.View;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
 import com.ss.android.ugc.aweme.comment.model.Comment;
 import com.windukk.hook.HookBridge;
+import com.windukk.mod.hooks.CommentSelectionHooks;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -18,10 +20,10 @@ import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class el {
     public static final String[] a;
     public static final String[] b;
@@ -32,136 +34,102 @@ public abstract class el {
     public static Constructor g;
     public static Class h;
     public static Object i;
+    public static final String[] j;
+    public static Class k;
+    public static Constructor l;
 
     static {
-        a = new String[]{"icon_image", "icon_arrow_down_to_line"};
+        a = new String[]{"icon_multiple_select", "icon_checkbox_on_rectangle", "icon_image"};
+        j = new String[]{"icon_arrow_turn_up_right", "icon_paperplane"};
         b = new String[]{"com.zhiliaoapp.musically", "com.ss.android.ugc.trill"};
         c = new Handler(Looper.getMainLooper());
     }
 
-    public static ArrayList a(final Fragment fragment, Object obj, final Comment comment, final WeakReference weakReference) {
-        int i2;
-        Constructor<?> constructor;
-        Object obj2;
-        Context context;
-        if (!(obj instanceof List)) {
-            return null;
-        }
-        synchronized (el.class) {
-            if (g == null) {
-                e9 e9Var = com.windukk.mod.j.a;
-                Class<?> cls = Class.forName("X.17d6");
-                ClassLoader classLoader = cls.getClassLoader();
-                Class<?> cls2 = Class.forName("kotlin.jvm.functions.Function0", false, classLoader);
-                Constructor<?>[] declaredConstructors = cls.getDeclaredConstructors();
-                int length = declaredConstructors.length;
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= length) {
-                        constructor = null;
-                        break;
-                    }
-                    constructor = declaredConstructors[i3];
-                    Class<?>[] parameterTypes = constructor.getParameterTypes();
-                    if (parameterTypes.length == 6 && parameterTypes[0] == String.class && parameterTypes[1] == Integer.class && parameterTypes[2] == String.class && parameterTypes[3] == cls2 && parameterTypes[5] == Integer.TYPE) {
-                        break;
-                    }
-                    i3++;
-                }
-                if (constructor != null) {
-                    constructor.setAccessible(true);
-                    d = com.windukk.mod.j.a.a(cls);
-                    e = com.windukk.mod.j.b.a(cls);
-                    f = com.windukk.mod.k.a.a(e.getType());
-                    h = cls2;
-                    try {
-                        e9 e9Var2 = p9.a;
-                        Class<?> cls3 = Class.forName("kotlin.Unit", false, classLoader);
-                        try {
-                            obj2 = cls3.getField("INSTANCE").get(null);
-                        } catch (Throwable th) {
-                            obj2 = p9.a.a(cls3).get(null);
-                        }
-                    } catch (Throwable th2) {
-                        obj2 = null;
-                    }
-                    i = obj2;
-                    g = constructor;
+    public static java.util.ArrayList a(final androidx.fragment.app.Fragment r32, java.lang.Object r33, final com.ss.android.ugc.aweme.comment.model.Comment r34, java.lang.Object r35, java.lang.Object r36, final java.lang.ref.WeakReference r37, boolean r38) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.el.a(androidx.fragment.app.Fragment, java.lang.Object, com.ss.android.ugc.aweme.comment.model.Comment, java.lang.Object, java.lang.Object, java.lang.ref.WeakReference, boolean):java.util.ArrayList");
+    }
+
+    public static void a(Context context, List list, Comment comment) {
+        com.windukk.mod.hooks.commentimage.a aVar;
+        CommentSelectionHooks.a();
+        try {
+            ExecutorService executorService = fl.a;
+            Iterator it = list.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    aVar = null;
+                    break;
                 } else {
-                    throw new NoSuchMethodException(cls.getName() + " default-mask constructor");
+                    aVar = fl.a((View) it.next(), comment);
+                    if (aVar != null) {
+                        break;
+                    }
                 }
             }
-        }
-        List list = (List) obj;
-        int i4 = -1;
-        for (i2 = 0; i2 < list.size(); i2++) {
-            Object obj3 = list.get(i2);
-            if (g.getDeclaringClass().isInstance(obj3)) {
-                Object obj4 = d.get(obj3);
-                if ("ttu_save_comment_image".equals(obj4)) {
-                    return null;
-                }
-                if ("copy".equals(obj4) && i4 < 0) {
-                    i4 = i2;
-                }
+            if (aVar == null) {
+                fl.b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
+                return;
             }
+            lp lpVar = CommentSelectionHooks.a;
+            if (lpVar != null && !lpVar.t) {
+                if (lpVar.b == aVar.a) {
+                    RecyclerView.ViewHolder viewHolder = aVar.b;
+                    if (!lpVar.c.containsKey(fl.a(comment))) {
+                        lpVar.b(viewHolder, comment);
+                    }
+                    lpVar.f();
+                    lpVar.e();
+                    kp kpVar = lpVar.n;
+                    if (kpVar != null) {
+                        kpVar.invalidateSelf();
+                    }
+                    lpVar.b.invalidate();
+                    return;
+                }
+                lpVar.a(true);
+            }
+            lp lpVar2 = new lp(context, aVar.a);
+            if (!lpVar2.a(aVar.b, comment)) {
+                lpVar2.a(true);
+                fl.b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
+            } else {
+                CommentSelectionHooks.a = lpVar2;
+            }
+        } catch (Throwable th) {
+            String decrypt = "Comment selection overlay start failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            fl.b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
         }
-        if (i4 < 0 || (context = fragment.getContext()) == null) {
-            return null;
-        }
-        final Context applicationContext = context.getApplicationContext();
-        String decrypt = "ttu_save_comment_image";
-        return a(list, i4 + 1, g.newInstance(decrypt, a(context.getResources(), context.getPackageName(), a), k7.a("comment_save_image", "Сохранить как изображение"), a(decrypt, new Runnable() {
+    }
+
+    public static Object a(final Fragment fragment, Context context, final Object obj) {
+        v9 v9Var = com.windukk.mod.r0.d;
+        final Method a2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        String decrypt = "ttu_share_comment";
+        return g.newInstance(decrypt, a(context.getResources(), context.getPackageName(), j), k7.a("comment_share", "Поделиться"), a(decrypt, new Runnable() {
             @Override
             public final void run() {
-                el.a(fragment, weakReference, applicationContext, comment);
+                el.a(fragment, a2, obj);
             }
-        }), null, 48), list.get(i4), 16);
+        }), null, 48);
     }
 
-    public static ArrayList a(Fragment fragment, Object obj, Comment comment, Object obj2) {
-        Object a2;
-        if (obj instanceof List) {
-            Boolean bool = Boolean.TRUE;
-            v9 v9Var = com.windukk.mod.s0.a;
-            if (bool.equals(v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(null, null))) {
-                List list = (List) obj;
-                int i2 = -1;
-                int i3 = -1;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    Object obj3 = list.get(i4);
-                    if (g.getDeclaringClass().isInstance(obj3)) {
-                        Object obj4 = d.get(obj3);
-                        if ("repost".equals(obj4)) {
-                            return null;
-                        }
-                        if (i3 < 0) {
-                            i3 = i4;
-                        }
-                        if ("ttu_save_comment_image".equals(obj4)) {
-                            i2 = i4;
-                        }
-                    }
-                }
-                Context context = fragment.getContext();
-                if (context == null || (a2 = a(fragment, context, comment, obj2)) == null) {
-                    return null;
-                }
-                if (i2 >= 0) {
-                    return a(list, i2 + 1, a2, list.get(i2), 16);
-                }
-                if (i3 >= 0) {
-                    return a(list, i3, a2, list.get(i3), 1);
-                }
-                return a(list, 0, a2, (Object) null, 17);
-            }
+    public static void a(Fragment fragment, Method method, Object obj) {
+        try {
+            a(fragment);
+            method.invoke(obj, null);
+        } catch (ReflectiveOperationException e2) {
+            String decrypt = "Comment share click error";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(decrypt), e2);
         }
-        return null;
     }
 
-    public static java.lang.Object a(final androidx.fragment.app.Fragment r17, android.content.Context r18, com.ss.android.ugc.aweme.comment.model.Comment r19, java.lang.Object r20) {
+    public static java.lang.Object a(final androidx.fragment.app.Fragment r10, android.content.Context r11, com.ss.android.ugc.aweme.comment.model.Comment r12, java.lang.Object r13, final java.lang.Object r14) {
 
-        throw new UnsupportedOperationException("Method not decompiled: Z.el.a(androidx.fragment.app.Fragment, android.content.Context, com.ss.android.ugc.aweme.comment.model.Comment, java.lang.Object):java.lang.Object");
+        throw new UnsupportedOperationException("Method not decompiled: Z.el.a(androidx.fragment.app.Fragment, android.content.Context, com.ss.android.ugc.aweme.comment.model.Comment, java.lang.Object, java.lang.Object):java.lang.Object");
     }
 
     public static void a(Method method, Object obj, Fragment fragment) {
@@ -175,28 +143,22 @@ public abstract class el {
         }
     }
 
-    public static ArrayList a(List list, int i2, Object obj, Object obj2, int i3) {
-        Object obj3 = e.get(obj);
-        Object obj4 = obj2 == null ? null : e.get(obj2);
-        if (obj3 != null) {
-            if (obj2 == null) {
-                Field field = f;
-                field.setInt(obj3, i3 | field.getInt(obj3));
-            } else if (obj4 != null) {
-                int i4 = f.getInt(obj4);
-                f.setInt(obj4, (~i3) & i4);
-                Field field2 = f;
-                field2.setInt(obj3, (i4 & i3) | field2.getInt(obj3));
-            }
+    public static void a(ArrayList arrayList) {
+        Constructor constructor = l;
+        if (constructor == null) {
+            return;
         }
         try {
-            list.add(i2, obj);
-            return null;
-        } catch (UnsupportedOperationException e2) {
-            ArrayList arrayList = new ArrayList(list);
-            arrayList.add(i2, obj);
-            return arrayList;
+            arrayList.add(constructor.newInstance(3));
+        } catch (Throwable th) {
+            String decrypt = "Comment menu spacer create error";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
         }
+    }
+
+    public static boolean a(Object obj) {
+        return (obj == null || k == null || obj.getClass() != k) ? false : true;
     }
 
     public static Object a(final String str, final Runnable runnable) {
@@ -235,7 +197,7 @@ public abstract class el {
         try {
             runnable.run();
         } catch (Throwable th) {
-            String a2 = dm.a("FBPWonJ1FtmHTJo5+WsoT8XbKyJIn49KEHIbaN8KCWYD8CFm+B2nDyPKVJya/xDM", "UxTnl02HCxX81C8k", "aes", new StringBuilder(), str);
+            String a2 = dm.a("DLlZ2oIMTOgrqRL+EcO5PPW12F+1t3bWbFalug5hp+Cv1i1KqYkckuWvo1PQgUQ3", "zUZ6oyBDm2ZeVuBm", "aes", new StringBuilder(), str);
             Object obj2 = g7.a;
             g7.a(6, String.valueOf(a2), th);
         }
@@ -275,7 +237,7 @@ public abstract class el {
         } else {
             try {
                 e9 e9Var = x7.a;
-                Class<?> cls = Class.forName("X.17lx");
+                Class<?> cls = Class.forName("X.1Mwd");
                 Field a2 = x7.a.a(cls);
                 for (Class<?> cls2 = fragment.getClass(); cls2 != null && cls2 != Fragment.class; cls2 = cls2.getSuperclass()) {
                     for (Field field : cls2.getDeclaredFields()) {
@@ -317,7 +279,7 @@ public abstract class el {
         c.postDelayed(new Runnable() {
             @Override
             public final void run() {
-                fl.a(context, arrayList, comment);
+                el.a(context, arrayList, comment);
             }
         }, 350L);
     }
@@ -350,17 +312,12 @@ public abstract class el {
         }
     }
 
-    public static void a(v9 v9Var, e9 e9Var, e9 e9Var2, e9 e9Var3) {
+    public static void a(v9 v9Var, e9 e9Var, e9 e9Var2, e9 e9Var3, e9 e9Var4, boolean z) {
         try {
             Class<?> a2 = v9Var.a.a();
             Method a3 = v9Var.a(a2, List.class);
-            Field field = null;
             Field a4 = e9Var2 == null ? null : e9Var2.a(a2);
-            Field a5 = e9Var.a(a4 == null ? a2 : a4.getType());
-            if (e9Var3 != null) {
-                field = e9Var3.a(a2);
-            }
-            HookBridge.hookMethod(a3, new dl(a4, a5, field));
+            HookBridge.hookMethod(a3, new dl(a4, z, e9Var.a(z ? a4.getType() : a2), e9Var3 == null ? null : e9Var3.a(a2), e9Var4 == null ? null : e9Var4.a(a2)));
             a2.getClass();
             a3.getName();
         } catch (Throwable th) {

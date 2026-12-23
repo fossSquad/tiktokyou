@@ -2,6 +2,7 @@ package Z;
 
 import android.content.SharedPreferences;
 import com.windukk.mod.Main;
+import com.windukk.stable.RemoteConfig;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,8 +14,6 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class zm {
     public static final zm a;
     public static final List b;
@@ -23,7 +22,7 @@ public final class zm {
 
     static {
         a = new zm();
-        b = CollectionsKt.listOf(new String[]{"https://api.ttyou.app/", "https://tiktokyou.yzewe.ru/", "https://tiktokyou-fb.yzewe.ru/"});
+        b = RemoteConfig.HOSTS;
         c = new HashMap();
     }
 
@@ -43,40 +42,7 @@ public final class zm {
     }
 
     public static java.lang.String d() {
-        /*
-            java.lang.String r0 = Z.zm.d
-            if (r0 == 0) goto L5
-            return r0
-        L5:
-            android.content.SharedPreferences r0 = b()
-            r1 = 0
-            if (r0 == 0) goto L1b
-            java.lang.String r2 = "e6PShQxLpJkshuMd"
-            java.lang.String r3 = "aes"
-            java.lang.String r4 = "NzYI4IoYFRQNyIYiEA/KxcQMvX3rUV2MITV3uD82QhE="
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r2, r3)
-            java.lang.String r0 = r0.getString(r2, r1)
-            goto L1c
-        L1b:
-            r0 = r1
-        L1c:
-            if (r0 == 0) goto L29
-            java.util.List r2 = Z.zm.b
-            boolean r2 = r2.contains(r0)
-            if (r2 == 0) goto L27
-            r1 = r0
-        L27:
-            if (r1 != 0) goto L33
-        L29:
-            java.util.List r0 = Z.zm.b
-            r1 = 0
-            java.lang.Object r0 = r0.get(r1)
-            r1 = r0
-            java.lang.String r1 = (java.lang.String) r1
-        L33:
-            Z.zm.d = r1
-            return r1
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.zm.d():java.lang.String");
     }
 

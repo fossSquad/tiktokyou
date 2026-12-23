@@ -46,8 +46,6 @@ import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class k3 {
     public static final ExecutorService a = Executors.newSingleThreadExecutor(new ThreadFactory() {
         @Override
@@ -121,9 +119,9 @@ public abstract class k3 {
             if (th != null) {
                 throw th;
             }
-            throw new IllegalStateException(d3.a("fbUg56TepZasDiPeW6VaH+QYFB0Lv6wQ8ID74EDK4W35kdwbWpMVbdvuD2ztItku", "TidmkxCSoNu4Fc55", "aes", new StringBuilder().append(str)));
+            throw new IllegalStateException(ks.a("Ltd/9uWw76r/BZHnK+6Oxgy95FTk9NG8WMOdqKa+cLJm6qel1j4PX5yakhm7PMWg", "Ar96mRkPlyVWvBeM", "aes", new StringBuilder().append(str)));
         }
-        throw new IllegalStateException(d3.a("u2Ngd0+w1TuZBCIJsiXwb25NAANlGsZKafeDsJ1iW3YHFkqtFr7za7ndnG0Tucs4", "XsJWtEvxPEk9e1HH", "aes", new StringBuilder().append(str)).toString());
+        throw new IllegalStateException(ks.a("kpD7SwhUoYFK2IwvX6OidnHAR0jHBVQhp6n+cT5oGHV4xYgNfq1fQCrP6NOyH9kV", "xvBx8CwGR2p4wyKS", "aes", new StringBuilder().append(str)).toString());
     }
 
     public static final void a(Context context, p4 p4Var, l3 l3Var, fg fgVar, final u3 u3Var, boolean z) {
@@ -153,7 +151,7 @@ public abstract class k3 {
                 if (z) {
                     Function0 function0 = new Function0() {
                         public final Object invoke() {
-                            return k3.a(u3Var, th);
+                            return k3.a(u3.this, th);
                         }
                     };
                     fgVar.getClass();
@@ -161,7 +159,7 @@ public abstract class k3 {
                 } else {
                     Function0 function02 = new Function0() {
                         public final Object invoke() {
-                            return k3.b(u3Var, th);
+                            return k3.b(u3.this, th);
                         }
                     };
                     fgVar.getClass();
@@ -367,10 +365,10 @@ public abstract class k3 {
         String string2 = mediaFormat2.getString("mime");
         String str = string2 != null ? string2 : "";
         if (!SetsKt.setOf(new String[]{"video/avc", "video/hevc", "video/mp4v-es", "video/av01"}).contains(string)) {
-            throw new IllegalStateException(dm.a("bJZTLcKbI9asrGKtAGBMuIAOi0HKoy7o3izvo8CBp33pmlOVypbAtz6Nu9r9ESyV", "zAACs34NkP9dYypR", "aes", new StringBuilder(), string).toString());
+            throw new IllegalStateException(dm.a("ybfOJPQt5aFbUltQ7A2VChsPZG+BBo5WcaJ7iixIGW1xMl/nKGaX8wj5Hg8/Uuu2", "QwZUjU72UEkaS7RL", "aes", new StringBuilder(), string).toString());
         }
         if (!SetsKt.setOf(new String[]{"audio/mp4a-latm", "audio/mpeg", "audio/opus", "audio/vorbis"}).contains(str)) {
-            throw new IllegalStateException(dm.a("I0PkLEzpRrDB4973cllPa5r1pYmnyKk3IzJc7IovOwHO7scGyx0nbP1JCZPlC8pQ", "gNQpasyC7juMyTwt", "aes", new StringBuilder(), str).toString());
+            throw new IllegalStateException(dm.a("59RviSOS5lt6IDB15HlEx58qglnUvNiZ7EXAZWOTBFom4hvTuwqEv6Ttx/MvshCR", "kzeIriGtTW6DopWC", "aes", new StringBuilder(), str).toString());
         }
     }
 
@@ -419,7 +417,7 @@ public abstract class k3 {
         if (obj == null) {
             obj = Long.valueOf(p4Var.a);
         }
-        String a2 = d3.a("pWhMjnHXFY9j/SnxWM1sbytnpy1b7sunXZxhqBOPJnE=", "MN1UBDdJJdRYaDxT", "aes", new StringBuilder().append("TikTok_").append(obj));
+        String a2 = ks.a("wkSnOzYwzesCTWdrdxDX/TsoqOCUKzZNz9R5T1AxWNk=", "dMlhhh4spX8YqM7O", "aes", new StringBuilder().append("TikTok_").append(obj));
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", a2);
         contentValues.put("mime_type", "video/mp4");

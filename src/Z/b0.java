@@ -10,6 +10,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import com.windukk.mod.Main;
+import com.windukk.stable.NativeCrashGuard;
+import com.windukk.stable.RemoteConfig;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
@@ -24,8 +26,6 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class b0 {
     public static final b0 a;
     public static final Handler b;
@@ -93,6 +93,14 @@ public final class b0 {
         String decrypt = "settings";
         b0Var.getClass();
         a(context, decrypt, 20000L);
+    }
+
+    public static boolean c() {
+        if (NativeCrashGuard.areHooksDisabled() || !RemoteConfig.isFeatureEnabled("auto_streak")) {
+            return false;
+        }
+        ac.a.getClass();
+        return ac.e().t;
     }
 
     public static final void b(Context context, String str) {
@@ -188,8 +196,7 @@ public final class b0 {
             Context applicationContext = context.getApplicationContext();
             ac.a(applicationContext);
         }
-        ac.a.getClass();
-        if (!ac.e().t) {
+        if (!c()) {
             a(context);
             c.set(false);
             b.removeCallbacks(g);
@@ -211,10 +218,9 @@ public final class b0 {
             Context applicationContext = context.getApplicationContext();
             ac.a(applicationContext);
         }
-        ac acVar = ac.a;
-        acVar.getClass();
-        if (ac.e().t) {
+        if (c()) {
             ZonedDateTime now = ZonedDateTime.now();
+            ac acVar = ac.a;
             acVar.getClass();
             ZonedDateTime withNano = now.withHour(ac.e().u).withMinute(ac.e().v).withSecond(0).withNano(0);
             final LocalDate localDate2 = null;
@@ -226,6 +232,7 @@ public final class b0 {
             }
             if (localDate != null) {
                 String localDate3 = localDate.toString();
+                acVar.getClass();
                 String str2 = ac.e().w;
                 if (str2 == null) {
                     str2 = "";

@@ -1,23 +1,18 @@
 package Z;
 
 import com.windukk.hook.HookMethod;
-import java.lang.reflect.Proxy;
-import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 class n2 extends HookMethod {
-    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        Object result = hookMethodParam.getResult();
-        if (result == null) {
-            return;
+    final  Object a;
+
+    public n2(Object obj) {
+        this.a = obj;
+    }
+
+    public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
+        Object[] objArr = hookMethodParam.args;
+        if ((objArr[0] instanceof Boolean) && objArr[1] == null) {
+            objArr[1] = this.a;
         }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        linkedHashMap.put(k8.a.c[0], Boolean.TRUE);
-        Class<?>[] interfaces = result.getClass().getInterfaces();
-        if (interfaces.length != 0) {
-            result = Proxy.newProxyInstance(result.getClass().getClassLoader(), interfaces, new r2(linkedHashMap, result));
-        }
-        hookMethodParam.setResult(result);
     }
 }

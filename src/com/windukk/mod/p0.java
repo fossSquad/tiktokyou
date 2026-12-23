@@ -10,8 +10,6 @@ import android.os.Looper;
 import com.windukk.stable.DynamicUpdates;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class p0 {
     public final Context a;
     public final Uri b;
@@ -102,9 +100,9 @@ public final class p0 {
                 if (str2 == null || !str2.toLowerCase(Locale.US).endsWith(".ttydyn")) {
                     String path = this.b.getPath();
                     if (path == null) {
-                        str = "5CyCHnVDcxW2ZR4T";
+                        str = "u3uip9kily5H0cl0";
                     } else if (!path.toLowerCase(Locale.US).endsWith(".ttydyn")) {
-                        str = "5CyCHnVDcxW2ZR4T";
+                        str = "u3uip9kily5H0cl0";
                     }
                 }
             }
@@ -125,7 +123,7 @@ public final class p0 {
             b(1, "dynamic_manual_title", "dynamic_manual_subtitle", "ic_dynamic_update", false);
             return;
         }
-        str = "5CyCHnVDcxW2ZR4T";
+        str = "u3uip9kily5H0cl0";
         b(2, "dynamic_manual_incompatible_title", "dynamic_manual_incompatible_subtitle", "ic_dynamic_incompatible", false);
     }
 

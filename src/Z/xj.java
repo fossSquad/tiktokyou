@@ -19,8 +19,6 @@ import ni.shikatu.kotlinx.serialization.json.Json;
 import ni.shikatu.kotlinx.serialization.json.JsonBuilder;
 import ni.shikatu.kotlinx.serialization.json.JsonKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class xj {
     public static final Json a = JsonKt.Json$default((Json) null, new Function1() {
         public final Object invoke(Object obj) {
@@ -75,10 +73,10 @@ public abstract class xj {
                     return str;
                 }
             }
-            return "47.9.3";
+            return "48.2.4";
         } catch (Throwable th) {
             g7.a(6, g7.a("Failed to read host version name", new Object[0]), th);
-            return "47.9.3";
+            return "48.2.4";
         }
     }
 

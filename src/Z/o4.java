@@ -20,8 +20,6 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class o4 {
     public static final o4 a;
     public static final ExecutorService b;
@@ -128,7 +126,7 @@ public final class o4 {
         try {
             Result.Companion companion = Result.Companion;
             o4Var.getClass();
-            obj = ResultCompat.constructor(a(str, video));
+            obj = ResultCompat.constructor(a(video, str));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
@@ -165,8 +163,8 @@ public final class o4 {
         function1.invoke(list);
     }
 
-    public static java.util.List a(java.lang.String r36, com.ss.android.ugc.aweme.feed.model.Video r37) {
+    public static java.util.List a(com.ss.android.ugc.aweme.feed.model.Video r36, java.lang.String r37) {
 
-        throw new UnsupportedOperationException("Method not decompiled: Z.o4.a(java.lang.String, com.ss.android.ugc.aweme.feed.model.Video):java.util.List");
+        throw new UnsupportedOperationException("Method not decompiled: Z.o4.a(com.ss.android.ugc.aweme.feed.model.Video, java.lang.String):java.util.List");
     }
 }

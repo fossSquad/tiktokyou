@@ -24,8 +24,6 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class c6 extends BaseActivity {
     public static final int j = Color.parseColor("#1E1E1E");
     public static final int k = Color.parseColor("#F2F2F2");
@@ -62,6 +60,7 @@ public class c6 extends BaseActivity {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
         layoutParams.topMargin = a(8.0f);
         linearLayout.addView(textView, layoutParams);
+        gs.a(textView, this.a, ss.f);
         TextView textView2 = new TextView(this);
         textView2.setText(k7.a("filter_words_desc"));
         textView2.setTextSize(2, 14.0f);
@@ -106,7 +105,7 @@ public class c6 extends BaseActivity {
         textView3.setText(k7.a("filter_words_add"));
         textView3.setTextSize(2, 14.0f);
         textView3.setTextColor(parseColor);
-        x5.a("dDu7fFOqsdlW1AR9jhz+9jPQCxC1dX9v8c0A06N6q28qn8LNMsm+Sr3pzTpCi7dU", "0GT9bq1DdOHERtaI", "aes", 0, textView3);
+        x5.a("U2ElQ0CgmrOPx1R0b59j8LmRDVwZ8NKqOdozJFIjB7TY4j3yhi08GTTk6F1R1ou3", "643CZjp3uMTG6x41", "aes", 0, textView3);
         textView3.setPadding(a(12.0f), a(8.0f), 0, a(8.0f));
         textView3.setVisibility(8);
         textView3.setOnClickListener(new View.OnClickListener() {
@@ -188,7 +187,7 @@ public class c6 extends BaseActivity {
     }
 
     public final void d() {
-        fc a = new fc(this).b((CharSequence) k7.a("filter_words_clear_title")).a((CharSequence) k7.a("filter_words_clear_desc"));
+        fc a = new fc(this).b(k7.a("filter_words_clear_title")).a((CharSequence) k7.a("filter_words_clear_desc"));
         a.b(k7.a("filter_words_clear_confirm"), new Runnable() {
             @Override
             public final void run() {
@@ -209,10 +208,10 @@ public class c6 extends BaseActivity {
         this.c = identifier2 > 0 ? getResources().getDimensionPixelSize(identifier2) : 0;
         LinkedHashSet linkedHashSet = this.d;
         bc a = y5.a();
-        if (a.R == null) {
-            a.R = new LinkedHashSet();
+        if (a.T == null) {
+            a.T = new LinkedHashSet();
         }
-        LinkedHashSet linkedHashSet2 = a.R;
+        LinkedHashSet linkedHashSet2 = a.T;
         linkedHashSet.addAll(linkedHashSet2);
         Window window = getWindow();
         window.setSoftInputMode(16);

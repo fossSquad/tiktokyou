@@ -3,8 +3,6 @@ package Z;
 import android.os.SystemClock;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class q4 {
     public final long a;
     public final String b;
@@ -48,6 +46,6 @@ public final class q4 {
         boolean z = this.c;
         String str2 = this.d;
         String str3 = this.e;
-        return io.a("COL6ELthiA6NhHRfy+rF4Lv9yc1o5Bqr73RldUAibv0=", "eg55TuGlqcYtNEbk", "aes", io.a("LN5We5/miei4DI/OHYpth3aKEhgpYfZcyXiHISfBVvNPbuwBbNkyQrwYjCQF7f0c", "PPSsJys4Xu7nfszD", "aes", io.a("YsEfDCiUT+7LNrTIZSSQiyTjGQFWHWAi5mQni05qnAs=", "vMioam9EuGr2lsmH", "aes", new StringBuilder().append("MediaTarget(sessionId=").append(j), str).append(", audioOnly=").append(z), str2), str3).append(", createdAtMs=").append(this.f).append(")").toString();
+        return qp.a("e4f7PwVd9CwZENLtFXx7oLWxEtYy88CqTyp8oKXlkT4=", "EGxVTjJuvVSQKwsp", "aes", qp.a("+zjkiZhpkkwCYvv00VXWwIEauIPfY54cEgjhVFqJGdC2BuxtStKOHTuqPRZFaIne", "3uLLBumiPoklPExg", "aes", qp.a("54RAeaBV0vGX+ZmYieK4h075SaFiJ154YKYV0cWJdbA=", "WagmxfjlCjNYC9GJ", "aes", new StringBuilder().append("MediaTarget(sessionId=").append(j), str).append(", audioOnly=").append(z), str2), str3).append(", createdAtMs=").append(this.f).append(")").toString();
     }
 }

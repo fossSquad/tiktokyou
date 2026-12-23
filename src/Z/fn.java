@@ -46,8 +46,6 @@ import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.sequences.SequencesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class fn {
     public final bn A;
     public final HashSet B;
@@ -237,7 +235,7 @@ public final class fn {
         gradientDrawable2.setColor(i);
         gradientDrawable2.setCornerRadius(a13);
         childAt.setBackground(gradientDrawable2);
-        this.g.b((CharSequence) a(this.b.b, new Object[0]));
+        this.g.b(a(this.b.b, new Object[0]));
         LinearLayout a14 = this.g.a();
         a14.setShowDividers(0);
         this.g.getClass();
@@ -299,9 +297,8 @@ public final class fn {
         diVar.setOnScrollListener(new rg(this));
     }
 
-    public static final boolean a(fn fnVar, tm tmVar) {
-        String str = tmVar.a;
-        return fnVar.B.contains(str) ^ fnVar.C;
+    public static final void a(Function0 function0) {
+        function0.invoke();
     }
 
     public static final void b(fn fnVar) {
@@ -402,25 +399,17 @@ public final class fn {
         throw new UnsupportedOperationException("Method not decompiled: Z.fn.g():void");
     }
 
+    public static final boolean a(fn fnVar, tm tmVar) {
+        String str = tmVar.a;
+        return fnVar.B.contains(str) ^ fnVar.C;
+    }
+
     public final void b() {
         ValueAnimator valueAnimator = this.P;
         if (valueAnimator != null) {
             valueAnimator.cancel();
         }
         this.P = null;
-    }
-
-    public static String a(tm tmVar) {
-        String str = tmVar.c;
-        if (str != null) {
-            if (StringsKt.isBlank(str)) {
-                str = null;
-            }
-            if (str != null) {
-                return "@" + str;
-            }
-        }
-        return null;
     }
 
     public final void c() {
@@ -441,7 +430,7 @@ public final class fn {
         View.OnClickListener onClickListener = str != null ? new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                fn.b(fnVar, view);
+                fn.b(fn.this, view);
             }
         } : null;
         this.p.setOnClickListener(onClickListener);
@@ -449,12 +438,21 @@ public final class fn {
         g();
     }
 
-    public static final void b(fn fnVar, View view) {
-        fnVar.a(true);
+    public static String a(tm tmVar) {
+        String str = tmVar.c;
+        if (str != null) {
+            if (StringsKt.isBlank(str)) {
+                str = null;
+            }
+            if (str != null) {
+                return "@" + str;
+            }
+        }
+        return null;
     }
 
-    public static final void a(Function0 function0) {
-        function0.invoke();
+    public static final void b(fn fnVar, View view) {
+        fnVar.a(true);
     }
 
     public static final void b(fn fnVar, List list) {
@@ -551,7 +549,7 @@ public final class fn {
         ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                fn.a(fnVar, valueAnimator);
+                fn.a(fn.this, valueAnimator);
             }
         });
         ofInt.addListener(new tg(this));
@@ -583,7 +581,7 @@ public final class fn {
             d();
             List list = SequencesKt.toList(SequencesKt.map(SequencesKt.filter(CollectionsKt.asSequence(this.y), new Function1() {
                 public final Object invoke(Object obj) {
-                    return Boolean.valueOf(fn.a(fnVar, (tm) obj));
+                    return Boolean.valueOf(fn.a(fn.this, (tm) obj));
                 }
             }), en.a));
             if (this.C && this.D) {
@@ -615,7 +613,7 @@ public final class fn {
                 String formatElapsedTime = DateUtils.formatElapsedTime(size);
                 sb.append(a(decrypt2, formatElapsedTime));
             }
-            final fc a = new fc(this.a).b((CharSequence) this.i).a((CharSequence) sb.toString());
+            final fc a = new fc(this.a).b(this.i).a((CharSequence) sb.toString());
             a.x = new Runnable() {
                 @Override
                 public final void run() {
@@ -660,7 +658,7 @@ public final class fn {
         fcVar.c(new Runnable() {
             @Override
             public final void run() {
-                fn.a(fnVar, list);
+                fn.a(fn.this, list);
             }
         });
     }
@@ -669,7 +667,7 @@ public final class fn {
         fnVar.g.c(new Runnable() {
             @Override
             public final void run() {
-                fn.b(fnVar, list);
+                fn.b(fn.this, list);
             }
         });
     }
@@ -708,7 +706,7 @@ public final class fn {
         a.setCompoundDrawablePadding(Main.dp(4.0f));
         this.g.getClass();
         int a7 = Main.dp(16.0f);
-        BitmapDrawable a8 = this.g.a(dm.a("pOpqr8+ewWAdcB5JdHdCOZrFZKO0xtCBprs+o2ysaXvlw9cJH0yRVs633zCeOHML", "QwAc0IcUxK5DQAmf", "aes", new StringBuilder(), str));
+        BitmapDrawable a8 = this.g.a(dm.a("/oYtuqArWmuyUuIv+W6goTh7niW0AlWJXhm0btdGevadM5On+QYx8VC5o5q6I6RX", "bNauB3JQY7hinBai", "aes", new StringBuilder(), str));
         if (a8 == null) {
             a8 = null;
         } else {

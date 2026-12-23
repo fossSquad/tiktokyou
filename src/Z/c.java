@@ -1,18 +1,31 @@
 package Z;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-public final class c implements Runnable {
-    public final  m a;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
 
-    public c(m mVar) {
-        this.a = mVar;
-    }
-
+public final class c implements View.OnClickListener {
     @Override
-    public final void run() {
-        m mVar = this.a;
-        mVar.f = false;
-        n.b(mVar, false);
+    public final void onClick(View view) {
+        if (ac.a() == null) {
+            return;
+        }
+        boolean z = ac.e().f;
+        boolean z2 = !z;
+        if (!z) {
+            ArrayList arrayList = new ArrayList(n.b.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                m mVar = (m) obj;
+                if ((mVar == null || !mVar.i) ? false : n.a((Activity) mVar.d.get(), mVar)) {
+                    n.b(mVar);
+                }
+            }
+        }
+        ac.e().c(z2);
+        n.a(true);
     }
 }

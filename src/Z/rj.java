@@ -12,8 +12,6 @@ import java.util.List;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlinx.serialization.json.Json;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class rj {
     public final qj a;
     public final hi b;
@@ -48,10 +46,10 @@ public final class rj {
             LinearLayout linearLayout3 = new LinearLayout(this.a);
             linearLayout3.setOrientation(1);
             linearLayout3.setGravity(1);
-            linearLayout3.setPadding(this.b.a(16.0f), this.b.a(16.0f), this.b.a(16.0f), this.b.a(16.0f));
+            linearLayout3.setPadding(hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f));
             hi hiVar = this.b;
             int i = hiVar.b ? hi.e : -1;
-            float a2 = hiVar.a(16.0f);
+            float a2 = hi.a(hiVar.a, 16.0f);
             GradientDrawable gradientDrawable = new GradientDrawable();
             gradientDrawable.setColor(i);
             gradientDrawable.setCornerRadius(a2);
@@ -72,7 +70,7 @@ public final class rj {
             textView2.setIncludeFontPadding(false);
             textView2.setGravity(17);
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-            layoutParams.topMargin = this.b.a(8.0f);
+            layoutParams.topMargin = hi.a(this.b.a, 8.0f);
             linearLayout3.addView(textView2, layoutParams);
             linearLayout2.addView(linearLayout3);
             return;
@@ -95,7 +93,7 @@ public final class rj {
             LinearLayout a3 = a((wj) obj, z);
             LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
             if (this.c.getChildCount() > 0) {
-                layoutParams2.topMargin = this.b.a(4.0f);
+                layoutParams2.topMargin = hi.a(this.b.a, 4.0f);
             }
             this.c.addView(a3, layoutParams2);
             z = true;
@@ -109,7 +107,7 @@ public final class rj {
         textView3.setText(a4);
         textView3.setTextSize(2, 13.0f);
         textView3.setTextColor(hi.f);
-        textView3.setPadding(this.b.a(16.0f), this.b.a(12.0f), this.b.a(16.0f), this.b.a(12.0f));
+        textView3.setPadding(hi.a(this.b.a, 16.0f), hi.a(this.b.a, 12.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 12.0f));
         linearLayout4.addView(textView3);
         int size2 = arrayList2.size();
         int i3 = 0;
@@ -119,17 +117,18 @@ public final class rj {
             LinearLayout a5 = a((wj) obj2, false);
             LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
             if (this.c.getChildCount() > 0) {
-                layoutParams3.topMargin = this.b.a(4.0f);
+                layoutParams3.topMargin = hi.a(this.b.a, 4.0f);
             }
             this.c.addView(a5, layoutParams3);
         }
     }
 
     public final void a(LinearLayout linearLayout) {
+        gs.a(linearLayout, this.b, ss.j);
         LinearLayout linearLayout2 = new LinearLayout(this.a);
         linearLayout2.setOrientation(1);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.bottomMargin = this.b.a(10.0f);
+        layoutParams.bottomMargin = hi.a(this.b.a, 10.0f);
         linearLayout2.setLayoutParams(layoutParams);
         this.c = linearLayout2;
         b();
@@ -151,8 +150,8 @@ public final class rj {
         final LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
-        linearLayout.setPadding(this.b.a(16.0f), this.b.a(16.0f), this.b.a(16.0f), this.b.a(16.0f));
-        linearLayout.setMinimumHeight(this.b.a(52.0f));
+        linearLayout.setPadding(hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f));
+        linearLayout.setMinimumHeight(hi.a(this.b.a, 52.0f));
         linearLayout.setAlpha(z ? 1.0f : 0.55f);
         this.b.a(linearLayout, 16.0f);
         if (z) {
@@ -182,8 +181,8 @@ public final class rj {
         imageView.setScaleType(scaleType);
         imageView.setImageDrawable(this.b.a(-5723992, decrypt));
         imageView.setContentDescription(k7.a((wjVar.a() ? "ui_hide_type_gone_short" : "ui_hide_type_alpha_short")));
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(this.b.a(12.0f), this.b.a(12.0f));
-        layoutParams.setMarginStart(this.b.a(4.0f));
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(hi.a(this.b.a, 12.0f), hi.a(this.b.a, 12.0f));
+        layoutParams.setMarginStart(hi.a(this.b.a, 4.0f));
         linearLayout2.addView(imageView, layoutParams);
         if (z) {
             final ImageView imageView2 = new ImageView(this.a);
@@ -196,8 +195,8 @@ public final class rj {
                     rj.this.a(imageView2, wjVar, linearLayout2, view);
                 }
             });
-            LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f));
-            layoutParams2.setMarginEnd(this.b.a(12.0f));
+            LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(hi.a(this.b.a, 20.0f), hi.a(this.b.a, 20.0f));
+            layoutParams2.setMarginEnd(hi.a(this.b.a, 12.0f));
             linearLayout.addView(imageView2, layoutParams2);
         }
         linearLayout.addView(linearLayout2, new LinearLayout.LayoutParams(0, -2, 1.0f));
@@ -212,8 +211,8 @@ public final class rj {
                 rj.this.a(wjVar, view);
             }
         });
-        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f));
-        layoutParams3.setMarginStart(this.b.a(12.0f));
+        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(hi.a(this.b.a, 20.0f), hi.a(this.b.a, 20.0f));
+        layoutParams3.setMarginStart(hi.a(this.b.a, 12.0f));
         linearLayout.addView(imageView3, layoutParams3);
         return linearLayout;
     }

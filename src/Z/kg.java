@@ -22,8 +22,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class kg {
     public static final Map a = Collections.synchronizedMap(new WeakHashMap());
     public static final Map b = Collections.synchronizedMap(new WeakHashMap());
@@ -35,7 +33,7 @@ public abstract class kg {
         try {
             HookBridge.hookMethod(ImmersiveStoryDiggAssem.class.getDeclaredMethod("onViewCreated", View.class), new gg());
             v9 v9Var = jb.a;
-            Class<?> cls = Class.forName("kotlin.jvm.internal.AFwS250S0000000_31_I1");
+            Class<?> cls = Class.forName("kotlin.jvm.internal.AFwS267S0000000_35_I1");
             HookBridge.hookMethod(jb.a.a(cls, cls, Object.class, Object.class), new hg());
             HookBridge.hookMethod(StoryShareComponent.class.getDeclaredMethod("onViewCreated", View.class), new ThemeHooks());
             HookBridge.hookMethod(OfflineModeHooks.a.a(StoryShareComponent.class, Object.class), new jg());

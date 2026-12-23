@@ -6,8 +6,10 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Toast;
+import com.vapro.vae.stringfog.StringFogRuntime;
 import com.windukk.mod.Main;
 import com.windukk.stable.NativeCrashGuard;
+import com.windukk.stable.RemoteConfig;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.FileInputStream;
@@ -21,41 +23,79 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class fm {
     public static final AtomicBoolean a = new AtomicBoolean(false);
+    public static boolean b;
 
     public static boolean a(Activity activity, Runnable runnable) {
+        String a2;
         String str;
         String str2;
         String str3;
         String str4;
         final List pendingReports = NativeCrashGuard.pendingReports(activity.getApplicationContext());
-        if (pendingReports.isEmpty()) {
+        boolean isRecovering = RemoteConfig.isRecovering();
+        if (pendingReports.isEmpty() && (!isRecovering || b)) {
             return false;
         }
         try {
-            File file = (File) pendingReports.get(0);
-            boolean z = NativeCrashGuard.areHooksDisabled() && NativeCrashGuard.disabledHooks(file);
-            String a2 = a(file);
-            fc fcVar = new fc(activity);
-            fc b = fcVar.b((CharSequence) k7.a((z ? "native_crash_title_safe" : "native_crash_title")));
-            fc a3 = b.a((CharSequence) k7.a((z ? "native_crash_subtitle_safe" : "native_crash_subtitle")));
+            File file = pendingReports.isEmpty() ? null : (File) pendingReports.get(0);
+            if (file == null) {
+                a2 = "";
+            } else {
+                a2 = a(file);
+            }
+            boolean startsWith = a2.startsWith("kind=java\n");
+            if (isRecovering) {
+                str = "VZ6IZJczroujUVFTU3ST9mfeT9H3hGIjfuXxU/MbVicWg3W4i06XTTJSS45iCkDb";
+                str2 = "Gy4Ehae64Qf5viIT";
+            } else if (startsWith) {
+                str = "6DROX3bBD0MsBnRliNPlysb5LLs9DhhbaoSDSw8uUfwKMXFUGBmeGksbeeKU58vH";
+                str2 = "YIYJRDZyVnxwYP89";
+            } else {
+                str = "7MXCsY+d0m3emvW7igrJ3Ruaav2jBUUsAYPK9CH2m997e1gvRhXTsu9zP25qKZQ1";
+                str2 = "BBE1hqOEHVbZ1FtE";
+            }
+            String decrypt = StringFogRuntime.decrypt(str, str2, "aes");
+            if (isRecovering) {
+                str3 = "pdYNZ5iOtn2XGtZaB9qpN3H0IFzPlht1D8SXVwXru+iUkT2WmaW0xRd24za/KxB0";
+                str4 = "iYyvJQTMvQ9GXZPa";
+            } else if (startsWith) {
+                str3 = "3VHG09PgE7f8uGvBTo5CvDK0hJ4Z/+w6Yhd0r8EqZRlFJpansvUPNj1AshyE+WOS";
+                str4 = "Uc3aAJu8enIKWLmu";
+            } else {
+                str3 = "kJsOzdb4WXlDfCWdzm4qLm3BJGyPdGAYgLZSJ3wVm5kuBhx+2buF8wkIFKRC1xKk";
+                str4 = "AordQLOsxnj4rJwO";
+            }
+            fc a3 = new fc(activity).b(k7.a(decrypt)).a((CharSequence) k7.a(StringFogRuntime.decrypt(str3, str4, "aes")));
             a3.x = runnable;
-            a3.a().addView(a(a3, file, a2));
-            a3.a().addView(a(a3, activity, pendingReports, a2));
+            if (file != null) {
+                a3.a().addView(a(a3, file, a2));
+                a3.a().addView(a(a3, activity, pendingReports, a2));
+            }
+            if (isRecovering) {
+                a3.b(k7.a("crash_retry"), new Runnable() {
+                    @Override
+                    public final void run() {
+                        fm.a(pendingReports);
+                    }
+                });
+            }
             a3.d(k7.a("ui_hide_close"), new Runnable() {
                 @Override
                 public final void run() {
-                    fm.a(pendingReports);
+                    fm.b(pendingReports);
                 }
             });
-            return a3.g();
+            boolean g = a3.g();
+            if (g && isRecovering) {
+                b = true;
+            }
+            return g;
         } catch (Throwable th) {
-            String decrypt = "Failed to show native crash dialog";
+            String decrypt2 = "Failed to show crash dialog";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(decrypt), th);
+            g7.a(6, String.valueOf(decrypt2), th);
             return false;
         }
     }
@@ -93,11 +133,6 @@ public abstract class fm {
         }, activity);
     }
 
-    public static android.widget.LinearLayout a(Z.fc r16, java.io.File r17, java.lang.String r18) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.fm.a(Z.fc, java.io.File, java.lang.String):android.widget.LinearLayout");
-    }
-
     public static void b(final Activity activity, final fc fcVar, final List list) {
         b(new em() {
             @Override
@@ -112,10 +147,30 @@ public abstract class fm {
             new Thread(new Runnable() {
                 @Override
                 public final void run() {
-                    fm.a(emVar, activity);
+                    fm.a(em.this, activity);
                 }
-            }, "TTModNativeCrashArchive").start();
+            }, "TTModCrashArchive").start();
         }
+    }
+
+    public static void b(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            NativeCrashGuard.markSeen((File) it.next());
+        }
+    }
+
+    public static void a(List list) {
+        RemoteConfig.retryNextLaunch();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            NativeCrashGuard.markSeen((File) it.next());
+        }
+    }
+
+    public static android.widget.LinearLayout a(Z.fc r16, java.io.File r17, java.lang.String r18) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.fm.a(Z.fc, java.io.File, java.lang.String):android.widget.LinearLayout");
     }
 
     public static  void a(ScrollView scrollView, ImageView imageView) {
@@ -151,7 +206,7 @@ public abstract class fm {
             }
             fcVar.c((Runnable) null);
         } catch (Throwable th) {
-            String decrypt = "Native crash report share failed";
+            String decrypt = "Crash report share failed";
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th);
             Toast.makeText(activity, String.format(k7.a("native_crash_failed"), th.getMessage()), 1).show();
@@ -163,7 +218,7 @@ public abstract class fm {
             emVar.run();
         } catch (Throwable th) {
             try {
-                String decrypt = "Native crash archive failed";
+                String decrypt = "Crash archive failed";
                 Object obj = g7.a;
                 g7.a(6, String.valueOf(decrypt), th);
                 activity.runOnUiThread(new Runnable() {
@@ -244,14 +299,7 @@ public abstract class fm {
     }
 
     public static String a() {
-        return d3.a("yyCYo5m9p106BB/E5tB98aMHONB1o0g8E/mf+VML+DU=", "F6nDnxIAJhElQq78", "aes", new StringBuilder().append("ttmod_native_crash_").append(new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date())).append("_").append(Main.MOD_VERSION));
-    }
-
-    public static void a(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            NativeCrashGuard.markSeen((File) it.next());
-        }
+        return ks.a("qjUKmOesMW5juQkvIeySvC6IRAZiCeK8F87We6l/1n4=", "DpSvbsUxFLMmwHtP", "aes", new StringBuilder().append("ttmod_crash_").append(new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date())).append("_").append(Main.MOD_VERSION));
     }
 
     public static LinearLayout a(final fc fcVar, final Activity activity, final List list, final String str) {

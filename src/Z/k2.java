@@ -14,8 +14,6 @@ import ni.shikatu.kotlin.text.Regex;
 import ni.shikatu.kotlin.text.RegexOption;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class k2 {
     public static final Regex a = new Regex("https?://[^\\s\\\"'<>]+", RegexOption.IGNORE_CASE);
     public static final Set b = SetsKt.setOf(new String[]{"_r", "_t", "share_item_id", "share_link_id", "share_app_id", "timestamp", "tt_from", "u_code", "ug_btm", "user_id", "source", "utm_source", "utm_medium", "utm_campaign", "enter_from", "enter_method", "iid", "device_id", "region", "sec_user_id", "did", "aid", "web_id", "webid", "mstoken", "share_scene", "share_uid", "share_author_id"});

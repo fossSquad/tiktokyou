@@ -1,5 +1,7 @@
 package com.windukk.hook;
 
+import com.windukk.hook.HookMethod;
+
 public abstract class ReplaceMethod extends HookMethod {
     public static final ReplaceMethod DO_NOTHING = new ReplaceMethod(20000) {
         @Override

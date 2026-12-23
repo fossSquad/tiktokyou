@@ -13,14 +13,13 @@ import android.os.Bundle;
 import android.os.Process;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.windukk.mod.Main;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ei extends Activity {
     public static final Pattern m = Pattern.compile("Dynamic version (\\d+) is not newer than the accepted version (\\d+)");
     public com.windukk.mod.p0 a;
@@ -64,7 +63,20 @@ public final class ei extends Activity {
             return;
         }
         if (this.b == null) {
-            fc a = new fc(this).b("ic_dynamic_update").b((CharSequence) "").a((CharSequence) " ");
+            fc fcVar = new fc(this);
+            String decrypt = "ic_dynamic_update";
+            if (fcVar.p == null) {
+                ImageView imageView = new ImageView(fcVar.a);
+                fcVar.p = imageView;
+                imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Main.dp(86.0f), Main.dp(86.0f));
+                layoutParams.topMargin = Main.dp(24.0f);
+                fcVar.o.addView(fcVar.p, 0, layoutParams);
+            }
+            fcVar.p.setImageDrawable(fcVar.a(decrypt));
+            fcVar.o.setVisibility(0);
+            fcVar.d();
+            fc a = fcVar.b("").a((CharSequence) " ");
             a.x = new Runnable() {
                 @Override
                 public final void run() {
@@ -73,14 +85,14 @@ public final class ei extends Activity {
             };
             this.b = a;
             a.b.setOwnerActivity(this);
-            fc fcVar = this.b;
+            fc fcVar2 = this.b;
             String a2 = k7.a("update_available_button");
             final com.windukk.mod.p0 p0Var = this.a;
             Objects.requireNonNull(p0Var);
-            this.c = fcVar.a(a2, new Runnable() {
+            this.c = fcVar2.a(a2, new Runnable() {
                 @Override
                 public final void run() {
-                    com.windukk.mod.p0Var.a();
+                    com.windukk.mod.p0.this.a();
                 }
             });
             this.d = this.b.c(k7.a("ota_ready_button"), new Runnable() {
@@ -90,9 +102,22 @@ public final class ei extends Activity {
                 }
             });
         }
-        fc b = this.b.b(this.a.i).b((CharSequence) k7.a(this.a.g));
-        String str = this.a.h;
-        fc a3 = b.a((CharSequence) (str == null ? null : k7.a(str)));
+        fc fcVar3 = this.b;
+        String str = this.a.i;
+        if (fcVar3.p == null) {
+            ImageView imageView2 = new ImageView(fcVar3.a);
+            fcVar3.p = imageView2;
+            imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(Main.dp(86.0f), Main.dp(86.0f));
+            layoutParams2.topMargin = Main.dp(24.0f);
+            fcVar3.o.addView(fcVar3.p, 0, layoutParams2);
+        }
+        fcVar3.p.setImageDrawable(fcVar3.a(str));
+        fcVar3.o.setVisibility(0);
+        fcVar3.d();
+        fc b = fcVar3.b(k7.a(this.a.g));
+        String str2 = this.a.h;
+        fc a3 = b.a((CharSequence) (str2 == null ? null : k7.a(str2)));
         boolean z = !this.a.k;
         a3.v = z;
         a3.b.setCancelable(z);
@@ -109,31 +134,31 @@ public final class ei extends Activity {
             linearLayout.setPadding(a4, a5, a6, Main.dp(24.0f));
         }
         View childAt = this.b.c.getChildAt(0);
-        fc fcVar2 = this.b;
-        int i = fcVar2.d ? -11053225 : fcVar2.l;
+        fc fcVar4 = this.b;
+        int i = fcVar4.d ? -11053225 : fcVar4.l;
         float a7 = Main.dp(50.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
         gradientDrawable.setCornerRadius(a7);
         childAt.setBackground(gradientDrawable);
-        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) this.b.p.getLayoutParams();
+        LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) this.b.p.getLayoutParams();
         this.b.getClass();
-        layoutParams.width = Main.dp(80.0f);
+        layoutParams3.width = Main.dp(80.0f);
         this.b.getClass();
-        layoutParams.height = Main.dp(80.0f);
+        layoutParams3.height = Main.dp(80.0f);
         this.b.getClass();
-        layoutParams.topMargin = Main.dp(16.0f);
-        this.b.p.setLayoutParams(layoutParams);
+        layoutParams3.topMargin = Main.dp(16.0f);
+        this.b.p.setLayoutParams(layoutParams3);
         a(this.b.q, 600, 16);
         a(this.b.r, 500, 16);
         this.b.r.setLineSpacing(0.0f, 1.0f);
         a(this.c, 600, 0);
         a(this.d, 600, 0);
         View view = (View) this.c.getParent();
-        LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) view.getLayoutParams();
+        LinearLayout.LayoutParams layoutParams4 = (LinearLayout.LayoutParams) view.getLayoutParams();
         this.b.getClass();
-        layoutParams2.topMargin = Main.dp(16.0f);
-        view.setLayoutParams(layoutParams2);
+        layoutParams4.topMargin = Main.dp(16.0f);
+        view.setLayoutParams(layoutParams4);
         this.b.c.requestLayout();
         if (this.b.b.isShowing() || this.b.g()) {
             return;

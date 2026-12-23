@@ -37,8 +37,6 @@ import ni.shikatu.kotlin.jvm.functions.Function3;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class rm {
     public static final rm a;
     public static final Class b;
@@ -115,12 +113,12 @@ public final class rm {
             Result.Companion companion = Result.Companion;
             Function0 function0 = new Function0() {
                 public final Object invoke() {
-                    return rm.a(omVar, atomicBoolean);
+                    return rm.a(om.this, atomicBoolean);
                 }
             };
             vmVar.getClass();
             boolean z = true;
-            List a2 = vmVar.a(function0, true);
+            List a2 = vmVar.a(function0, true, (Function1) null);
             if (vmVar.g == null) {
                 z = false;
             }
@@ -132,7 +130,7 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(omVar, atomicBoolean, fnVar, obj);
+                rm.a(om.this, atomicBoolean, fnVar, obj);
             }
         });
     }
@@ -195,6 +193,96 @@ public final class rm {
                 }
                 obj3 = null;
             }
+        }
+    }
+
+    public static void b(final om omVar, final vm vmVar, final List list, final Set set, final Function1 function1) {
+        Function1 function12;
+        if (e) {
+            function12 = function1;
+        } else {
+            if (a(omVar.a)) {
+                final AtomicBoolean atomicBoolean = new AtomicBoolean();
+                final nm nmVar = new nm(omVar, a("profile_cleanup_preparing", Integer.valueOf(list.size())), new Function0() {
+                    public final Object invoke() {
+                        return rm.b(atomicBoolean);
+                    }
+                });
+                if (!nmVar.a.g()) {
+                    function1.invoke((Object) null);
+                    return;
+                } else {
+                    e = true;
+                    d.execute(new Runnable() {
+                        @Override
+                        public final void run() {
+                            rm.a(list, nmVar, vmVar, set, omVar, atomicBoolean, function1);
+                        }
+                    });
+                    return;
+                }
+            }
+            function12 = function1;
+        }
+        function12.invoke((Object) null);
+    }
+
+    public static final Unit b(AtomicBoolean atomicBoolean) {
+        atomicBoolean.set(true);
+        return Unit.INSTANCE;
+    }
+
+    public static final Unit b(om omVar, AtomicBoolean atomicBoolean) {
+        omVar.a(atomicBoolean);
+        return Unit.INSTANCE;
+    }
+
+    public static void b(final om omVar, final List list) {
+        if (e || !a(omVar.a)) {
+            return;
+        }
+        final AtomicBoolean atomicBoolean = new AtomicBoolean();
+        final nm nmVar = new nm(omVar, a("profile_cleanup_progress", 0, Integer.valueOf(list.size())), new Function0() {
+            public final Object invoke() {
+                return rm.c(atomicBoolean);
+            }
+        });
+        if (nmVar.a.g()) {
+            e = true;
+            d.execute(new Runnable() {
+                @Override
+                public final void run() {
+                    rm.a(nm.this, list, omVar, atomicBoolean);
+                }
+            });
+        }
+    }
+
+    public static void b(Object obj) {
+        xm xmVar = xm.a;
+        String decrypt = "getView";
+        xmVar.getClass();
+        if (xm.a(obj, decrypt) == null) {
+            return;
+        }
+        if (com.windukk.mod.j0.a.a().isInstance(obj)) {
+            v9 v9Var = com.windukk.mod.j0.b;
+            v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj, null);
+            return;
+        }
+        Object a2 = xm.a(obj, "getChildFragmentManager");
+        if (a2 == null) {
+            return;
+        }
+        v9 v9Var2 = g9.b;
+        Object invoke = v9Var2.a(Class.forName(v9Var2.a.b), new Class[0]).invoke(a2, null);
+        List list = invoke instanceof List ? (List) invoke : null;
+        if (list == null) {
+            return;
+        }
+        Iterator it = CollectionsKt.filterNotNull(list).iterator();
+        while (it.hasNext()) {
+            b(it.next());
         }
     }
 
@@ -261,58 +349,6 @@ public final class rm {
         return false;
     }
 
-    public static void b(final om omVar, final vm vmVar, final List list, final Set set, final Function1 function1) {
-        Function1 function12;
-        if (e) {
-            function12 = function1;
-        } else {
-            if (a(omVar.a)) {
-                final AtomicBoolean atomicBoolean = new AtomicBoolean();
-                final nm nmVar = new nm(omVar, a("profile_cleanup_preparing", Integer.valueOf(list.size())), new Function0() {
-                    public final Object invoke() {
-                        return rm.b(atomicBoolean);
-                    }
-                });
-                if (!nmVar.a.g()) {
-                    function1.invoke((Object) null);
-                    return;
-                } else {
-                    e = true;
-                    d.execute(new Runnable() {
-                        @Override
-                        public final void run() {
-                            rm.a(vmVar, list, set, omVar, atomicBoolean, nmVar, function1);
-                        }
-                    });
-                    return;
-                }
-            }
-            function12 = function1;
-        }
-        function12.invoke((Object) null);
-    }
-
-    public static final Unit b(AtomicBoolean atomicBoolean) {
-        atomicBoolean.set(true);
-        return Unit.INSTANCE;
-    }
-
-    public static final Unit b(om omVar, AtomicBoolean atomicBoolean) {
-        omVar.a(atomicBoolean);
-        return Unit.INSTANCE;
-    }
-
-    public static final void b(nm nmVar, rm rmVar, int i) {
-        String decrypt = "profile_cleanup_preparing";
-        Object[] objArr = {Integer.valueOf(i)};
-        rmVar.getClass();
-        String a2 = a(decrypt, objArr);
-        nmVar.getClass();
-        if (nmVar.a.j() && nmVar.c.isEnabled()) {
-            nmVar.b.setText(a2);
-        }
-    }
-
     public static final Unit c(AtomicBoolean atomicBoolean) {
         atomicBoolean.set(true);
         return Unit.INSTANCE;
@@ -357,19 +393,19 @@ public final class rm {
                         }
                     }, new Function1() {
                         public final Object invoke(Object obj2) {
-                            return rm.a(omVar, (tm) obj2);
+                            return rm.a(om.this, (tm) obj2);
                         }
                     }, new Function0() {
                         public final Object invoke() {
-                            return rm.a(omVar, vmVar, atomicBoolean, objectRef);
+                            return rm.a(om.this, vmVar, atomicBoolean, objectRef);
                         }
                     }, new Function3() {
                         public final Object invoke(Object obj2, Object obj3, Object obj4) {
-                            return rm.a(omVar, vmVar, (List) obj2, (Set) obj3, (Function1) obj4);
+                            return rm.a(om.this, vmVar, (List) obj2, (Set) obj3, (Function1) obj4);
                         }
                     }, new Function1() {
                         public final Object invoke(Object obj2) {
-                            return rm.a(omVar, (List) obj2);
+                            return rm.a(om.this, (List) obj2);
                         }
                     });
                     objectRef.element = fnVar;
@@ -463,7 +499,7 @@ public final class rm {
         d.execute(new Runnable() {
             @Override
             public final void run() {
-                rm.b(vmVar, omVar, atomicBoolean, fnVar);
+                rm.b(vm.this, omVar, atomicBoolean, fnVar);
             }
         });
     }
@@ -496,18 +532,27 @@ public final class rm {
         }
     }
 
-    public static final void a(vm vmVar, List list, Set set, final om omVar, final AtomicBoolean atomicBoolean, final nm nmVar, final Function1 function1) {
+    public static final void a(List list, final nm nmVar, vm vmVar, Set set, final om omVar, final AtomicBoolean atomicBoolean, final Function1 function1) {
         Object obj;
+        final Ref.IntRef intRef = new Ref.IntRef();
+        intRef.element = list.size();
         final rm rmVar = a;
+        Function0 function0 = new Function0() {
+            public final Object invoke() {
+                return rm.a(intRef);
+            }
+        };
+        rmVar.getClass();
+        Function1 a2 = a(nmVar, function0);
         try {
             Result.Companion companion = Result.Companion;
             obj = ResultCompat.constructor(vmVar.a(list, set, new Function0() {
                 public final Object invoke() {
-                    return rm.b(omVar, atomicBoolean);
+                    return rm.b(om.this, atomicBoolean);
                 }
-            }, new Function1() {
+            }, a2, new Function1() {
                 public final Object invoke(Object obj2) {
-                    return rm.a(nmVar, rmVar, ((Integer) obj2).intValue());
+                    return rm.a(intRef, nmVar, rmVar, ((Integer) obj2).intValue());
                 }
             }));
         } catch (Throwable th) {
@@ -518,77 +563,48 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(nmVar, omVar, obj2, function1, atomicBoolean);
+                rm.a(nm.this, omVar, obj2, function1, atomicBoolean);
             }
         });
     }
 
-    public static void b(final om omVar, final List list) {
-        if (e || !a(omVar.a)) {
-            return;
-        }
-        final AtomicBoolean atomicBoolean = new AtomicBoolean();
-        final nm nmVar = new nm(omVar, a("profile_cleanup_progress", 0, Integer.valueOf(list.size())), new Function0() {
-            public final Object invoke() {
-                return rm.c(atomicBoolean);
-            }
-        });
-        if (nmVar.a.g()) {
-            e = true;
-            d.execute(new Runnable() {
-                @Override
-                public final void run() {
-                    rm.a(list, omVar, atomicBoolean, nmVar);
-                }
-            });
-        }
+    public static final String a(Ref.IntRef intRef) {
+        rm rmVar = a;
+        String decrypt = "profile_cleanup_preparing";
+        Object[] objArr = {Integer.valueOf(intRef.element)};
+        rmVar.getClass();
+        return a(decrypt, objArr);
     }
 
-    public static final Unit a(final nm nmVar, final rm rmVar, final int i) {
+    public static final Unit a(Ref.IntRef intRef, final nm nmVar, final rm rmVar, final int i) {
+        intRef.element = i;
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.b(nmVar, rmVar, i);
+                rm.a(nm.this, rmVar, i);
             }
         });
         return Unit.INSTANCE;
+    }
+
+    public static final void a(nm nmVar, rm rmVar, int i) {
+        String decrypt = "profile_cleanup_preparing";
+        Object[] objArr = {Integer.valueOf(i)};
+        rmVar.getClass();
+        String a2 = a(decrypt, objArr);
+        nmVar.getClass();
+        if (nmVar.a.j() && nmVar.c.isEnabled()) {
+            nmVar.b.setText(a2);
+        }
     }
 
     public static final void a(nm nmVar, final om omVar, final Object obj, final Function1 function1, final AtomicBoolean atomicBoolean) {
         e = false;
         nmVar.a(new Function0() {
             public final Object invoke() {
-                return rm.a(omVar, obj, function1, atomicBoolean);
+                return rm.a(om.this, obj, function1, atomicBoolean);
             }
         });
-    }
-
-    public static void b(Object obj) {
-        xm xmVar = xm.a;
-        String decrypt = "getView";
-        xmVar.getClass();
-        if (xm.a(obj, decrypt) == null) {
-            return;
-        }
-        if (com.windukk.mod.j0.a.a().isInstance(obj)) {
-            v9 v9Var = com.windukk.mod.j0.b;
-            v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj, null);
-            return;
-        }
-        Object a2 = xm.a(obj, "getChildFragmentManager");
-        if (a2 == null) {
-            return;
-        }
-        v9 v9Var2 = g9.b;
-        Object invoke = v9Var2.a(Class.forName(v9Var2.a.b), new Class[0]).invoke(a2, null);
-        List list = invoke instanceof List ? (List) invoke : null;
-        if (list == null) {
-            return;
-        }
-        Iterator it = CollectionsKt.filterNotNull(list).iterator();
-        while (it.hasNext()) {
-            b(it.next());
-        }
     }
 
     public static final Unit a(om omVar, Object obj, Function1 function1, AtomicBoolean atomicBoolean) {
@@ -612,10 +628,17 @@ public final class rm {
         return Unit.INSTANCE;
     }
 
-    public static final void a(final List list, final om omVar, final AtomicBoolean atomicBoolean, final nm nmVar) {
+    public static final void a(final nm nmVar, final List list, final om omVar, final AtomicBoolean atomicBoolean) {
         Object obj;
         final Ref.IntRef intRef = new Ref.IntRef();
         final rm rmVar = a;
+        Function0 function0 = new Function0() {
+            public final Object invoke() {
+                return rm.a(intRef, list);
+            }
+        };
+        rmVar.getClass();
+        Function1 a2 = a(nmVar, function0);
         try {
             Result.Companion companion = Result.Companion;
             Iterator it = list.iterator();
@@ -623,19 +646,19 @@ public final class rm {
                 wm wmVar = (wm) it.next();
                 xm xmVar = xm.a;
                 ym ymVar = omVar.c;
-                Function0 function0 = new Function0() {
+                Function0 function02 = new Function0() {
                     public final Object invoke() {
-                        return rm.c(omVar, atomicBoolean);
+                        return rm.c(om.this, atomicBoolean);
                     }
                 };
                 xmVar.getClass();
-                xm.a(ymVar, wmVar, function0);
+                xm.a(ymVar, wmVar, function02, a2);
                 final int i = intRef.element + 1;
                 intRef.element = i;
                 c.post(new Runnable() {
                     @Override
                     public final void run() {
-                        rm.a(nmVar, rmVar, i, list);
+                        rm.a(nm.this, rmVar, i, list);
                     }
                 });
             }
@@ -648,9 +671,17 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(nmVar, omVar, obj2, intRef, atomicBoolean, list);
+                rm.a(nm.this, omVar, obj2, intRef, atomicBoolean, list);
             }
         });
+    }
+
+    public static final String a(Ref.IntRef intRef, List list) {
+        rm rmVar = a;
+        String decrypt = "profile_cleanup_progress";
+        Object[] objArr = {Integer.valueOf(intRef.element), Integer.valueOf(list.size())};
+        rmVar.getClass();
+        return a(decrypt, objArr);
     }
 
     public static final void a(nm nmVar, rm rmVar, int i, List list) {
@@ -668,7 +699,7 @@ public final class rm {
         e = false;
         nmVar.a(new Function0() {
             public final Object invoke() {
-                return rm.a(omVar, obj, intRef, atomicBoolean, list);
+                return rm.a(om.this, obj, intRef, atomicBoolean, list);
             }
         });
     }
@@ -756,10 +787,42 @@ public final class rm {
         String decrypt3 = "profile_cleanup_progress";
         Object[] objArr = {Integer.valueOf(intRef.element), Integer.valueOf(list.size())};
         rmVar2.getClass();
-        fc a3 = new fc(omVar.a).b((CharSequence) a(decrypt, new Object[0])).a((CharSequence) a(decrypt3, objArr));
+        fc a3 = new fc(omVar.a).b(a(decrypt, new Object[0])).a((CharSequence) a(decrypt3, objArr));
         a3.b(omVar.a.getString(R.string.ok), (Runnable) null);
         a3.g();
         return Unit.INSTANCE;
+    }
+
+    public static Function1 a(final nm nmVar, final Function0 function0) {
+        return new Function1() {
+            public final Object invoke(Object obj) {
+                return rm.a(function0, nmVar, (Long) obj);
+            }
+        };
+    }
+
+    public static final Unit a(Function0 function0, final nm nmVar, Long l) {
+        final String str;
+        if (l != null) {
+            a.getClass();
+            str = a("profile_cleanup_rate_limited", l);
+        } else {
+            str = (String) function0.invoke();
+        }
+        c.post(new Runnable() {
+            @Override
+            public final void run() {
+                rm.a(nm.this, str);
+            }
+        });
+        return Unit.INSTANCE;
+    }
+
+    public static final void a(nm nmVar, String str) {
+        nmVar.getClass();
+        if (nmVar.a.j() && nmVar.c.isEnabled()) {
+            nmVar.b.setText(str);
+        }
     }
 
     public static boolean a(Activity activity) {

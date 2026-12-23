@@ -16,8 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class bg {
     private static volatile Parcelable.Creator<PackageInfo> c;
     private static volatile boolean d;
@@ -42,9 +40,7 @@ public class bg {
         }
     });
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class a extends HookMethod {
+    public class a extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
                 hookMethodParam.setResult(bg.m6$$Nest$smk());
@@ -52,9 +48,7 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class b extends HookMethod {
+    public class b extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
                 hookMethodParam.setResult(bg.m6$$Nest$smk());
@@ -62,9 +56,7 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class c extends HookMethod {
+    public class c extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
                 hookMethodParam.setResult(Boolean.FALSE);
@@ -72,9 +64,7 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class d extends HookMethod {
+    public class d extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             PackageInfo a;
             if (Boolean.FALSE.equals(bg.h.get())) {
@@ -88,9 +78,7 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class e extends HookMethod {
+    public class e extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (!Boolean.FALSE.equals(bg.h.get()) && hookMethodParam.args.length > 0 && "com.zhiliaoapp.musically".equals(hookMethodParam.args[0])) {
                 hookMethodParam.setResult("com.android.vending");
@@ -98,9 +86,7 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class f extends HookMethod {
+    public class f extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (!Boolean.FALSE.equals(bg.h.get()) && hookMethodParam.args.length > 0 && "com.zhiliaoapp.musically".equals(hookMethodParam.args[0])) {
                 bg.a(hookMethodParam.getResult());
@@ -108,9 +94,7 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class g extends HookMethod {
+    public class g extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.FALSE.equals(bg.h.get())) {
                 return;
@@ -123,8 +107,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static final class i implements InvocationHandler {
         private final Object a;
 
@@ -218,60 +200,7 @@ public class bg {
     }
 
     private static void g() {
-        /*
-            java.lang.String r0 = "aes"
-            boolean r1 = Z.bg.e
-            if (r1 == 0) goto L7
-            return
-        L7:
-            java.lang.String r1 = "Zo6ryuUP9dsfRj156LIGV/6wfJVaMNcGBixoPDInLDLI08YtE4VN6UpeOHYegNWj"
-            java.lang.String r2 = "PF3TDTIh4NCeDp4H"
-            java.lang.String r1 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r1, r2, r0)     // Catch: java.lang.Throwable -> L5c
-            java.lang.Class r1 = java.lang.Class.forName(r1)     // Catch: java.lang.Throwable -> L5c
-            java.lang.String r2 = "Uz9dfTj/6jqiBbTttrBAUGmWxMaWWvOSOWVcdC6zWBY="
-            java.lang.String r3 = "oID3HSAiOMLeUPI1"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r0)     // Catch: java.lang.Throwable -> L5c
-            java.lang.reflect.Field r1 = Z.se.a(r1, r2)     // Catch: java.lang.Throwable -> L5c
-            r2 = 0
-            java.lang.Object r3 = r1.get(r2)     // Catch: java.lang.Throwable -> L5c
-            r4 = 0
-            r5 = 1
-            if (r3 == 0) goto L56
-            java.lang.Class r6 = r3.getClass()     // Catch: java.lang.Throwable -> L5c
-            boolean r6 = java.lang.reflect.Proxy.isProxyClass(r6)     // Catch: java.lang.Throwable -> L5c
-            if (r6 == 0) goto L33
-            goto L56
-        L33:
-            java.lang.String r6 = "WhEis54PhWVL6w2bNVBLsLTyGv/yuD+c4hBSbM/A+JzzXmGkz1+tuTb/ZPzuUtNF2Ig+Cc/Yxc/Rclg1QDRXlw=="
-            java.lang.String r7 = "EoW8gTFeMOUKHgfR"
-            java.lang.String r6 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r6, r7, r0)     // Catch: java.lang.Throwable -> L5c
-            java.lang.Class r6 = java.lang.Class.forName(r6)     // Catch: java.lang.Throwable -> L5c
-            java.lang.ClassLoader r7 = r6.getClassLoader()     // Catch: java.lang.Throwable -> L5c
-            java.lang.Class[] r8 = new java.lang.Class[r5]     // Catch: java.lang.Throwable -> L5c
-            r8[r4] = r6     // Catch: java.lang.Throwable -> L5c
-            Z.bg$i r4 = new Z.bg$i     // Catch: java.lang.Throwable -> L5c
-            r4.<init>(r3)     // Catch: java.lang.Throwable -> L5c
-            java.lang.Object r3 = java.lang.reflect.Proxy.newProxyInstance(r7, r8, r4)     // Catch: java.lang.Throwable -> L5c
-            r1.set(r2, r3)     // Catch: java.lang.Throwable -> L5c
-            Z.bg.e = r5     // Catch: java.lang.Throwable -> L5c
-            return
-        L56:
-            if (r3 == 0) goto L59
-            r4 = r5
-        L59:
-            Z.bg.e = r4     // Catch: java.lang.Throwable -> L5c
-            return
-        L5c:
-            r1 = move-exception
-            java.lang.String r2 = "HnUC/gUSSU8CDXTtZC2XwhzvqiB2xUQmDt6WvXhXcdSAT9dGhoEIY8mJNo/P9jTz+zCLFMTkd2LQCbhWXyNfAw=="
-            java.lang.String r3 = "tonYc8cqAuAAbVed"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r0)
-            java.lang.Object r2 = Z.g7.a
-            java.lang.String r0 = java.lang.String.valueOf(r0)
-            r2 = 6
-            Z.g7.a(r2, r0, r1)
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.bg.g():void");
     }
 
@@ -393,9 +322,7 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-    public static class h implements Parcelable.Creator<PackageInfo> {
+    public class h implements Parcelable.Creator<PackageInfo> {
         @Override
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public PackageInfo createFromParcel(Parcel parcel) {

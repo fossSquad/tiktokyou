@@ -7,16 +7,9 @@ import android.net.Uri;
 import android.os.Process;
 import com.windukk.mod.Main;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class ck {
-    public static volatile boolean a;
-    public static volatile boolean b;
-
-    static {
-        a = false;
-        b = false;
-    }
+    public static volatile boolean a = false;
+    public static volatile boolean b = false;
 
     public static void a(boolean z) {
         if (z || !b) {
@@ -44,6 +37,8 @@ public abstract class ck {
     }
 
     public static void b(boolean z) {
+        String str;
+        String str2;
         if (z || !(a || b)) {
             if (z || y5.a().H) {
                 if (z || System.currentTimeMillis() >= y5.a().G) {
@@ -63,7 +58,7 @@ public abstract class ck {
                     };
                     zbVar.d = a2;
                     zbVar.e = runnable;
-                    String a3 = k7.a("update_remind_in_three_days");
+                    String a3 = k7.a((qs.a.a().c == 3 ? "update_remind_in_three_days" : "update_remind_later"));
                     Runnable runnable2 = new Runnable() {
                         @Override
                         public final void run() {
@@ -80,8 +75,9 @@ public abstract class ck {
     }
 
     public static void c() {
+        long j = qs.a.a().c * 86400000;
         ac a2 = ac.a();
-        long currentTimeMillis = System.currentTimeMillis() + 259200000;
+        long currentTimeMillis = System.currentTimeMillis() + j;
         a2.getClass();
         ac.e().d(currentTimeMillis);
     }
@@ -112,7 +108,7 @@ public abstract class ck {
     public static void b() {
         try {
             Context a2 = Main.getApplicationContext();
-            Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("https://t.me/tikyoutok"));
+            Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(qs.a.a().a("telegram", "https://t.me/tikyoutok")));
             intent.addFlags(268435456);
             a2.startActivity(intent);
         } catch (Throwable th) {

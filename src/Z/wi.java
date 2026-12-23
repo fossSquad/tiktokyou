@@ -8,6 +8,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.util.Property;
+import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -41,8 +42,6 @@ import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class wi {
     public static ObjectAnimator a;
     public static WeakReference b;
@@ -60,14 +59,35 @@ public abstract class wi {
         }
     };
 
-    public static void a(Activity activity, ti tiVar) {
-        ImageView imageView;
-        d = tiVar;
-        WeakReference weakReference = b;
-        if (weakReference == null || (imageView = (ImageView) weakReference.get()) == null) {
-            return;
+    public static final void a(hi hiVar, FrameLayout frameLayout, LinearLayout linearLayout, ImageView imageView, Activity activity) {
+        float a2 = hi.a(hiVar.a, 10.0f);
+        float a3 = hi.a(hiVar.a, 12.0f);
+        float width = (frameLayout.getWidth() - linearLayout.getWidth()) - a3;
+        boolean z = (((float) imageView.getWidth()) / 2.0f) + imageView.getX() > ((float) frameLayout.getWidth()) / 2.0f;
+        linearLayout.setX(RangesKt.coerceIn(z ? (imageView.getX() + imageView.getWidth()) - linearLayout.getWidth() : imageView.getX(), a3, RangesKt.coerceAtLeast(width, a3)));
+        float y = (imageView.getY() - a2) - linearLayout.getHeight();
+        float y2 = imageView.getY() + imageView.getHeight() + a2;
+        float c2 = hi.c(activity);
+        if (y < c2) {
+            y = y2;
         }
-        a(activity, imageView);
+        linearLayout.setY(y);
+        linearLayout.setPivotX(z ? linearLayout.getWidth() : 0.0f);
+        linearLayout.setPivotY(y >= c2 ? linearLayout.getHeight() : 0.0f);
+        linearLayout.setScaleX(0.9f);
+        linearLayout.setScaleY(0.9f);
+        linearLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(160L).start();
+        boolean z2 = y >= c2;
+        int childCount = linearLayout.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = linearLayout.getChildAt(i2);
+            int i3 = z2 ? (childCount - 1) - i2 : i2;
+            childAt.setAlpha(0.0f);
+            childAt.setTranslationY(hi.a(hiVar.a, z2 ? 14.0f : -14.0f));
+            childAt.setScaleX(0.92f);
+            childAt.setScaleY(0.92f);
+            childAt.animate().alpha(1.0f).translationY(0.0f).scaleX(1.0f).scaleY(1.0f).setStartDelay(i3 * 45).setDuration(260L).setInterpolator(new OvershootInterpolator(1.4f)).start();
+        }
     }
 
     public static final void b(ImageView imageView) {
@@ -172,11 +192,6 @@ public abstract class wi {
         }
         a(activity, ti.c);
         return Unit.INSTANCE;
-    }
-
-    public static void a(android.app.Activity r11, android.widget.ImageView r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.wi.a(android.app.Activity, android.widget.ImageView):void");
     }
 
     public static final void f(Activity activity) {
@@ -289,13 +304,13 @@ public abstract class wi {
                 return wi.e(activity);
             }
         });
-        int coerceAtMost = RangesKt.coerceAtMost(ComparisonsKt.maxOf(((Number) a2.getSecond()).intValue(), new int[]{((Number) a5.getSecond()).intValue(), ((Number) a6.getSecond()).intValue(), hiVar.a(232.0f)}), frameLayout.getWidth() - hiVar.a(24.0f));
-        linearLayout.addView((View) a2.getFirst(), new LinearLayout.LayoutParams(coerceAtMost, hiVar.a(52.0f)));
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(coerceAtMost, hiVar.a(52.0f));
-        layoutParams.topMargin = hiVar.a(8.0f);
+        int coerceAtMost = RangesKt.coerceAtMost(ComparisonsKt.maxOf(((Number) a2.getSecond()).intValue(), new int[]{((Number) a5.getSecond()).intValue(), ((Number) a6.getSecond()).intValue(), hi.a(hiVar.a, 232.0f)}), frameLayout.getWidth() - hi.a(hiVar.a, 24.0f));
+        linearLayout.addView((View) a2.getFirst(), new LinearLayout.LayoutParams(coerceAtMost, hi.a(hiVar.a, 52.0f)));
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(coerceAtMost, hi.a(hiVar.a, 52.0f));
+        layoutParams.topMargin = hi.a(hiVar.a, 8.0f);
         linearLayout.addView((View) a5.getFirst(), layoutParams);
-        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(coerceAtMost, hiVar.a(52.0f));
-        layoutParams2.topMargin = hiVar.a(8.0f);
+        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(coerceAtMost, hi.a(hiVar.a, 52.0f));
+        layoutParams2.topMargin = hi.a(hiVar.a, 8.0f);
         linearLayout.addView((View) a6.getFirst(), layoutParams2);
         frameLayout.addView(frameLayout2, RangesKt.coerceAtLeast(frameLayout.indexOfChild(imageView), 0), new FrameLayout.LayoutParams(-1, -1));
         c = new WeakReference(frameLayout2);
@@ -303,9 +318,24 @@ public abstract class wi {
         linearLayout.post(new Runnable() {
             @Override
             public final void run() {
-                wi.a(hiVar, frameLayout, linearLayout, imageView, activity);
+                wi.a(hi.this, frameLayout, linearLayout, imageView, activity);
             }
         });
+    }
+
+    public static void a(Activity activity, ti tiVar) {
+        ImageView imageView;
+        d = tiVar;
+        WeakReference weakReference = b;
+        if (weakReference == null || (imageView = (ImageView) weakReference.get()) == null) {
+            return;
+        }
+        a(activity, imageView);
+    }
+
+    public static void a(android.app.Activity r12, android.widget.ImageView r13) {
+
+        throw new UnsupportedOperationException("Method not decompiled: Z.wi.a(android.app.Activity, android.widget.ImageView):void");
     }
 
     public static void a(final ImageView imageView) {
@@ -357,37 +387,6 @@ public abstract class wi {
         a(activity, ti.a);
     }
 
-    public static final void a(hi hiVar, FrameLayout frameLayout, LinearLayout linearLayout, ImageView imageView, Activity activity) {
-        float a2 = hiVar.a(10.0f);
-        float a3 = hiVar.a(12.0f);
-        float width = (frameLayout.getWidth() - linearLayout.getWidth()) - a3;
-        boolean z = (((float) imageView.getWidth()) / 2.0f) + imageView.getX() > ((float) frameLayout.getWidth()) / 2.0f;
-        linearLayout.setX(RangesKt.coerceIn(z ? (imageView.getX() + imageView.getWidth()) - linearLayout.getWidth() : imageView.getX(), a3, RangesKt.coerceAtLeast(width, a3)));
-        float y = (imageView.getY() - a2) - linearLayout.getHeight();
-        float y2 = imageView.getY() + imageView.getHeight() + a2;
-        float c2 = hi.c(activity);
-        if (y < c2) {
-            y = y2;
-        }
-        linearLayout.setY(y);
-        linearLayout.setPivotX(z ? linearLayout.getWidth() : 0.0f);
-        linearLayout.setPivotY(y >= c2 ? linearLayout.getHeight() : 0.0f);
-        linearLayout.setScaleX(0.9f);
-        linearLayout.setScaleY(0.9f);
-        linearLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(160L).start();
-        boolean z2 = y >= c2;
-        int childCount = linearLayout.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = linearLayout.getChildAt(i2);
-            int i3 = z2 ? (childCount - 1) - i2 : i2;
-            childAt.setAlpha(0.0f);
-            childAt.setTranslationY(hiVar.a(z2 ? 14.0f : -14.0f));
-            childAt.setScaleX(0.92f);
-            childAt.setScaleY(0.92f);
-            childAt.animate().alpha(1.0f).translationY(0.0f).scaleX(1.0f).scaleY(1.0f).setStartDelay(i3 * 45).setDuration(260L).setInterpolator(new OvershootInterpolator(1.4f)).start();
-        }
-    }
-
     public static void a() {
         WeakReference weakReference = c;
         View view = weakReference != null ? (View) weakReference.get() : null;
@@ -404,14 +403,14 @@ public abstract class wi {
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
-        linearLayout.setPadding(hiVar.a(18.0f), 0, hiVar.a(20.0f), 0);
+        linearLayout.setPadding(hi.a(hiVar.a, 18.0f), 0, hi.a(hiVar.a, 20.0f), 0);
         int i2 = hiVar.b ? -14935010 : -1;
-        float a2 = hiVar.a(26.0f);
+        float a2 = hi.a(hiVar.a, 26.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i2);
         gradientDrawable.setCornerRadius(a2);
         linearLayout.setBackground(gradientDrawable);
-        linearLayout.setElevation(hiVar.a(4.0f));
+        linearLayout.setElevation(hi.a(hiVar.a, 4.0f));
         linearLayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
@@ -419,7 +418,7 @@ public abstract class wi {
             }
         });
         int paddingRight = linearLayout.getPaddingRight() + linearLayout.getPaddingLeft();
-        int a3 = hiVar.a(20.0f);
+        int a3 = hi.a(hiVar.a, 20.0f);
         ImageView imageView = new ImageView(activity);
         imageView.setImageDrawable(hiVar.a(hi.h, str));
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -431,7 +430,7 @@ public abstract class wi {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
-        layoutParams.setMarginStart(hiVar.a(14.0f));
+        layoutParams.setMarginStart(hi.a(hiVar.a, 14.0f));
         linearLayout.addView(textView, layoutParams);
         textView.measure(makeMeasureSpec, makeMeasureSpec);
         int measuredWidth = textView.getMeasuredWidth() + layoutParams.getMarginStart() + paddingRight + a3;
@@ -441,7 +440,7 @@ public abstract class wi {
             textView2.setTextSize(2, 14.0f);
             textView2.setTextColor(hi.f);
             LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
-            layoutParams2.setMarginStart(hiVar.a(16.0f));
+            layoutParams2.setMarginStart(hi.a(hiVar.a, 16.0f));
             linearLayout.addView(textView2, layoutParams2);
             textView2.measure(makeMeasureSpec, makeMeasureSpec);
             measuredWidth += textView2.getMeasuredWidth() + layoutParams2.getMarginStart();
@@ -455,20 +454,20 @@ public abstract class wi {
 
     public static ImageView a(final Activity activity, final FrameLayout frameLayout) {
         final hi hiVar = new hi(activity, hi.a(activity), null);
-        final int a2 = hiVar.a(56.0f);
-        int a3 = (a2 - hiVar.a(20.0f)) / 2;
+        final int applyDimension = (int) TypedValue.applyDimension(1, 56.0f, activity.getResources().getDisplayMetrics());
+        int applyDimension2 = (applyDimension - ((int) TypedValue.applyDimension(1, 20.0f, activity.getResources().getDisplayMetrics()))) / 2;
         final ImageView imageView = new ImageView(activity);
         imageView.setTag("UiHideFloatingButton");
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setPadding(a3, a3, a3, a3);
-        imageView.setElevation(hiVar.a(6.0f));
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(a2, a2);
+        imageView.setPadding(applyDimension2, applyDimension2, applyDimension2, applyDimension2);
+        imageView.setElevation((int) TypedValue.applyDimension(1, 6.0f, activity.getResources().getDisplayMetrics()));
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(applyDimension, applyDimension);
         layoutParams.gravity = 8388659;
         imageView.setLayoutParams(layoutParams);
         imageView.post(new Runnable() {
             @Override
             public final void run() {
-                wi.a(frameLayout, a2, hiVar, activity, imageView);
+                wi.a(frameLayout, applyDimension, hiVar, activity, imageView);
             }
         });
         final int scaledTouchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
@@ -491,8 +490,8 @@ public abstract class wi {
         float coerceAtLeast = RangesKt.coerceAtLeast(frameLayout.getWidth() - i2, 0.0f);
         float coerceAtLeast2 = RangesKt.coerceAtLeast(frameLayout.getHeight() - i2, 0.0f);
         if (Float.isNaN(i) || Float.isNaN(j)) {
-            i = coerceAtLeast - hiVar.a(16.0f);
-            j = (coerceAtLeast2 - hiVar.a(160.0f)) - hi.b(activity);
+            i = coerceAtLeast - hi.a(hiVar.a, 16.0f);
+            j = (coerceAtLeast2 - hi.a(hiVar.a, 160.0f)) - hi.b(activity);
         }
         imageView.setX(RangesKt.coerceIn(i, 0.0f, coerceAtLeast));
         imageView.setY(RangesKt.coerceIn(j, 0.0f, coerceAtLeast2));

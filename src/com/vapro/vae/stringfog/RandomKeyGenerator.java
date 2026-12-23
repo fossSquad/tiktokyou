@@ -23,9 +23,10 @@ public final class RandomKeyGenerator implements IKeyGenerator {
     }
 
     public RandomKeyGenerator(int i) {
-        if (i <= 0) {
-            throw new IllegalArgumentException("keyLength 必须为正，当前=" + i);
+        if (i > 0) {
+            this.keyLength = i;
+            return;
         }
-        this.keyLength = i;
+        throw new IllegalArgumentException("keyLength 必须为正，当前=" + i);
     }
 }

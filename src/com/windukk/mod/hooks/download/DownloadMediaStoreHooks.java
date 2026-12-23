@@ -1,12 +1,9 @@
 package com.windukk.mod.hooks.download;
-import Z.*;
 
 import com.ss.android.ugc.aweme.base.model.UrlModel;
 import java.util.Map;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class DownloadMediaStoreHooks {
     public final UrlModel a;
     public final String b;
@@ -51,6 +48,6 @@ public final class DownloadMediaStoreHooks {
         String str2 = this.c;
         String str3 = this.d;
         int i = this.e;
-        return io.a("zcH++j8NqhJmIY3lz17mIEROigLJu9pvr6gVWcrr2H8=", "rdBl2SgJxuWYz2QL", "aes", io.a("EREgDqea2C3CQBj+fcWmEjgAit2cQz1HPbQFxq9oO/Y=", "XEIbSYd5txObZNab", "aes", io.a("TLcnC5eD8OT5csAxdxaCIsaoLp2LaULTvATFeYFAaro=", "ZpqTrLFZ2vTvZ236", "aes", new StringBuilder().append("DashTrack(urlModel=").append(urlModel), str), str2), str3).append(", bitRate=").append(i).append(", requestHeaders=").append(this.f).append(")").toString();
+        return qp.a("mHs1HDSXpbVeWm8ZaB3yDlydlpG0bem+CZKg25Rct+o=", "uFs5vqDQ1948GXf4", "aes", qp.a("p7mruHgX2ODYhcqtm5YcQ+JXDuCLC4mdY33Xt0pcy3w=", "nC4qDx3fzZBcUMCj", "aes", qp.a("64nKjP5qAmvzft5qEhAFwkqUQs+r+zjWQklbSnr5EzQ=", "JWjRPXhZNTBFnghV", "aes", new StringBuilder().append("DashTrack(urlModel=").append(urlModel), str), str2), str3).append(", bitRate=").append(i).append(", requestHeaders=").append(this.f).append(")").toString();
     }
 }

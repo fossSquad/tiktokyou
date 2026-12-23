@@ -12,8 +12,6 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.random.Random;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class le {
     public static final le a;
     public static final boolean b;
@@ -51,7 +49,7 @@ public final class le {
             try {
                 Result.Companion companion = Result.Companion;
                 v9 v9Var = pa.a;
-                Class<?> cls = Class.forName("X.05dO");
+                Class<?> cls = Class.forName("X.06HN");
                 Method a2 = pa.c.a(cls, new Class[0]);
                 Field a3 = pa.d.a(cls);
                 Method a4 = pa.a.a(cls, new Class[0]);

@@ -6,8 +6,6 @@ import com.ss.android.ugc.aweme.comment.model.Comment;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class m2 extends HookMethod {
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
         String text;
@@ -19,7 +17,7 @@ public class m2 extends HookMethod {
             Object obj = objArr[0];
             if ((obj instanceof Comment) && (text = ((Comment) obj).getText()) != null) {
                 e9 e9Var = n8.a;
-                Method a = u2.a((Class) Class.forName("X.02q9"));
+                Method a = u2.a((Class) Class.forName("X.030C"));
                 Object invoke = a != null ? a.invoke(null, null) : null;
                 if (invoke instanceof Context) {
                     Context context = (Context) invoke;

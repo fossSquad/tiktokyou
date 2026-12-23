@@ -3,11 +3,11 @@ package Z;
 import android.content.Intent;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import java.util.Objects;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class t5 extends sf {
     public u5 i;
 
@@ -18,16 +18,23 @@ public final class t5 extends sf {
     public final boolean a() {
         String stringExtra = getIntent().getStringExtra("ttmod_section");
         if ("caption_ad_skip".equals(stringExtra)) {
-            final rk rkVar = new rk(this, this.d);
-            setContentView(new ag(this, this.d, this.b, this.c, new Consumer() {
+            final rk rkVar = new rk(this, this.d, this.c);
+            ag agVar = new ag(this, this.d, this.b, this.c, new Consumer() {
                 @Override
                 public final void accept(Object obj) {
                     t5.this.a((FrameLayout) obj);
                 }
-            }).a(k7.a("caption_ad_skip"), new Consumer() {
+            });
+            agVar.j = new BiConsumer() {
+                @Override
+                public final void accept(Object obj, Object obj2) {
+                    rk.this.a((FrameLayout) obj, (ScrollView) obj2);
+                }
+            };
+            setContentView(agVar.a(k7.a("caption_ad_skip"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    rkVar.a((LinearLayout) obj);
+                    rk.this.a((LinearLayout) obj);
                 }
             }));
             return true;
@@ -42,7 +49,7 @@ public final class t5 extends sf {
             }).a(k7.a("ghost_mode"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    ylVar.a((LinearLayout) obj);
+                    yl.this.a((LinearLayout) obj);
                 }
             }));
             return true;
@@ -57,7 +64,7 @@ public final class t5 extends sf {
             }).a(k7.a("deleted_messages"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    jlVar.a((LinearLayout) obj);
+                    jl.this.a((LinearLayout) obj);
                 }
             }));
             return true;
@@ -72,13 +79,13 @@ public final class t5 extends sf {
             }).a(k7.a("anti_burnout"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    pVar.a((LinearLayout) obj);
+                    p.this.a((LinearLayout) obj);
                 }
             }));
             return true;
         }
         this.i = new u5(this, this.d);
-        ag agVar = new ag(this, this.d, this.b, this.c, new Consumer() {
+        ag agVar2 = new ag(this, this.d, this.b, this.c, new Consumer() {
             @Override
             public final void accept(Object obj) {
                 t5.this.a((FrameLayout) obj);
@@ -87,10 +94,10 @@ public final class t5 extends sf {
         String a = k7.a("settings_feed");
         final u5 u5Var = this.i;
         Objects.requireNonNull(u5Var);
-        setContentView(agVar.a(a, new Consumer() {
+        setContentView(agVar2.a(a, new Consumer() {
             @Override
             public final void accept(Object obj) {
-                u5Var.a((LinearLayout) obj);
+                u5.this.a((LinearLayout) obj);
             }
         }));
         return true;

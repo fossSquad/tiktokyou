@@ -11,10 +11,12 @@ import com.ss.android.ugc.aweme.feed.model.Video;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -28,12 +30,13 @@ import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.MapsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
+import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class xm {
     public static final xm a;
     public static final Class b;
@@ -53,9 +56,11 @@ public final class xm {
     public static final Lazy p;
     public static final Lazy q;
     public static final Lazy r;
+    public static final Set s;
 
     static {
         a = new xm();
+        s = SetsKt.setOf(new Integer[]{24, 429, 2096, 2149, 2483, 2484, 10110, 3002016, 3002048});
         b = Integer.TYPE;
         c = Long.TYPE;
         d = Boolean.TYPE;
@@ -118,35 +123,9 @@ public final class xm {
         });
     }
 
-    public static final um a(xm xmVar, long j2, boolean z) {
-        xmVar.getClass();
-        e9 e9Var = com.windukk.mod.h0.a;
-        Object obj = e9Var.a(Class.forName(e9Var.a.b)).get(null);
-        v9 v9Var = com.windukk.mod.h0.b;
-        Object invoke = v9Var.a(Class.forName(v9Var.a.b), c, b).invoke(obj, Long.valueOf(j2), 20);
-        if (invoke != null) {
-            Object c2 = c(a(invoke));
-            Object obj2 = c2.getClass().getField("items").get(c2);
-            List list = obj2 instanceof List ? (List) obj2 : null;
-            if (list == null) {
-                list = CollectionsKt.emptyList();
-            }
-            List filterNotNull = CollectionsKt.filterNotNull(list);
-            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(filterNotNull, 10));
-            for (Object obj3 : filterNotNull) {
-                a.getClass();
-                arrayList.add(a(obj3, z, false, (String) null));
-            }
-            if (Intrinsics.areEqual(c2.getClass().getField("hasMore").get(c2), 1)) {
-                Object obj4 = c2.getClass().getField("maxCursor").get(c2);
-                r0 = obj4 instanceof Long ? (Long) obj4 : null;
-                if (r0 == null) {
-                    throw new IllegalStateException("Favorites response is missing the next cursor".toString());
-                }
-            }
-            return new um(arrayList, r0);
-        }
-        throw new IllegalStateException("Required value was null.".toString());
+    public static final Method a() {
+        v9 v9Var = com.windukk.mod.b.a;
+        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
     }
 
     public static String b(Object obj) {
@@ -173,7 +152,7 @@ public final class xm {
 
     public static final Object e() {
         e9 e9Var = com.windukk.mod.r.a;
-        Object newInstance = Class.forName("X.0Hcs").getConstructor(null).newInstance(null);
+        Object newInstance = Class.forName("X.0QpU").getConstructor(null).newInstance(null);
         e9 e9Var2 = com.windukk.mod.r.a;
         return e9Var2.a(Class.forName(e9Var2.a.b)).get(newInstance);
     }
@@ -208,6 +187,24 @@ public final class xm {
         return v9Var.a(Class.forName(v9Var.a.b), c, TimeUnit.class);
     }
 
+    public static String b(String str, Throwable th) {
+        Object obj;
+        try {
+            Result.Companion companion = Result.Companion;
+            Object invoke = th.getClass().getMethod(str, null).invoke(th, null);
+            obj = ResultCompat.constructor(invoke instanceof String ? (String) invoke : null);
+        } catch (Throwable th2) {
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+        }
+        return (String) (ResultCompat.isFailure(obj) ? null : obj);
+    }
+
+    public static void a(Activity activity, tm tmVar) {
+        Intent putExtra = new Intent(activity, Class.forName("com.ss.android.ugc.aweme.detail.ui.DetailActivity", false, w7.class.getClassLoader())).putExtra("id", tmVar.a).putExtra("ids", tmVar.a).putExtra("enter_from", "personal_homepage").putExtra("refer", "personal_homepage");
+        activity.startActivity(putExtra);
+    }
+
     public static final Method b() {
         v9 v9Var = com.windukk.mod.u.c;
         return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
@@ -219,169 +216,124 @@ public final class xm {
             if (Intrinsics.areEqual(obj2, 0)) {
                 return obj;
             }
-            throw new IOException("Profile API status: " + obj2);
+            Object b2 = b(obj, "status_msg");
+            String str = null;
+            String str2 = b2 instanceof String ? (String) b2 : null;
+            Object b3 = b(obj, "prompts");
+            String str3 = b3 instanceof String ? (String) b3 : null;
+            String str4 = (str2 == null || StringsKt.isBlank(str2)) ? null : str2;
+            if (str3 != null && !StringsKt.isBlank(str3)) {
+                str = str3;
+            }
+            String joinToString$default = CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull(new String[]{str4, str}), " / ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
+            String sb = (joinToString$default.length() > 0 ? new StringBuilder().append("Profile API status: ").append(obj2).append(" (").append(joinToString$default).append(")") : new StringBuilder().append("Profile API status: ").append(obj2)).toString();
+            if ((!(obj2 instanceof Integer) || !s.contains(Integer.valueOf(((Number) obj2).intValue()))) && !a(str2) && !a(str3)) {
+                throw new IOException(sb);
+            }
+            throw new ls(sb);
         }
         throw new IllegalStateException("Empty profile API response".toString());
     }
 
-    public static final um a(xm xmVar, ym ymVar, sm smVar, long j2, boolean z, boolean z2) {
-        String str;
-        Object a2;
-        xmVar.getClass();
-        Long l2 = null;
-        if (z) {
-            Class a3 = com.windukk.mod.h0.e.a();
-            v9 v9Var = com.windukk.mod.h0.f;
-            Class cls = d;
-            Class cls2 = f;
-            Class cls3 = b;
-            str = "aes";
-            a2 = v9Var.a(Class.forName(v9Var.a.b), cls, cls2, cls2, cls3, c, cls3, cls2, cls3, cls3, e, a3, cls2, cls, cls2, cls2, cls3).invoke(null, Boolean.FALSE, smVar.a, smVar.b, 14, Long.valueOf(j2), 20, null, 0, 0, 1000, a3.getConstructor(null).newInstance(null), "", Boolean.TRUE, "personal_homepage", "", 0);
-        } else {
-            str = "aes";
-            if (ymVar == ym.d) {
-                e9 e9Var = com.windukk.mod.h0.a;
-                Object obj = e9Var.a(Class.forName(e9Var.a.b)).get(null);
-                v9 v9Var2 = com.windukk.mod.h0.c;
-                Class cls4 = b;
-                Class cls5 = f;
-                Method a4 = v9Var2.a(Class.forName(v9Var2.a.b), cls4, cls5, cls5, cls4, c, cls5, cls4, Boolean.class);
-                Long valueOf = Long.valueOf(j2);
-                String str2 = smVar.b;
-                if (str2 == null || StringsKt.isBlank(str2)) {
-                    str2 = null;
-                }
-                if (str2 != null) {
-                    Object invoke = a4.invoke(obj, 0, null, null, 1, valueOf, str2, 20, null);
-                    if (invoke != null) {
-                        a2 = a(invoke);
-                    }
-                    a2 = null;
-                } else {
-                    throw new IllegalStateException("Required value was null.".toString());
-                }
-            } else {
-                e9 e9Var2 = com.windukk.mod.h0.a;
-                Object obj2 = e9Var2.a(Class.forName(e9Var2.a.b)).get(null);
-                v9 v9Var3 = com.windukk.mod.h0.d;
-                Class cls6 = b;
-                Method a5 = v9Var3.a(Class.forName(v9Var3.a.b), cls6, cls6, c, f, cls6);
-                Long valueOf2 = Long.valueOf(j2);
-                String str3 = smVar.b;
-                if (str3 == null || StringsKt.isBlank(str3)) {
-                    str3 = null;
-                }
-                if (str3 != null) {
-                    Object invoke2 = a5.invoke(obj2, 0, 0, valueOf2, str3, 20);
-                    if (invoke2 != null) {
-                        a2 = a(invoke2);
-                    }
-                    a2 = null;
-                } else {
-                    throw new IllegalStateException("Required value was null.".toString());
-                }
-            }
+    public static Object b(Object obj, String str) {
+        Object obj2;
+        try {
+            Result.Companion companion = Result.Companion;
+            obj2 = ResultCompat.constructor(obj.getClass().getField(str).get(obj));
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        Object c2 = c(a2);
-        Object a6 = a(c2, "getItems");
-        List list = a6 instanceof List ? (List) a6 : null;
-        if (list == null) {
-            list = CollectionsKt.emptyList();
+        if (ResultCompat.isFailure(obj2)) {
+            return null;
         }
-        List filterNotNull = CollectionsKt.filterNotNull(list);
-        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(filterNotNull, 10));
-        for (Object obj3 : filterNotNull) {
-            xm xmVar2 = a;
-            String str4 = smVar.a;
-            if (ymVar != ym.d) {
-                str4 = null;
-            }
-            xmVar2.getClass();
-            arrayList.add(a(obj3, z2, z, str4));
-        }
-        if (Intrinsics.areEqual(a(c2, "isHasMore"), Boolean.TRUE)) {
-            Object a7 = a(c2, "getMaxCursor");
-            l2 = (Long) a7;
-        }
-        return new um(arrayList, l2);
+        return obj2;
     }
 
-    public static final um a(xm xmVar, sm smVar, long j2, boolean z) {
-        xmVar.getClass();
-        v9 v9Var = com.windukk.mod.o0.g;
-        Method a2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
-        e9 e9Var = com.windukk.mod.o0.f;
-        Object invoke = a2.invoke(e9Var.a(Class.forName(e9Var.a.b)).get(null), null);
-        e9 e9Var2 = com.windukk.mod.o0.a;
-        Object obj = e9Var2.a(Class.forName(e9Var2.a.b)).get(null);
-        v9 v9Var2 = com.windukk.mod.o0.b;
-        Class cls = f;
-        Class cls2 = e;
-        Method a3 = v9Var2.a(Class.forName(v9Var2.a.b), cls, c, b, cls2, cls, Object.class, List.class, cls2, d, cls);
-        String str = smVar.a;
-        Long valueOf = Long.valueOf(j2);
-        v9 v9Var3 = com.windukk.mod.o0.d;
-        Object invoke2 = v9Var3.a(Class.forName(v9Var3.a.b), new Class[0]).invoke(null, null);
-        v9 v9Var4 = com.windukk.mod.o0.e;
-        Object invoke3 = a3.invoke(obj, str, valueOf, 12, 0, invoke2, null, null, invoke, Boolean.FALSE, v9Var4.a(Class.forName(v9Var4.a.b), new Class[0]).invoke(null, null));
-        if (invoke3 != null) {
-            Object c2 = c(a(invoke3));
-            Object obj2 = c2.getClass().getField("repostList").get(c2);
-            List list = obj2 instanceof List ? (List) obj2 : null;
-            Object obj3 = c2.getClass().getField("upvoteLists").get(c2);
-            List list2 = obj3 instanceof List ? (List) obj3 : null;
-            if (list2 == null) {
-                list2 = CollectionsKt.emptyList();
+    public static void a(long j2, Function0 function0, Function1 function1) {
+        long elapsedRealtime = SystemClock.elapsedRealtime() + j2;
+        long j3 = -1;
+        while (true) {
+            function0.invoke();
+            long elapsedRealtime2 = elapsedRealtime - SystemClock.elapsedRealtime();
+            if (elapsedRealtime2 <= 0) {
+                return;
             }
-            List filterNotNull = CollectionsKt.filterNotNull(list2);
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            for (Object obj4 : filterNotNull) {
-                Object obj5 = obj4.getClass().getField("itemId").get(obj4);
-                String str2 = obj5 instanceof String ? (String) obj5 : null;
-                if (str2 != null) {
-                    Object obj6 = obj4.getClass().getField("upvotes").get(obj4);
-                    List list3 = obj6 instanceof List ? (List) obj6 : null;
-                    if (list3 != null) {
-                        for (Object obj7 : CollectionsKt.filterNotNull(list3)) {
-                            Object obj8 = obj7.getClass().getField("user").get(obj7);
-                            if (obj8 != null && Intrinsics.areEqual(a(obj8, "getUid"), smVar.a)) {
-                                Object obj9 = obj7.getClass().getField("upvoteId").get(obj7);
-                                String str3 = obj9 instanceof String ? (String) obj9 : null;
-                                if (str3 != null && !StringsKt.isBlank(str3)) {
-                                    linkedHashMap.put(str2, str3);
+            if (function1 != null) {
+                long j4 = (999 + elapsedRealtime2) / 1000;
+                if (j4 != j3) {
+                    function1.invoke(Long.valueOf(j4));
+                    j3 = j4;
+                }
+            }
+            Thread.sleep(Math.min(elapsedRealtime2, 100L));
+        }
+    }
+
+    public static Object a(long j2, Function0 function0, final Function1 function1, Function0 function02) {
+        boolean z = false;
+        int i2 = 0;
+        while (true) {
+            long elapsedRealtime = k - SystemClock.elapsedRealtime();
+            if (elapsedRealtime > 0) {
+                a(elapsedRealtime, function0, null);
+            }
+            try {
+                Object invoke = function02.invoke();
+                k = SystemClock.elapsedRealtime() + j2;
+                return invoke;
+            } catch (Throwable th) {
+                try {
+                    function0.invoke();
+                    if (a(th) && i2 < 5) {
+                        long min = Math.min(30000L, 2000 << i2);
+                        i2++;
+                        try {
+                            g7.a(4, g7.a("Profile cleanup rate limited (attempt " + i2 + "/5), retrying in " + min + "ms: " + th.getMessage(), new Object[0]), null);
+                            a(min, function0, new Function1() {
+                                public final Object invoke(Object obj) {
+                                    return xm.a(function1, ((Long) obj).longValue());
                                 }
+                            });
+                            if (function1 != null) {
+                                function1.invoke((Object) null);
                             }
+                        } catch (Throwable th2) {
+                            th = th2;
+                            z = true;
+                            if (!z) {
+                                k = SystemClock.elapsedRealtime() + j2;
+                            }
+                            throw th;
                         }
+                    } else {
+                        throw th;
                     }
+                } catch (Throwable th3) {
+                    th = th3;
                 }
             }
-            if (list == null) {
-                list = CollectionsKt.emptyList();
-            }
-            List filterNotNull2 = CollectionsKt.filterNotNull(list);
-            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(filterNotNull2, 10));
-            for (Object obj10 : filterNotNull2) {
-                a.getClass();
-                tm a4 = a(obj10, z, false, (String) null);
-                arrayList.add(new tm(a4.a, a4.b, a4.c, a4.d, a4.e, (String) linkedHashMap.get(a4.a), a4.g));
-            }
-            return new um(arrayList, Intrinsics.areEqual(c2.getClass().getField("hasMore").get(c2), Boolean.TRUE) ? Long.valueOf(j2 + 12) : null);
         }
-        throw new IllegalStateException("Required value was null.".toString());
     }
 
-    public static final Method a() {
-        v9 v9Var = com.windukk.mod.b.a;
-        return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+    public static final Unit a(Function1 function1, long j2) {
+        if (function1 != null) {
+            function1.invoke(Long.valueOf(j2));
+        }
+        return Unit.INSTANCE;
     }
 
-    public static void a(Activity activity, tm tmVar) {
-        Intent putExtra = new Intent(activity, Class.forName("com.ss.android.ugc.aweme.detail.ui.DetailActivity", false, w7.class.getClassLoader())).putExtra("id", tmVar.a).putExtra("ids", tmVar.a).putExtra("enter_from", "personal_homepage").putExtra("refer", "personal_homepage");
-        activity.startActivity(putExtra);
+    public static void a(final ym ymVar, final wm wmVar, Function0 function0, Function1 function1) {
+        a(1000L, function0, function1, new Function0() {
+            public final Object invoke() {
+                return xm.a(ym.this, wmVar);
+            }
+        });
     }
 
-    public static void a(ym ymVar, wm wmVar) {
+    public static final Unit a(ym ymVar, wm wmVar) {
         Object obj;
+        a.getClass();
         switch (ymVar.ordinal()) {
             case 0:
                 e9 e9Var = com.windukk.mod.s.a;
@@ -415,9 +367,10 @@ public final class xm {
                 Object obj4 = e9Var3.a(Class.forName(e9Var3.a.b)).get(null);
                 v9 v9Var3 = com.windukk.mod.o0.h;
                 Object invoke3 = v9Var3.a(Class.forName(v9Var3.a.b), new Class[0]).invoke(null, null);
+                String jSONObject = invoke3 instanceof Map ? new JSONObject((Map) invoke3).toString() : invoke3 != null ? invoke3.toString() : null;
                 v9 v9Var4 = com.windukk.mod.o0.c;
                 Class cls = f;
-                obj = ((Method) q.getValue()).invoke(((Method) r.getValue()).invoke(v9Var4.a(Class.forName(v9Var4.a.b), cls, e, cls, cls).invoke(obj4, wmVar.a, 0, wmVar.b, invoke3), 30L, TimeUnit.SECONDS), null);
+                obj = ((Method) q.getValue()).invoke(((Method) r.getValue()).invoke(v9Var4.a(Class.forName(v9Var4.a.b), cls, e, cls, cls).invoke(obj4, wmVar.a, 0, wmVar.b, jSONObject), 30L, TimeUnit.SECONDS), null);
                 break;
             case 3:
                 v9 v9Var5 = com.windukk.mod.r.b;
@@ -431,6 +384,7 @@ public final class xm {
                 throw new NoWhenBranchMatchedException();
         }
         c(obj);
+        return Unit.INSTANCE;
     }
 
     public static tm a(Object obj, boolean z, boolean z2, String str) {
@@ -524,30 +478,55 @@ public final class xm {
         return originCover;
     }
 
+    public static boolean a(Throwable th) {
+        Set newSetFromMap = Collections.newSetFromMap(new IdentityHashMap());
+        while (th != null && newSetFromMap.add(th)) {
+            if (th instanceof ls) {
+                return true;
+            }
+            Integer a2 = a("getStatusCode", th);
+            if (a2 == null) {
+                a2 = a("code", th);
+            }
+            if (a2 != null && a2.intValue() == 429) {
+                return true;
+            }
+            Integer a3 = a("getErrorCode", th);
+            if ((a3 != null && s.contains(a3)) || a(th.getMessage()) || a(b("getErrorMsg", th)) || a(b("getPrompt", th))) {
+                return true;
+            }
+            th = th.getCause();
+        }
+        return false;
+    }
+
+    public static boolean a(String str) {
+        if (str == null || StringsKt.isBlank(str)) {
+            return false;
+        }
+        Locale locale = Locale.ROOT;
+        String lowerCase = str.toLowerCase(locale);
+        return StringsKt.contains$default(lowerCase, "rate limit", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "ratelimit", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "too many", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "too fast", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "too frequently", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "try again later", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "http 429", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "status=429", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "status 429", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "слишком много", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "слишком быстро", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "слишком часто", false, 2, (Object) null) || StringsKt.contains$default(lowerCase, "попробуйте позже", false, 2, (Object) null);
+    }
+
+    public static Integer a(String str, Throwable th) {
+        Object obj;
+        try {
+            Result.Companion companion = Result.Companion;
+            Object invoke = th.getClass().getMethod(str, null).invoke(th, null);
+            obj = ResultCompat.constructor(invoke instanceof Integer ? (Integer) invoke : null);
+        } catch (Throwable th2) {
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+        }
+        return (Integer) (ResultCompat.isFailure(obj) ? null : obj);
+    }
+
     public static Object a(Object obj) {
         return ((Method) o.getValue()).invoke(((Method) p.getValue()).invoke(obj, 30L, TimeUnit.SECONDS), null);
     }
 
     public static Object a(Object obj, String str) {
         return obj.getClass().getMethod(str, null).invoke(obj, null);
-    }
-
-    public static void a(ym ymVar, wm wmVar, Function0 function0) {
-        while (true) {
-            function0.invoke();
-            long elapsedRealtime = k - SystemClock.elapsedRealtime();
-            if (elapsedRealtime > 0) {
-                Thread.sleep(Math.min(elapsedRealtime, 100L));
-            } else {
-                try {
-                    a.getClass();
-                    a(ymVar, wmVar);
-                    Unit unit = Unit.INSTANCE;
-                    return;
-                } finally {
-                    k = SystemClock.elapsedRealtime() + 1000;
-                }
-            }
-        }
     }
 }

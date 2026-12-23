@@ -1,20 +1,35 @@
 package Z;
 
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.view.View;
+import android.widget.ImageView;
+import com.windukk.hook.HookMethod;
+import com.windukk.mod.Main;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-public final class g implements View.OnLayoutChangeListener {
-    public final  m a;
-
-    public g(m mVar) {
-        this.a = mVar;
-    }
-
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        m mVar = this.a;
-        mVar.g = true;
-        n.a(mVar, 80L, true);
+public class g extends HookMethod {
+    public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
+        Object[] objArr;
+        if (n.n || n.j == -1 || (objArr = hookMethodParam.args) == null || objArr.length == 0) {
+            return;
+        }
+        Object obj = hookMethodParam.thisObject;
+        if (obj instanceof ImageView) {
+            ImageView imageView = (ImageView) obj;
+            if (imageView.getId() == n.j && y5.a().g) {
+                if (n.a((View) imageView, n.b(imageView.getContext()), true) == null) {
+                    return;
+                }
+                Bitmap a = n.a(imageView.getContext(), ac.a() != null && ac.e().f);
+                if (a == null) {
+                    return;
+                }
+                hookMethodParam.args[0] = new BitmapDrawable(imageView.getResources(), a);
+                imageView.clearColorFilter();
+                imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+                int a2 = Main.dp(14.0f);
+                imageView.setPadding(a2, a2, a2, a2);
+            }
+        }
     }
 }

@@ -28,6 +28,7 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
@@ -35,8 +36,6 @@ import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.jvm.internal.StringCompanionObject;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class m4 {
     public static final m4 a = new m4();
 
@@ -91,7 +90,7 @@ public final class m4 {
                 list = CollectionsKt.emptyList();
             }
             atomicBoolean = new AtomicBoolean(false);
-            b = new fc(activity).b((CharSequence) k7.a("download_quality_title", "Качество загрузки"));
+            b = new fc(activity).b(k7.a("download_quality_title", "Качество загрузки"));
             jcVar = b.b;
             final LinearLayout a2 = b.a(4);
             b.a().addView(b.a((View) a2, 0.58f));
@@ -176,7 +175,7 @@ public final class m4 {
             fcVar.c(new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(p3Var);
+                    m4.a(p3.this);
                 }
             });
         }
@@ -192,7 +191,7 @@ public final class m4 {
             fcVar2.c(new Runnable() {
                 @Override
                 public final void run() {
-                    m4.b(p3Var, o3Var);
+                    m4.b(p3.this, o3Var);
                 }
             });
         }
@@ -202,6 +201,7 @@ public final class m4 {
         String decrypt;
         String str;
         String str2;
+        boolean z;
         LinearLayout linearLayout2;
         linearLayout.removeAllViews();
         for (final e4 e4Var : (Iterable) objectRef.element) {
@@ -212,7 +212,7 @@ public final class m4 {
                 fcVar.a(linearLayout2, new Runnable() {
                     @Override
                     public final void run() {
-                        m4.a(o3Var, atomicBoolean, fcVar, p3Var);
+                        m4.a(o3.this, atomicBoolean, fcVar, p3Var);
                     }
                 });
             } else {
@@ -237,8 +237,7 @@ public final class m4 {
                 }
                 String joinToString$default = CollectionsKt.joinToString$default(CollectionsKt.distinct(arrayList2), "/", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
                 int size2 = e4Var.b.size();
-                boolean z = true;
-                if (Intrinsics.areEqual(Locale.getDefault().getLanguage(), "ru")) {
+                if (SetsKt.setOf(new String[]{"ru", "uk", "be"}).contains(Locale.getDefault().getLanguage())) {
                     int i2 = size2 % 100;
                     int i3 = size2 % 10;
                     if (11 <= i2 && i2 < 15) {
@@ -262,16 +261,14 @@ public final class m4 {
                 List list2 = e4Var.b;
                 if (!(list2 instanceof Collection) || !list2.isEmpty()) {
                     Iterator it2 = list2.iterator();
-                    while (true) {
-                        if (!it2.hasNext()) {
-                            break;
-                        }
+                    while (it2.hasNext()) {
                         if (!((o3) it2.next()).b()) {
                             z = false;
                             break;
                         }
                     }
                 }
+                z = true;
                 LinearLayout a2 = a(fcVar, str3, joinToString$default, format, true, contains, z);
                 fcVar.a(a2, new Runnable() {
                     @Override
@@ -291,7 +288,7 @@ public final class m4 {
             fcVar.c(new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(p3Var, o3Var);
+                    m4.a(p3.this, o3Var);
                 }
             });
         }
@@ -301,7 +298,7 @@ public final class m4 {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
-            final fc b = new fc(activity).b((CharSequence) k7.a("download_quality_variants_title", "Варианты загрузки"));
+            final fc b = new fc(activity).b(k7.a("download_quality_variants_title", "Варианты загрузки"));
             b.u = 0.0f;
             LinearLayout a2 = b.a(4);
             for (final o3 o3Var : e4Var.b) {
@@ -328,7 +325,7 @@ public final class m4 {
             b.c(k7.a("download_quality_cancel", "Отмена"), new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(fcVar, fcVar4);
+                    m4.a(fc.this, fcVar4);
                 }
             });
             obj = ResultCompat.constructor(Boolean.valueOf(b.g()));
@@ -363,7 +360,7 @@ public final class m4 {
                 StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
                 a2 = String.format(Locale.US, "%.1f Mbps", Arrays.copyOf(new Object[]{Float.valueOf(i / 1000000.0f)}, 1));
             } else {
-                a2 = d3.a("hAVru/vItvWNCJosAJ44j0BvDhilxzqWzPOiYZ1+b+Q=", "rvLLejkQbpS9V5c4", "aes", new StringBuilder().append(Math.max(1, i / 1000)));
+                a2 = ks.a("aj1div5DuXN/eucVbYjnOyz9rbUaCI9LGiUEL3VWOM8=", "JGvKMREomidPm7N4", "aes", new StringBuilder().append(Math.max(1, i / 1000)));
             }
             arrayList.add(a2);
         }
@@ -423,46 +420,7 @@ public final class m4 {
     }
 
     public static void a(final android.app.Activity r7, final android.app.Dialog r8, final java.util.concurrent.atomic.AtomicBoolean r9, Z.g4 r10, final ni.shikatu.kotlin.jvm.functions.Function1 r11, Z.l4 r12) {
-        /*
-            ni.shikatu.kotlin.Result$Companion r0 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L18
-            Z.m4$$ExternalSyntheticLambda13 r1 = new Z.m4$$ExternalSyntheticLambda13     // Catch: java.lang.Throwable -> L18
-            r2 = r7
-            r4 = r8
-            r3 = r9
-            r6 = r11
-            r5 = r12
-            r1.<init>()     // Catch: java.lang.Throwable -> L16
-            r10.a(r1)     // Catch: java.lang.Throwable -> L16
-            ni.shikatu.kotlin.Unit r7 = ni.shikatu.kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> L16
-            java.lang.Object r7 = ni.shikatu.kotlin.Result.constructor-impl(r7)     // Catch: java.lang.Throwable -> L16
-            goto L25
-        L16:
-            r0 = move-exception
-            goto L1a
-        L18:
-            r0 = move-exception
-            r5 = r12
-        L1a:
-            r7 = r0
-            ni.shikatu.kotlin.Result$Companion r8 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r7 = ni.shikatu.kotlin.ResultKt.createFailure(r7)
-            java.lang.Object r7 = ni.shikatu.kotlin.Result.constructor-impl(r7)
-        L25:
-            java.lang.Throwable r7 = ni.shikatu.kotlin.Result.exceptionOrNull-impl(r7)
-            if (r7 == 0) goto L43
-            java.lang.String r8 = "FUsnOXkCPQo6U8h7"
-            java.lang.String r9 = "aes"
-            java.lang.String r10 = "W7c0FdvB2n+bquoYv1IAjL2HNf3giwT0TZCo+s9mWt31HKedI8dhEvferd8rY4AG"
-            java.lang.String r8 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r10, r8, r9)
-            r9 = 0
-            java.lang.Object[] r9 = new java.lang.Object[r9]
-            java.lang.String r8 = Z.g7.a(r8, r9)
-            r9 = 6
-            Z.g7.a(r9, r8, r7)
-            r5.invoke()
-        L43:
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.m4.a(android.app.Activity, android.app.Dialog, java.util.concurrent.atomic.AtomicBoolean, Z.g4, ni.shikatu.kotlin.jvm.functions.Function1, Z.l4):void");
     }
 
@@ -521,7 +479,7 @@ public final class m4 {
             } else {
                 a2 = k7.a("download_quality_unknown", "Неизвестно");
             }
-            arrayList.add(new e4(a2, list2));
+            arrayList.add(new e4(list2, a2));
         }
         ArrayList arrayList3 = new ArrayList();
         for (Object obj4 : list) {
@@ -530,7 +488,7 @@ public final class m4 {
             }
         }
         if (!arrayList3.isEmpty()) {
-            arrayList.add(new e4(k7.a("download_quality_audio_only", "Только звук"), arrayList3));
+            arrayList.add(new e4(arrayList3, k7.a("download_quality_audio_only", "Только звук")));
         }
         return arrayList;
     }
@@ -557,57 +515,56 @@ public final class m4 {
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        TextView a2 = fcVar.a(14.0f, true, fcVar.h);
-        a2.setText(str);
+        TextView c = fcVar.c(str);
         if (z2) {
-            a2.setTextColor(fcVar.e);
+            c.setTextColor(fcVar.e);
         }
-        a2.setMaxLines(1);
-        linearLayout2.addView(a2);
+        c.setMaxLines(1);
+        linearLayout2.addView(c);
         if (!StringsKt.isBlank(str2)) {
-            TextView a3 = fcVar.a(14.0f, false, fcVar.i);
-            a3.setText(str2);
-            a3.setMaxLines(1);
+            TextView a2 = fcVar.a(14.0f, false, fcVar.i);
+            a2.setText(str2);
+            a2.setMaxLines(1);
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
             layoutParams.setMarginStart(Main.dp(8.0f));
             Unit unit = Unit.INSTANCE;
-            linearLayout2.addView(a3, layoutParams);
+            linearLayout2.addView(a2, layoutParams);
         }
         linearLayout.addView(linearLayout2);
         if (!StringsKt.isBlank(str3)) {
-            TextView a4 = fcVar.a(14.0f, false, fcVar.i);
-            a4.setText(str3);
-            a4.setMaxLines(1);
+            TextView a3 = fcVar.a(14.0f, false, fcVar.i);
+            a3.setText(str3);
+            a3.setMaxLines(1);
             LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
             layoutParams2.topMargin = Main.dp(5.0f);
             Unit unit2 = Unit.INSTANCE;
-            linearLayout.addView(a4, layoutParams2);
+            linearLayout.addView(a3, layoutParams2);
         }
         if (!StringsKt.isBlank("")) {
-            TextView a5 = fcVar.a(11.0f, false, fcVar.i);
-            a5.setText("");
-            a5.setMaxLines(1);
-            a5.setEllipsize(TextUtils.TruncateAt.END);
+            TextView a4 = fcVar.a(11.0f, false, fcVar.i);
+            a4.setText("");
+            a4.setMaxLines(1);
+            a4.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
             layoutParams3.topMargin = Main.dp(3.0f);
             Unit unit3 = Unit.INSTANCE;
-            linearLayout.addView(a5, layoutParams3);
+            linearLayout.addView(a4, layoutParams3);
         }
         e.addView(linearLayout, fc.h());
         if (z2) {
-            String a6 = k7.a("download_quality_best", "Лучшее");
-            TextView a7 = fcVar.a(12.0f, false, -1);
-            a7.setText(a6);
-            a7.setGravity(17);
-            a7.setSingleLine(true);
-            a7.setPadding(Main.dp(12.0f), Main.dp(8.0f), Main.dp(12.0f), Main.dp(8.0f));
+            String a5 = k7.a("download_quality_best", "Лучшее");
+            TextView a6 = fcVar.a(12.0f, false, -1);
+            a6.setText(a5);
+            a6.setGravity(17);
+            a6.setSingleLine(true);
+            a6.setPadding(Main.dp(12.0f), Main.dp(8.0f), Main.dp(12.0f), Main.dp(8.0f));
             int i = fcVar.e;
-            float a8 = Main.dp(60.0f);
+            float a7 = Main.dp(60.0f);
             GradientDrawable gradientDrawable = new GradientDrawable();
             gradientDrawable.setColor(i);
-            gradientDrawable.setCornerRadius(a8);
-            a7.setBackground(gradientDrawable);
-            e.addView(a7);
+            gradientDrawable.setCornerRadius(a7);
+            a6.setBackground(gradientDrawable);
+            e.addView(a6);
         }
         if (z) {
             e.addView(fcVar.i());
@@ -672,120 +629,7 @@ public final class m4 {
     }
 
     public static java.lang.String a(java.lang.String r5) {
-        /*
-            java.util.Locale r0 = java.util.Locale.US
-            java.lang.String r1 = r5.toLowerCase(r0)
-            java.lang.String r2 = "IqCzGk3nGjGASMBapijF117qvhoCx3poun5EcfUFhLUhPkY6UH6pFn4pl1YvaU2G"
-            java.lang.String r3 = "8qTA0u6cHTpTZeEN"
-            java.lang.String r4 = "aes"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            int r2 = r1.hashCode()
-            switch(r2) {
-                case 96323: goto Lb0;
-                case 96974: goto L99;
-                case 3006243: goto L8a;
-                case 3148040: goto L7b;
-                case 3148041: goto L63;
-                case 3199032: goto L54;
-                case 3199082: goto L45;
-                case 3214780: goto L36;
-                case 3356560: goto L27;
-                case 355428636: goto L18;
-                default: goto L16;
-            }
-        L16:
-            goto Lc8
-        L18:
-            java.lang.String r2 = "dIwu0owCSE+OaE7dgYaf31o74saTl0KabuH6NG6T5VQ="
-            java.lang.String r3 = "hENt1mPprdv31c86"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L27:
-            java.lang.String r2 = "ehx1airRT46njJC4UmAwkgg9JKe0dKePbXTE3GcZbaU="
-            java.lang.String r3 = "Twp7xEBxiSbUlV5P"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto Lbf
-            goto L16
-        L36:
-            java.lang.String r2 = "aH4YCtfxg6+ZoNFcMA2KGNOB2wvMtVJwRZf/e+VYrZs="
-            java.lang.String r3 = "FefA4Gmxr8Y483df"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L45:
-            java.lang.String r2 = "DzhaBKMZzi5zsoFfnc6vwpCRnhlCqS6GK2Y+/x6oBek="
-            java.lang.String r3 = "46XDMjCpUZYxPO7x"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L54:
-            java.lang.String r2 = "IrcpNR4wFpskCND1x1Mk45+H26X0+4WSK4Q4do5FGcc="
-            java.lang.String r3 = "eNK43DCJLm4zLKZT"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L63:
-            java.lang.String r2 = "RMTEzYDoujXEvE42HlT9ABtdWbkZB4vZLSHsNydnd4U="
-            java.lang.String r3 = "zpXqF0UqSU5aUTTx"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto L72
-            goto L16
-        L72:
-            java.lang.String r5 = "eflJ5WP/k2hFy46V+B16MiyBLzx4D/iF2SZ3IttpQ/o="
-            java.lang.String r0 = "r6WWxz84TxDuThDs"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r4)
-            return r5
-        L7b:
-            java.lang.String r2 = "iTCewusi2amw2BFYhnlC4BjcKj7E/aefPXB/N4mKdds="
-            java.lang.String r3 = "ykhisxX6aE2u29L0"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto La7
-            goto Lc8
-        L8a:
-            java.lang.String r2 = "zna6cVcntZdjLFCtYQ/zN1EZBGUAzIRTEnPo6PgLmCQ="
-            java.lang.String r3 = "SUyvgJH765OGnbNl"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto La7
-            goto Lc8
-        L99:
-            java.lang.String r2 = "nqnqmdn3RhrA5RzPsR4E/IY7JN4xDv5hy1Spv3jSGtQ="
-            java.lang.String r3 = "Fy8Xo3BDnthFYVKR"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 == 0) goto Lc8
-        La7:
-            java.lang.String r5 = "WgBbGmNqgQSQzhGaSPWUkhrOm94TRGMjb22AeVsQTiA="
-            java.lang.String r0 = "sLffAHtDHOnGxhYV"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r4)
-            return r5
-        Lb0:
-            java.lang.String r2 = "3JQ7SoecyHUO2JXZiSFsFuAwuBabl2uwQ7fA69m23Vw="
-            java.lang.String r3 = "suOloUxiARweydgZ"
-            java.lang.String r2 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r2, r3, r4)
-            boolean r1 = r1.equals(r2)
-            if (r1 != 0) goto Lbf
-            goto Lc8
-        Lbf:
-            java.lang.String r5 = "gSRd08yG/hSawUxxP6iLFtFkjBxVZcV9KM53Y9luK6c="
-            java.lang.String r0 = "XDNgetlipIwHJYSE"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r0, r4)
-            return r5
-        Lc8:
-            java.lang.String r5 = r5.toUpperCase(r0)
-            java.lang.String r0 = "8BGvJXBwAu3bIUr0opl+eEnaqZd3aYGR2Y9HFfe5gv5xDMMwMhOymRuUm1aJ6P9N"
-            java.lang.String r1 = "HXVzMDe2nUNkH17f"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r0, r1, r4)
-            return r5
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.m4.a(java.lang.String):java.lang.String");
     }
 }

@@ -41,8 +41,6 @@ import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONException;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ik {
     public final Activity a;
     public final Aweme b;
@@ -73,7 +71,7 @@ public final class ik {
         Locale locale = Locale.getDefault();
         this.d = locale;
         this.e = NumberFormat.getIntegerInstance(locale);
-        this.f = new fc(activity).b((CharSequence) a("title", new Object[0]));
+        this.f = new fc(activity).b(a("title", new Object[0]));
         gk gkVar2 = jk.a;
         if (gkVar2 == null) {
             Typeface b = fc.b();
@@ -129,20 +127,9 @@ public final class ik {
         return Unit.INSTANCE;
     }
 
-    public static String c(String str) {
-        te teVar;
-        String a;
-        if (str != null) {
-            te[] teVarArr = ue.a;
-            for (int i = 0; i < 191; i++) {
-                teVar = teVarArr[i];
-                if (teVar.d.equalsIgnoreCase(str)) {
-                    break;
-                }
-            }
-        }
-        teVar = null;
-        return (teVar == null || (a = k7.a(teVar.b, teVar.c)) == null) ? str : a;
+    public static final CharSequence c(ik ikVar, String str) {
+        ikVar.getClass();
+        return c(str);
     }
 
     public final void d() {
@@ -178,7 +165,7 @@ public final class ik {
         Long l = ikVar.c.b;
         if (l == null) {
             i = 2;
-            str = "t0Ji3Nldb2UW1aSu";
+            str = "xydGKXfe10ZoHlbG";
             i2 = -2;
         } else {
             long longValue = l.longValue();
@@ -201,13 +188,13 @@ public final class ik {
             Long l2 = fkVar.a;
             Double d = fkVar.c;
             if (l2 == null || d == null) {
-                str = "t0Ji3Nldb2UW1aSu";
+                str = "xydGKXfe10ZoHlbG";
                 f = 12.0f;
             } else {
                 LinearLayout a9 = ikVar.f.a(4);
                 a9.setGravity(8388613);
                 String decrypt2 = "views_per_hour";
-                str = "t0Ji3Nldb2UW1aSu";
+                str = "xydGKXfe10ZoHlbG";
                 String format2 = ikVar.e.format(d.doubleValue());
                 a9.addView(a(ikVar, ikVar.a(decrypt2, format2), 16.0f, ikVar.f.h));
                 long longValue2 = l2.longValue();
@@ -471,7 +458,7 @@ public final class ik {
         ikVar.f.c.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override
             public final void onLayoutChange(View view, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27) {
-                ik.a(ikVar, view, i20, i21, i22, i23, i24, i25, i26, i27);
+                ik.a(ik.this, view, i20, i21, i22, i23, i24, i25, i26, i27);
             }
         });
         ikVar.f.c.setAccessibilityDelegate(new go(ikVar));
@@ -499,12 +486,12 @@ public final class ik {
                 ikVar = this;
                 a.addView(a(ikVar, a("copy"), a("id", new Object[0]), str2, null, false, new Function0() {
                     public final Object invoke() {
-                        return ik.b(ikVar, str2);
+                        return ik.b(ik.this, str2);
                     }
                 }, 24));
                 a.addView(a(ikVar, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
                     public final Object invoke() {
-                        return ik.a(ikVar);
+                        return ik.a(ik.this);
                     }
                 }, 12));
                 a("developer", a);
@@ -513,15 +500,10 @@ public final class ik {
         ikVar = this;
         a.addView(a(ikVar, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
             public final Object invoke() {
-                return ik.a(ikVar);
+                return ik.a(ik.this);
             }
         }, 12));
         a("developer", a);
-    }
-
-    public static final CharSequence c(ik ikVar, String str) {
-        ikVar.getClass();
-        return c(str);
     }
 
     public final void c() {
@@ -567,7 +549,7 @@ public final class ik {
         if (list2 != null) {
             a.addView(a(this, a("globe"), a("country_blocks", new Object[0]), list2.isEmpty() ? a("no", new Object[0]) : CollectionsKt.joinToString$default(list2, ", ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() {
                 public final Object invoke(Object obj) {
-                    return ik.c(ikVar, (String) obj);
+                    return ik.c(ik.this, (String) obj);
                 }
             }, 30, (Object) null), null, false, null, 56));
         }
@@ -598,7 +580,7 @@ public final class ik {
         this.f.c(new Runnable() {
             @Override
             public final void run() {
-                ik.d(ikVar, str);
+                ik.d(ik.this, str);
             }
         });
     }
@@ -615,12 +597,35 @@ public final class ik {
         ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ik.a(ikVar, valueAnimator);
+                ik.a(ik.this, valueAnimator);
             }
         });
         ofInt.addListener(new co(this));
         this.q = ofInt;
         ofInt.start();
+    }
+
+    public static String c(String str) {
+        te teVar = null;
+        if (str == null) {
+            te[] teVarArr = ue.a;
+        } else {
+            te[] teVarArr2 = ue.a;
+            int length = teVarArr2.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    break;
+                }
+                te teVar2 = teVarArr2[i];
+                if (teVar2.d.equalsIgnoreCase(str)) {
+                    teVar = teVar2;
+                    break;
+                }
+                i++;
+            }
+        }
+        return teVar != null ? teVar.a(Locale.getDefault()) : str;
     }
 
     public static final void a(ik ikVar, ValueAnimator valueAnimator) {
@@ -646,100 +651,7 @@ public final class ik {
     }
 
     public static final void a(Z.ik r0, android.view.View r1, int r2, int r3, int r4, int r5, int r6, int r7, int r8, int r9) {
-        /*
-            Z.fc r1 = r0.f
-            android.widget.LinearLayout r1 = r1.c
-            android.view.ViewParent r2 = r1.getParent()
-            boolean r3 = r2 instanceof android.view.View
-            r4 = 0
-            if (r3 == 0) goto L10
-            android.view.View r2 = (android.view.View) r2
-            goto L11
-        L10:
-            r2 = r4
-        L11:
-            if (r2 == 0) goto L25
-            int r2 = r2.getHeight()
-            java.lang.Integer r3 = java.lang.Integer.valueOf(r2)
-            if (r2 <= 0) goto L1e
-            r4 = r3
-        L1e:
-            if (r4 == 0) goto L25
-            int r2 = r4.intValue()
-            goto L31
-        L25:
-            android.app.Activity r2 = r0.a
-            android.content.res.Resources r2 = r2.getResources()
-            android.util.DisplayMetrics r2 = r2.getDisplayMetrics()
-            int r2 = r2.heightPixels
-        L31:
-            android.view.WindowInsets r3 = r1.getRootWindowInsets()
-            r4 = 0
-            if (r3 == 0) goto L3d
-            int r3 = r3.getSystemWindowInsetTop()
-            goto L3e
-        L3d:
-            r3 = r4
-        L3e:
-            int r5 = r1.getHeight()
-            Z.eo r6 = r0.s
-            int r6 = r6.getHeight()
-            int r5 = r5 - r6
-            android.widget.LinearLayout r6 = r0.h
-            int r6 = r6.getHeight()
-            Z.eo r7 = r0.s
-            int r7 = r7.getPaddingTop()
-            int r7 = r7 + r6
-            Z.eo r6 = r0.s
-            int r6 = r6.getPaddingBottom()
-            int r6 = r6 + r7
-            int r6 = r6 + r5
-            Z.fc r5 = r0.f
-            r7 = 64
-            float r7 = (float) r7
-            r5.getClass()
-            int r5 = com.windukk.mod.Main.a(r7)
-            int r3 = java.lang.Math.max(r5, r3)
-            int r3 = r2 - r3
-            int r3 = java.lang.Math.min(r6, r3)
-            r5 = 1
-            int r3 = ni.shikatu.kotlin.ranges.RangesKt.coerceAtLeast(r3, r5)
-            float r2 = (float) r2
-            r5 = 1059313418(0x3f23d70a, float:0.64)
-            float r2 = r2 * r5
-            int r2 = (int) r2
-            int r2 = java.lang.Math.min(r3, r2)
-            int r5 = r0.n
-            if (r3 != r5) goto L8c
-            int r5 = r0.m
-            if (r2 != r5) goto L8c
-            return
-        L8c:
-            r0.m = r2
-            r0.n = r3
-            boolean r5 = r0.o
-            if (r5 == 0) goto L96
-            r5 = r3
-            goto L97
-        L96:
-            r5 = r2
-        L97:
-            boolean r6 = r0.p
-            if (r6 == 0) goto La9
-            android.view.ViewGroup$LayoutParams r1 = r1.getLayoutParams()
-            int r1 = r1.height
-            int r1 = ni.shikatu.kotlin.ranges.RangesKt.coerceIn(r1, r2, r3)
-            r0.a(r1, r4)
-            return
-        La9:
-            android.animation.ValueAnimator r1 = r0.q
-            if (r1 == 0) goto Lb1
-            r0.a(r5)
-            return
-        Lb1:
-            r0.a(r5, r4)
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.ik.a(Z.ik, android.view.View, int, int, int, int, int, int, int, int):void");
     }
 
@@ -917,7 +829,7 @@ public final class ik {
     }
 
     public final ImageView a(String str) {
-        BitmapDrawable a = this.f.a(dm.a("O7XOUXQm+I2I8AqbFcSCXebAFxC9/H4/ulwLiT8T+C4=", "cLPjKYNGl9AmBuM4", "aes", new StringBuilder(), str));
+        BitmapDrawable a = this.f.a(dm.a("M0PFOIuYQ1rsPyyZsbaeH38/OMUgsppLIS+J+qReGQ0=", "xDdu3mQ1ttPg26Io", "aes", new StringBuilder(), str));
         ImageView imageView = new ImageView(this.a);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setImageDrawable(a);
@@ -939,55 +851,7 @@ public final class ik {
     }
 
     public final void a(java.lang.String r6, java.lang.String r7) {
-        /*
-            r5 = this;
-            r0 = 0
-            java.lang.String r1 = "aes"
-            if (r7 == 0) goto L3f
-            ni.shikatu.kotlin.Result$Companion r2 = ni.shikatu.kotlin.Result.Companion     // Catch: java.lang.Throwable -> L2c
-            android.app.Activity r2 = r5.a     // Catch: java.lang.Throwable -> L2c
-            java.lang.String r3 = "7AXEa0hJZnskv1IDiofBvCmyPH6shB9VUbX485BqDG4="
-            java.lang.String r4 = "GHcxNdgA1EJUIw1g"
-            java.lang.String r3 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r1)     // Catch: java.lang.Throwable -> L2c
-            java.lang.Object r2 = r2.getSystemService(r3)     // Catch: java.lang.Throwable -> L2c
-            java.lang.String r3 = "VdSXsxEZ6OCXCb0SXwmjvQ7/CJAlw9NogeXd42sVohrzDgG9y8l57SCu3Ykj4snnWUPeC23Kejo6hDeguZkEiMAE3oSa86P2K5iYzYvBcSw1hBsepq5cSQCBaJZ25AY/"
-            java.lang.String r4 = "wkwzLMzepKCzkfZe"
-            com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r1)     // Catch: java.lang.Throwable -> L2c
-            android.content.ClipboardManager r2 = (android.content.ClipboardManager) r2     // Catch: java.lang.Throwable -> L2c
-            android.content.ClipData r6 = android.content.ClipData.newPlainText(r6, r7)     // Catch: java.lang.Throwable -> L2c
-            r2.setPrimaryClip(r6)     // Catch: java.lang.Throwable -> L2c
-            ni.shikatu.kotlin.Unit r6 = ni.shikatu.kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> L2c
-            java.lang.Object r6 = ni.shikatu.kotlin.Result.constructor-impl(r6)     // Catch: java.lang.Throwable -> L2c
-            goto L37
-        L2c:
-            r6 = move-exception
-            ni.shikatu.kotlin.Result$Companion r7 = ni.shikatu.kotlin.Result.Companion
-            java.lang.Object r6 = ni.shikatu.kotlin.ResultKt.createFailure(r6)
-            java.lang.Object r6 = ni.shikatu.kotlin.Result.constructor-impl(r6)
-        L37:
-            boolean r6 = ni.shikatu.kotlin.Result.isSuccess-impl(r6)
-            if (r6 == 0) goto L3f
-            r6 = 1
-            goto L40
-        L3f:
-            r6 = r0
-        L40:
-            android.app.Activity r7 = r5.a
-            if (r6 == 0) goto L49
-            java.lang.String r6 = "EInlTHLoDKkcAsy2FX1Fwvg4sjGlY8VOmOmE+3SBJ/E="
-            java.lang.String r2 = "BqSE3tmgNiFtaUQc"
-            goto L4d
-        L49:
-            java.lang.String r6 = "brUaguW8znkBVzkkpTme+HMOtQ+Y+BgDIOprHqednX0="
-            java.lang.String r2 = "i6GzkivcruuSu7mB"
-        L4d:
-            java.lang.String r6 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r6, r2, r1)
-            java.lang.Object[] r1 = new java.lang.Object[r0]
-            java.lang.String r6 = r5.a(r6, r1)
-            android.widget.Toast r6 = android.widget.Toast.makeText(r7, r6, r0)
-            r6.show()
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.ik.a(java.lang.String, java.lang.String):void");
     }
 

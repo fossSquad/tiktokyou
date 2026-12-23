@@ -21,8 +21,6 @@ import ni.shikatu.kotlin.io.ByteStreamsKt;
 import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.io.FilesKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class q6 {
     public static final q6 a;
 
@@ -41,7 +39,7 @@ public final class q6 {
         if (!resolve.exists() && !resolve.mkdirs()) {
             throw new IOException("Cannot create heap dump directory");
         }
-        String a3 = d3.a("S7UBvOJxmnfTt+Oq1GUg8oOA7/BJnX/bPNFeswfWdMM=", "A2jwmitViaqBjaIM", "aes", io.a("WiMrymLmZhkxUxUV57bcS+wboGyDEjjRWNMOQRmLmJo=", "MvHqZepS9hZsy7gl", "aes", new StringBuilder(), new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS", Locale.US).format(new Date())));
+        String a3 = ks.a("cSjNsv8Chz3Y4GI+4QND6s5cTWLdSU7PSqzGR/xXtCk=", "1jH7bhJ7PqSFRyeo", "aes", qp.a("Z/k4YaMMQEwoiDMXbTaZQ9Y50LzEvlrdwhOq0QgNcjA=", "zOnMrcgwRR86oXxV", "aes", new StringBuilder(), new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS", Locale.US).format(new Date())));
         File resolve2 = FilesKt.resolve(resolve, a3);
         try {
             Debug.dumpHprofData(resolve2.getAbsolutePath());
@@ -71,7 +69,7 @@ public final class q6 {
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", str);
         contentValues.put("mime_type", "application/octet-stream");
-        contentValues.put("relative_path", d3.a("NjdSbfPWq71mceEOpJg0tZBKOnlzmJ8Ue9IJZv/gRF8=", "fJBiHPKsH8tvVr6c", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)));
+        contentValues.put("relative_path", ks.a("bK8z7sr3zeTRVhh0dO5163uInJ+T2J6oByxFZgtfHxk=", "R0HxyfCU77sgNesp", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)));
         boolean z = true;
         contentValues.put("is_pending", (Integer) 1);
         Uri insert = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues);
@@ -121,7 +119,7 @@ public final class q6 {
         }
         File resolve = FilesKt.resolve(externalFilesDir, "TikTokYou");
         if (!resolve.exists() && !resolve.mkdirs()) {
-            throw new IOException(dm.a("80X8c48pfwm1J8MVlEYgp+OXpYlV+ehlJ7i9Kb24u5M=", "oSNs9EGerZSY6dnx", "aes", new StringBuilder(), resolve.getAbsolutePath()));
+            throw new IOException(dm.a("bD9Sgt2qtihEengqSz2lA6p2mLF//7JhxnfPJElLFAs=", "UOkwnGjxtkc3DOFJ", "aes", new StringBuilder(), resolve.getAbsolutePath()));
         }
         File resolve2 = FilesKt.resolve(resolve, str);
         FileOutputStream fileOutputStream = new FileOutputStream(resolve2);

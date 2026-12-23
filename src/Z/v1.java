@@ -75,8 +75,6 @@ import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 import ni.shikatu.kotlin.collections.MapsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class v1 {
     public static final AtomicInteger A;
     public static volatile String B;
@@ -318,7 +316,7 @@ public abstract class v1 {
         Object invoke;
         try {
             e9 e9Var = l9.a;
-            Class<?> cls = Class.forName("X.03sH");
+            Class<?> cls = Class.forName("X.09UP");
             v9 v9Var = l9.b;
             Method a2 = v9Var.a(cls, new Class[0]);
             if (Modifier.isStatic(a2.getModifiers())) {
@@ -341,7 +339,7 @@ public abstract class v1 {
                 Object invoke2 = se.a(invoke.getClass(), "getCurUserId", new Class[0]).invoke(invoke, null);
                 if (invoke2 instanceof String) {
                     String str = (String) invoke2;
-                    if (!af$$ExternalSyntheticBackport0.m(str)) {
+                    if (!StringUtils.isBlank(str)) {
                         B = str.trim();
                         return B;
                     }
@@ -365,7 +363,7 @@ public abstract class v1 {
         x1 x1Var4;
         int i4;
         v0 v0Var;
-        Object r3;
+        ?? r3;
         int max;
         Bitmap bitmap;
         Bitmap bitmap2;
@@ -572,7 +570,7 @@ public abstract class v1 {
             if (method == null) {
                 v9 v9Var = p7.a;
                 v9 v9Var2 = p7.a;
-                method = v9Var.a(Class.forName("X.08P2"), String.class);
+                method = v9Var.a(Class.forName("X.08uM"), String.class);
                 y = method;
             }
             Object invoke = method.invoke(null, str);
@@ -634,7 +632,7 @@ public abstract class v1 {
         new Handler(Looper.getMainLooper()).post(new Runnable() {
             @Override
             public final void run() {
-                u1Var.a(z2, i2, str);
+                u1.this.a(z2, i2, str);
             }
         });
     }
@@ -700,7 +698,7 @@ public abstract class v1 {
     public static void b() {
         try {
             v9 v9Var = p7.a;
-            Class<?> cls = Class.forName("X.08P2");
+            Class<?> cls = Class.forName("X.08uM");
             f1 f1Var = new f1();
             for (String str : (String[]) p7.a.c.clone()) {
                 HookBridge.hookAllMethods(cls, str, f1Var);
@@ -796,7 +794,7 @@ public abstract class v1 {
 
     public static CharSequence a(TextView textView, CharSequence charSequence) {
         float f2;
-        Object r1;
+        ?? r1;
         int length;
         int indexOf;
         x1 x1Var;
@@ -1093,7 +1091,7 @@ public abstract class v1 {
                     } else {
                         decrypt = "gte1000";
                     }
-                    ao.a.a(ao.d, dm.a("CcEH5a4gazgvpXcNTEo0evCs4nK5zLTepLf/ZtXWhfQ=", "OV8mj8k0XqMdxQMq", "aes", new StringBuilder(), decrypt), 32);
+                    ao.a.a(ao.d, dm.a("3RzZTtDgtPfSt4AGuvqtJCqVLeEYE5ARO/55f7SJgBE=", "bXKzEvUz8tqyWSpL", "aes", new StringBuilder(), decrypt), 32);
                     g7.a(4, g7.a("Loaded %d supporter uid(s) from cache", new Object[]{Integer.valueOf(b3.size())}), null);
                 }
             }
@@ -1189,55 +1187,7 @@ public abstract class v1 {
     }
 
     public static void a(com.windukk.hook.HookMethod.HookMethodParam r4, int r5) {
-        /*
-            java.lang.Object[] r0 = r4.args
-            int r1 = r0.length
-            if (r1 <= r5) goto L5c
-            r0 = r0[r5]
-            boolean r1 = r0 instanceof java.lang.String
-            if (r1 == 0) goto L5c
-            java.lang.String r0 = (java.lang.String) r0
-            java.lang.Object r1 = r4.thisObject
-            boolean r2 = android.text.TextUtils.isEmpty(r0)
-            if (r2 == 0) goto L16
-            goto L2d
-        L16:
-            Z.ae r1 = a(r1)
-            if (r1 != 0) goto L1d
-            goto L2d
-        L1d:
-            java.lang.String r2 = r0.toString()
-            java.lang.String r1 = r1.a
-            java.lang.String r1 = a(r1, r2)
-            boolean r3 = android.text.TextUtils.equals(r1, r2)
-            if (r3 == 0) goto L2f
-        L2d:
-            r1 = r0
-            goto L40
-        L2f:
-            android.text.SpannableStringBuilder r3 = new android.text.SpannableStringBuilder
-            r3.<init>(r0)
-            int r2 = r2.length()
-            java.lang.String r1 = r1.substring(r2)
-            android.text.SpannableStringBuilder r1 = r3.append(r1)
-        L40:
-            boolean r2 = r1 instanceof java.lang.String
-            if (r2 == 0) goto L52
-            r2 = r1
-            java.lang.String r2 = (java.lang.String) r2
-            boolean r3 = android.text.TextUtils.equals(r2, r0)
-            if (r3 != 0) goto L52
-            java.lang.Object[] r4 = r4.args
-            r4[r5] = r2
-            return
-        L52:
-            if (r1 == r0) goto L5c
-            java.lang.Object[] r4 = r4.args
-            java.lang.String r0 = r1.toString()
-            r4[r5] = r0
-        L5c:
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.v1.a(com.windukk.hook.HookMethod$HookMethodParam, int):void");
     }
 
@@ -1417,9 +1367,9 @@ public abstract class v1 {
             parseColor2 = Color.parseColor("#FE2B54");
         }
         FrameLayout frameLayout = new FrameLayout(activity);
-        int a3 = (int) c3.a(activity, 1, 14.0f);
-        int a4 = (int) c3.a(activity, 1, 12.0f);
-        frameLayout.setPadding(a3, a4, a3, a4);
+        int applyDimension = (int) TypedValue.applyDimension(1, 14.0f, activity.getResources().getDisplayMetrics());
+        int applyDimension2 = (int) TypedValue.applyDimension(1, 12.0f, activity.getResources().getDisplayMetrics());
+        frameLayout.setPadding(applyDimension, applyDimension2, applyDimension, applyDimension2);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i2);
         gradientDrawable.setCornerRadius((int) TypedValue.applyDimension(1, 8.0f, activity.getResources().getDisplayMetrics()));
@@ -1429,39 +1379,39 @@ public abstract class v1 {
         linearLayout.setGravity(16);
         frameLayout.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
         ImageView imageView = new ImageView(activity);
-        Bitmap a5 = a(activity, x1Var, (int) c3.a(activity, 1, 26.0f));
-        if (a5 != null) {
-            imageView.setImageBitmap(a5);
+        Bitmap a3 = a(activity, x1Var, (int) TypedValue.applyDimension(1, 26.0f, activity.getResources().getDisplayMetrics()));
+        if (a3 != null) {
+            imageView.setImageBitmap(a3);
         }
         linearLayout.addView(imageView, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(1);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
-        layoutParams.leftMargin = (int) c3.a(activity, 1, 10.0f);
-        layoutParams.rightMargin = (int) c3.a(activity, 1, 6.0f);
+        layoutParams.leftMargin = (int) TypedValue.applyDimension(1, 10.0f, activity.getResources().getDisplayMetrics());
+        layoutParams.rightMargin = (int) TypedValue.applyDimension(1, 6.0f, activity.getResources().getDisplayMetrics());
         linearLayout.addView(linearLayout2, layoutParams);
         TextView textView = new TextView(activity);
-        String a6 = !TextUtils.isEmpty(str) ? str : k7.a("badge_bulletin_unknown_name", "Этот человек");
+        String a4 = !TextUtils.isEmpty(str) ? str : k7.a("badge_bulletin_unknown_name", "Этот человек");
         if (x1Var != null && !TextUtils.isEmpty(x1Var.e)) {
-            format = x1Var.e.replace("${1}", a6);
+            format = x1Var.e.replace("${1}", a4);
         } else if (x1Var != null && x1Var.d) {
-            format = String.format(k7.a("badge_bulletin_developer_format", "%s член команды разработки TikTok You"), a6);
+            format = String.format(k7.a("badge_bulletin_developer_format", "%s член команды разработки TikTok You"), a4);
         } else {
-            format = String.format(k7.a("badge_bulletin_supporter_format", "%s поддержал разработку TikTok You"), a6);
+            format = String.format(k7.a("badge_bulletin_supporter_format", "%s поддержал разработку TikTok You"), a4);
         }
         textView.setText(format);
         textView.setTextSize(2, 14.0f);
         textView.setLineSpacing(0.0f, 1.0f);
         textView.setTextColor(parseColor);
-        x5.a("O84QU+Ms7Ag1/NMr2nMrn+SlkqX8qcC7AsPWqhP31Yi1vcIHPBiRi2S9m6ujX0nO", "Lb20v53Y3wgcLgkP", "aes", 0, textView);
+        x5.a("agQxa3pKQ/pjW/2yfRxbd6vJokdB4lQl5T4hPtzb580URxhRidSesAvEZKlGo2j2", "Ki2lEe3k8mzR8wGW", "aes", 0, textView);
         linearLayout2.addView(textView);
         TextView textView2 = new TextView(activity);
         textView2.setText(k7.a("badge_bulletin_button", "Подробнее"));
         textView2.setTextColor(-1);
         textView2.setTextSize(2, 13.0f);
-        x5.a("RZUaNqu5Uom28P705KOkuEYohFlYrOypyuqVRt8x5avN56t9glV4j1KBJwUWnaVH", "lwduroeCqgqb3ldK", "aes", 0, textView2);
+        x5.a("3adwHpEdJx+pekXfkZ3DVj545khEQ984awx9XZtexIGJK6NJ84fcYSS+zeuET0cu", "PmIWb5nG5dIjIf2j", "aes", 0, textView2);
         textView2.setGravity(17);
-        textView2.setPadding((int) TypedValue.applyDimension(1, 16.0f, activity.getResources().getDisplayMetrics()), 0, (int) c3.a(activity, 1, 16.0f), 0);
+        textView2.setPadding((int) TypedValue.applyDimension(1, 16.0f, activity.getResources().getDisplayMetrics()), 0, (int) TypedValue.applyDimension(1, 16.0f, activity.getResources().getDisplayMetrics()), 0);
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         gradientDrawable2.setColor(parseColor2);
         gradientDrawable2.setCornerRadius((int) TypedValue.applyDimension(1, 68.0f, activity.getResources().getDisplayMetrics()));
@@ -1473,7 +1423,7 @@ public abstract class v1 {
                 v1.a(view);
             }
         });
-        linearLayout.addView(textView2, new LinearLayout.LayoutParams(-2, (int) c3.a(activity, 1, 32.0f)));
+        linearLayout.addView(textView2, new LinearLayout.LayoutParams(-2, (int) TypedValue.applyDimension(1, 32.0f, activity.getResources().getDisplayMetrics())));
         return frameLayout;
     }
 
@@ -1497,25 +1447,6 @@ public abstract class v1 {
         return false;
     }
 
-    public static void a(w7 w7Var, v9 v9Var, i2 i2Var) {
-        try {
-            HookBridge.hookAllMethods(Class.forName(w7Var.b), v9Var.c[0], new d1(i2Var));
-        } catch (Throwable th) {
-            String decrypt = "Failed to hook ChatListNameModel#getName";
-            Object obj = g7.a;
-            g7.a(6, String.valueOf(decrypt), th);
-        }
-    }
-
-    public static void a(Class cls, v9 v9Var, HookMethod hookMethod) {
-        for (String str : (String[]) v9Var.c.clone()) {
-            try {
-                HookBridge.hookAllMethods(cls, str, hookMethod);
-            } catch (Throwable th) {
-            }
-        }
-    }
-
     public static void a(SpannableStringBuilder spannableStringBuilder, String str) {
         if (TextUtils.isEmpty(str)) {
             return;
@@ -1528,6 +1459,16 @@ public abstract class v1 {
             } else {
                 spannableStringBuilder.replace(i2, str.length() + i2, "");
             }
+        }
+    }
+
+    public static void a(w7 w7Var, v9 v9Var, i2 i2Var) {
+        try {
+            HookBridge.hookAllMethods(Class.forName(w7Var.b), v9Var.c[0], new d1(i2Var));
+        } catch (Throwable th) {
+            String decrypt = "Failed to hook ChatListNameModel#getName";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
         }
     }
 
@@ -1548,6 +1489,15 @@ public abstract class v1 {
 
     public static String a(CharSequence charSequence) {
         return charSequence == null ? "" : charSequence.toString().replace("⁣⁤⁣⁤⁣", "").replace("\ufdd0", "").replace("⁣⁣⁤", "").replace("⁤⁣⁣", "").replace(String.valueOf((char) 8203), "").replace(String.valueOf((char) 8204), "").replace(" ￼", "").replace("￼", "").replace((char) 160, ' ').trim();
+    }
+
+    public static void a(Class cls, v9 v9Var, HookMethod hookMethod) {
+        for (String str : (String[]) v9Var.c.clone()) {
+            try {
+                HookBridge.hookAllMethods(cls, str, hookMethod);
+            } catch (Throwable th) {
+            }
+        }
     }
 
     public static boolean a(String str) {
@@ -1652,7 +1602,7 @@ public abstract class v1 {
             char[] cArr = x0.a;
             String a2 = Main.userAgent("BadgeHooks");
             AtomicBoolean atomicBoolean = t.a;
-            s a3 = t.a(str, a2, null, 16777216, MapsKt.emptyMap());
+            s a3 = t.a(str, a2, (String) null, 16777216, MapsKt.emptyMap());
             byte[] bArr = a3.b;
             String str2 = a3.d;
             if (bArr != null && bArr.length != 0) {

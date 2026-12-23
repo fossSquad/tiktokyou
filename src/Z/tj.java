@@ -15,8 +15,6 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class tj {
     public static final void a(wj wjVar, Function0 function0, View view) {
         xj.a(wjVar.a, wjVar.e, wjVar.d);
@@ -30,7 +28,7 @@ public abstract class tj {
         }
         fc fcVar = new fc(activity);
         fcVar.c.setTag("UiHideSheet");
-        fc a = fcVar.b((CharSequence) k7.a("ui_hide_section")).a((CharSequence) k7.a("ui_hide_quick_hint"));
+        fc a = fcVar.b(k7.a("ui_hide_section")).a((CharSequence) k7.a("ui_hide_quick_hint"));
         LinearLayout a2 = a.a(4);
         PhotoHooks a3 = a.a((View) a2, 0.5f);
         a.a().addView(a3);
@@ -96,18 +94,16 @@ public abstract class tj {
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
         linearLayout.setAlpha(wjVar.f ? 1.0f : 0.5f);
-        CharSequence charSequence = wjVar.b;
-        TextView a2 = fcVar.a(14.0f, true, fcVar.h);
-        a2.setText(charSequence);
-        a2.setSingleLine(true);
-        a2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(a2);
-        ImageView a3 = fcVar.a(fcVar.k, wjVar.a() ? "ic_delete" : "ic_hideui_opacity");
-        a3.setContentDescription(k7.a(wjVar.a() ? "ui_hide_type_gone_short" : "ui_hide_type_alpha_short"));
+        TextView c = fcVar.c(wjVar.b);
+        c.setSingleLine(true);
+        c.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(c);
+        ImageView a2 = fcVar.a(fcVar.k, wjVar.a() ? "ic_delete" : "ic_hideui_opacity");
+        a2.setContentDescription(k7.a(wjVar.a() ? "ui_hide_type_gone_short" : "ui_hide_type_alpha_short"));
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(Main.dp(12.0f), Main.dp(12.0f));
         layoutParams.setMarginStart(Main.dp(4.0f));
         Unit unit = Unit.INSTANCE;
-        linearLayout.addView(a3, layoutParams);
+        linearLayout.addView(a2, layoutParams);
         e.addView(linearLayout, fc.h());
         a.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -115,15 +111,15 @@ public abstract class tj {
                 tj.a(a, wjVar, fcVar, linearLayout, view);
             }
         });
-        ImageView a4 = fcVar.a(fcVar.k, "ic_close");
-        a4.setContentDescription(k7.a("ui_hide_restore"));
-        a4.setOnClickListener(new View.OnClickListener() {
+        ImageView a3 = fcVar.a(fcVar.k, "ic_close");
+        a3.setContentDescription(k7.a("ui_hide_restore"));
+        a3.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                tj.a(wjVar, function0, view);
+                tj.a(wj.this, function0, view);
             }
         });
-        e.addView(a4);
+        e.addView(a3);
         return e;
     }
 

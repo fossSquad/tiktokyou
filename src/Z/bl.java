@@ -10,8 +10,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class bl extends View {
     public static final int[] j = {-2013356, -1947071, -2011862, -2272247, -2990075, -3643131, -4231164, -4753905, -5276911, -5734647, -6192376, -6715633, -7304692, -7959023, -8809969, -9857269, -11559669, -14245593, -16735926, -16212126, -16343438, -16605826, -15492217, -15361392, -16278888, -15951960, -15100498, -16608072, -15560000, -16543539, -15757863, -16217875, -13401354, -11567881, -10258442, -9145612, -8163856, -7313173, -6528028, -5808420, -5154094, -4565305, -4042053, -3518801, -3126367, -2799213, -2472060, -2210187, -2079131, -2013356};
     public final Paint a;
@@ -77,7 +75,7 @@ public final class bl extends View {
         if (f5 <= 0.0f) {
             a = iArr[floor];
         } else {
-            a = cl.a(iArr[floor], iArr[min], f5);
+            a = cl.a(f5, iArr[floor], iArr[min]);
         }
         this.h = a;
         invalidate();

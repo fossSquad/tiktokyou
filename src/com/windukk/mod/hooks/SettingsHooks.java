@@ -1,6 +1,6 @@
 package com.windukk.mod.hooks;
-import Z.*;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
@@ -11,8 +11,6 @@ import java.io.File;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class SettingsHooks {
     public static final AtomicBoolean b = new AtomicBoolean(false);
     public static final AtomicBoolean c = new AtomicBoolean(false);
@@ -44,7 +42,7 @@ public final class SettingsHooks {
         fcVar.c(new Runnable() {
             @Override
             public final void run() {
-                SettingsHooks.this.i();
+                SettingsHooks.this.k();
             }
         });
     }
@@ -94,7 +92,7 @@ public final class SettingsHooks {
     }
 
     public final void g() {
-        final fc a = new fc(this.a).b((CharSequence) "DEBUG").a((CharSequence) "Developer tools");
+        final fc a = new fc(this.a).b("DEBUG").a((CharSequence) "Developer tools");
         LinearLayout a2 = a.a(4);
         a2.addView(a.a("ic_refresh", "Force refresh support list", null, null, new Runnable() {
             @Override
@@ -114,22 +112,28 @@ public final class SettingsHooks {
                 SettingsHooks.this.d(a);
             }
         }));
-        a2.addView(a.a("ic_document", "Export logs (.zip)", null, null, new Runnable() {
-            @Override
-            public final void run() {
-                SettingsHooks.this.e(a);
-            }
-        }));
-        a2.addView(a.a("ic_document", "Share logs (.zip)", null, null, new Runnable() {
+        a2.addView(a.a("ic_document", k7.a("audio_banner_key"), null, null, new Runnable() {
             @Override
             public final void run() {
                 SettingsHooks.this.c(a);
             }
         }));
-        a2.addView(a.a("ic_document", "Export heap dump (.hprof)", null, null, new Runnable() {
+        a2.addView(a.a("ic_document", "Export logs (.zip)", null, null, new Runnable() {
             @Override
             public final void run() {
                 SettingsHooks.this.f(a);
+            }
+        }));
+        a2.addView(a.a("ic_document", "Share logs (.zip)", null, null, new Runnable() {
+            @Override
+            public final void run() {
+                SettingsHooks.this.e(a);
+            }
+        }));
+        a2.addView(a.a("ic_document", "Export heap dump (.hprof)", null, null, new Runnable() {
+            @Override
+            public final void run() {
+                SettingsHooks.this.g(a);
             }
         }));
         a.a().addView(a2);
@@ -186,6 +190,10 @@ public final class SettingsHooks {
         boolean z = !TextUtils.isEmpty(string) && yn.a(this.a, string);
         BaseActivity baseActivity = this.a;
         Toast.makeText((Context) baseActivity, (CharSequence) k7.a((z ? "err_report_copied" : "stats_nothing_sent")), 0).show();
+    }
+
+    public final  void k() {
+        a(this.a);
     }
 
     public final void a(boolean z, int i, String str) {
@@ -272,7 +280,7 @@ public final class SettingsHooks {
         fcVar.c(new Runnable() {
             @Override
             public final void run() {
-                SettingsHooks.this.a();
+                SettingsHooks.this.b();
             }
         });
     }
@@ -281,17 +289,89 @@ public final class SettingsHooks {
         fcVar.c(new Runnable() {
             @Override
             public final void run() {
-                SettingsHooks.this.b();
+                SettingsHooks.this.i();
             }
         });
     }
 
-    public final  void a(f7 f7Var) {
-        Toast.makeText((Context) this.a, (CharSequence) String.format(Locale.US, "Logs exported: %s (%d files, %.1f KiB)", f7Var.a, Integer.valueOf(f7Var.c), Double.valueOf(f7Var.b / 1024.0d)), 1).show();
+    public static void a(ec ecVar, fc fcVar, final Activity activity) {
+        final String trim = ecVar.b.getText().toString().trim();
+        fcVar.c((Runnable) null);
+        if (trim.isEmpty()) {
+            ns.a("");
+            Toast.makeText(activity, k7.a("audio_banner_key_removed"), 0).show();
+        } else {
+            new Thread(new Runnable() {
+                @Override
+                public final void run() {
+                    SettingsHooks.a(trim, activity);
+                }
+            }, "TTModBannerKey").start();
+        }
     }
 
     public final  void b(Throwable th) {
         Toast.makeText((Context) this.a, (CharSequence) ("Log export failed: " + th.getMessage()), 1).show();
+    }
+
+    public static void a(String str, final Activity activity) {
+        final String a;
+        try {
+            if (os.c(str)) {
+                ns.a(str);
+                cn.b();
+                a = k7.a("audio_banner_key_saved");
+            } else {
+                a = k7.a("audio_banner_key_invalid");
+            }
+        } catch (Exception e) {
+            String decrypt = "Audio banner key check failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), e);
+            a = k7.a("audio_banner_key_failed");
+        }
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public final void run() {
+                Toast.makeText(activity, a, 0).show();
+            }
+        });
+    }
+
+    public final  void g(fc fcVar) {
+        fcVar.c(new Runnable() {
+            @Override
+            public final void run() {
+                SettingsHooks.this.a();
+            }
+        });
+    }
+
+    public static void a(final sf sfVar) {
+        final fc b2 = new fc(sfVar).b(k7.a("audio_banner_key"));
+        b2.w = true;
+        final ec ecVar = new ec(b2);
+        ecVar.b.setHint(k7.a("audio_banner_key_hint"));
+        ecVar.b.addTextChangedListener(new dc(ecVar));
+        boolean z = ecVar.b.getText().length() == 0;
+        ecVar.b.setTextSize(2, z ? 14.0f : 16.0f);
+        ecVar.b.setTypeface(z ? fc.b() : fc.f());
+        ecVar.b.setSingleLine(true);
+        ecVar.b.setText(ns.d());
+        b2.a().addView(ecVar.a);
+        b2.a(k7.a("filter_save"), new Runnable() {
+            @Override
+            public final void run() {
+                SettingsHooks.a(ec.this, b2, sfVar);
+            }
+        });
+        b2.d(k7.a("filter_cancel"), null);
+        b2.B.add(new Runnable() { @Override public final void run() { ecVar.a(); } });
+        b2.g();
+    }
+
+    public final  void a(f7 f7Var) {
+        Toast.makeText((Context) this.a, (CharSequence) String.format(Locale.US, "Logs exported: %s (%d files, %.1f KiB)", f7Var.a, Integer.valueOf(f7Var.c), Double.valueOf(f7Var.b / 1024.0d)), 1).show();
     }
 
     public final void a(File file) {

@@ -40,8 +40,6 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class wf {
     public ImageView A;
     public LinearLayout B;
@@ -74,16 +72,13 @@ public final class wf {
     public final AtomicBoolean g = new AtomicBoolean(false);
     public int v = -1;
 
-    static {
-    }
-
     public wf(sf sfVar, hi hiVar, int i, int i2, int i3, Consumer consumer) {
         this.a = sfVar;
         this.b = hiVar;
         this.c = i;
         this.d = i2;
         this.e = i3;
-        this.u = hiVar.a(56.0f) + i;
+        this.u = hi.a(hiVar.a, 56.0f) + i;
         this.f = consumer;
         this.h = new SettingsHooks(sfVar);
     }
@@ -123,20 +118,20 @@ public final class wf {
         this.s = new View(this.a);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(this.b.b ? -12961220 : -2763302);
-        gradientDrawable.setCornerRadius(this.b.a(2.0f));
+        gradientDrawable.setCornerRadius(hi.a(this.b.a, 2.0f));
         this.s.setBackground(gradientDrawable);
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(this.b.a(48.0f), this.b.a(4.0f));
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(hi.a(this.b.a, 48.0f), hi.a(this.b.a, 4.0f));
         layoutParams.gravity = 1;
-        layoutParams.topMargin = this.b.a(8.0f);
-        layoutParams.bottomMargin = this.b.a(8.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 8.0f);
+        layoutParams.bottomMargin = hi.a(this.b.a, 8.0f);
         linearLayout.addView(this.s, layoutParams);
         LinearLayout linearLayout3 = new LinearLayout(this.a);
         linearLayout3.setOrientation(1);
-        linearLayout3.setPadding(this.b.a(8.0f), 0, this.b.a(8.0f), this.b.a(20.0f) + this.d);
+        linearLayout3.setPadding(hi.a(this.b.a, 8.0f), 0, hi.a(this.b.a, 8.0f), hi.a(this.b.a, 20.0f) + this.d);
         linearLayout.addView(linearLayout3, new LinearLayout.LayoutParams(-1, -2));
-        linearLayout3.addView(c());
-        linearLayout3.addView(m());
+        linearLayout3.addView(g());
         linearLayout3.addView(r());
+        linearLayout3.addView(s());
         hi hiVar = this.b;
         String a = k7.a("settings_community");
         hiVar.getClass();
@@ -146,39 +141,25 @@ public final class wf {
         int i = hi.g;
         textView.setTextColor(i);
         textView.setTypeface(hi.f());
-        textView.setPadding(hiVar.a(8.0f), hiVar.a(16.0f), hiVar.a(8.0f), hiVar.a(8.0f));
+        textView.setPadding(hi.a(hiVar.a, 8.0f), hi.a(hiVar.a, 16.0f), hi.a(hiVar.a, 8.0f), hi.a(hiVar.a, 8.0f));
         linearLayout3.addView(textView);
-        uf ufVar = new uf(this, this.a);
-        ufVar.setOrientation(1);
+        linearLayout3.addView(c());
         hi hiVar2 = this.b;
-        int i2 = hiVar2.b ? hi.e : -1;
-        float a2 = hiVar2.a(16.0f);
-        GradientDrawable gradientDrawable2 = new GradientDrawable();
-        gradientDrawable2.setColor(i2);
-        gradientDrawable2.setCornerRadius(a2);
-        ufVar.setBackground(gradientDrawable2);
-        ufVar.setClipToOutline(true);
-        hi hiVar3 = this.b;
-        ufVar.addView(hiVar3.a(hiVar3.b("ic_telegram"), k7.a("settings_telegram"), "https://t.me/tikyoutok", 0, null));
-        hi hiVar4 = this.b;
-        ufVar.addView(hiVar4.a(hiVar4.b("ic_startup_faq"), k7.a("settings_faq"), "https://ttyou.app/kb", 1, null));
-        linearLayout3.addView(ufVar);
-        hi hiVar5 = this.b;
-        String a3 = k7.a("settings_more");
-        hiVar5.getClass();
-        TextView textView2 = new TextView(hiVar5.a);
-        textView2.setText(a3);
+        String a2 = k7.a("settings_more");
+        hiVar2.getClass();
+        TextView textView2 = new TextView(hiVar2.a);
+        textView2.setText(a2);
         textView2.setTextSize(2, 14.0f);
         textView2.setTextColor(i);
         textView2.setTypeface(hi.f());
-        textView2.setPadding(hiVar5.a(8.0f), hiVar5.a(16.0f), hiVar5.a(8.0f), hiVar5.a(8.0f));
+        textView2.setPadding(hi.a(hiVar2.a, 8.0f), hi.a(hiVar2.a, 16.0f), hi.a(hiVar2.a, 8.0f), hi.a(hiVar2.a, 8.0f));
         linearLayout3.addView(textView2);
         linearLayout3.addView(o());
-        String a4 = k7.a("settings_legal_prefix");
-        SpannableString spannableString = new SpannableString(a4 + k7.a("settings_legal_link"));
+        String a3 = k7.a("settings_legal_prefix");
+        SpannableString spannableString = new SpannableString(a3 + k7.a("settings_legal_link"));
         int parseColor = this.b.b ? -1 : Color.parseColor("#161823");
-        spannableString.setSpan(new com.windukk.mod.ui.b(this, parseColor), a4.length(), spannableString.length(), 33);
-        spannableString.setSpan(new ForegroundColorSpan(parseColor), a4.length(), spannableString.length(), 33);
+        spannableString.setSpan(new com.windukk.mod.ui.b(this, parseColor), a3.length(), spannableString.length(), 33);
+        spannableString.setSpan(new ForegroundColorSpan(parseColor), a3.length(), spannableString.length(), 33);
         TextView textView3 = new TextView(this.a);
         textView3.setText(spannableString);
         textView3.setMovementMethod(LinkMovementMethod.getInstance());
@@ -186,43 +167,43 @@ public final class wf {
         textView3.setTextSize(2, 13.0f);
         textView3.setTextColor(hi.f);
         textView3.setGravity(17);
-        textView3.setPadding(this.b.a(12.0f), this.b.a(18.0f), this.b.a(12.0f), this.b.a(8.0f));
+        textView3.setPadding(hi.a(this.b.a, 12.0f), hi.a(this.b.a, 18.0f), hi.a(this.b.a, 12.0f), hi.a(this.b.a, 8.0f));
         linearLayout3.addView(textView3);
         a(frameLayout);
-        ImageView a5 = this.b.a("ic_back");
-        this.n = a5;
-        a5.setOnClickListener(new View.OnClickListener() {
+        ImageView a4 = this.b.a("ic_back");
+        this.n = a4;
+        a4.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 wf.this.a(view);
             }
         });
-        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(this.b.a(36.0f), this.b.a(36.0f));
-        layoutParams2.leftMargin = this.b.a(8.0f);
-        layoutParams2.topMargin = this.b.a(8.0f) + this.c;
+        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(hi.a(this.b.a, 36.0f), hi.a(this.b.a, 36.0f));
+        layoutParams2.leftMargin = hi.a(this.b.a, 8.0f);
+        layoutParams2.topMargin = hi.a(this.b.a, 8.0f) + this.c;
         layoutParams2.gravity = 51;
         frameLayout.addView(this.n, layoutParams2);
-        ImageView a6 = this.b.a("ic_more");
-        this.o = a6;
-        a6.setOnClickListener(new View.OnClickListener() {
+        ImageView a5 = this.b.a("ic_more");
+        this.o = a5;
+        a5.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 wf.this.b(view);
             }
         });
-        FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(this.b.a(36.0f), this.b.a(36.0f));
-        layoutParams3.rightMargin = this.b.a(8.0f);
-        layoutParams3.topMargin = this.b.a(8.0f) + this.c;
+        FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(hi.a(this.b.a, 36.0f), hi.a(this.b.a, 36.0f));
+        layoutParams3.rightMargin = hi.a(this.b.a, 8.0f);
+        layoutParams3.topMargin = hi.a(this.b.a, 8.0f) + this.c;
         layoutParams3.gravity = 53;
         frameLayout.addView(this.o, layoutParams3);
+        GradientDrawable gradientDrawable2 = new GradientDrawable();
+        gradientDrawable2.setShape(1);
+        gradientDrawable2.setColor(872415231);
+        this.p = gradientDrawable2;
         GradientDrawable gradientDrawable3 = new GradientDrawable();
         gradientDrawable3.setShape(1);
         gradientDrawable3.setColor(872415231);
-        this.p = gradientDrawable3;
-        GradientDrawable gradientDrawable4 = new GradientDrawable();
-        gradientDrawable4.setShape(1);
-        gradientDrawable4.setColor(872415231);
-        this.q = gradientDrawable4;
+        this.q = gradientDrawable3;
         this.n.setBackground(this.p);
         this.o.setBackground(this.q);
         ImageView imageView = this.n;
@@ -236,13 +217,13 @@ public final class wf {
             }
         });
         this.t = Color.parseColor((this.b.b ? "#141414" : "#F3F3F5"));
-        GradientDrawable gradientDrawable5 = new GradientDrawable();
-        this.r = gradientDrawable5;
-        gradientDrawable5.setColor(this.t);
-        float a7 = this.b.a(28.0f);
-        this.r.setCornerRadii(new float[]{a7, a7, a7, a7, 0.0f, 0.0f, 0.0f, 0.0f});
+        GradientDrawable gradientDrawable4 = new GradientDrawable();
+        this.r = gradientDrawable4;
+        gradientDrawable4.setColor(this.t);
+        float a6 = hi.a(this.b.a, 28.0f);
+        this.r.setCornerRadii(new float[]{a6, a6, a6, a6, 0.0f, 0.0f, 0.0f, 0.0f});
         linearLayout.setBackground(this.r);
-        linearLayout.setPadding(0, this.b.a(4.0f), 0, 0);
+        linearLayout.setPadding(0, hi.a(this.b.a, 4.0f), 0, 0);
         frameLayout.setBackgroundColor(this.t);
         a(0);
         return frameLayout;
@@ -252,7 +233,128 @@ public final class wf {
         a(this.o);
     }
 
-    public final LinearLayout c() {
+    public final uf c() {
+        uf ufVar = new uf(this, this.a);
+        ufVar.setOrientation(1);
+        hi hiVar = this.b;
+        int i = hiVar.b ? hi.e : -1;
+        float a = hi.a(hiVar.a, 16.0f);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadius(a);
+        ufVar.setBackground(gradientDrawable);
+        ufVar.setClipToOutline(true);
+        hi hiVar2 = this.b;
+        ufVar.addView(hiVar2.a(hiVar2.b("ic_telegram"), k7.a("settings_telegram"), 0, new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                wf.this.h(view);
+            }
+        }));
+        hi hiVar3 = this.b;
+        ufVar.addView(hiVar3.a(hiVar3.b("ic_startup_faq"), k7.a("settings_faq"), 1, new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                wf.this.i(view);
+            }
+        }));
+        return ufVar;
+    }
+
+    public final  boolean d(View view) {
+        this.h.g();
+        return true;
+    }
+
+    public final LinearLayout e() {
+        LinearLayout linearLayout = new LinearLayout(this.a);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(1);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
+        layoutParams.gravity = 49;
+        layoutParams.topMargin = hi.a(this.b.a, 8.0f) + this.c;
+        linearLayout.setLayoutParams(layoutParams);
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        ImageView imageView = new ImageView(this.a);
+        imageView.setImageBitmap(hi.a(this.b.a, "ic_hub_logo_bg"));
+        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-1, -1));
+        ImageView imageView2 = new ImageView(this.a);
+        imageView2.setImageBitmap(hi.a(this.b.a, "ic_hub_logo_fg"));
+        frameLayout.addView(imageView2, new FrameLayout.LayoutParams(-1, -1));
+        frameLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                wf.this.c(view);
+            }
+        });
+        frameLayout.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public final boolean onLongClick(View view) {
+                return wf.this.d(view);
+            }
+        });
+        linearLayout.addView(frameLayout, new LinearLayout.LayoutParams(hi.a(this.b.a, 96.0f), hi.a(this.b.a, 96.0f)));
+        TextView textView = new TextView(this.a);
+        textView.setText("TikTok You");
+        textView.setTextColor(-1);
+        textView.setTextSize(2, 22.0f);
+        x5.a("zjmP6J9CV6FnRvNU2CZsoUiP1Sg+pV9ebxmMouWfV5at7SRqgt82QdjcLqhRmI8V", "oLtEF6RSggMOLtpr", "aes", 1, textView);
+        textView.setGravity(17);
+        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
+        layoutParams2.topMargin = hi.a(this.b.a, 12.0f);
+        linearLayout.addView(textView, layoutParams2);
+        TextView textView2 = new TextView(this.a);
+        textView2.setText(String.format(Locale.getDefault(), k7.a("settings_version_line"), Main.MOD_VERSION, String.valueOf(Main.versionCode)));
+        textView2.setTextColor(-419430401);
+        textView2.setTextSize(2, 14.0f);
+        textView2.setGravity(17);
+        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-2, -2);
+        layoutParams3.topMargin = hi.a(this.b.a, 4.0f);
+        linearLayout.addView(textView2, layoutParams3);
+        LinearLayout linearLayout2 = new LinearLayout(this.a);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(17);
+        linearLayout2.setPadding(hi.a(this.b.a, 14.0f), hi.a(this.b.a, 10.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 10.0f));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(872415231);
+        gradientDrawable.setCornerRadius(hi.a(this.b.a, 20.0f));
+        linearLayout2.setBackground(gradientDrawable);
+        linearLayout2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                wf.this.f(view);
+            }
+        });
+        LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(-2, -2);
+        layoutParams4.topMargin = hi.a(this.b.a, 16.0f);
+        linearLayout.addView(linearLayout2, layoutParams4);
+        ImageView imageView3 = new ImageView(this.a);
+        imageView3.setImageBitmap(hi.a(this.b.a, "ic_refresh"));
+        imageView3.setColorFilter(-1, PorterDuff.Mode.SRC_IN);
+        imageView3.setPivotX(hi.a(this.b.a, 8.0f));
+        imageView3.setPivotY(hi.a(this.b.a, 8.0f));
+        linearLayout2.addView(imageView3, new LinearLayout.LayoutParams(hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f)));
+        this.w = imageView3;
+        TextView textView3 = new TextView(this.a);
+        this.y = textView3;
+        textView3.setText(k7.a("settings_check_updates"));
+        this.y.setTextColor(-1);
+        this.y.setTextSize(2, 14.0f);
+        x5.a("JFedjqH4qGB93WaUWhYzy1heURffHweNZKK3brb4x8871v71ezSn7kSu1F6eHd++", "UowJYdqEtV6Cjfue", "aes", 0, this.y);
+        this.y.setGravity(17);
+        this.y.setMinWidth(Math.max((int) Math.ceil(r2.getPaint().measureText(k7.a("settings_check_updates"))), (int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates_progress")))));
+        LinearLayout.LayoutParams layoutParams5 = new LinearLayout.LayoutParams(-2, -2);
+        layoutParams5.leftMargin = hi.a(this.b.a, 8.0f);
+        linearLayout2.addView(this.y, layoutParams5);
+        this.B = linearLayout2;
+        return linearLayout;
+    }
+
+    public final  void f(View view) {
+        b();
+    }
+
+    public final LinearLayout g() {
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
         linearLayout.addView(a(a(null, k7.a("section_region"), false, new Runnable() {
@@ -280,109 +382,12 @@ public final class wf {
         return linearLayout;
     }
 
-    public final  boolean d(View view) {
-        this.h.g();
-        return true;
+    public final void h(View view) {
+        a(qs.a.a().a("telegram", "https://t.me/tikyoutok"));
     }
 
-    public final LinearLayout e() {
-        LinearLayout linearLayout = new LinearLayout(this.a);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(1);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
-        layoutParams.gravity = 49;
-        layoutParams.topMargin = this.b.a(8.0f) + this.c;
-        linearLayout.setLayoutParams(layoutParams);
-        FrameLayout frameLayout = new FrameLayout(this.a);
-        ImageView imageView = new ImageView(this.a);
-        imageView.setImageBitmap(hi.a(this.b.a, "ic_hub_logo_bg"));
-        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-1, -1));
-        ImageView imageView2 = new ImageView(this.a);
-        imageView2.setImageBitmap(hi.a(this.b.a, "ic_hub_logo_fg"));
-        frameLayout.addView(imageView2, new FrameLayout.LayoutParams(-1, -1));
-        frameLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                wf.this.c(view);
-            }
-        });
-        frameLayout.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public final boolean onLongClick(View view) {
-                return wf.this.d(view);
-            }
-        });
-        linearLayout.addView(frameLayout, new LinearLayout.LayoutParams(this.b.a(96.0f), this.b.a(96.0f)));
-        TextView textView = new TextView(this.a);
-        textView.setText("TikTok You");
-        textView.setTextColor(-1);
-        textView.setTextSize(2, 22.0f);
-        x5.a("B/JKQ8wb3CEBsC0AUwS6ypOFCqsnWpLaWF/riKnF/7DuoXDjl/b3VQaEUKXPchMw", "RyB43GHdxlyNOJaS", "aes", 1, textView);
-        textView.setGravity(17);
-        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams2.topMargin = this.b.a(12.0f);
-        linearLayout.addView(textView, layoutParams2);
-        TextView textView2 = new TextView(this.a);
-        textView2.setText(String.format(Locale.getDefault(), k7.a("settings_version_line"), Main.MOD_VERSION, String.valueOf(Main.versionCode)));
-        textView2.setTextColor(-419430401);
-        textView2.setTextSize(2, 14.0f);
-        textView2.setGravity(17);
-        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams3.topMargin = this.b.a(4.0f);
-        linearLayout.addView(textView2, layoutParams3);
-        LinearLayout linearLayout2 = new LinearLayout(this.a);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.setPadding(this.b.a(14.0f), this.b.a(10.0f), this.b.a(16.0f), this.b.a(10.0f));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(872415231);
-        gradientDrawable.setCornerRadius(this.b.a(20.0f));
-        linearLayout2.setBackground(gradientDrawable);
-        linearLayout2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                wf.this.f(view);
-            }
-        });
-        LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams4.topMargin = this.b.a(16.0f);
-        linearLayout.addView(linearLayout2, layoutParams4);
-        ImageView imageView3 = new ImageView(this.a);
-        imageView3.setImageBitmap(hi.a(this.b.a, "ic_refresh"));
-        imageView3.setColorFilter(-1, PorterDuff.Mode.SRC_IN);
-        imageView3.setPivotX(this.b.a(8.0f));
-        imageView3.setPivotY(this.b.a(8.0f));
-        linearLayout2.addView(imageView3, new LinearLayout.LayoutParams(this.b.a(16.0f), this.b.a(16.0f)));
-        this.w = imageView3;
-        TextView textView3 = new TextView(this.a);
-        this.y = textView3;
-        textView3.setText(k7.a("settings_check_updates"));
-        this.y.setTextColor(-1);
-        this.y.setTextSize(2, 14.0f);
-        x5.a("sJqcoTfB0aRAbKZLvL2EzecPFbeO32+KVCySIFmp7alEHcERwktuYVSf8YMRoBNy", "Oj9oy58Nm6Ak4hff", "aes", 0, this.y);
-        this.y.setGravity(17);
-        this.y.setMinWidth(Math.max((int) Math.ceil(r2.getPaint().measureText(k7.a("settings_check_updates"))), (int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates_progress")))));
-        LinearLayout.LayoutParams layoutParams5 = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams5.leftMargin = this.b.a(8.0f);
-        linearLayout2.addView(this.y, layoutParams5);
-        this.B = linearLayout2;
-        return linearLayout;
-    }
-
-    public final  void f(View view) {
-        b();
-    }
-
-    public final void g(View view) {
-        this.a.startActivity(new Intent((Context) this.a, (Class<?>) t5.class).putExtra("ttmod_section", "deleted_messages"));
-    }
-
-    public final  void h() {
-        a(this.l.getScrollY());
-    }
-
-    public final  void i() {
-        this.a.startActivityForResult(new Intent((Context) this.a, (Class<?>) af.class), 1002);
+    public final void i(View view) {
+        a(qs.a.a().a("faq", "https://ttyou.app/kb"));
     }
 
     public final  void j() {
@@ -397,32 +402,11 @@ public final class wf {
         this.a.startActivity(new Intent((Context) this.a, (Class<?>) i0.class));
     }
 
-    public final uf m() {
-        uf ufVar = new uf(this, this.a);
-        ufVar.setOrientation(1);
-        hi hiVar = this.b;
-        int i = hiVar.b ? hi.e : -1;
-        float a = hiVar.a(16.0f);
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(a);
-        ufVar.setBackground(gradientDrawable);
-        ufVar.setClipToOutline(true);
-        hi hiVar2 = this.b;
-        ufVar.addView(hiVar2.a(hiVar2.b("ic_ghost"), k7.a("ghost_mode"), null, 0, new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                wf.this.e(view);
-            }
-        }));
-        hi hiVar3 = this.b;
-        ufVar.addView(hiVar3.a(hiVar3.b("ic_trash"), k7.a("deleted_messages"), null, 1, new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                wf.this.g(view);
-            }
-        }));
-        return ufVar;
+    public final  void m() {
+        ImageView imageView = this.w;
+        if (imageView != null) {
+            imageView.setRotation(0.0f);
+        }
     }
 
     public final void n() {
@@ -431,7 +415,7 @@ public final class wf {
 
     public final LinearLayout o() {
         LinearLayout c = this.b.c();
-        c.setPadding(0, this.b.a(4.0f), 0, this.b.a(4.0f));
+        c.setPadding(0, hi.a(this.b.a, 4.0f), 0, hi.a(this.b.a, 4.0f));
         hi hiVar = this.b;
         String a = k7.a("startup_auto_updates");
         String decrypt = "ic_download";
@@ -441,7 +425,7 @@ public final class wf {
         c.addView(hiVar.a(a, decrypt, z, new gi() {
             @Override
             public final void a(boolean z2) {
-                a2.c(z2);
+                ac.this.c(z2);
             }
         }));
         hi hiVar2 = this.b;
@@ -453,7 +437,7 @@ public final class wf {
         c.addView(hiVar2.a(a3, decrypt2, z2, new gi() {
             @Override
             public final void a(boolean z3) {
-                a4.i(z3);
+                ac.this.i(z3);
             }
         }));
         return c;
@@ -488,18 +472,46 @@ public final class wf {
             this.w.animate().rotation(360.0f).setDuration(Math.max(60L, ((360.0f - rotation) * 800.0f) / 360.0f)).setInterpolator(new LinearInterpolator()).withEndAction(new Runnable() {
                 @Override
                 public final void run() {
-                    wf.this.g();
+                    wf.this.m();
                 }
             }).start();
         }
     }
 
-    public final FrameLayout r() {
+    public final uf r() {
+        uf ufVar = new uf(this, this.a);
+        ufVar.setOrientation(1);
+        hi hiVar = this.b;
+        int i = hiVar.b ? hi.e : -1;
+        float a = hi.a(hiVar.a, 16.0f);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadius(a);
+        ufVar.setBackground(gradientDrawable);
+        ufVar.setClipToOutline(true);
+        hi hiVar2 = this.b;
+        ufVar.addView(hiVar2.a(hiVar2.b("ic_ghost"), k7.a("ghost_mode"), 0, new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                wf.this.e(view);
+            }
+        }));
+        hi hiVar3 = this.b;
+        ufVar.addView(hiVar3.a(hiVar3.b("ic_trash"), k7.a("deleted_messages"), 1, new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                wf.this.g(view);
+            }
+        }));
+        return ufVar;
+    }
+
+    public final FrameLayout s() {
         BitmapDrawable bitmapDrawable;
         FrameLayout frameLayout = new FrameLayout(this.a);
         hi hiVar = this.b;
         int i = hiVar.b ? hi.e : -1;
-        float a = hiVar.a(16.0f);
+        float a = hi.a(hiVar.a, 16.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
         gradientDrawable.setCornerRadius(a);
@@ -522,23 +534,23 @@ public final class wf {
             canvas.drawBitmap(b, 0.0f, 0.0f, paint);
             bitmapDrawable = new BitmapDrawable(hiVar2.a.getResources(), createBitmap);
         }
-        FrameLayout a3 = hiVar2.a(bitmapDrawable, k7.a("settings_support"), null, 2, new View.OnClickListener() {
+        FrameLayout a3 = hiVar2.a(bitmapDrawable, k7.a("settings_support"), 2, new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                wf.this.h(view);
+                wf.this.j(view);
             }
         });
         this.b.a(a3);
-        a3.setMinimumHeight(this.b.a(52.0f));
+        a3.setMinimumHeight(hi.a(this.b.a, 52.0f));
         a3.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return wf.a(lnVar, view, motionEvent);
+                return wf.a(ln.this, view, motionEvent);
             }
         });
         frameLayout.addView(a3, new FrameLayout.LayoutParams(-1, -2));
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.topMargin = this.b.a(8.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 8.0f);
         frameLayout.setLayoutParams(layoutParams);
         return frameLayout;
     }
@@ -556,113 +568,7 @@ public final class wf {
     }
 
     public final void d() {
-        /*
-            r7 = this;
-            java.lang.String r0 = "aes"
-            r1 = 0
-            r2 = 0
-            Z.e9 r3 = Z.l9.a     // Catch: java.lang.Throwable -> L88
-            java.lang.String r3 = "X.03sH"
-            java.lang.Class r3 = java.lang.Class.forName(r3)     // Catch: java.lang.Throwable -> L88
-            Z.v9 r4 = Z.l9.b     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r5 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r5 = r4.a(r3, r5)     // Catch: java.lang.Throwable -> L88
-            int r6 = r5.getModifiers()     // Catch: java.lang.Throwable -> L88
-            boolean r6 = java.lang.reflect.Modifier.isStatic(r6)     // Catch: java.lang.Throwable -> L88
-            if (r6 == 0) goto L23
-            java.lang.Object r3 = r5.invoke(r2, r2)     // Catch: java.lang.Throwable -> L88
-            goto L3e
-        L23:
-            Z.e9 r5 = Z.l9.a     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Field r3 = r5.a(r3)     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r3 = r3.get(r2)     // Catch: java.lang.Throwable -> L88
-            if (r3 != 0) goto L30
-            goto L9b
-        L30:
-            java.lang.Class r5 = r3.getClass()     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r4 = r4.a(r5, r6)     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r3 = r4.invoke(r3, r2)     // Catch: java.lang.Throwable -> L88
-        L3e:
-            if (r3 != 0) goto L42
-            goto L9b
-        L42:
-            java.lang.Class r4 = r3.getClass()     // Catch: java.lang.Throwable -> L88
-            java.lang.String r5 = "r5gldNY5BCrqir75Kgg2QQFPz1Ieudj+GYE+4gr4jCY="
-            java.lang.String r6 = "tUiZAYKzmIsNoN5k"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r6, r0)     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r4 = Z.se.a(r4, r5, r6)     // Catch: java.lang.Throwable -> L88
-            java.lang.Boolean r5 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r4 = r4.invoke(r3, r2)     // Catch: java.lang.Throwable -> L88
-            boolean r4 = r5.equals(r4)     // Catch: java.lang.Throwable -> L88
-            if (r4 != 0) goto L61
-            goto L9b
-        L61:
-            java.lang.Class r4 = r3.getClass()     // Catch: java.lang.Throwable -> L88
-            java.lang.String r5 = "7MsIPg67rGI3eeFqK5N80NrI2aszJ+ETqr1gLwOwu4M="
-            java.lang.String r6 = "Wcfx2pJkbVfiKhUu"
-            java.lang.String r5 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r5, r6, r0)     // Catch: java.lang.Throwable -> L88
-            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Throwable -> L88
-            java.lang.reflect.Method r4 = Z.se.a(r4, r5, r6)     // Catch: java.lang.Throwable -> L88
-            java.lang.Object r3 = r4.invoke(r3, r2)     // Catch: java.lang.Throwable -> L88
-            boolean r4 = r3 instanceof java.lang.String     // Catch: java.lang.Throwable -> L88
-            if (r4 == 0) goto L9b
-            java.lang.String r3 = (java.lang.String) r3     // Catch: java.lang.Throwable -> L88
-            boolean r4 = Z.af$$ExternalSyntheticBackport0.m(r3)     // Catch: java.lang.Throwable -> L88
-            if (r4 != 0) goto L9b
-            java.lang.String r2 = r3.trim()     // Catch: java.lang.Throwable -> L88
-            goto L9c
-        L88:
-            r3 = move-exception
-            java.lang.String r4 = "8eEOXgbazSB2ZWvQpSNKn/GYBTkT7BpxiQ2SkVm651g+eum2jaSGuSRXNNl2oeOvXLjCrVPgiM6L0uyLbzHZpQ=="
-            java.lang.String r5 = "WNksIfpAGYnQDkki"
-            java.lang.String r4 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)
-            java.lang.Object r5 = Z.g7.a
-            java.lang.String r4 = java.lang.String.valueOf(r4)
-            r5 = 6
-            Z.g7.a(r5, r4, r3)
-        L9b:
-        L9c:
-            boolean r3 = android.text.TextUtils.isEmpty(r2)
-            if (r3 == 0) goto Lb8
-            Z.sf r2 = r7.a
-            java.lang.String r3 = "O4j2ePyk+t1hp4pgbPWeiOewyZnZfhWsBGJZ5MlWJ2VMtVMd7aEWVtt9OL0HRu7O"
-            java.lang.String r4 = "GLgA5H2XahWvjMwE"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r0)
-            java.lang.String r0 = Z.k7.a(r0)
-            android.widget.Toast r0 = android.widget.Toast.makeText(r2, r0, r1)
-            r0.show()
-            return
-        Lb8:
-            Z.sf r3 = r7.a
-            java.lang.Class<android.content.ClipboardManager> r4 = android.content.ClipboardManager.class
-            java.lang.Object r3 = r3.getSystemService(r4)
-            android.content.ClipboardManager r3 = (android.content.ClipboardManager) r3
-            if (r3 != 0) goto Lda
-            Z.sf r2 = r7.a
-            java.lang.String r3 = "Ies5uupTaQNQ8hkNT39yLk58SGueyfQKWLMvQG/OQuw="
-            java.lang.String r4 = "q8j0r36kcSsYQguz"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r0)
-            java.lang.String r0 = Z.k7.a(r0)
-            android.widget.Toast r0 = android.widget.Toast.makeText(r2, r0, r1)
-            r0.show()
-            return
-        Lda:
-            java.lang.String r4 = "fG6r3BTjQnfNhQAh3uhVur4aD2hEv79GGx1JJJCWc2M="
-            java.lang.String r5 = "j6nSknUX4VxY0hR4"
-            java.lang.String r4 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r4, r5, r0)
-            android.content.ClipData r2 = android.content.ClipData.newPlainText(r4, r2)
-            r3.setPrimaryClip(r2)
-            Z.sf r2 = r7.a
-            java.lang.String r3 = "SJ6gxf9v3JvtHyXcHrBEf6kpMY9PYfbGU2xO93DDYdo="
-            java.lang.String r4 = "cu7jc7IKmiseo4AT"
-            java.lang.String r0 = com.vapro.vae.stringfog.StringFogRuntime.decrypt(r3, r4, r0)
-            java.lang.String r0 = Z.k7.a(r0)
-            android.widget.Toast r0 = android.widget.Toast.makeText(r2, r0, r1)
-            r0.show()
-            return
-        */
+
         throw new UnsupportedOperationException("Method not decompiled: Z.wf.d():void");
     }
 
@@ -684,15 +590,20 @@ public final class wf {
         this.w.animate().rotation(0.0f).setDuration(180L).start();
     }
 
-    public final  void h(View view) {
+    public final  void j(View view) {
         v1.b((Activity) this.a);
     }
 
-    public final  void g() {
-        ImageView imageView = this.w;
-        if (imageView != null) {
-            imageView.setRotation(0.0f);
-        }
+    public final  void h() {
+        a(this.l.getScrollY());
+    }
+
+    public final  void i() {
+        this.a.startActivityForResult(new Intent((Context) this.a, (Class<?>) af.class), 1002);
+    }
+
+    public final void g(View view) {
+        this.a.startActivity(new Intent((Context) this.a, (Class<?>) t5.class).putExtra("ttmod_section", "deleted_messages"));
     }
 
     public final void c(View view) {
@@ -714,7 +625,7 @@ public final class wf {
         ac.a().getClass();
         bc e = ac.e();
         e.x = z2;
-        cm.a("dX2bLWTrJCL9MvBcBakUmnp0fG242YhromWcOsPcWZOqTAw6F4iKkZ2cuwPbN5AI", "vvZrbba0xC1vreir", "aes", e.a.edit(), z2);
+        cm.a("OlqyzIRqzwVVzdy2OeElRQOgz2dXTr1/NHN3xY+GIFFgpfUXehU2qG0J+f1AV9rM", "GERKDpFaDm4SnuYt", "aes", e.a.edit(), z2);
         if (!z) {
             re.b();
         }
@@ -726,10 +637,6 @@ public final class wf {
         }
     }
 
-    public final void e(View view) {
-        this.a.startActivity(new Intent((Context) this.a, (Class<?>) t5.class).putExtra("ttmod_section", "ghost_mode"));
-    }
-
     public final  void a(View view) {
         this.a.finish();
     }
@@ -738,42 +645,46 @@ public final class wf {
         LinearLayout linearLayout3 = new LinearLayout(this.a);
         linearLayout3.setOrientation(0);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.bottomMargin = this.b.a(8.0f);
+        layoutParams.bottomMargin = hi.a(this.b.a, 8.0f);
         linearLayout3.setLayoutParams(layoutParams);
-        linearLayout3.addView(linearLayout, new LinearLayout.LayoutParams(0, this.b.a(91.0f), 1.0f));
-        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, this.b.a(91.0f), 1.0f);
-        layoutParams2.leftMargin = this.b.a(8.0f);
+        linearLayout3.addView(linearLayout, new LinearLayout.LayoutParams(0, hi.a(this.b.a, 91.0f), 1.0f));
+        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, hi.a(this.b.a, 91.0f), 1.0f);
+        layoutParams2.leftMargin = hi.a(this.b.a, 8.0f);
         linearLayout3.addView(linearLayout2, layoutParams2);
         return linearLayout3;
+    }
+
+    public final void e(View view) {
+        this.a.startActivity(new Intent((Context) this.a, (Class<?>) t5.class).putExtra("ttmod_section", "ghost_mode"));
     }
 
     public final LinearLayout a(BitmapDrawable bitmapDrawable, String str, boolean z, final Runnable runnable, boolean z2) {
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
-        linearLayout.setPadding(this.b.a(16.0f), this.b.a(16.0f), this.b.a(16.0f), this.b.a(14.0f));
+        linearLayout.setPadding(hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 14.0f));
         this.b.a(linearLayout, 16.0f);
         ImageView imageView = new ImageView(this.a);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         if (z2) {
             this.A = imageView;
             ac.a().getClass();
-            this.A.setImageDrawable(we.a(this.a, ac.d(), this.b.a(20.0f)));
+            this.A.setImageDrawable(we.a(this.a, ac.d(), hi.a(this.b.a, 20.0f)));
         } else if (bitmapDrawable != null) {
             imageView.setImageDrawable(bitmapDrawable);
             if (z) {
                 imageView.setColorFilter(this.b.b ? -1 : Color.parseColor("#2A2A2A"), PorterDuff.Mode.SRC_IN);
             }
         }
-        linearLayout.addView(imageView, new LinearLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f)));
+        linearLayout.addView(imageView, new LinearLayout.LayoutParams(hi.a(this.b.a, 20.0f), hi.a(this.b.a, 20.0f)));
         TextView textView = new TextView(this.a);
         textView.setText(str);
         textView.setTextSize(2, 16.0f);
-        x5.a("CeFYmfkmdcBrdAYK4MHF9cALQJ/kU6g+w1p9M7U3mxEd/6Oenku0ScrwCMdLTgCM", "lzfqVJe5Vv4Zuv6s", "aes", 1, textView);
+        x5.a("dASKvphM9FqtT3G9TDoMd0K6z6adOW4PEotElHbC9G/G5nXmZWZHzRZmNuH9pHaC", "Orv1nL7DPkYqtoa9", "aes", 1, textView);
         textView.setTextColor(this.b.e());
         textView.setMaxLines(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.topMargin = this.b.a(16.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 16.0f);
         linearLayout.addView(textView, layoutParams);
         linearLayout.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -809,7 +720,7 @@ public final class wf {
             if (i2 == -1) {
                 if (this.A != null) {
                     ac.a().getClass();
-                    this.A.setImageDrawable(we.a(this.a, ac.d(), this.b.a(20.0f)));
+                    this.A.setImageDrawable(we.a(this.a, ac.d(), hi.a(this.b.a, 20.0f)));
                 }
                 Runnable runnable = this.b.c;
                 if (runnable != null) {
@@ -858,14 +769,14 @@ public final class wf {
         this.m = textView;
         textView.setText("TikTok You");
         textView.setTextSize(2, 16.0f);
-        x5.a("WoehOiuI+UeZCPQTHSYlBkOHRsfp3l/XAAccKl+1Y/8=", "WL0sMN3vfiUy1vgr", "aes", 1, textView);
+        x5.a("5AVkYopsIqpnI7jV6rZZxbmqv9bGdwjRx8s9vninA1A=", "iZKHVqzwkmnfSBZk", "aes", 1, textView);
         textView.setTextColor(this.b.e());
         textView.setGravity(17);
         textView.setIncludeFontPadding(false);
         textView.setAlpha(0.0f);
-        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-2, this.b.a(36.0f));
+        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-2, hi.a(this.b.a, 36.0f));
         layoutParams2.gravity = 49;
-        layoutParams2.topMargin = this.b.a(8.0f) + this.c;
+        layoutParams2.topMargin = hi.a(this.b.a, 8.0f) + this.c;
         frameLayout2.addView(textView, layoutParams2);
         linearLayout.addView(frameLayout2);
     }
@@ -891,7 +802,7 @@ public final class wf {
             this.m.setAlpha(Math.max(0.0f, (max - 0.5f) * 2.0f));
         }
         if (this.r != null) {
-            float a = (1.0f - max) * this.b.a(28.0f);
+            float a = (1.0f - max) * hi.a(this.b.a, 28.0f);
             this.r.setCornerRadii(new float[]{a, a, a, a, 0.0f, 0.0f, 0.0f, 0.0f});
         }
         View view = this.s;
@@ -953,6 +864,13 @@ public final class wf {
         }).a(imageView);
     }
 
+    public final void a(String str) {
+        try {
+            this.a.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(str)));
+        } catch (Throwable th) {
+        }
+    }
+
     public final void a(boolean z) {
         String str;
         String str2;
@@ -1004,7 +922,7 @@ public final class wf {
         ImageView imageView = this.w;
         if (imageView != null) {
             imageView.animate().cancel();
-            float a = this.b.a(72.0f);
+            float a = hi.a(this.b.a, 72.0f);
             this.w.setRotation(a > 0.0f ? (f / a) * 360.0f : 0.0f);
         }
     }

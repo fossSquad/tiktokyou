@@ -1,44 +1,23 @@
 package Z;
 
-import android.os.SystemClock;
-import android.view.ViewTreeObserver;
+import android.view.View;
+import com.windukk.hook.HookMethod;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-public final class h implements ViewTreeObserver.OnPreDrawListener {
-    public final  m a;
-
-    public h(m mVar) {
-        this.a = mVar;
-    }
-
-    @Override
-    public final boolean onPreDraw() {
-        m mVar = this.a;
-        boolean b = n.b();
-        if (b != mVar.h) {
-            if (b) {
-                n.b(mVar);
-            }
-            mVar.h = b;
-            mVar.e = false;
-            n.b(mVar, true);
-            n.a(mVar, true);
-            n.c();
+public class h extends HookMethod {
+    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
+        m a;
+        View view = (View) hookMethodParam.args[0];
+        if (view == null) {
+            return;
         }
-        if (b) {
-            if (mVar.g) {
-                mVar.g = false;
-                n.b(mVar, true);
-            }
-            long uptimeMillis = SystemClock.uptimeMillis();
-            if (mVar.e && uptimeMillis >= mVar.k) {
-                mVar.e = false;
-                n.a(mVar, true);
-            } else {
-                n.a(mVar, false);
-            }
+        n.a(view.getContext());
+        if (n.g == 0 || (a = n.a(view, true)) == null) {
+            return;
         }
-        return true;
+        a.i = true;
+        n.c(a, false);
+        n.b(a, true);
+        n.a(a, 300L, false);
+        n.a(a, 1000L, false);
     }
 }
